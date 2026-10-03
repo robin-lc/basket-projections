@@ -147,12 +147,34 @@ def position(p):
     return (p or "")[:1] if (p or "")[:1].isdigit() else "?"
 
 
-def main():
-    lnb = json.load(open("lnb_stats.json", encoding="utf-8"))
+def played_matches(comp_id, lnb):
+    """Current season: [(journée, home id, away id, home won, time)], from the players' game logs.
+    Journée of a match = max over both teams of "n-th game of the season" (robust to postponed games)."""
+    votes = Counter()
+    for p in lnb["players"].values():
+        for s in p["seasons"]:
+            if s["competition"] != comp_id:
+                continue
+            for g in s["games"]:
+                opp = g["away_team"]["external_id"]
+                home, away = (s["team"], opp) if g["is_home_game"] else (opp, s["team"])
+                hp, ap = map(int, g["score"].split(" - "))
+                votes[(g["match_time_utc"], home, away, hp > ap)] += 1
+    # ponytail: >= 3 logs per match drops the bogus pairs a traded player creates (he is filed under his first team)
+    count, out = Counter(), []
+    for time, home, away, home_won in sorted(m for m, n in votes.items() if n >= 3):
+        count[home] += 1
+        count[away] += 1
+        out.append((max(count[home], count[away]), home, away, home_won, time))
+    return out
+
+
+def prepare(lnb):
+    """Everything the ratings need that does not depend on the journée."""
     comps = {int(k): v for k, v in lnb["competitions"].items()}
     seasons = {pid: {s["competition"]: totals(s["games"]) for s in p["seasons"]} for pid, p in lnb["players"].items()}
+    # ponytail: league coefficients are calibrated once on all data, not re-calibrated as of each journée
     coefs = calibrate(seasons, comps)
-    pb = proballers_history()
     pb_pages = set(json.load(open("proballers_stats.json", encoding="utf-8"))["players"]) if os.path.exists("proballers_stats.json") else set()
 
     # Position means: last season's Élite 2, minutes-weighted
@@ -164,16 +186,24 @@ def main():
                 t = seasons[pid][s["competition"]]
                 for k in STATS + ["min"]:
                     pos_tot[position(s["position"])][k] += t[k]
-    pos40 = {pos: per40(t) for pos, t in pos_tot.items() if t["min"]}
+    cur_games = {pid: [g for s in p["seasons"] if comps[s["competition"]]["year"] == SEASON
+                       and comps[s["competition"]]["abbrev"] == "PROB" for g in s["games"]]
+                 for pid, p in lnb["players"].items()}
+    return {"comps": comps, "seasons": seasons, "coefs": coefs, "pb": proballers_history(), "pb_pages": pb_pages,
+            "pos40": {pos: per40(t) for pos, t in pos_tot.items() if t["min"]}, "cur_games": cur_games}
 
-    roster = json.load(open("elite2_2026.json", encoding="utf-8"))
-    rated = []
+
+def rate_players(ctx, roster, cutoff=None):
+    """-> {player id (str): {"rating", "gs40", "data"}} using the current-season games played up to `cutoff`
+    (a match_time_utc string, "" = before the season, None = all games)."""
+    comps, seasons, coefs, pb, pos40 = ctx["comps"], ctx["seasons"], ctx["coefs"], ctx["pb"], ctx["pos40"]
+    rated, out = [], {}
     for team in roster["teams"]:
         for pl in team["players"]:
             pid = str(pl["id"])
             hist = defaultdict(float)
             w_min = min_eff = 0.0
-            cur = defaultdict(float)
+            cur = totals([g for g in ctx["cur_games"].get(pid, []) if cutoff is None or g["match_time_utc"] <= cutoff])
             past = list(pb.get(pid, []))  # (year, coef, calibrated, totals), LNB + Proballers
             n_pb = len(past)
             src = {"lnb": defaultdict(float), "esp": defaultdict(float), "ext": defaultdict(float)}  # raw minutes by source and season, for the data page
@@ -181,9 +211,7 @@ def main():
                 c = comps[cid]
                 if c["year"] == SEASON or c["year"] in PAST:  # display only: raw minutes, Espoirs apart from the pro leagues
                     src["esp" if c["abbrev"] in ("ESPA", "ESPB") else "lnb"][c["year"]] += t["min"]
-                if c["year"] == SEASON and c["abbrev"] == "PROB":
-                    cur = t
-                elif c["year"] in PAST:
+                if c["year"] in PAST:
                     past.append((c["year"], *coefs[c["abbrev"]], t))
             for i, (year, coef, calibrated, t) in enumerate(past):
                 if t["min"] <= 0:
@@ -199,27 +227,37 @@ def main():
             ref = pos40.get(position(pl["position"])) or next(iter(pos40.values()))
             prior = {k: ((hist[k] / w_min) * min_eff + ref[k] * K) / (min_eff + K) if w_min else ref[k] for k in STATS}
             final = {k: (cur[k] * 40 + prior[k] * K) / (cur["min"] + K) for k in STATS}
-            pl["rating"] = None
-            pl["data"] = {k: {y: round(m) for y, m in v.items() if round(m)} for k, v in src.items()} | {
-                          "page": pid in pb_pages, "eff": round(min_eff), "cur": round(cur["min"])}
-            # projected Game Score per 40 for everyone (unrated = mostly position mean), used by projection.py
-            pl["gs40"] = round(game_score(final), 2)
+            out[pid] = {"rating": None,
+                        "data": {k: {y: round(m) for y, m in v.items() if round(m)} for k, v in src.items()} | {
+                            "page": pid in ctx["pb_pages"], "eff": round(min_eff), "cur": round(cur["min"])},
+                        # projected Game Score per 40 for everyone (unrated = mostly position mean), used by projection.py
+                        "gs40": round(game_score(final), 2)}
             if min_eff + cur["min"] >= K:
-                rated.append((pl, sub_scores(final), cur["min"]))
+                rated.append((out[pid], sub_scores(final), cur["min"]))
 
     for key in ["global", "tir", "creation", "rebond", "defense"]:
-        for (pl, _, m), n in zip(rated, notes([s[key] for _, s, _ in rated])):
-            pl["rating"] = pl["rating"] or {}
-            pl["rating"][key] = n
-    for pl, _, m in rated:
-        pl["rating"]["minutes_2026"] = round(m)
-        pl["rating"]["fiabilite"] = round(m / (m + K), 2)
+        for (o, _, m), n in zip(rated, notes([s[key] for _, s, _ in rated])):
+            o["rating"] = o["rating"] or {}
+            o["rating"][key] = n
+    for o, _, m in rated:
+        o["rating"]["minutes_2026"] = round(m)
+        o["rating"]["fiabilite"] = round(m / (m + K), 2)
+    return out
+
+
+def main():
+    lnb = json.load(open("lnb_stats.json", encoding="utf-8"))
+    roster = json.load(open("elite2_2026.json", encoding="utf-8"))
+    info = rate_players(prepare(lnb), roster)
+    for team in roster["teams"]:
+        for pl in team["players"]:
+            pl.update(info[str(pl["id"])])
 
     roster["min_threshold"] = K  # read by the data page
     with open("elite2_2026.json", "w", encoding="utf-8") as f:
         json.dump(roster, f, ensure_ascii=False, indent=2)
     players = [p for t in roster["teams"] for p in t["players"]]
-    print(f"{len(rated)}/{len(players)} players rated")
+    print(f"{sum(1 for p in players if p['rating'])}/{len(players)} players rated")
     for pl in sorted((p for p in players if p["rating"]), key=lambda p: -p["rating"]["global"])[:15]:
         r = pl["rating"]
         print(f"{r['global']:3} {pl['first_name']} {pl['last_name']} "
