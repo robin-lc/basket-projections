@@ -1,4 +1,4 @@
-"""Read the Proballers "Totaux" pages saved by hand in proballer-extract/ -> proballers_stats.json.
+"""Read the Proballers "Totaux" pages saved by hand in data/proballers/ -> proballers_stats.json.
 
 Save each page from the player's "Totaux" tab ("Page web, HTML uniquement"). Other pages are ignored.
 Each page is matched to a player of elite2_2026.json by name. Fix a wrong or missing match in MANUAL.
@@ -11,7 +11,7 @@ import re
 import sys
 import unicodedata
 
-SRC = "proballer-extract"
+SRC = "data/proballers"
 MANUAL = {  # proballers id -> LNB person id, when the name matching fails or is wrong
     "259408": "10936",  # Nick McMullen -> Nicholas McMullen (Évreux)
     "244255": "10917",  # Achille Elouma -> Junior Elouma (Orléans)
@@ -96,7 +96,7 @@ def match(name, roster):
 
 def main():
     roster = {str(p["id"]): (p["first_name"], p["last_name"])
-              for t in json.load(open("elite2_2026.json", encoding="utf-8"))["teams"] for p in t["players"]}
+              for t in json.load(open("data/elite2_2026.json", encoding="utf-8"))["teams"] for p in t["players"]}
     players, unmatched, skipped = {}, [], []
     for f in sorted(glob.glob(f"{SRC}/*.html")):
         page = open(f, encoding="utf-8").read()
@@ -123,7 +123,7 @@ def main():
         else:
             unmatched.append(entry)
             print(f"???  {name:<28} pas trouvé dans l'effectif, ajoute-le à MANUAL")
-    with open("proballers_stats.json", "w", encoding="utf-8") as out:
+    with open("data/proballers_stats.json", "w", encoding="utf-8") as out:
         json.dump({"players": players, "unmatched": unmatched}, out, ensure_ascii=False, indent=1)
     print(f"{len(players)} joueurs associés, {len(unmatched)} non associés, {len(skipped)} pages ignorées (pas une page Totaux)")
 

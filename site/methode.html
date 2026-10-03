@@ -66,7 +66,7 @@ const pc = (x, d = 1) => `${nf(x * 100, d)} %`;
 const yy = y => `${y}/${String(+y + 1).slice(2)}`;
 
 if (!M) {
-  document.querySelector("main").innerHTML = '<p class="sub">Pas de données : ouvre methode.html généré par build_page.py, pas le modèle.</p>';
+  document.querySelector("main").innerHTML = '<p class="sub">Pas de données : ouvre site/methode.html généré par build_page.py, pas le modèle.</p>';
   throw new Error("no data");
 }
 const cal = D.calibration, K = M.K, A = M.age;

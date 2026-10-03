@@ -110,7 +110,7 @@ for (const v of ["Noté", "Pas assez de minutes", "Aucune donnée"]) $("status")
 const n = f => players.filter(f).length;
 $("sub").textContent = players.length
   ? `${window.DATA.competition} ${window.DATA.season} · seuil de notation : ${K} minutes retenues`
-  : "Pas de données : ouvre donnees.html généré par build_page.py, pas le modèle.";
+  : "Pas de données : ouvre site/donnees.html généré par build_page.py, pas le modèle.";
 $("tiles").innerHTML = [
   ["Joueurs", players.length],
   ["Notés", n(p => p.rating)],

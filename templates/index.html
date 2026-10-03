@@ -97,7 +97,7 @@ for (const v of [...new Set(players.map(p => p.position).filter(Boolean))].sort(
 const rated = players.filter(p => p.rating).length;
 $("sub").textContent = players.length
   ? `${window.DATA.competition} ${window.DATA.season} · ${players.length} joueurs · ${rated} notés`
-  : "Pas de données : ouvre index.html généré par build_page.py, pas le modèle.";
+  : "Pas de données : ouvre site/index.html généré par build_page.py, pas le modèle.";
 
 function cell(c, p) {
   const v = c.get(p);

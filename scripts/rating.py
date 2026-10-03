@@ -1,6 +1,6 @@
 """Rate Élite 2 players (see SPECS.md) from lnb_stats.json, write a "rating" field into elite2_2026.json.
 
-Run after fetch_elite2.py and fetch_lnb_stats.py.  `python3 rating.py --selftest` checks the math offline.
+Run after fetch_elite2.py and fetch_lnb_stats.py.  `python3 scripts/rating.py --selftest` checks the math offline.
 """
 import json
 import os
@@ -18,7 +18,7 @@ CALIB_MIN, CALIB_PAIRS = 300, 15
 LNB_LEAGUES = {  # LNB API codes (PROB = Élite 2, ex-Pro B) -> leagues.json names
                "PROB": "France Élite 2", "PROA": "France Betclic Elite",
                "ESPA": "France Espoirs Betclic Elite", "ESPB": "France Espoirs Élite 2"}
-LEAGUES = json.load(open("leagues.json", encoding="utf-8"))
+LEAGUES = json.load(open("data/leagues.json", encoding="utf-8"))
 _coefs = {l["name"]: l["coef"] for l in LEAGUES["leagues"]}
 PROVISIONAL = {abbrev: _coefs[name] for abbrev, name in LNB_LEAGUES.items()}
 STATS = ["pts", "fgm", "fga", "ftm", "fta", "orb", "drb", "ast", "stl", "blk", "tov", "pf"]
@@ -122,12 +122,12 @@ def proballers_history():
 
     Leagues already in lnb_stats.json are skipped. Coefficients come from leagues.json, never calibrated.
     """
-    if not os.path.exists("proballers_stats.json"):
+    if not os.path.exists("data/proballers_stats.json"):
         return {}
     by_code = {c: l for l in LEAGUES["leagues"] for c in l["codes"]}
     fallback = LEAGUES["unknown_code_fallback"]
     out, unknown = defaultdict(list), Counter()
-    for pid, p in json.load(open("proballers_stats.json", encoding="utf-8"))["players"].items():
+    for pid, p in json.load(open("data/proballers_stats.json", encoding="utf-8"))["players"].items():
         for s in p["seasons"]:
             if s["year"] not in PAST or not s["min"] or s.get("suspect_minutes"):
                 continue
@@ -177,7 +177,7 @@ def prepare(lnb):
     seasons = {pid: {s["competition"]: totals(s["games"]) for s in p["seasons"]} for pid, p in lnb["players"].items()}
     # ponytail: league coefficients are calibrated once on all data, not re-calibrated as of each journée
     coefs = calibrate(seasons, comps)
-    pb_pages = set(json.load(open("proballers_stats.json", encoding="utf-8"))["players"]) if os.path.exists("proballers_stats.json") else set()
+    pb_pages = set(json.load(open("data/proballers_stats.json", encoding="utf-8"))["players"]) if os.path.exists("data/proballers_stats.json") else set()
 
     # Position means: last season's Élite 2, minutes-weighted
     pos_tot = defaultdict(lambda: defaultdict(float))
@@ -251,15 +251,15 @@ def rate_players(ctx, roster, cutoff=None):
 
 
 def main():
-    lnb = json.load(open("lnb_stats.json", encoding="utf-8"))
-    roster = json.load(open("elite2_2026.json", encoding="utf-8"))
+    lnb = json.load(open("data/lnb_stats.json", encoding="utf-8"))
+    roster = json.load(open("data/elite2_2026.json", encoding="utf-8"))
     info = rate_players(prepare(lnb), roster)
     for team in roster["teams"]:
         for pl in team["players"]:
             pl.update(info[str(pl["id"])])
 
     roster["min_threshold"] = K  # read by the data page
-    with open("elite2_2026.json", "w", encoding="utf-8") as f:
+    with open("data/elite2_2026.json", "w", encoding="utf-8") as f:
         json.dump(roster, f, ensure_ascii=False, indent=2)
     players = [p for t in roster["teams"] for p in t["players"]]
     print(f"{sum(1 for p in players if p['rating'])}/{len(players)} players rated")

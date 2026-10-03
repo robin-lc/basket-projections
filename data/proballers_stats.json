@@ -4,7 +4,7 @@
    "proballers_id": "257320",
    "url": "https://www.proballers.com/basketball/player/257320/frank-mitchell/totals",
    "name": "Frank Mitchell",
-   "file": "proballer-extract/Frank Mitchell career totals _ Proballers.html",
+   "file": "data/proballers/Frank Mitchell career totals _ Proballers.html",
    "seasons": [
     {
      "season": "23-24",
@@ -597,7 +597,7 @@
    "proballers_id": "267260",
    "url": "https://www.proballers.com/basketball/player/267260/noel-brown/totals",
    "name": "Noel Brown",
-   "file": "proballer-extract/Noel Brown career totals _ Proballers.html",
+   "file": "data/proballers/Noel Brown career totals _ Proballers.html",
    "seasons": [
     {
      "season": "20-21",
@@ -1434,7 +1434,7 @@
    "proballers_id": "244255",
    "url": "https://www.proballers.com/fr/basketball/joueur/244255/achille-elouma/totaux",
    "name": "Achille Elouma",
-   "file": "proballer-extract/Totaux en carrière de Achille Elouma _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Achille Elouma _ Proballers.html",
    "seasons": [
     {
      "season": "23-24",
@@ -2296,7 +2296,7 @@
    "proballers_id": "259275",
    "url": "https://www.proballers.com/fr/basketball/joueur/259275/ahren-freeman/totaux",
    "name": "Ahren Freeman",
-   "file": "proballer-extract/Totaux en carrière de Ahren Freeman _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Ahren Freeman _ Proballers.html",
    "seasons": [
     {
      "season": "19-20",
@@ -2914,7 +2914,7 @@
    "proballers_id": "211905",
    "url": "https://www.proballers.com/fr/basketball/joueur/211905/ajare-sanni/totaux",
    "name": "Ajare Sanni",
-   "file": "proballer-extract/Totaux en carrière de Ajare Sanni _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Ajare Sanni _ Proballers.html",
    "seasons": [
     {
      "season": "18-19",
@@ -3823,7 +3823,7 @@
    "proballers_id": "74077",
    "url": "https://www.proballers.com/fr/basketball/joueur/74077/alexis-yetna/totaux",
    "name": "Alexis Yetna",
-   "file": "proballer-extract/Totaux en carrière de Alexis Yetna _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Alexis Yetna _ Proballers.html",
    "seasons": [
     {
      "season": "18-19",
@@ -4623,7 +4623,7 @@
    "proballers_id": "65127",
    "url": "https://www.proballers.com/fr/basketball/joueur/65127/antoine-dudit/totaux",
    "name": "Antoine Dudit",
-   "file": "proballer-extract/Totaux en carrière de Antoine Dudit _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Antoine Dudit _ Proballers.html",
    "seasons": [
     {
      "season": "15-16",
@@ -5880,7 +5880,7 @@
    "proballers_id": "16905",
    "url": "https://www.proballers.com/fr/basketball/joueur/16905/brano-djukanovic/totaux",
    "name": "Brano Djukanovic",
-   "file": "proballer-extract/Totaux en carrière de Brano Djukanovic _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Brano Djukanovic _ Proballers.html",
    "seasons": [
     {
      "season": "12-13",
@@ -8156,7 +8156,7 @@
    "proballers_id": "180776",
    "url": "https://www.proballers.com/fr/basketball/joueur/180776/valcy-cameron/totaux",
    "name": "Cameron Valcy",
-   "file": "proballer-extract/Totaux en carrière de Cameron Valcy _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Cameron Valcy _ Proballers.html",
    "seasons": [
     {
      "season": "19-20",
@@ -9067,7 +9067,7 @@
    "proballers_id": "252912",
    "url": "https://www.proballers.com/fr/basketball/joueur/252912/chris-mpaka-laza/totaux",
    "name": "Chris Mpaka Laza",
-   "file": "proballer-extract/Totaux en carrière de Chris Mpaka Laza _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Chris Mpaka Laza _ Proballers.html",
    "seasons": [
     {
      "season": "21-22",
@@ -9405,7 +9405,7 @@
    "proballers_id": "181475",
    "url": "https://www.proballers.com/fr/basketball/joueur/181475/adzeh-craig-george/totaux",
    "name": "Craig Adzeh",
-   "file": "proballer-extract/Totaux en carrière de Craig Adzeh _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Craig Adzeh _ Proballers.html",
    "seasons": [
     {
      "season": "19-20",
@@ -10645,7 +10645,7 @@
    "proballers_id": "258581",
    "url": "https://www.proballers.com/fr/basketball/joueur/258581/david-coit/totaux",
    "name": "David Coit",
-   "file": "proballer-extract/Totaux en carrière de David Coit _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de David Coit _ Proballers.html",
    "seasons": [
     {
      "season": "22-23",
@@ -11190,7 +11190,7 @@
    "proballers_id": "273723",
    "url": "https://www.proballers.com/fr/basketball/joueur/273723/dennis-ona-embo/totaux",
    "name": "Dennis Ona Embo",
-   "file": "proballer-extract/Totaux en carrière de Dennis Ona Embo _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Dennis Ona Embo _ Proballers.html",
    "seasons": [
     {
      "season": "23-24",
@@ -11906,7 +11906,7 @@
    "proballers_id": "276593",
    "url": "https://www.proballers.com/fr/basketball/joueur/276593/drew-cisse/totaux",
    "name": "Drew Cisse",
-   "file": "proballer-extract/Totaux en carrière de Drew Cisse _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Drew Cisse _ Proballers.html",
    "seasons": [
     {
      "season": "23-24",
@@ -12790,7 +12790,7 @@
    "proballers_id": "257214",
    "url": "https://www.proballers.com/fr/basketball/joueur/257214/duke-deen/totaux",
    "name": "Duke Deen",
-   "file": "proballer-extract/Totaux en carrière de Duke Deen _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Duke Deen _ Proballers.html",
    "seasons": [
     {
      "season": "21-22",
@@ -13688,7 +13688,7 @@
    "proballers_id": "299788",
    "url": "https://www.proballers.com/fr/basketball/joueur/299788/dylan-kadima-ntoso/totaux",
    "name": "Dylan Kadima Ntoso",
-   "file": "proballer-extract/Totaux en carrière de Dylan Kadima Ntoso _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Dylan Kadima Ntoso _ Proballers.html",
    "seasons": [
     {
      "season": "25-26",
@@ -13977,7 +13977,7 @@
    "proballers_id": "271250",
    "url": "https://www.proballers.com/fr/basketball/joueur/271250/elijah-lufile/totaux",
    "name": "Elijah Lufile",
-   "file": "proballer-extract/Totaux en carrière de Elijah Lufile _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Elijah Lufile _ Proballers.html",
    "seasons": [
     {
      "season": "19-20",
@@ -15858,7 +15858,7 @@
    "proballers_id": "244368",
    "url": "https://www.proballers.com/fr/basketball/joueur/244368/elyon-mosengo/totaux",
    "name": "Elyon Mosengo",
-   "file": "proballer-extract/Totaux en carrière de Elyon Mosengo _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Elyon Mosengo _ Proballers.html",
    "seasons": [
     {
      "season": "23-24",
@@ -16404,7 +16404,7 @@
    "proballers_id": "244886",
    "url": "https://www.proballers.com/fr/basketball/joueur/244886/hugo-kamdem/totaux",
    "name": "Hugo Kamdem",
-   "file": "proballer-extract/Totaux en carrière de Hugo Kamdem _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Hugo Kamdem _ Proballers.html",
    "seasons": [
     {
      "season": "21-22",
@@ -17389,7 +17389,7 @@
    "proballers_id": "201954",
    "url": "https://www.proballers.com/fr/basketball/joueur/201954/mintogo-ebang-igor/totaux",
    "name": "Igor Mintogo Ebang",
-   "file": "proballer-extract/Totaux en carrière de Igor Mintogo Ebang _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Igor Mintogo Ebang _ Proballers.html",
    "seasons": [
     {
      "season": "20-21",
@@ -18558,7 +18558,7 @@
    "proballers_id": "232639",
    "url": "https://www.proballers.com/fr/basketball/joueur/232639/wood-jacobi/totaux",
    "name": "Jacobi Wood",
-   "file": "proballer-extract/Totaux en carrière de Jacobi Wood _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Jacobi Wood _ Proballers.html",
    "seasons": [
     {
      "season": "20-21",
@@ -19225,7 +19225,7 @@
    "proballers_id": "70071",
    "url": "https://www.proballers.com/fr/basketball/joueur/70071/jaden-bediako/totaux",
    "name": "Jaden Bediako",
-   "file": "proballer-extract/Totaux en carrière de Jaden Bediako _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Jaden Bediako _ Proballers.html",
    "seasons": [
     {
      "season": "19-20",
@@ -20512,7 +20512,7 @@
    "proballers_id": "233453",
    "url": "https://www.proballers.com/fr/basketball/joueur/233453/jae-lyn-withers/totaux",
    "name": "Jae'Lyn Withers",
-   "file": "proballer-extract/Totaux en carrière de Jae'Lyn Withers _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Jae'Lyn Withers _ Proballers.html",
    "seasons": [
     {
      "season": "20-21",
@@ -21507,7 +21507,7 @@
    "proballers_id": "247086",
    "url": "https://www.proballers.com/fr/basketball/joueur/247086/moore-jalen/totaux",
    "name": "Jalen Moore",
-   "file": "proballer-extract/Totaux en carrière de Jalen Moore _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Jalen Moore _ Proballers.html",
    "seasons": [
     {
      "season": "21-22",
@@ -22537,7 +22537,7 @@
    "proballers_id": "233469",
    "url": "https://www.proballers.com/fr/basketball/joueur/233469/anderson-jalin/totaux",
    "name": "Jalin Anderson",
-   "file": "proballer-extract/Totaux en carrière de Jalin Anderson _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Jalin Anderson _ Proballers.html",
    "seasons": [
     {
      "season": "20-21",
@@ -23325,7 +23325,7 @@
    "proballers_id": "177710",
    "url": "https://www.proballers.com/fr/basketball/joueur/177710/ambrose-jared/totaux",
    "name": "Jared Ambrose",
-   "file": "proballer-extract/Totaux en carrière de Jared Ambrose _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Jared Ambrose _ Proballers.html",
    "seasons": [
     {
      "season": "18-19",
@@ -24407,7 +24407,7 @@
    "proballers_id": "265341",
    "url": "https://www.proballers.com/fr/basketball/joueur/265341/jarrett-adderton/totaux",
    "name": "Jarrett Adderton",
-   "file": "proballer-extract/Totaux en carrière de Jarrett Adderton _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Jarrett Adderton _ Proballers.html",
    "seasons": [
     {
      "season": "22-23",
@@ -24927,7 +24927,7 @@
    "proballers_id": "192240",
    "url": "https://www.proballers.com/fr/basketball/joueur/192240/townsend-jase/totaux",
    "name": "Jase Townsend",
-   "file": "proballer-extract/Totaux en carrière de Jase Townsend _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Jase Townsend _ Proballers.html",
    "seasons": [
     {
      "season": "18-19",
@@ -25861,7 +25861,7 @@
    "proballers_id": "189173",
    "url": "https://www.proballers.com/fr/basketball/joueur/189173/heath-jay/totaux",
    "name": "Jay Heath",
-   "file": "proballer-extract/Totaux en carrière de Jay Heath _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Jay Heath _ Proballers.html",
    "seasons": [
     {
      "season": "19-20",
@@ -26722,7 +26722,7 @@
    "proballers_id": "72965",
    "url": "https://www.proballers.com/fr/basketball/joueur/72965/jeffrey-carroll/totaux",
    "name": "Jeffrey Carroll",
-   "file": "proballer-extract/Totaux en carrière de Jeffrey Carroll _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Jeffrey Carroll _ Proballers.html",
    "seasons": [
     {
      "season": "14-15",
@@ -28336,7 +28336,7 @@
    "proballers_id": "190319",
    "url": "https://www.proballers.com/fr/basketball/joueur/190319/jimmy-boeheim/totaux",
    "name": "Jimmy Boeheim",
-   "file": "proballer-extract/Totaux en carrière de Jimmy Boeheim _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Jimmy Boeheim _ Proballers.html",
    "seasons": [
     {
      "season": "17-18",
@@ -29391,7 +29391,7 @@
    "proballers_id": "276345",
    "url": "https://www.proballers.com/fr/basketball/joueur/276345/jonah-pierce/totaux",
    "name": "Jonah Pierce",
-   "file": "proballer-extract/Totaux en carrière de Jonah Pierce _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Jonah Pierce _ Proballers.html",
    "seasons": [
     {
      "season": "23-24",
@@ -29839,7 +29839,7 @@
    "proballers_id": "243793",
    "url": "https://www.proballers.com/fr/basketball/joueur/243793/josh-bascoe/totaux",
    "name": "Josh Bascoe",
-   "file": "proballer-extract/Totaux en carrière de Josh Bascoe _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Josh Bascoe _ Proballers.html",
    "seasons": [
     {
      "season": "21-22",
@@ -30275,7 +30275,7 @@
    "proballers_id": "244273",
    "url": "https://www.proballers.com/fr/basketball/joueur/244273/julien-doumbia/totaux",
    "name": "Julien Doumbia",
-   "file": "proballer-extract/Totaux en carrière de Julien Doumbia _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Julien Doumbia _ Proballers.html",
    "seasons": [
     {
      "season": "25-26",
@@ -30674,7 +30674,7 @@
    "proballers_id": "75548",
    "url": "https://www.proballers.com/fr/basketball/joueur/75548/junior-ouattara/totaux",
    "name": "Junior Ouattara",
-   "file": "proballer-extract/Totaux en carrière de Junior Ouattara _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Junior Ouattara _ Proballers.html",
    "seasons": [
     {
      "season": "17-18",
@@ -32158,7 +32158,7 @@
    "proballers_id": "75549",
    "url": "https://www.proballers.com/fr/basketball/joueur/75549/kane-milling/totaux",
    "name": "Kane Milling",
-   "file": "proballer-extract/Totaux en carrière de Kane Milling _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Kane Milling _ Proballers.html",
    "seasons": [
     {
      "season": "17-18",
@@ -33239,7 +33239,7 @@
    "proballers_id": "273756",
    "url": "https://www.proballers.com/fr/basketball/joueur/273756/kara-sene/totaux",
    "name": "Kara Sene",
-   "file": "proballer-extract/Totaux en carrière de Kara Sene _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Kara Sene _ Proballers.html",
    "seasons": [
     {
      "season": "23-24",
@@ -34209,7 +34209,7 @@
    "proballers_id": "191860",
    "url": "https://www.proballers.com/fr/basketball/joueur/191860/keaston-willis/totaux",
    "name": "Keaston Willis",
-   "file": "proballer-extract/Totaux en carrière de Keaston Willis _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Keaston Willis _ Proballers.html",
    "seasons": [
     {
      "season": "19-20",
@@ -35022,7 +35022,7 @@
    "proballers_id": "51579",
    "url": "https://www.proballers.com/fr/basketball/joueur/51579/kevin-thalien/totaux",
    "name": "Kevin Thalien",
-   "file": "proballer-extract/Totaux en carrière de Kevin Thalien _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Kevin Thalien _ Proballers.html",
    "seasons": [
     {
      "season": "09-10",
@@ -37348,7 +37348,7 @@
    "proballers_id": "250749",
    "url": "https://www.proballers.com/fr/basketball/joueur/250749/keziah-forest-lo/totaux",
    "name": "Keziah Forest-Lo",
-   "file": "proballer-extract/Totaux en carrière de Keziah Forest-Lo _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Keziah Forest-Lo _ Proballers.html",
    "seasons": [
     {
      "season": "21-22",
@@ -38282,7 +38282,7 @@
    "proballers_id": "177603",
    "url": "https://www.proballers.com/fr/basketball/joueur/177603/giffa-kezza/totaux",
    "name": "Kezza Giffa",
-   "file": "proballer-extract/Totaux en carrière de Kezza Giffa _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Kezza Giffa _ Proballers.html",
    "seasons": [
     {
      "season": "18-19",
@@ -39192,7 +39192,7 @@
    "proballers_id": "272451",
    "url": "https://www.proballers.com/fr/basketball/joueur/272451/khalil-miller/totaux",
    "name": "Khalil Miller",
-   "file": "proballer-extract/Totaux en carrière de Khalil Miller _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Khalil Miller _ Proballers.html",
    "seasons": [
     {
      "season": "22-23",
@@ -40004,7 +40004,7 @@
    "proballers_id": "182538",
    "url": "https://www.proballers.com/fr/basketball/joueur/182538/castlin-kyle/totaux",
    "name": "Kyle Castlin",
-   "file": "proballer-extract/Totaux en carrière de Kyle Castlin _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Kyle Castlin _ Proballers.html",
    "seasons": [
     {
      "season": "14-15",
@@ -41279,7 +41279,7 @@
    "proballers_id": "256858",
    "url": "https://www.proballers.com/fr/basketball/joueur/256858/keny-vado/totaux",
    "name": "Kény Vado",
-   "file": "proballer-extract/Totaux en carrière de Kény Vado _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Kény Vado _ Proballers.html",
    "seasons": [
     {
      "season": "24-25",
@@ -42262,7 +42262,7 @@
    "proballers_id": "244426",
    "url": "https://www.proballers.com/fr/basketball/joueur/244426/lionel-colson/totaux",
    "name": "Lionel Colson",
-   "file": "proballer-extract/Totaux en carrière de Lionel Colson _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Lionel Colson _ Proballers.html",
    "seasons": [
     {
      "season": "21-22",
@@ -43439,7 +43439,7 @@
    "proballers_id": "244226",
    "url": "https://www.proballers.com/fr/basketball/joueur/244226/dvorak-lucas/totaux",
    "name": "Lucas Dvorak",
-   "file": "proballer-extract/Totaux en carrière de Lucas Dvorak _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Lucas Dvorak _ Proballers.html",
    "seasons": [
     {
      "season": "25-26",
@@ -43838,7 +43838,7 @@
    "proballers_id": "188814",
    "url": "https://www.proballers.com/fr/basketball/joueur/188814/ludgy-debaut/totaux",
    "name": "Ludgy Debaut",
-   "file": "proballer-extract/Totaux en carrière de Ludgy Debaut _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Ludgy Debaut _ Proballers.html",
    "seasons": [
     {
      "season": "19-20",
@@ -44772,7 +44772,7 @@
    "proballers_id": "66463",
    "url": "https://www.proballers.com/fr/basketball/joueur/66463/luka-asceric/totaux",
    "name": "Luka Asceric",
-   "file": "proballer-extract/Totaux en carrière de Luka Asceric _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Luka Asceric _ Proballers.html",
    "seasons": [
     {
      "season": "14-15",
@@ -47074,7 +47074,7 @@
    "proballers_id": "245657",
    "url": "https://www.proballers.com/fr/basketball/joueur/245657/leonardo-de-bruhl/totaux",
    "name": "Léonardo De Bruhl",
-   "file": "proballer-extract/Totaux en carrière de Léonardo De Bruhl _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Léonardo De Bruhl _ Proballers.html",
    "seasons": [
     {
      "season": "21-22",
@@ -47717,7 +47717,7 @@
    "proballers_id": "246226",
    "url": "https://www.proballers.com/fr/basketball/joueur/246226/avery-marchelus/totaux",
    "name": "Marchelus Avery",
-   "file": "proballer-extract/Totaux en carrière de Marchelus Avery _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Marchelus Avery _ Proballers.html",
    "seasons": [
     {
      "season": "21-22",
@@ -48784,7 +48784,7 @@
    "proballers_id": "258950",
    "url": "https://www.proballers.com/fr/basketball/joueur/258950/marcus-williams/totaux",
    "name": "Marcus Williams",
-   "file": "proballer-extract/Totaux en carrière de Marcus Williams _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Marcus Williams _ Proballers.html",
    "seasons": [
     {
      "season": "22-23",
@@ -49402,7 +49402,7 @@
    "proballers_id": "244370",
    "url": "https://www.proballers.com/fr/basketball/joueur/244370/matthys-mahop/totaux",
    "name": "Matthys Mahop",
-   "file": "proballer-extract/Totaux en carrière de Matthys Mahop _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Matthys Mahop _ Proballers.html",
    "seasons": [
     {
      "season": "24-25",
@@ -50239,7 +50239,7 @@
    "proballers_id": "64804",
    "url": "https://www.proballers.com/fr/basketball/joueur/64804/maxence-dadiet/totaux",
    "name": "Maxence Dadiet",
-   "file": "proballer-extract/Totaux en carrière de Maxence Dadiet _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Maxence Dadiet _ Proballers.html",
    "seasons": [
     {
      "season": "14-15",
@@ -52616,7 +52616,7 @@
    "proballers_id": "75416",
    "url": "https://www.proballers.com/fr/basketball/joueur/75416/maydden-nnah-ndong/totaux",
    "name": "Maydden N'nah-Ndong",
-   "file": "proballer-extract/Totaux en carrière de Maydden N'nah-Ndong _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Maydden N'nah-Ndong _ Proballers.html",
    "seasons": [
     {
      "season": "17-18",
@@ -53967,7 +53967,7 @@
    "proballers_id": "73964",
    "url": "https://www.proballers.com/fr/basketball/joueur/73964/melvyn-da-silva/totaux",
    "name": "Melvyn Da Silva",
-   "file": "proballer-extract/Totaux en carrière de Melvyn Da Silva _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Melvyn Da Silva _ Proballers.html",
    "seasons": [
     {
      "season": "17-18",
@@ -55084,7 +55084,7 @@
    "proballers_id": "178067",
    "url": "https://www.proballers.com/fr/basketball/joueur/178067/haidara-moustafa/totaux",
    "name": "Moustafa Haidara",
-   "file": "proballer-extract/Totaux en carrière de Moustafa Haidara _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Moustafa Haidara _ Proballers.html",
    "seasons": [
     {
      "season": "18-19",
@@ -56165,7 +56165,7 @@
    "proballers_id": "244139",
    "url": "https://www.proballers.com/fr/basketball/joueur/244139/nateo-gabriel-des-bordes/totaux",
    "name": "Nateo Gabriel Des bordes",
-   "file": "proballer-extract/Totaux en carrière de Nateo Gabriel Des bordes _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Nateo Gabriel Des bordes _ Proballers.html",
    "seasons": [
     {
      "season": "23-24",
@@ -57027,7 +57027,7 @@
    "proballers_id": "274505",
    "url": "https://www.proballers.com/fr/basketball/joueur/274505/nathanael-criart-joset/totaux",
    "name": "Nathanael Criart-Joset",
-   "file": "proballer-extract/Totaux en carrière de Nathanael Criart-Joset _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Nathanael Criart-Joset _ Proballers.html",
    "seasons": [
     {
      "season": "25-26",
@@ -57523,7 +57523,7 @@
    "proballers_id": "259408",
    "url": "https://www.proballers.com/fr/basketball/joueur/259408/nick-mcmullen/totaux",
    "name": "Nick McMullen",
-   "file": "proballer-extract/Totaux en carrière de Nick McMullen _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Nick McMullen _ Proballers.html",
    "seasons": [
     {
      "season": "20-21",
@@ -58311,7 +58311,7 @@
    "proballers_id": "234033",
    "url": "https://www.proballers.com/fr/basketball/joueur/234033/russell-phillip/totaux",
    "name": "Phillip Russell",
-   "file": "proballer-extract/Totaux en carrière de Phillip Russell _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Phillip Russell _ Proballers.html",
    "seasons": [
     {
      "season": "20-21",
@@ -59099,7 +59099,7 @@
    "proballers_id": "244253",
    "url": "https://www.proballers.com/fr/basketball/joueur/244253/quentin-le-carrer/totaux",
    "name": "Quentin Le Carrer",
-   "file": "proballer-extract/Totaux en carrière de Quentin Le Carrer _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Quentin Le Carrer _ Proballers.html",
    "seasons": [
     {
      "season": "24-25",
@@ -59841,7 +59841,7 @@
    "proballers_id": "70508",
    "url": "https://www.proballers.com/fr/basketball/joueur/70508/raijon-kelly/totaux",
    "name": "Raijon Kelly",
-   "file": "proballer-extract/Totaux en carrière de Raijon Kelly _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Raijon Kelly _ Proballers.html",
    "seasons": [
     {
      "season": "11-12",
@@ -62480,7 +62480,7 @@
    "proballers_id": "204297",
    "url": "https://www.proballers.com/fr/basketball/joueur/204297/djasrambaye-raphael/totaux",
    "name": "Raphael Djasrambaye",
-   "file": "proballer-extract/Totaux en carrière de Raphael Djasrambaye _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Raphael Djasrambaye _ Proballers.html",
    "seasons": [
     {
      "season": "20-21",
@@ -63793,7 +63793,7 @@
    "proballers_id": "299943",
    "url": "https://www.proballers.com/fr/basketball/joueur/299943/raphael-didelot/totaux",
    "name": "Raphaël Didelot",
-   "file": "proballer-extract/Totaux en carrière de Raphaël Didelot _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Raphaël Didelot _ Proballers.html",
    "seasons": [
     {
      "season": "26-27",
@@ -63985,7 +63985,7 @@
    "proballers_id": "246768",
    "url": "https://www.proballers.com/fr/basketball/joueur/246768/ray-sean-taylor/totaux",
    "name": "Ray'Sean Taylor",
-   "file": "proballer-extract/Totaux en carrière de Ray'Sean Taylor _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Ray'Sean Taylor _ Proballers.html",
    "seasons": [
     {
      "season": "21-22",
@@ -64676,7 +64676,7 @@
    "proballers_id": "234630",
    "url": "https://www.proballers.com/fr/basketball/joueur/234630/russell-jones/totaux",
    "name": "Russell Jones",
-   "file": "proballer-extract/Totaux en carrière de Russell Jones _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Russell Jones _ Proballers.html",
    "seasons": [
     {
      "season": "19-20",
@@ -65513,7 +65513,7 @@
    "proballers_id": "244975",
    "url": "https://www.proballers.com/fr/basketball/joueur/244975/sahel-mouhri/totaux",
    "name": "Sahel Mouhri",
-   "file": "proballer-extract/Totaux en carrière de Sahel Mouhri _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Sahel Mouhri _ Proballers.html",
    "seasons": [
     {
      "season": "21-22",
@@ -66691,7 +66691,7 @@
    "proballers_id": "273732",
    "url": "https://www.proballers.com/fr/basketball/joueur/273732/sasha-derradji/totaux",
    "name": "Sasha Derradji",
-   "file": "proballer-extract/Totaux en carrière de Sasha Derradji _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Sasha Derradji _ Proballers.html",
    "seasons": [
     {
      "season": "23-24",
@@ -67445,7 +67445,7 @@
    "proballers_id": "233966",
    "url": "https://www.proballers.com/fr/basketball/joueur/233966/jules-shaquan/totaux",
    "name": "Shaquan Jules",
-   "file": "proballer-extract/Totaux en carrière de Shaquan Jules _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Shaquan Jules _ Proballers.html",
    "seasons": [
     {
      "season": "20-21",
@@ -68367,7 +68367,7 @@
    "proballers_id": "62754",
    "url": "https://www.proballers.com/fr/basketball/joueur/62754/solly-stansbury/totaux",
    "name": "Solly Stansbury",
-   "file": "proballer-extract/Totaux en carrière de Solly Stansbury _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Solly Stansbury _ Proballers.html",
    "seasons": [
     {
      "season": "13-14",
@@ -69522,7 +69522,7 @@
    "proballers_id": "244447",
    "url": "https://www.proballers.com/fr/basketball/joueur/244447/stellan-rajaofera/totaux",
    "name": "Stellan Rajaofera",
-   "file": "proballer-extract/Totaux en carrière de Stellan Rajaofera _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Stellan Rajaofera _ Proballers.html",
    "seasons": [
     {
      "season": "21-22",
@@ -70847,7 +70847,7 @@
    "proballers_id": "72037",
    "url": "https://www.proballers.com/fr/basketball/joueur/72037/steven-cayol/totaux",
    "name": "Steven Cayol",
-   "file": "proballer-extract/Totaux en carrière de Steven Cayol _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Steven Cayol _ Proballers.html",
    "seasons": [
     {
      "season": "16-17",
@@ -71565,7 +71565,7 @@
    "proballers_id": "283997",
    "url": "https://www.proballers.com/fr/basketball/joueur/283997/sven-ngom/totaux",
    "name": "Sven Ngom",
-   "file": "proballer-extract/Totaux en carrière de Sven Ngom _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Sven Ngom _ Proballers.html",
    "seasons": [
     {
      "season": "25-26",
@@ -72170,7 +72170,7 @@
    "proballers_id": "189040",
    "url": "https://www.proballers.com/fr/basketball/joueur/189040/king-tavon/totaux",
    "name": "Tavon King",
-   "file": "proballer-extract/Totaux en carrière de Tavon King _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Tavon King _ Proballers.html",
    "seasons": [
     {
      "season": "18-19",
@@ -73249,7 +73249,7 @@
    "proballers_id": "64763",
    "url": "https://www.proballers.com/fr/basketball/joueur/64763/thibault-desseignet/totaux",
    "name": "Thibault Desseignet",
-   "file": "proballer-extract/Totaux en carrière de Thibault Desseignet _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Thibault Desseignet _ Proballers.html",
    "seasons": [
     {
      "season": "14-15",
@@ -75276,7 +75276,7 @@
    "proballers_id": "174560",
    "url": "https://www.proballers.com/fr/basketball/joueur/174560/digbeu-tom/totaux",
    "name": "Tom Digbeu",
-   "file": "proballer-extract/Totaux en carrière de Tom Digbeu _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Tom Digbeu _ Proballers.html",
    "seasons": [
     {
      "season": "17-18",
@@ -76380,7 +76380,7 @@
    "proballers_id": "63317",
    "url": "https://www.proballers.com/fr/basketball/joueur/63317/vasilije-bacovic/totaux",
    "name": "Vasilije Bacovic",
-   "file": "proballer-extract/Totaux en carrière de Vasilije Bacovic _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Vasilije Bacovic _ Proballers.html",
    "seasons": [
     {
      "season": "24-25",
@@ -77587,7 +77587,7 @@
    "proballers_id": "75463",
    "url": "https://www.proballers.com/fr/basketball/joueur/75463/vladimir-ilic/totaux",
    "name": "Vladimir Ilic",
-   "file": "proballer-extract/Totaux en carrière de Vladimir Ilic _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Vladimir Ilic _ Proballers.html",
    "seasons": [
     {
      "season": "17-18",
@@ -78866,7 +78866,7 @@
    "proballers_id": "242277",
    "url": "https://www.proballers.com/fr/basketball/joueur/242277/yannick-nkombou/totaux",
    "name": "Yannick Nkombou",
-   "file": "proballer-extract/Totaux en carrière de Yannick Nkombou _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Yannick Nkombou _ Proballers.html",
    "seasons": [
     {
      "season": "21-22",
@@ -80058,7 +80058,7 @@
    "proballers_id": "62766",
    "url": "https://www.proballers.com/fr/basketball/joueur/62766/yannis-mendy/totaux",
    "name": "Yannis Mendy",
-   "file": "proballer-extract/Totaux en carrière de Yannis Mendy _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Yannis Mendy _ Proballers.html",
    "seasons": [
     {
      "season": "13-14",
@@ -81507,7 +81507,7 @@
    "proballers_id": "62742",
    "url": "https://www.proballers.com/fr/basketball/joueur/62742/yoan-granvorka/totaux",
    "name": "Yoan Granvorka",
-   "file": "proballer-extract/Totaux en carrière de Yoan Granvorka _ Proballers.html",
+   "file": "data/proballers/Totaux en carrière de Yoan Granvorka _ Proballers.html",
    "seasons": [
     {
      "season": "13-14",

@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from fetch_elite2 import get
 
 YEARS = [2023, 2024, 2025, 2026]  # last one = current season, always refetched to add its games
-OUT = "lnb_stats.json"
+OUT = "data/lnb_stats.json"
 DELAY = 0.3  # s between calls, per worker
 WORKERS = 4  # parallel calls, ~4 req/s in total
 

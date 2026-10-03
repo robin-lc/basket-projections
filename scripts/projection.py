@@ -97,10 +97,10 @@ def simulate(powers, k, h, sims=SIMS, seed=2026, played=(), base=None):
 def absents():
     """Long absences (injury...) from absents.txt: "Prénom Nom | raison | début | fin | source" per line, dates AAAA-MM-JJ,
     empty start = since the start of the season, empty end = unknown. Lines starting with # are comments."""
-    if not os.path.exists("absents.txt"):
+    if not os.path.exists("data/absents.txt"):
         return []
     out = []
-    for line in open("absents.txt", encoding="utf-8"):
+    for line in open("data/absents.txt", encoding="utf-8"):
         if line.strip() and not line.lstrip().startswith("#"):
             name, reason, start, end, source = ([f.strip() for f in line.split("|")] + [""] * 4)[:5]
             out.append({"name": name, "reason": reason, "start": start, "end": end, "source": source})
@@ -168,12 +168,12 @@ def method(ctx, matches):
 
 
 def main():
-    lnb = json.load(open("lnb_stats.json", encoding="utf-8"))
-    roster = json.load(open("elite2_2026.json", encoding="utf-8"))
+    lnb = json.load(open("data/lnb_stats.json", encoding="utf-8"))
+    roster = json.load(open("data/elite2_2026.json", encoding="utf-8"))
     players = {f"{p['first_name']} {p['last_name']}".casefold(): (p, t) for t in roster["teams"] for p in t["players"]}
     for a in absents():
         if a["name"].casefold() not in players:
-            print(f"absents.txt : « {a['name']} » introuvable dans l'effectif (orthographe de la page Joueurs)")
+            print(f"data/absents.txt : « {a['name']} » introuvable dans l'effectif (orthographe de la page Joueurs)")
     cal = calibrate(lnb)
     print(f"calibration: k={cal['k']:.3f}, home win {cal['home_win']:.1%}, R²={cal['r2']:.2f} "
           f"on {cal['team_seasons']} team-seasons")
@@ -224,7 +224,7 @@ def main():
            "absents": [a | {"team": t["name"], "position": p["position"]}
                        for a in absents() if a["name"].casefold() in players
                        for p, t in [players[a["name"].casefold()]]]}
-    with open("teams_2026.json", "w", encoding="utf-8") as f:
+    with open("data/teams_2026.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
     for i, t in enumerate(teams, 1):
         h = last[t["id"]]

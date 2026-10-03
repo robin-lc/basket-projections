@@ -45,9 +45,9 @@ def norm(s):
 def missing_players(teams):
     """Players whose LNB career says "2026-27 <team> (ELITE 2)" but who are not on the official roster yet
     (licence pending, injury...). Taken from lnb_stats.json (fetch_lnb_stats.py), when it exists."""
-    if not os.path.exists("lnb_stats.json"):
+    if not os.path.exists("data/lnb_stats.json"):
         return
-    lnb = json.load(open("lnb_stats.json", encoding="utf-8"))
+    lnb = json.load(open("data/lnb_stats.json", encoding="utf-8"))
     # LNB career says Élite 2 2026-27 but the web finds no such signing: Quinn, Boyer, I. Diallo
     on_roster = {p["id"] for t in teams for p in t["players"]} | {10073, 8383, 9697}
     by_name = {norm(t["name"]): t for t in teams}
@@ -91,7 +91,7 @@ def main():
         })
 
     missing_players(teams)
-    with open("elite2_2026.json", "w", encoding="utf-8") as f:
+    with open("data/elite2_2026.json", "w", encoding="utf-8") as f:
         json.dump({"season": "2026/2027", "competition": "ÉLITE 2", "teams": teams}, f, ensure_ascii=False, indent=2)
     print(f"{len(teams)} teams, {sum(len(t['players']) for t in teams)} players")
 

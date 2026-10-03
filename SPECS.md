@@ -13,7 +13,7 @@ Pour chaque joueur, par saison et par ligue :
 |---|---|---|
 | API LNB `api-prod.lnb.fr` | Effectifs Élite 2 (`competition/getCompetitionTeams`, `teams/getRoster`) | ✅ en place (`fetch_elite2.py`) |
 | API LNB | Stats **match par match** Betclic Élite / Élite 2 / Espoirs Élite / Espoirs Élite 2, saisons 2023/24 → 2026/27 (`altrstats/getPersonSeasonAdvanced`, POST) + parcours club par saison, NM1 comprise (`altrstats/getPersonCareer`, POST) | ✅ `fetch_lnb_stats.py` → `lnb_stats.json` |
-| Proballers | Historique toutes ligues (NM1, étranger, NCAA) : pages « Totaux » enregistrées **à la main** dans `proballer-extract/` | ✅ `parse_proballers.py` → `proballers_stats.json` |
+| Proballers | Historique toutes ligues (NM1, étranger, NCAA) : pages « Totaux » enregistrées **à la main** dans `data/proballers/` | ✅ `parse_proballers.py` → `proballers_stats.json` |
 
 ### Données brutes
 
