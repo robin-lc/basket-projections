@@ -35,10 +35,15 @@
   th { color: var(--text-2); font-weight: 600; font-size: 12px; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   tbody tr { cursor: pointer; }
+  th[data-key] { cursor: pointer; user-select: none; }
+  th[aria-sort="ascending"]::after { content: " ▲"; }
+  th[aria-sort="descending"]::after { content: " ▼"; }
   td.clip { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   tbody tr:hover, tbody tr.sel { background: var(--surface-2); }
   tbody tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--orange); }
   .muted { color: var(--muted); }
+  .up { color: var(--good-text); }
+  .down { color: var(--red); }
   svg { display: block; overflow: visible; }
   svg text { fill: var(--text-2); font-size: 11px; }
   svg .lbl { fill: var(--text); }
@@ -77,8 +82,8 @@
       <h2>Tableau</h2>
       <p class="note">Force = écart au Game Score par match moyen de la ligue (points de GS).</p>
       <div class="card"><table>
-        <thead><tr><th class="num">#</th><th>Équipe</th><th class="num" title="Bilan réel à cette journée">Réel</th><th class="num" title="Bilan attendu en fin de saison">V – D proj.</th><th>Force</th>
-          <th class="num" id="h1"></th><th class="num" id="h9"></th><th class="num" id="hpi"></th><th class="num" id="hr"></th><th>Données</th></tr></thead>
+        <thead><tr><th class="num">#</th><th>Équipe</th><th title="Évolution du rang projeté depuis la journée précédente"></th><th class="num" data-key="real" title="Bilan réel à cette journée">Réel</th><th class="num" data-key="wins" title="Bilan attendu en fin de saison">V – D proj.</th><th data-key="power_rel">Force</th>
+          <th class="num" id="h1" data-key="p_promotion"></th><th class="num" id="h9" data-key="p_playoffs"></th><th class="num" id="hpi" data-key="p_playin"></th><th class="num" id="hr" data-key="p_relegation"></th><th>Données</th></tr></thead>
         <tbody id="rows"></tbody>
       </table></div>
     </div>
@@ -195,9 +200,21 @@ function dataCell(t) {
 }
 
 // ---------- table ----------
+let sort = { key: "wins", dir: -1 };  // default: expected wins; column sort of the table only, T stays ranked by expected wins (# column, team sheet)
+const sortVal = (t, k) => k === "real" ? (t.real_wins + t.real_losses ? t.real_wins / (t.real_wins + t.real_losses) : -1) : t[k];
+// rank by expected wins as of journée j (same order as T)
+const rankAt = j => new Map(D.teams.map(t => [t.id, H[j].teams[t.id].wins]).sort((a, b) => b[1] - a[1]).map(([id], i) => [id, i + 1]));
+function trendCell(t, prev) {
+  const d = prev ? prev.get(t.id) - (T.indexOf(t) + 1) : 0;  // > 0: moved up
+  return h("td", d ? `${d > 0 ? "▲" : "▼"} ${Math.abs(d)}` : "", `num ${d > 0 ? "up" : "down"}`);
+}
 function table() {
+  const prev = J > 0 ? rankAt(J - 1) : null;
   const maxAbs = Math.max(...T.map(t => Math.abs(t.power_rel)));
-  $("rows").replaceChildren(...T.map((t, i) => {
+  for (const th of document.querySelectorAll("th[data-key]"))
+    th.setAttribute("aria-sort", sort.key === th.dataset.key ? (sort.dir > 0 ? "ascending" : "descending") : "none");
+  const rows = [...T].sort((a, b) => sort.dir * (sortVal(a, sort.key) - sortVal(b, sort.key)));
+  $("rows").replaceChildren(...rows.map(t => {
     const tr = document.createElement("tr");
     if (t.id === selected) tr.className = "sel";
     tr.addEventListener("click", () => select(t.id));
@@ -208,7 +225,7 @@ function table() {
     const f = h("span", ` ${t.power_rel > 0 ? "+" : ""}${t.power_rel.toFixed(1).replace(".", ",")}`, "muted");
     force.firstChild.style.display = "inline-block"; force.firstChild.style.verticalAlign = "middle";
     force.append(f);
-    tr.append(h("td", i + 1, "num"), Object.assign(h("td", t.name, "clip"), { title: t.name }),
+    tr.append(h("td", T.indexOf(t) + 1, "num"), Object.assign(h("td", t.name, "clip"), { title: t.name }), trendCell(t, prev),
       t.real_wins + t.real_losses ? h("td", `${t.real_wins} – ${t.real_losses}`, "num") : h("td", "—", "num muted"),
       h("td", `${Math.round(t.wins)} – ${Math.round(t.losses)}`, "num"), force,
       h("td", pct(t.p_promotion), "num"), h("td", pct(t.p_playoffs), "num"), h("td", pct(t.p_playin), "num"), h("td", pct(t.p_relegation), "num"),
@@ -297,6 +314,13 @@ function sheet() {
   el("line", { x1: X(50), x2: X(50), y1: 24, y2: H - 4, stroke: css("--text-2"), "stroke-dasharray": "3 3" }, svg);
   el("text", { x: X(50), y: H + 8, "text-anchor": "middle" }, svg, "médiane ligue");
 }
+
+for (const th of document.querySelectorAll("th[data-key]"))
+  th.addEventListener("click", () => {
+    const k = th.dataset.key;
+    sort = { key: k, dir: sort.key === k ? -sort.dir : -1 };  // first click: highest first
+    table();
+  });
 
 function select(id) { selected = id; render(); }
 function render() { view(); header(); table(); scatter(); sheet(); }
