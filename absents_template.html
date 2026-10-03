@@ -37,7 +37,7 @@
 <main>
   <nav><a href="equipes.html">Équipes</a><a href="index.html">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html" aria-current="page">Absents</a></nav>
   <h1>Absents longue durée</h1>
-  <p class="sub">Blessures et mises à l'écart saisies dans <code>absents.txt</code>. Un joueur absent ne reçoit pas de minutes dans la force
+  <p class="sub">Blessures et mises à l'écart connues. Un joueur absent ne reçoit pas de minutes dans la force
     de son équipe pour les journées où il est absent ; il garde sa note.</p>
   <div class="wrap">
     <table>
@@ -64,7 +64,7 @@ document.getElementById("rows").innerHTML = list.length ? list.map(a => {
     `<td class="nw">${a.end ? fr(a.end) : '<span class="muted">inconnue</span>'}</td>` +
     `<td><span class="badge ${cls}">${s}</span></td>` +
     `<td>${a.source ? `<a href="${esc(a.source)}" target="_blank" rel="noopener">${esc(host)}</a>` : '<span class="muted">—</span>'}</td></tr>`;
-}).join("") : `<tr><td class="empty" colspan="8">${window.DATA ? "Aucun absent saisi dans absents.txt." : "Pas de données : ouvre absents.html généré par build_page.py, pas le modèle."}</td></tr>`;
+}).join("") : `<tr><td class="empty" colspan="8">${window.DATA ? "Aucun absent pour le moment." : "Pas de données : ouvre absents.html généré par build_page.py, pas le modèle."}</td></tr>`;
 </script>
 </body>
 </html>

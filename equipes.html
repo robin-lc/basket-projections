@@ -185,11 +185,12 @@ function header() {
   }
 }
 $("method").textContent =
-  `Force d'une équipe = Game Score par match attendu : les joueurs notés sont classés par GS/40 projeté (voir SPECS.md) ` +
+  `Force d'une équipe = Game Score par match attendu : les joueurs notés sont classés par GS/40 projeté ` +
+  `(Game Score sur 40 minutes : saison en cours mélangée aux 3 saisons précédentes, converties au niveau Élite 2, et à la moyenne du poste) ` +
   `et reçoivent des minutes selon une rotation type (33, 31, 29, 27, 25, 20, 15, 10, 6, 4). Les joueurs sans note ne ` +
   `complètent la rotation qu'après eux, avec un GS/40 estimé (surtout la moyenne de leur poste). Sur les saisons d'Élite 2 passées, chaque point de force vaut ` +
   `${(cal.k / 4 * 100).toFixed(1).replace(".", ",")} % de victoires ; la saison est simulée ${D.sims.toLocaleString("fr-FR")} fois ` +
-  `(aller-retour, avantage du terrain inclus). Limites : pas de blessures ni de transferts en cours de saison, ` +
+  `(aller-retour, avantage du terrain inclus). Limites : blessures et absences prises en compte seulement si elles sont saisies (onglet Absents), pas de transferts en cours de saison, ` +
   `départage des égalités au hasard, 1er promu, 2e-6e en play-off, 7e-10e en play-in, 2 derniers relégués ; « Play-off » = top 6, « Play-in » = top 10.`;
 
 // ---------- data completeness ----------
