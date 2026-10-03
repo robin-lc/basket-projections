@@ -1,6 +1,6 @@
 Joueurs d'Élite 2 2026/2027 sans note
 =====================================
-16 joueurs sur 251, dont 10 dans la rotation de leur équipe [rotation].
+15 joueurs sur 251, dont 9 dans la rotation de leur équipe [rotation].
 Seuil : 250 minutes retenues sur les 3 dernières saisons (poids 3/2/1 ; Espoirs et ligues hors LNB comptés à moitié) + saison en cours.
 Priorité : les joueurs [rotation] des groupes 1 et 2, leur page Proballers « Totaux » complète leur équipe.
 
@@ -25,12 +25,12 @@ Gries-Souffel
 Poitiers
   - Yves Castanier (France) [rotation] — 123 min retenues sur 250 — Espoirs Élite 2 2025/2026 : 245 min
 
-3. Page Proballers enregistrée, mais pas assez de minutes exploitables (11 joueurs) → rien à faire, noté après ~10 journées
+3. Page Proballers enregistrée, mais pas assez de minutes exploitables (10 joueurs) → rien à faire, noté après ~10 journées
 -----------------------------------------------------------------------------------------------------------
 
 Blois
   - Elyon Mosengo Masa (France) — 198 min retenues sur 250 — Espoirs Élite 2023/2024 : 17 min, Espoirs Élite 2 2024/2025 : 258 min, Espoirs Élite 2 2025/2026 : 218 min
-  - Quentin Le Carrer (France) [rotation] — 229 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 290 min, Élite 2 2025/2026 : 3 min, Espoirs Élite 2 2025/2026 : 259 min — dernier club : Blois (Espoirs Pro B) (2024-25)
+  - Quentin Le Carrer (France) [rotation] — 229 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 290 min, Élite 2 2025/2026 : 3 min, Espoirs Élite 2 2025/2026 : 259 min — dernier club : Blois (Espoirs Élite 2) (2024-25)
 
 Gries-Souffel
   - Dylan Kadima Ntoso (France) — 189 min retenues sur 250 — Espoirs Élite 2025/2026 : 378 min
@@ -39,9 +39,6 @@ Gries-Souffel
 Hyères-Toulon
   - Raphaël Didelot (France) [rotation] [hors effectif officiel]
   - Stellan Rajaofera (Sweden) [rotation] — 19 min retenues sur 250 — CRO-1 23-24 : 70 min, CRO-1 24-25 : 23 min — dernier club : KK Dubrava Zagreb (Croatie) (2023-26)
-
-Levallois
-  - Tom Digbeu (France) [rotation] — 224 min retenues sur 250 — Betclic Élite 2024/2025 : 287 min, SPA-2 23-24 : 149 min, CAN-2 25-26 : 16 min — dernier club : Niagara River Lions (Canada) (2025-26)
 
 Orléans
   - Sven Ngom (France) — 122 min retenues sur 250 — FRA-3 25-26 : 245 min — dernier club : Pôle France (NM1) (2025-26)

@@ -17,8 +17,11 @@ def main():
     pb = proballers_history()
     rotation = set()
     if os.path.exists("teams_2026.json"):
-        rotation = {(t["name"], p["name"]) for t in json.load(open("teams_2026.json", encoding="utf-8"))["teams"]
-                    for p in t["players"] if p["minutes"]}
+        proj = json.load(open("teams_2026.json", encoding="utf-8"))
+        last = proj["history"][-1]["teams"]  # latest journée
+        # rotation = the 10 best estimated GS40 of the team, absents excluded (same as the "data gap" of the Équipes page)
+        top = lambda ps: sorted((p for p in ps if not p.get("absent")), key=lambda p: -p["gs40"])[:10]
+        rotation = {(t["name"], p["name"]) for t in proj["teams"] for p in top(last[str(t["id"])]["players"])}
 
     groups = defaultdict(list)
     for t in roster["teams"]:
