@@ -36,6 +36,7 @@
   th[aria-sort="ascending"]::after { content: " ▲"; }
   th[aria-sort="descending"]::after { content: " ▼"; }
   tbody tr:hover { background: var(--surface-2); }
+  td.clip { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .muted { color: var(--muted); }
   .badge { font-size: 12px; padding: 1px 8px; border-radius: 10px; white-space: nowrap; background: var(--surface-2); color: var(--text-2); }
@@ -132,7 +133,7 @@ function cell(c, p) {
   }
   if (v == null || v === "") return `<td class="${c.num ? "num " : ""}muted">—</td>`;
   const t = esc(c.fmt ? c.fmt(v) : v);
-  return `<td class="${c.num ? "num" : ""}">${t}</td>`;
+  return c.key === "team" ? `<td class="clip" title="${t}">${t}</td>` : `<td class="${c.num ? "num" : ""}">${t}</td>`;
 }
 
 function render() {

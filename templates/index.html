@@ -35,6 +35,7 @@
   th { color: var(--text-2); font-weight: 600; font-size: 12px; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   tbody tr { cursor: pointer; }
+  td.clip { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   tbody tr:hover, tbody tr.sel { background: var(--surface-2); }
   tbody tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--orange); }
   .muted { color: var(--muted); }
@@ -207,7 +208,7 @@ function table() {
     const f = h("span", ` ${t.power_rel > 0 ? "+" : ""}${t.power_rel.toFixed(1).replace(".", ",")}`, "muted");
     force.firstChild.style.display = "inline-block"; force.firstChild.style.verticalAlign = "middle";
     force.append(f);
-    tr.append(h("td", i + 1, "num"), h("td", t.name),
+    tr.append(h("td", i + 1, "num"), Object.assign(h("td", t.name, "clip"), { title: t.name }),
       t.real_wins + t.real_losses ? h("td", `${t.real_wins} – ${t.real_losses}`, "num") : h("td", "—", "num muted"),
       h("td", `${Math.round(t.wins)} – ${Math.round(t.losses)}`, "num"), force,
       h("td", pct(t.p_promotion), "num"), h("td", pct(t.p_playoffs), "num"), h("td", pct(t.p_playin), "num"), h("td", pct(t.p_relegation), "num"),

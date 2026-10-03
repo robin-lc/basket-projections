@@ -24,6 +24,7 @@
   th, td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
   th { background: var(--surface-2); color: var(--text-2); font-weight: 600; white-space: nowrap; }
   td.nw { white-space: nowrap; }
+  td.clip { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   tbody tr:hover { background: var(--surface-2); }
   a { color: var(--bar); }
   .muted { color: var(--muted); }
@@ -58,7 +59,7 @@ document.getElementById("rows").innerHTML = list.length ? list.map(a => {
   const [s, cls] = status(a);
   let host = "";
   try { host = a.source && new URL(a.source).hostname.replace(/^www\./, ""); } catch { host = a.source; }
-  return `<tr><td class="nw">${esc(a.name)}</td><td class="nw">${esc(a.team)}</td><td>${esc(a.position || "—")}</td>` +
+  return `<tr><td class="nw">${esc(a.name)}</td><td class="clip" title="${esc(a.team)}">${esc(a.team)}</td><td>${esc(a.position || "—")}</td>` +
     `<td>${esc(a.reason) || '<span class="muted">—</span>'}</td>` +
     `<td class="nw">${a.start ? fr(a.start) : '<span class="muted">début de saison</span>'}</td>` +
     `<td class="nw">${a.end ? fr(a.end) : '<span class="muted">inconnue</span>'}</td>` +
