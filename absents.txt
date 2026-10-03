@@ -1,0 +1,7 @@
+# Joueurs retirés de la rotation (blessure longue, départ...) : un « Prénom Nom » par ligne, comme sur la page Notes.
+# Ils gardent leur note mais ne jouent plus de minutes dans la force d'équipe. Relancer projection.py après modification.
+# Exemple :
+# Lee Moore  # blessure au genou, retour en janvier
+
+Sofiane Briki  # Caen : hors projet sportif 2026-27 selon le président, s'entraîne en attendant un départ (BeBasket)
+Karl-Randell Kouame-Zeze  # Caen : retiré à la main, cause non trouvée en ligne (toujours n°14 sur le site du club)

@@ -10,6 +10,7 @@ Calibration on past Élite 2 seasons (from lnb_stats.json game logs):
 """
 import json
 import math
+import os
 import random
 import sys
 from collections import Counter, defaultdict
@@ -91,17 +92,28 @@ def simulate(powers, k, h, sims=SIMS, seed=2026, played=(), base=None):
     return {t: [c / sims for c in r] for t, r in ranks.items()}, {t: wins_total[t] / sims for t in teams}
 
 
+def absents():
+    """Players left out of the rotation (long injury...): absents.txt, one "Prénom Nom" per line, # = comment."""
+    if not os.path.exists("absents.txt"):
+        return set()
+    lines = (l.split("#")[0].strip() for l in open("absents.txt", encoding="utf-8"))
+    return {l.casefold() for l in lines if l}
+
+
 def build_teams(roster, info):
     """Team strength from the players' ratings `info` (rating.rate_players). Rated players take the rotation minutes
     first (by GS40); unrated players, whose GS40 is mostly their position mean, only fill the remaining slots."""
     teams = []
+    out = absents()
     for t in roster["teams"]:
         ps = [(p, info[str(p["id"])]) for p in t["players"]]
-        order = sorted(ps, key=lambda x: (not x[1]["rating"], -x[1]["gs40"]))
+        is_out = lambda p: f"{p['first_name']} {p['last_name']}".casefold() in out
+        order = sorted(ps, key=lambda x: (is_out(x[0]), not x[1]["rating"], -x[1]["gs40"]))
         rotation = [{
             "name": f"{p['first_name']} {p['last_name']}", "position": p["position"],
-            "gs40": i["gs40"], "minutes": m, "rating": i["rating"],
+            "gs40": i["gs40"], "minutes": 0 if is_out(p) else m, "rating": i["rating"], "absent": is_out(p),
         } for (p, i), m in zip(order, ROTATION + [0] * len(order))]
+        ps = [x for x in ps if not is_out(x[0])]
         mins = sum(p["minutes"] for p in rotation)  # < 200 only when the roster has fewer than 10 players
         power = sum(p["minutes"] * p["gs40"] for p in rotation if p["minutes"]) / (mins or 1) * 5  # 5 = 200 min / 40
         # data gap = unrated players who would be in the rotation, ranked by their estimated GS40 (diagnostic only)
@@ -128,6 +140,9 @@ def build_teams(roster, info):
 def main():
     lnb = json.load(open("lnb_stats.json", encoding="utf-8"))
     roster = json.load(open("elite2_2026.json", encoding="utf-8"))
+    names = {f"{p['first_name']} {p['last_name']}".casefold() for t in roster["teams"] for p in t["players"]}
+    for n in absents() - names:
+        print(f"absents.txt : « {n} » introuvable dans l'effectif (orthographe de la page Notes)")
     cal = calibrate(lnb)
     print(f"calibration: k={cal['k']:.3f}, home win {cal['home_win']:.1%}, R²={cal['r2']:.2f} "
           f"on {cal['team_seasons']} team-seasons")

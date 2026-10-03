@@ -278,7 +278,8 @@ function sheet() {
     const tr = document.createElement("tr"); tr.style.cursor = "default";
     const min = h("td", null, "num");
     if (p.minutes) { const b = h("span", null, "bar"); b.style.width = `${Math.round(60 * p.minutes / maxMin)}px`; min.append(b, ` ${p.minutes}`); }
-    else min.append(h("span", "—", "muted"));
+    else min.append(h("span", p.absent ? "absent" : "—", "muted"));
+    if (p.absent) tr.style.opacity = 0.5;
     tr.append(h("td", p.name), h("td", p.position || "—"), min,
       p.rating ? h("td", p.rating.global, "num") : h("td", "non noté", "num muted"),
       p.gs40 == null ? h("td", "—", "num muted") : h("td", p.gs40.toFixed(1).replace(".", ","), "num"));
