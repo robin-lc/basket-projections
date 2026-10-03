@@ -1,4 +1,4 @@
-"""Team strength + season simulation for Élite 2 2026/2027 -> teams_2026.json (+ equipes.html).
+"""Team strength + season simulation for Élite 2 2026/2027 -> teams_2026.json (+ index.html).
 
 Run after rating.py (needs the "gs40" and "rating" fields of elite2_2026.json) and fetch_lnb_stats.py.
 

@@ -3,8 +3,8 @@ import json
 import os
 
 PAGES = {  # page -> data
-    "index.html": "data/elite2_2026.json",
-    "equipes.html": "data/teams_2026.json",
+    "joueurs.html": "data/elite2_2026.json",
+    "index.html": "data/teams_2026.json",
     "donnees.html": "data/elite2_2026.json",
     "absents.html": "data/teams_2026.json",
     "methode.html": "data/teams_2026.json",
