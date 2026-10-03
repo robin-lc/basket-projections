@@ -1,0 +1,162 @@
+"""Team strength + season simulation for Élite 2 2026/2027 -> teams_2026.json (+ equipes.html).
+
+Run after rating.py (needs the "gs40" and "rating" fields of elite2_2026.json) and fetch_lnb_stats.py.
+
+Team power = team Game Score per game = Σ projected minutes × GS40 / 40 over a 10-man rotation of RATED players only
+(unrated players are excluded, the rotation minutes are rescaled to 200).
+Calibration on past Élite 2 seasons (from lnb_stats.json game logs):
+  win% ≈ 0.5 + b × (power − season mean)   ->  game model P(A beats B) = logistic(4b × (pA − pB) ± h)
+  h = home advantage, logit of the home win rate.
+"""
+import json
+import math
+import random
+import sys
+from collections import Counter, defaultdict
+
+import build_page
+from rating import SEASON, game_score, totals
+
+ROTATION = [33, 31, 29, 27, 25, 20, 15, 10, 6, 4]  # minutes by rank in the team, sums to 200 = 5 × 40
+SIMS = 10_000
+# ponytail: indicative zones, check the 2026/27 Élite 2 rules and adjust
+PROMOTION, PLAYOFFS, RELEGATION = 1, 9, 2      # 1st, top 9, last 2
+
+
+def team_records(comp_id, lnb):
+    """Past season: team id -> (name, power, games, wins, home games, home wins)."""
+    games = defaultdict(lambda: defaultdict(list))  # team -> match time -> [(is_win, is_home)] from its players
+    gs = defaultdict(float)
+    names = {}
+    for p in lnb["players"].values():
+        for s in p["seasons"]:
+            if s["competition"] != comp_id or not s["games"]:
+                continue
+            t = s["team"]
+            names[t] = s["team_name"]
+            # ponytail: a traded player's games all count for his first team, noise we accept
+            gs[t] += game_score(totals(s["games"]))
+            for g in s["games"]:
+                games[t][g["match_time_utc"]].append((g.get("is_win") == "yes", bool(g.get("is_home_game"))))
+    out = {}
+    for t, by_match in games.items():
+        # majority vote per match drops the games a traded player played for another team
+        results = [Counter(v).most_common(1)[0][0] for v in by_match.values()]
+        n = len(results)
+        out[t] = (names[t], gs[t] / n, n, sum(w for w, _ in results),
+                  sum(h for _, h in results), sum(w and h for w, h in results))
+    return out
+
+
+def calibrate(lnb):
+    comps = {int(k): v for k, v in lnb["competitions"].items()}
+    xs, ys, home_n, home_w = [], [], 0, 0
+    for cid, c in comps.items():
+        if c["abbrev"] != "PROB" or c["year"] >= SEASON:
+            continue
+        rec = team_records(cid, lnb)
+        mean = sum(r[1] for r in rec.values()) / len(rec)
+        for name, power, n, w, hn, hw in rec.values():
+            if n >= 10:
+                xs.append(power - mean)
+                ys.append(w / n - 0.5)
+                home_n += hn
+                home_w += hw
+    b = sum(x * y for x, y in zip(xs, ys)) / sum(x * x for x in xs)
+    ss_res = sum((y - b * x) ** 2 for x, y in zip(xs, ys))
+    r2 = 1 - ss_res / sum(y * y for y in ys)
+    home = home_w / home_n
+    return {"k": 4 * b, "h": math.log(home / (1 - home)), "home_win": home, "r2": r2, "team_seasons": len(xs)}
+
+
+def simulate(powers, k, h, sims=SIMS, seed=2026):
+    """Double round robin. -> {team: [P(rank 1), ..., P(rank n)]}, {team: expected wins}."""
+    rng = random.Random(seed)
+    teams = list(powers)
+    n = len(teams)
+    p_home = {(a, b): 1 / (1 + math.exp(-(k * (powers[a] - powers[b]) + h)))
+              for a in teams for b in teams if a != b}
+    ranks = {t: [0] * n for t in teams}
+    wins_total = Counter()
+    for _ in range(sims):
+        wins = Counter()
+        for (a, b), p in p_home.items():
+            wins[a if rng.random() < p else b] += 1
+        order = sorted(teams, key=lambda t: (-wins[t], rng.random()))  # ponytail: random tiebreak, not LNB rules
+        for i, t in enumerate(order):
+            ranks[t][i] += 1
+        wins_total.update(wins)
+    return {t: [c / sims for c in r] for t, r in ranks.items()}, {t: wins_total[t] / sims for t in teams}
+
+
+def main():
+    lnb = json.load(open("lnb_stats.json", encoding="utf-8"))
+    roster = json.load(open("elite2_2026.json", encoding="utf-8"))
+    cal = calibrate(lnb)
+    print(f"calibration: k={cal['k']:.3f}, home win {cal['home_win']:.1%}, R²={cal['r2']:.2f} "
+          f"on {cal['team_seasons']} team-seasons")
+
+    teams = []
+    for t in roster["teams"]:
+        # Only rated players count: an unrated player's GS40 is a position-mean estimate, too uncertain for the power.
+        rated = sorted((p for p in t["players"] if p["rating"]), key=lambda p: -p["gs40"])
+        unrated = [p for p in t["players"] if not p["rating"]]
+        rotation = [{
+            "name": f"{p['first_name']} {p['last_name']}", "position": p["position"],
+            "gs40": p["gs40"], "minutes": m, "rating": p["rating"],
+        } for p, m in zip(rated, ROTATION + [0] * len(rated))]
+        rotation += [{"name": f"{p['first_name']} {p['last_name']}", "position": p["position"],
+                      "gs40": None, "minutes": 0, "rating": None} for p in unrated]
+        mins = sum(p["minutes"] for p in rotation)  # < 200 when fewer than 10 players are rated
+        power = sum(p["minutes"] * p["gs40"] for p in rotation if p["minutes"]) / (mins or 1) * 5  # 5 = 200 min / 40
+        # data gap = unrated players who would be in the rotation, ranked by their estimated GS40 (diagnostic only)
+        top10 = sorted((p for p in t["players"] if p.get("gs40") is not None), key=lambda p: -p["gs40"])[:len(ROTATION)]
+        rated = [p for p in rotation if p["minutes"]]
+        avg = lambda *keys: (round(sum(p["minutes"] * sum(p["rating"][k] for k in keys) / len(keys) for p in rated) / mins)
+                             if mins else None)
+        teams.append({
+            "id": t["id"], "name": t["name"], "code": t["code"], "power": power, "players": rotation,
+            "unrated_rotation": sum(1 for p in top10 if not p["rating"]),
+            "rotation_size": len(top10),
+            "profile": {"global": avg("global"), "tir": avg("tir"), "creation": avg("creation"),
+                        "rebond": avg("rebond"), "defense": avg("defense"),
+                        "attaque": avg("tir", "creation"), "defense_reb": avg("rebond", "defense")},
+        })
+
+    mean = sum(t["power"] for t in teams) / len(teams)
+    ranks, wins = simulate({t["id"]: t["power"] for t in teams}, cal["k"], cal["h"])
+    games = 2 * (len(teams) - 1)
+    for t in teams:
+        r = ranks[t["id"]]
+        t.update({
+            "power_rel": round(t["power"] - mean, 2), "power": round(t["power"], 2),
+            "wins": round(wins[t["id"]], 1), "losses": round(games - wins[t["id"]], 1),
+            "rank_probs": [round(x, 4) for x in r],
+            "p_promotion": round(sum(r[:PROMOTION]), 4), "p_playoffs": round(sum(r[:PLAYOFFS]), 4),
+            "p_relegation": round(sum(r[-RELEGATION:]), 4),
+            "complete": t["unrated_rotation"] == 0,  # every player of the rotation has a rating
+        })
+    teams.sort(key=lambda t: -t["wins"])
+
+    out = {"season": roster["season"], "competition": roster["competition"], "games": games, "sims": SIMS,
+           "zones": {"promotion": PROMOTION, "playoffs": PLAYOFFS, "relegation": RELEGATION},
+           "calibration": cal, "teams": teams}
+    with open("teams_2026.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2)
+    for i, t in enumerate(teams, 1):
+        print(f"{i:2} {t['name']:<36} {t['wins']:4.1f}-{t['losses']:4.1f}  power {t['power_rel']:+.2f}  "
+              f"1er {t['p_promotion']:5.1%}  top{PLAYOFFS} {t['p_playoffs']:5.1%}  releg {t['p_relegation']:5.1%}")
+    build_page.main()
+
+
+def selftest():
+    ranks, wins = simulate({"A": 10, "B": 0}, k=1, h=0, sims=2000)
+    assert ranks["A"][0] > 0.99 and abs(sum(ranks["A"]) - 1) < 1e-9
+    assert abs(wins["A"] + wins["B"] - 2) < 1e-9          # 2 games per season
+    ranks, _ = simulate({"A": 0, "B": 0}, k=1, h=0, sims=4000)
+    assert 0.45 < ranks["A"][0] < 0.55                     # equal teams ~ coin flip
+    print("selftest ok")
+
+
+if __name__ == "__main__":
+    selftest() if "--selftest" in sys.argv else main()

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Données Élite 2</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #fcfcfb; --surface-2: #f3f2ef; --border: #e2e1dc;
+    --text: #0b0b0b; --text-2: #52514e; --muted: #8a8984;
+    --bar: #2a78d6; --bar-track: #e8e7e3; --good: #0ca30c; --good-text: #087a08; --warn: #eb6834; --bad-text: #c23b3a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+  main { max-width: 1400px; margin: 0 auto; padding: 24px 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  nav { display: flex; gap: 16px; margin-bottom: 16px; }
+  nav a { color: var(--text-2); text-decoration: none; padding-bottom: 2px; }
+  nav a[aria-current] { color: var(--text); font-weight: 600; border-bottom: 2px solid var(--bar); }
+  .sub { color: var(--text-2); margin: 0 0 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 0 0 16px; }
+  .tile { background: var(--surface-2); border-radius: 8px; padding: 12px 14px; }
+  .tile .k { color: var(--text-2); font-size: 12px; }
+  .tile .v { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  input, select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border);
+                  border-radius: 6px; padding: 6px 8px; }
+  input[type=search] { min-width: 200px; flex: 1 1 200px; max-width: 320px; }
+  label { color: var(--text-2); display: flex; gap: 6px; align-items: center; }
+  .wrap { overflow: auto; max-height: calc(100vh - 230px); border: 1px solid var(--border); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; white-space: nowrap; }
+  th, td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { position: sticky; top: 0; background: var(--surface-2); color: var(--text-2); font-weight: 600;
+       cursor: pointer; user-select: none; }
+  th[aria-sort="ascending"]::after { content: " ▲"; }
+  th[aria-sort="descending"]::after { content: " ▼"; }
+  tbody tr:hover { background: var(--surface-2); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .muted { color: var(--muted); }
+  .badge { font-size: 12px; padding: 1px 8px; border-radius: 10px; white-space: nowrap; background: var(--surface-2); color: var(--text-2); }
+  .badge.ok { background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good-text); font-weight: 600; }
+  .badge.bad { background: color-mix(in oklab, var(--warn) 16%, var(--surface)); color: var(--bad-text); font-weight: 600; }
+  .prog { display: flex; align-items: center; gap: 8px; min-width: 130px; }
+  .prog b { width: 34px; text-align: right; font-weight: 400; font-variant-numeric: tabular-nums; }
+  .bar { flex: 1; height: 6px; background: var(--bar-track); border-radius: 3px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--bar); }
+  .bar i.full { background: var(--good); }
+  .empty { padding: 24px; text-align: center; color: var(--text-2); }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="index.html">Joueurs</a><a href="equipes.html">Équipes</a><a href="donnees.html" aria-current="page">Données</a></nav>
+  <h1>Données disponibles par joueur</h1>
+  <p class="sub" id="sub"></p>
+  <div class="tiles" id="tiles"></div>
+  <div class="filters">
+    <input type="search" id="q" placeholder="Rechercher un joueur…" aria-label="Rechercher un joueur">
+    <select id="team" aria-label="Équipe"><option value="">Toutes les équipes</option></select>
+    <select id="status" aria-label="Statut"><option value="">Tous les statuts</option></select>
+    <label><input type="checkbox" id="rot"> Rotation uniquement</label>
+  </div>
+  <p class="sub">Minutes brutes par saison (25-26 = saison 2025/2026). « LNB » : Betclic Élite et Élite 2, suivies en gris des minutes Espoirs (+N esp.) ; « Autres » : pages Proballers (NM1, NCAA, étranger…).
+    « Retenues » : minutes pondérées vers le seuil de notation (3/2/1 selon la saison, ligues non calibrées et Espoirs à moitié) + minutes 2026.
+    * pas encore dans l'effectif officiel LNB.</p>
+  <div class="wrap">
+    <table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+<!-- build_page.py replaces the placeholder below with elite2_2026.json -->
+<script>window.DATA = /*DATA*/null;</script>
+<script>
+const K = window.DATA?.min_threshold || 250;
+const ROTATION = 10;  // same as projection.py: the 10 best gs40 of a team play
+const YEARS = { lnb: [2026, 2025, 2024, 2023], ext: [2025, 2024, 2023] };
+const yy = y => `${String(y).slice(2)}-${String(y + 1).slice(2)}`;
+const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
+const kept = p => p.data.eff + p.data.cur;
+
+const COLS = [
+  { key: "name", label: "Joueur", get: p => `${p.last_name} ${p.first_name}${p.off_roster ? " *" : ""}` },
+  { key: "team", label: "Équipe", get: p => p.team },
+  { key: "rot", label: "Rotation", num: true, get: p => p.rot, fmt: v => `n° ${v}` },
+  { key: "status", label: "Statut", get: p => p.status },
+  ...["lnb", "ext"].flatMap(s => YEARS[s].map(y => (
+    { key: `${s}${y}`, label: `${s === "lnb" ? "LNB" : "Autres"} ${yy(y)}`, num: true, get: p => p.data[s][y] || null }))),
+  { key: "page", label: "Page Proballers", get: p => p.data.page ? "oui" : "non" },
+  { key: "kept", label: `Retenues / ${K}`, num: true, get: kept },
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const $ = id => document.getElementById(id);
+const players = (window.DATA?.teams || []).flatMap(t => {
+  const top = t.players.filter(p => p.gs40 != null).sort((a, b) => b.gs40 - a.gs40).slice(0, ROTATION);
+  return t.players.map(p => {
+    const raw = sum(p.data.lnb) + sum(p.data.esp) + sum(p.data.ext);
+    const status = p.rating ? "Noté" : raw ? "Pas assez de minutes" : "Aucune donnée";
+    return { ...p, team: t.name, rot: top.indexOf(p) + 1 || null, status };
+  });
+});
+
+let sort = { key: "kept", dir: 1 };  // least data first
+for (const v of [...new Set(players.map(p => p.team))].sort()) $("team").add(new Option(v, v));
+for (const v of ["Noté", "Pas assez de minutes", "Aucune donnée"]) $("status").add(new Option(v, v));
+
+const n = f => players.filter(f).length;
+$("sub").textContent = players.length
+  ? `${window.DATA.competition} ${window.DATA.season} · seuil de notation : ${K} minutes retenues`
+  : "Pas de données : ouvre donnees.html généré par build_page.py, pas le modèle.";
+$("tiles").innerHTML = [
+  ["Joueurs", players.length],
+  ["Notés", n(p => p.rating)],
+  ["Rotation sans note", n(p => p.rot && !p.rating)],
+  ["Aucune donnée", n(p => p.status === "Aucune donnée")],
+  ["Hors effectif officiel", n(p => p.off_roster)],
+].map(([k, v]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+
+function cell(c, p) {
+  const v = c.get(p);
+  if (c.key === "status") return `<td><span class="badge ${p.rating ? "ok" : p.status === "Aucune donnée" ? "bad" : ""}">${v}</span></td>`;
+  if (c.key === "kept") {
+    const full = v >= K;
+    return `<td><div class="prog"><b>${v}</b><div class="bar" aria-hidden="true"><i class="${full ? "full" : ""}" style="width:${Math.min(100, v / K * 100)}%"></i></div></div></td>`;
+  }
+  if (c.key.startsWith("lnb")) {  // pro minutes, Espoirs apart
+    const e = p.data.esp[c.key.slice(3)];
+    return v || e ? `<td class="num">${v || 0}${e ? ` <span class="muted">+${e} esp.</span>` : ""}</td>` : `<td class="num muted">—</td>`;
+  }
+  if (v == null || v === "") return `<td class="${c.num ? "num " : ""}muted">—</td>`;
+  const t = esc(c.fmt ? c.fmt(v) : v);
+  return `<td class="${c.num ? "num" : ""}">${t}</td>`;
+}
+
+function render() {
+  $("head").innerHTML = COLS.map(c =>
+    `<th data-key="${c.key}" class="${c.num ? "num" : ""}" scope="col"` +
+    `${c.key === sort.key ? ` aria-sort="${sort.dir > 0 ? "ascending" : "descending"}"` : ""}>${c.label}</th>`).join("");
+  const q = $("q").value.trim().toLowerCase(), team = $("team").value, status = $("status").value;
+  const col = COLS.find(c => c.key === sort.key);
+  const list = players
+    .filter(p => (!q || `${p.first_name} ${p.last_name}`.toLowerCase().includes(q))
+              && (!team || p.team === team) && (!status || p.status === status) && (!$("rot").checked || p.rot))
+    .sort((a, b) => {
+      const x = col.get(a), y = col.get(b);
+      if (x == null || y == null) return (x == null) - (y == null);  // empty values always last
+      return (x < y ? -1 : x > y ? 1 : 0) * sort.dir;
+    });
+  $("rows").innerHTML = list.length
+    ? list.map(p => `<tr>${COLS.map(c => cell(c, p)).join("")}</tr>`).join("")
+    : `<tr><td class="empty" colspan="${COLS.length}">Aucun joueur ne correspond aux filtres.</td></tr>`;
+}
+
+$("head").addEventListener("click", e => {
+  const key = e.target.closest("th")?.dataset.key;
+  if (!key) return;
+  const col = COLS.find(c => c.key === key);
+  sort = sort.key === key ? { key, dir: -sort.dir } : { key, dir: col.num ? -1 : 1 };
+  render();
+});
+for (const id of ["q", "team", "status", "rot"]) $(id).addEventListener("input", render);
+render();
+</script>
+</body>
+</html>

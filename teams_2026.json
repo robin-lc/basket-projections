@@ -1,0 +1,4625 @@
+{
+  "season": "2026/2027",
+  "competition": "ÉLITE 2",
+  "games": 38,
+  "sims": 10000,
+  "zones": {
+    "promotion": 1,
+    "playoffs": 9,
+    "relegation": 2
+  },
+  "calibration": {
+    "k": 0.05398629418270286,
+    "h": 0.3744204864262043,
+    "home_win": 0.5925266903914591,
+    "r2": 0.34320694816237163,
+    "team_seasons": 58
+  },
+  "teams": [
+    {
+      "id": 1887,
+      "name": "Orléans",
+      "code": "ORL",
+      "power": 78.79,
+      "players": [
+        {
+          "name": "Jonathan Jeanne",
+          "position": "5 - Pivot",
+          "gs40": 20.75,
+          "minutes": 33,
+          "rating": {
+            "global": 100,
+            "tir": 99,
+            "creation": 6,
+            "rebond": 99,
+            "defense": 92,
+            "minutes_2026": 25,
+            "fiabilite": 0.09
+          }
+        },
+        {
+          "name": "Badr Moujib",
+          "position": "5 - Pivot",
+          "gs40": 17.19,
+          "minutes": 31,
+          "rating": {
+            "global": 97,
+            "tir": 91,
+            "creation": 27,
+            "rebond": 89,
+            "defense": 94,
+            "minutes_2026": 20,
+            "fiabilite": 0.08
+          }
+        },
+        {
+          "name": "Siriman Kanouté",
+          "position": "1 - Meneur",
+          "gs40": 16.29,
+          "minutes": 29,
+          "rating": {
+            "global": 91,
+            "tir": 92,
+            "creation": 97,
+            "rebond": 54,
+            "defense": 96,
+            "minutes_2026": 23,
+            "fiabilite": 0.08
+          }
+        },
+        {
+          "name": "Lionel Kouadio",
+          "position": "2 - Arrière",
+          "gs40": 14.96,
+          "minutes": 27,
+          "rating": {
+            "global": 85,
+            "tir": 64,
+            "creation": 53,
+            "rebond": 63,
+            "defense": 100,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Jordan Shepherd",
+          "position": "2 - Arrière",
+          "gs40": 13.96,
+          "minutes": 25,
+          "rating": {
+            "global": 74,
+            "tir": 90,
+            "creation": 69,
+            "rebond": 20,
+            "defense": 52,
+            "minutes_2026": 26,
+            "fiabilite": 0.09
+          }
+        },
+        {
+          "name": "Samir Gbetkom Bikantchou",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 13.17,
+          "minutes": 20,
+          "rating": {
+            "global": 62,
+            "tir": 86,
+            "creation": 68,
+            "rebond": 20,
+            "defense": 18,
+            "minutes_2026": 27,
+            "fiabilite": 0.1
+          }
+        },
+        {
+          "name": "Tomislav Gabric",
+          "position": "4 - Ailier fort",
+          "gs40": 13.16,
+          "minutes": 15,
+          "rating": {
+            "global": 62,
+            "tir": 87,
+            "creation": 30,
+            "rebond": 50,
+            "defense": 1,
+            "minutes_2026": 24,
+            "fiabilite": 0.09
+          }
+        },
+        {
+          "name": "Arthur Bruyas",
+          "position": "3 - Ailier",
+          "gs40": 12.63,
+          "minutes": 10,
+          "rating": {
+            "global": 56,
+            "tir": 76,
+            "creation": 34,
+            "rebond": 37,
+            "defense": 17,
+            "minutes_2026": 29,
+            "fiabilite": 0.1
+          }
+        },
+        {
+          "name": "Jean-Baptiste Maille",
+          "position": "1 - Meneur",
+          "gs40": 12.36,
+          "minutes": 6,
+          "rating": {
+            "global": 53,
+            "tir": 11,
+            "creation": 97,
+            "rebond": 66,
+            "defense": 91,
+            "minutes_2026": 24,
+            "fiabilite": 0.09
+          }
+        },
+        {
+          "name": "Ludovic Negrobar",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 11.8,
+          "minutes": 4,
+          "rating": {
+            "global": 43,
+            "tir": 18,
+            "creation": 31,
+            "rebond": 68,
+            "defense": 92,
+            "minutes_2026": 21,
+            "fiabilite": 0.08
+          }
+        },
+        {
+          "name": "Maxence Millet",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 10.91,
+          "minutes": 0,
+          "rating": {
+            "global": 28,
+            "tir": 32,
+            "creation": 75,
+            "rebond": 25,
+            "defense": 51,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Junior Elouma",
+          "position": "3 - Ailier",
+          "gs40": 7.78,
+          "minutes": 0,
+          "rating": {
+            "global": 1,
+            "tir": 1,
+            "creation": 59,
+            "rebond": 30,
+            "defense": 79,
+            "minutes_2026": 6,
+            "fiabilite": 0.02
+          }
+        },
+        {
+          "name": "Sven Ngom",
+          "position": "5 - Pivot",
+          "gs40": null,
+          "minutes": 0,
+          "rating": null
+        }
+      ],
+      "unrated_rotation": 0,
+      "rotation_size": 10,
+      "profile": {
+        "global": 82,
+        "tir": 83,
+        "creation": 49,
+        "rebond": 60,
+        "defense": 71,
+        "attaque": 66,
+        "defense_reb": 65
+      },
+      "power_rel": 8.85,
+      "wins": 23.5,
+      "losses": 14.5,
+      "rank_probs": [
+        0.311,
+        0.1749,
+        0.1148,
+        0.0804,
+        0.0671,
+        0.0547,
+        0.0402,
+        0.0384,
+        0.0265,
+        0.0211,
+        0.0168,
+        0.0129,
+        0.0129,
+        0.0079,
+        0.0081,
+        0.0053,
+        0.0041,
+        0.0018,
+        0.0008,
+        0.0003
+      ],
+      "p_promotion": 0.311,
+      "p_playoffs": 0.908,
+      "p_relegation": 0.0011,
+      "complete": true
+    },
+    {
+      "id": 1876,
+      "name": "Blois",
+      "code": "BLO",
+      "power": 74.7,
+      "players": [
+        {
+          "name": "Arthur Bouba",
+          "position": "4 - Ailier fort",
+          "gs40": 16.92,
+          "minutes": 33,
+          "rating": {
+            "global": 97,
+            "tir": 89,
+            "creation": 36,
+            "rebond": 87,
+            "defense": 70,
+            "minutes_2026": 22,
+            "fiabilite": 0.08
+          }
+        },
+        {
+          "name": "Tidjan Keita",
+          "position": "5 - Pivot",
+          "gs40": 16.51,
+          "minutes": 31,
+          "rating": {
+            "global": 93,
+            "tir": 90,
+            "creation": 10,
+            "rebond": 93,
+            "defense": 89,
+            "minutes_2026": 14,
+            "fiabilite": 0.05
+          }
+        },
+        {
+          "name": "Lucas Demahis Ballou",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 15.7,
+          "minutes": 29,
+          "rating": {
+            "global": 88,
+            "tir": 89,
+            "creation": 95,
+            "rebond": 17,
+            "defense": 21,
+            "minutes_2026": 20,
+            "fiabilite": 0.07
+          }
+        },
+        {
+          "name": "Yasmin Mambo",
+          "position": "5 - Pivot",
+          "gs40": 14.67,
+          "minutes": 27,
+          "rating": {
+            "global": 81,
+            "tir": 77,
+            "creation": 31,
+            "rebond": 84,
+            "defense": 85,
+            "minutes_2026": 23,
+            "fiabilite": 0.08
+          }
+        },
+        {
+          "name": "Quinton Rose",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 14.37,
+          "minutes": 25,
+          "rating": {
+            "global": 79,
+            "tir": 81,
+            "creation": 49,
+            "rebond": 53,
+            "defense": 94,
+            "minutes_2026": 16,
+            "fiabilite": 0.06
+          }
+        },
+        {
+          "name": "Lois Grasshoff",
+          "position": "3 - Ailier",
+          "gs40": 14.37,
+          "minutes": 20,
+          "rating": {
+            "global": 79,
+            "tir": 74,
+            "creation": 34,
+            "rebond": 62,
+            "defense": 80,
+            "minutes_2026": 22,
+            "fiabilite": 0.08
+          }
+        },
+        {
+          "name": "Romuald Morency",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 12.75,
+          "minutes": 15,
+          "rating": {
+            "global": 57,
+            "tir": 17,
+            "creation": 43,
+            "rebond": 94,
+            "defense": 59,
+            "minutes_2026": 22,
+            "fiabilite": 0.08
+          }
+        },
+        {
+          "name": "David Coit",
+          "position": "1 - Meneur",
+          "gs40": 11.82,
+          "minutes": 10,
+          "rating": {
+            "global": 44,
+            "tir": 69,
+            "creation": 73,
+            "rebond": 4,
+            "defense": 11,
+            "minutes_2026": 30,
+            "fiabilite": 0.11
+          }
+        },
+        {
+          "name": "Kara Sene",
+          "position": "3 - Ailier",
+          "gs40": 11.72,
+          "minutes": 6,
+          "rating": {
+            "global": 42,
+            "tir": 68,
+            "creation": 14,
+            "rebond": 49,
+            "defense": 64,
+            "minutes_2026": 14,
+            "fiabilite": 0.05
+          }
+        },
+        {
+          "name": "Sacha Defoundoux",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 10.05,
+          "minutes": 4,
+          "rating": {
+            "global": 19,
+            "tir": 43,
+            "creation": 28,
+            "rebond": 32,
+            "defense": 67,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Hugo Bequignon",
+          "position": "2 - Arrière",
+          "gs40": 9.15,
+          "minutes": 0,
+          "rating": {
+            "global": 11,
+            "tir": 26,
+            "creation": 64,
+            "rebond": 14,
+            "defense": 61,
+            "minutes_2026": 17,
+            "fiabilite": 0.06
+          }
+        },
+        {
+          "name": "Alexis Tanghe",
+          "position": "5 - Pivot",
+          "gs40": 8.52,
+          "minutes": 0,
+          "rating": {
+            "global": 5,
+            "tir": 27,
+            "creation": 23,
+            "rebond": 51,
+            "defense": 15,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Quentin Le Carrer",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": null,
+          "minutes": 0,
+          "rating": null
+        },
+        {
+          "name": "Elyon Mosengo Masa",
+          "position": "2 - Arrière",
+          "gs40": null,
+          "minutes": 0,
+          "rating": null
+        }
+      ],
+      "unrated_rotation": 1,
+      "rotation_size": 10,
+      "profile": {
+        "global": 80,
+        "tir": 77,
+        "creation": 43,
+        "rebond": 65,
+        "defense": 68,
+        "attaque": 60,
+        "defense_reb": 66
+      },
+      "power_rel": 4.77,
+      "wins": 21.4,
+      "losses": 16.6,
+      "rank_probs": [
+        0.1113,
+        0.1137,
+        0.0971,
+        0.0958,
+        0.0784,
+        0.0714,
+        0.06,
+        0.0597,
+        0.0515,
+        0.0445,
+        0.0457,
+        0.0348,
+        0.0311,
+        0.0254,
+        0.0235,
+        0.0177,
+        0.0133,
+        0.0124,
+        0.007,
+        0.0057
+      ],
+      "p_promotion": 0.1113,
+      "p_playoffs": 0.7389,
+      "p_relegation": 0.0127,
+      "complete": false
+    },
+    {
+      "id": 1883,
+      "name": "La Rochelle",
+      "code": "LAR",
+      "power": 74.1,
+      "players": [
+        {
+          "name": "Sasha Derradji",
+          "position": "1 - Meneur",
+          "gs40": 17.01,
+          "minutes": 33,
+          "rating": {
+            "global": 97,
+            "tir": 68,
+            "creation": 98,
+            "rebond": 44,
+            "defense": 73,
+            "minutes_2026": 60,
+            "fiabilite": 0.19
+          }
+        },
+        {
+          "name": "Jimmy Boeheim",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 16.75,
+          "minutes": 31,
+          "rating": {
+            "global": 95,
+            "tir": 96,
+            "creation": 57,
+            "rebond": 63,
+            "defense": 52,
+            "minutes_2026": 60,
+            "fiabilite": 0.19
+          }
+        },
+        {
+          "name": "Jase Townsend",
+          "position": "2 - Arrière",
+          "gs40": 14.73,
+          "minutes": 29,
+          "rating": {
+            "global": 83,
+            "tir": 96,
+            "creation": 66,
+            "rebond": 19,
+            "defense": 33,
+            "minutes_2026": 17,
+            "fiabilite": 0.07
+          }
+        },
+        {
+          "name": "Babacar Mbye",
+          "position": "5 - Pivot",
+          "gs40": 14.16,
+          "minutes": 27,
+          "rating": {
+            "global": 75,
+            "tir": 84,
+            "creation": 0,
+            "rebond": 98,
+            "defense": 19,
+            "minutes_2026": 33,
+            "fiabilite": 0.12
+          }
+        },
+        {
+          "name": "Alexis Yetna",
+          "position": "5 - Pivot",
+          "gs40": 13.74,
+          "minutes": 25,
+          "rating": {
+            "global": 71,
+            "tir": 52,
+            "creation": 23,
+            "rebond": 85,
+            "defense": 51,
+            "minutes_2026": 15,
+            "fiabilite": 0.06
+          }
+        },
+        {
+          "name": "Seydou Ndiaye",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 13.6,
+          "minutes": 20,
+          "rating": {
+            "global": 69,
+            "tir": 48,
+            "creation": 61,
+            "rebond": 70,
+            "defense": 93,
+            "minutes_2026": 59,
+            "fiabilite": 0.19
+          }
+        },
+        {
+          "name": "Andréa Samat",
+          "position": "2 - Arrière",
+          "gs40": 13.32,
+          "minutes": 15,
+          "rating": {
+            "global": 66,
+            "tir": 77,
+            "creation": 53,
+            "rebond": 22,
+            "defense": 57,
+            "minutes_2026": 24,
+            "fiabilite": 0.09
+          }
+        },
+        {
+          "name": "Bensley Joseph",
+          "position": "1 - Meneur",
+          "gs40": 13.31,
+          "minutes": 10,
+          "rating": {
+            "global": 65,
+            "tir": 75,
+            "creation": 78,
+            "rebond": 40,
+            "defense": 64,
+            "minutes_2026": 48,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Ibrahima Cherif Haidara",
+          "position": "4 - Ailier fort",
+          "gs40": 12.84,
+          "minutes": 6,
+          "rating": {
+            "global": 59,
+            "tir": 26,
+            "creation": 19,
+            "rebond": 77,
+            "defense": 97,
+            "minutes_2026": 41,
+            "fiabilite": 0.14
+          }
+        },
+        {
+          "name": "Josh Bascoe",
+          "position": "1 - Meneur",
+          "gs40": 12.17,
+          "minutes": 4,
+          "rating": {
+            "global": 48,
+            "tir": 59,
+            "creation": 87,
+            "rebond": 3,
+            "defense": 32,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Lucas Hergott",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 11.23,
+          "minutes": 0,
+          "rating": {
+            "global": 31,
+            "tir": 40,
+            "creation": 67,
+            "rebond": 55,
+            "defense": 23,
+            "minutes_2026": 38,
+            "fiabilite": 0.13
+          }
+        },
+        {
+          "name": "Karl Djopmo Komguep",
+          "position": "2 - Arrière",
+          "gs40": 10.8,
+          "minutes": 0,
+          "rating": {
+            "global": 26,
+            "tir": 36,
+            "creation": 58,
+            "rebond": 35,
+            "defense": 59,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Tayris Diabate",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 9.86,
+          "minutes": 0,
+          "rating": {
+            "global": 16,
+            "tir": 11,
+            "creation": 37,
+            "rebond": 46,
+            "defense": 45,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Mehdy Chiheb",
+          "position": "1 - Meneur",
+          "gs40": 9.03,
+          "minutes": 0,
+          "rating": {
+            "global": 9,
+            "tir": 4,
+            "creation": 85,
+            "rebond": 23,
+            "defense": 54,
+            "minutes_2026": 5,
+            "fiabilite": 0.02
+          }
+        }
+      ],
+      "unrated_rotation": 0,
+      "rotation_size": 10,
+      "profile": {
+        "global": 80,
+        "tir": 74,
+        "creation": 54,
+        "rebond": 57,
+        "defense": 54,
+        "attaque": 64,
+        "defense_reb": 55
+      },
+      "power_rel": 4.17,
+      "wins": 21.2,
+      "losses": 16.8,
+      "rank_probs": [
+        0.0986,
+        0.0977,
+        0.0999,
+        0.0866,
+        0.081,
+        0.0738,
+        0.0641,
+        0.0605,
+        0.0524,
+        0.0467,
+        0.0441,
+        0.0414,
+        0.0343,
+        0.0323,
+        0.0241,
+        0.0219,
+        0.015,
+        0.0124,
+        0.0088,
+        0.0044
+      ],
+      "p_promotion": 0.0986,
+      "p_playoffs": 0.7146,
+      "p_relegation": 0.0132,
+      "complete": true
+    },
+    {
+      "id": 1877,
+      "name": "Caen",
+      "code": "CAE",
+      "power": 73.81,
+      "players": [
+        {
+          "name": "Lee Moore",
+          "position": "2 - Arrière",
+          "gs40": 20.2,
+          "minutes": 33,
+          "rating": {
+            "global": 100,
+            "tir": 99,
+            "creation": 94,
+            "rebond": 56,
+            "defense": 76,
+            "minutes_2026": 57,
+            "fiabilite": 0.18
+          }
+        },
+        {
+          "name": "Tyler Thomas",
+          "position": "3 - Ailier",
+          "gs40": 17.67,
+          "minutes": 31,
+          "rating": {
+            "global": 98,
+            "tir": 98,
+            "creation": 54,
+            "rebond": 49,
+            "defense": 97,
+            "minutes_2026": 67,
+            "fiabilite": 0.21
+          }
+        },
+        {
+          "name": "Kentan Facey",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 14.16,
+          "minutes": 29,
+          "rating": {
+            "global": 75,
+            "tir": 72,
+            "creation": 21,
+            "rebond": 81,
+            "defense": 70,
+            "minutes_2026": 24,
+            "fiabilite": 0.09
+          }
+        },
+        {
+          "name": "Maxime Yomi",
+          "position": "5 - Pivot",
+          "gs40": 14.11,
+          "minutes": 27,
+          "rating": {
+            "global": 74,
+            "tir": 19,
+            "creation": 3,
+            "rebond": 100,
+            "defense": 3,
+            "minutes_2026": 38,
+            "fiabilite": 0.13
+          }
+        },
+        {
+          "name": "Sofiane Briki",
+          "position": "2 - Arrière",
+          "gs40": 12.51,
+          "minutes": 25,
+          "rating": {
+            "global": 55,
+            "tir": 54,
+            "creation": 80,
+            "rebond": 57,
+            "defense": 26,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Darel Poirier",
+          "position": "5 - Pivot",
+          "gs40": 12.35,
+          "minutes": 20,
+          "rating": {
+            "global": 53,
+            "tir": 56,
+            "creation": 14,
+            "rebond": 94,
+            "defense": 28,
+            "minutes_2026": 53,
+            "fiabilite": 0.17
+          }
+        },
+        {
+          "name": "Vladimir Ilic",
+          "position": "4 - Ailier fort",
+          "gs40": 11.32,
+          "minutes": 15,
+          "rating": {
+            "global": 33,
+            "tir": 39,
+            "creation": 51,
+            "rebond": 49,
+            "defense": 33,
+            "minutes_2026": 51,
+            "fiabilite": 0.17
+          }
+        },
+        {
+          "name": "Leo De Bruhl",
+          "position": "1 - Meneur",
+          "gs40": 11.18,
+          "minutes": 10,
+          "rating": {
+            "global": 29,
+            "tir": 38,
+            "creation": 86,
+            "rebond": 19,
+            "defense": 42,
+            "minutes_2026": 46,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Karl-Randell Kouame-Zeze",
+          "position": "2 - Arrière",
+          "gs40": 10.77,
+          "minutes": 6,
+          "rating": {
+            "global": 26,
+            "tir": 51,
+            "creation": 55,
+            "rebond": 9,
+            "defense": 14,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Antoine Rojewski",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 10.09,
+          "minutes": 4,
+          "rating": {
+            "global": 20,
+            "tir": 41,
+            "creation": 51,
+            "rebond": 38,
+            "defense": 37,
+            "minutes_2026": 55,
+            "fiabilite": 0.18
+          }
+        },
+        {
+          "name": "Rudy Demahis Ballou",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 9.72,
+          "minutes": 0,
+          "rating": {
+            "global": 15,
+            "tir": 9,
+            "creation": 87,
+            "rebond": 17,
+            "defense": 75,
+            "minutes_2026": 36,
+            "fiabilite": 0.13
+          }
+        },
+        {
+          "name": "Yoan Granvorka",
+          "position": "3 - Ailier",
+          "gs40": 8.73,
+          "minutes": 0,
+          "rating": {
+            "global": 7,
+            "tir": 8,
+            "creation": 46,
+            "rebond": 47,
+            "defense": 29,
+            "minutes_2026": 48,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Raphael Godefroy",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 8.3,
+          "minutes": 0,
+          "rating": {
+            "global": 3,
+            "tir": 7,
+            "creation": 66,
+            "rebond": 12,
+            "defense": 24,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Adrien Roman-Charmois",
+          "position": "4 - Ailier fort",
+          "gs40": null,
+          "minutes": 0,
+          "rating": null
+        }
+      ],
+      "unrated_rotation": 1,
+      "rotation_size": 10,
+      "profile": {
+        "global": 70,
+        "tir": 64,
+        "creation": 50,
+        "rebond": 64,
+        "defense": 50,
+        "attaque": 57,
+        "defense_reb": 57
+      },
+      "power_rel": 3.87,
+      "wins": 21.0,
+      "losses": 17.0,
+      "rank_probs": [
+        0.0919,
+        0.0964,
+        0.0917,
+        0.0841,
+        0.0756,
+        0.0683,
+        0.0673,
+        0.0647,
+        0.054,
+        0.0502,
+        0.0441,
+        0.0388,
+        0.0366,
+        0.0325,
+        0.0273,
+        0.0253,
+        0.0195,
+        0.0156,
+        0.0095,
+        0.0066
+      ],
+      "p_promotion": 0.0919,
+      "p_playoffs": 0.694,
+      "p_relegation": 0.0161,
+      "complete": false
+    },
+    {
+      "id": 1891,
+      "name": "Saint-Chamond-Andrezieux-Bouthéon",
+      "code": "STC",
+      "power": 72.87,
+      "players": [
+        {
+          "name": "Jubrile Belo",
+          "position": "5 - Pivot",
+          "gs40": 17.66,
+          "minutes": 33,
+          "rating": {
+            "global": 98,
+            "tir": 97,
+            "creation": 4,
+            "rebond": 90,
+            "defense": 74,
+            "minutes_2026": 46,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Sean Smith",
+          "position": "4 - Ailier fort",
+          "gs40": 15.71,
+          "minutes": 31,
+          "rating": {
+            "global": 89,
+            "tir": 38,
+            "creation": 82,
+            "rebond": 88,
+            "defense": 98,
+            "minutes_2026": 41,
+            "fiabilite": 0.14
+          }
+        },
+        {
+          "name": "Abdoulaye Loum",
+          "position": "5 - Pivot",
+          "gs40": 14.92,
+          "minutes": 29,
+          "rating": {
+            "global": 85,
+            "tir": 53,
+            "creation": 36,
+            "rebond": 96,
+            "defense": 36,
+            "minutes_2026": 33,
+            "fiabilite": 0.12
+          }
+        },
+        {
+          "name": "Pape Moustapha Diop",
+          "position": "3 - Ailier",
+          "gs40": 14.28,
+          "minutes": 27,
+          "rating": {
+            "global": 77,
+            "tir": 46,
+            "creation": 60,
+            "rebond": 84,
+            "defense": 82,
+            "minutes_2026": 52,
+            "fiabilite": 0.17
+          }
+        },
+        {
+          "name": "Tavon King",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 13.27,
+          "minutes": 25,
+          "rating": {
+            "global": 65,
+            "tir": 87,
+            "creation": 78,
+            "rebond": 11,
+            "defense": 24,
+            "minutes_2026": 54,
+            "fiabilite": 0.18
+          }
+        },
+        {
+          "name": "Maël Hamon-Crespin",
+          "position": "4 - Ailier fort",
+          "gs40": 13.18,
+          "minutes": 20,
+          "rating": {
+            "global": 63,
+            "tir": 69,
+            "creation": 41,
+            "rebond": 67,
+            "defense": 12,
+            "minutes_2026": 51,
+            "fiabilite": 0.17
+          }
+        },
+        {
+          "name": "Timothé Vergiat",
+          "position": "2 - Arrière",
+          "gs40": 13.09,
+          "minutes": 15,
+          "rating": {
+            "global": 61,
+            "tir": 80,
+            "creation": 83,
+            "rebond": 3,
+            "defense": 13,
+            "minutes_2026": 65,
+            "fiabilite": 0.21
+          }
+        },
+        {
+          "name": "Narcisse Kuyo",
+          "position": "5 - Pivot",
+          "gs40": 12.14,
+          "minutes": 10,
+          "rating": {
+            "global": 47,
+            "tir": 31,
+            "creation": 6,
+            "rebond": 96,
+            "defense": 80,
+            "minutes_2026": 9,
+            "fiabilite": 0.03
+          }
+        },
+        {
+          "name": "Sébastien Cape",
+          "position": "1 - Meneur",
+          "gs40": 11.57,
+          "minutes": 6,
+          "rating": {
+            "global": 38,
+            "tir": 14,
+            "creation": 100,
+            "rebond": 38,
+            "defense": 79,
+            "minutes_2026": 19,
+            "fiabilite": 0.07
+          }
+        },
+        {
+          "name": "Gabin Lefort",
+          "position": "4 - Ailier fort",
+          "gs40": 11.09,
+          "minutes": 4,
+          "rating": {
+            "global": 29,
+            "tir": 34,
+            "creation": 27,
+            "rebond": 58,
+            "defense": 31,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Zakaria Mechergui",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 11.05,
+          "minutes": 0,
+          "rating": {
+            "global": 28,
+            "tir": 34,
+            "creation": 70,
+            "rebond": 37,
+            "defense": 57,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Robin Ducoté",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 10.03,
+          "minutes": 0,
+          "rating": {
+            "global": 18,
+            "tir": 64,
+            "creation": 46,
+            "rebond": 9,
+            "defense": 34,
+            "minutes_2026": 53,
+            "fiabilite": 0.17
+          }
+        },
+        {
+          "name": "Noah Diatta",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 9.09,
+          "minutes": 0,
+          "rating": {
+            "global": 9,
+            "tir": 16,
+            "creation": 38,
+            "rebond": 41,
+            "defense": 16,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Maxim Eugene",
+          "position": "2 - Arrière",
+          "gs40": 8.16,
+          "minutes": 0,
+          "rating": {
+            "global": 3,
+            "tir": 23,
+            "creation": 39,
+            "rebond": 10,
+            "defense": 40,
+            "minutes_2026": 27,
+            "fiabilite": 0.1
+          }
+        }
+      ],
+      "unrated_rotation": 0,
+      "rotation_size": 10,
+      "profile": {
+        "global": 76,
+        "tir": 62,
+        "creation": 51,
+        "rebond": 69,
+        "defense": 56,
+        "attaque": 56,
+        "defense_reb": 63
+      },
+      "power_rel": 2.94,
+      "wins": 20.5,
+      "losses": 17.5,
+      "rank_probs": [
+        0.0649,
+        0.0782,
+        0.0812,
+        0.0737,
+        0.0751,
+        0.0699,
+        0.0634,
+        0.0659,
+        0.0612,
+        0.0547,
+        0.0526,
+        0.05,
+        0.04,
+        0.0382,
+        0.0354,
+        0.0289,
+        0.0215,
+        0.0213,
+        0.0148,
+        0.0091
+      ],
+      "p_promotion": 0.0649,
+      "p_playoffs": 0.6335,
+      "p_relegation": 0.0239,
+      "complete": true
+    },
+    {
+      "id": 1882,
+      "name": "Hyères-Toulon",
+      "code": "HYE",
+      "power": 71.83,
+      "players": [
+        {
+          "name": "John Roberson",
+          "position": "1 - Meneur",
+          "gs40": 16.68,
+          "minutes": 33,
+          "rating": {
+            "global": 94,
+            "tir": 100,
+            "creation": 83,
+            "rebond": 5,
+            "defense": 62,
+            "minutes_2026": 59,
+            "fiabilite": 0.19
+          }
+        },
+        {
+          "name": "Moses Greenwood",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 16.39,
+          "minutes": 31,
+          "rating": {
+            "global": 92,
+            "tir": 95,
+            "creation": 15,
+            "rebond": 76,
+            "defense": 55,
+            "minutes_2026": 53,
+            "fiabilite": 0.17
+          }
+        },
+        {
+          "name": "Franklin Mitchell",
+          "position": "5 - Pivot",
+          "gs40": 16.29,
+          "minutes": 29,
+          "rating": {
+            "global": 91,
+            "tir": 72,
+            "creation": 44,
+            "rebond": 97,
+            "defense": 61,
+            "minutes_2026": 46,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Axel Julien",
+          "position": "1 - Meneur",
+          "gs40": 13.89,
+          "minutes": 27,
+          "rating": {
+            "global": 72,
+            "tir": 44,
+            "creation": 100,
+            "rebond": 36,
+            "defense": 36,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Moustafa Haidara",
+          "position": "5 - Pivot",
+          "gs40": 13.46,
+          "minutes": 25,
+          "rating": {
+            "global": 66,
+            "tir": 46,
+            "creation": 20,
+            "rebond": 95,
+            "defense": 37,
+            "minutes_2026": 33,
+            "fiabilite": 0.12
+          }
+        },
+        {
+          "name": "Luka Asceric",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 12.37,
+          "minutes": 20,
+          "rating": {
+            "global": 54,
+            "tir": 47,
+            "creation": 90,
+            "rebond": 29,
+            "defense": 42,
+            "minutes_2026": 38,
+            "fiabilite": 0.13
+          }
+        },
+        {
+          "name": "Walter Whyte",
+          "position": "4 - Ailier fort",
+          "gs40": 11.66,
+          "minutes": 15,
+          "rating": {
+            "global": 41,
+            "tir": 37,
+            "creation": 38,
+            "rebond": 67,
+            "defense": 40,
+            "minutes_2026": 47,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Marc-Olivier Lasserre",
+          "position": "3 - Ailier",
+          "gs40": 11.37,
+          "minutes": 10,
+          "rating": {
+            "global": 34,
+            "tir": 46,
+            "creation": 29,
+            "rebond": 35,
+            "defense": 77,
+            "minutes_2026": 38,
+            "fiabilite": 0.13
+          }
+        },
+        {
+          "name": "Nateo Gabriel des Bordes",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 10.09,
+          "minutes": 6,
+          "rating": {
+            "global": 20,
+            "tir": 57,
+            "creation": 56,
+            "rebond": 1,
+            "defense": 28,
+            "minutes_2026": 22,
+            "fiabilite": 0.08
+          }
+        },
+        {
+          "name": "Clément Cavallo",
+          "position": "4 - Ailier fort",
+          "gs40": 8.52,
+          "minutes": 4,
+          "rating": {
+            "global": 6,
+            "tir": 0,
+            "creation": 71,
+            "rebond": 64,
+            "defense": 19,
+            "minutes_2026": 27,
+            "fiabilite": 0.1
+          }
+        },
+        {
+          "name": "Stellan Rajaofera",
+          "position": "1 - Meneur",
+          "gs40": null,
+          "minutes": 0,
+          "rating": null
+        },
+        {
+          "name": "Raphaël Didelot",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": null,
+          "minutes": 0,
+          "rating": null
+        }
+      ],
+      "unrated_rotation": 2,
+      "rotation_size": 10,
+      "profile": {
+        "global": 72,
+        "tir": 65,
+        "creation": 55,
+        "rebond": 54,
+        "defense": 49,
+        "attaque": 60,
+        "defense_reb": 52
+      },
+      "power_rel": 1.89,
+      "wins": 20.0,
+      "losses": 18.0,
+      "rank_probs": [
+        0.0461,
+        0.0682,
+        0.0628,
+        0.0648,
+        0.0663,
+        0.0644,
+        0.0678,
+        0.0655,
+        0.0615,
+        0.0611,
+        0.056,
+        0.0524,
+        0.0502,
+        0.0439,
+        0.0396,
+        0.0387,
+        0.0276,
+        0.0272,
+        0.0221,
+        0.0138
+      ],
+      "p_promotion": 0.0461,
+      "p_playoffs": 0.5674,
+      "p_relegation": 0.0359,
+      "complete": false
+    },
+    {
+      "id": 1886,
+      "name": "Nantes",
+      "code": "NAT",
+      "power": 71.97,
+      "players": [
+        {
+          "name": "Dylan Van Eyck",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 18.75,
+          "minutes": 33,
+          "rating": {
+            "global": 99,
+            "tir": 94,
+            "creation": 73,
+            "rebond": 79,
+            "defense": 99,
+            "minutes_2026": 44,
+            "fiabilite": 0.15
+          }
+        },
+        {
+          "name": "Javon Masters",
+          "position": "1 - Meneur",
+          "gs40": 16.57,
+          "minutes": 31,
+          "rating": {
+            "global": 94,
+            "tir": 94,
+            "creation": 91,
+            "rebond": 32,
+            "defense": 38,
+            "minutes_2026": 53,
+            "fiabilite": 0.17
+          }
+        },
+        {
+          "name": "Yauhen Massalski",
+          "position": "5 - Pivot",
+          "gs40": 14.8,
+          "minutes": 29,
+          "rating": {
+            "global": 83,
+            "tir": 51,
+            "creation": 12,
+            "rebond": 97,
+            "defense": 95,
+            "minutes_2026": 22,
+            "fiabilite": 0.08
+          }
+        },
+        {
+          "name": "Wendell Davis",
+          "position": "3 - Ailier",
+          "gs40": 13.62,
+          "minutes": 27,
+          "rating": {
+            "global": 69,
+            "tir": 67,
+            "creation": 72,
+            "rebond": 43,
+            "defense": 73,
+            "minutes_2026": 42,
+            "fiabilite": 0.14
+          }
+        },
+        {
+          "name": "David Gassaud",
+          "position": "4 - Ailier fort",
+          "gs40": 12.32,
+          "minutes": 25,
+          "rating": {
+            "global": 51,
+            "tir": 83,
+            "creation": 3,
+            "rebond": 71,
+            "defense": 7,
+            "minutes_2026": 44,
+            "fiabilite": 0.15
+          }
+        },
+        {
+          "name": "Hugo Mienandi",
+          "position": "3 - Ailier",
+          "gs40": 12.27,
+          "minutes": 20,
+          "rating": {
+            "global": 49,
+            "tir": 58,
+            "creation": 17,
+            "rebond": 73,
+            "defense": 3,
+            "minutes_2026": 45,
+            "fiabilite": 0.15
+          }
+        },
+        {
+          "name": "Sahel Mouhri",
+          "position": "2 - Arrière",
+          "gs40": 11.55,
+          "minutes": 15,
+          "rating": {
+            "global": 37,
+            "tir": 56,
+            "creation": 52,
+            "rebond": 43,
+            "defense": 6,
+            "minutes_2026": 27,
+            "fiabilite": 0.1
+          }
+        },
+        {
+          "name": "Christopher Manerlax",
+          "position": "5 - Pivot",
+          "gs40": 11.41,
+          "minutes": 10,
+          "rating": {
+            "global": 35,
+            "tir": 14,
+            "creation": 10,
+            "rebond": 92,
+            "defense": 93,
+            "minutes_2026": 26,
+            "fiabilite": 0.09
+          }
+        },
+        {
+          "name": "Lucas Bourhis",
+          "position": "1 - Meneur",
+          "gs40": 11.35,
+          "minutes": 6,
+          "rating": {
+            "global": 33,
+            "tir": 16,
+            "creation": 97,
+            "rebond": 21,
+            "defense": 26,
+            "minutes_2026": 54,
+            "fiabilite": 0.18
+          }
+        },
+        {
+          "name": "Leny Kangudia",
+          "position": "1 - Meneur",
+          "gs40": 10.16,
+          "minutes": 4,
+          "rating": {
+            "global": 22,
+            "tir": 20,
+            "creation": 68,
+            "rebond": 24,
+            "defense": 48,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Marcus Gomis",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 10.12,
+          "minutes": 0,
+          "rating": {
+            "global": 21,
+            "tir": 66,
+            "creation": 57,
+            "rebond": 17,
+            "defense": 1,
+            "minutes_2026": 43,
+            "fiabilite": 0.15
+          }
+        },
+        {
+          "name": "Sheyne Koudou",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 8.71,
+          "minutes": 0,
+          "rating": {
+            "global": 6,
+            "tir": 5,
+            "creation": 40,
+            "rebond": 53,
+            "defense": 20,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        }
+      ],
+      "unrated_rotation": 0,
+      "rotation_size": 10,
+      "profile": {
+        "global": 69,
+        "tir": 68,
+        "creation": 48,
+        "rebond": 63,
+        "defense": 54,
+        "attaque": 58,
+        "defense_reb": 58
+      },
+      "power_rel": 2.03,
+      "wins": 20.0,
+      "losses": 18.0,
+      "rank_probs": [
+        0.048,
+        0.0599,
+        0.0699,
+        0.0735,
+        0.0658,
+        0.0691,
+        0.0634,
+        0.0662,
+        0.0619,
+        0.0569,
+        0.0559,
+        0.0528,
+        0.0506,
+        0.0431,
+        0.0395,
+        0.0333,
+        0.0315,
+        0.0249,
+        0.0205,
+        0.0133
+      ],
+      "p_promotion": 0.048,
+      "p_playoffs": 0.5777,
+      "p_relegation": 0.0338,
+      "complete": true
+    },
+    {
+      "id": 1879,
+      "name": "Denain",
+      "code": "DEN",
+      "power": 71.59,
+      "players": [
+        {
+          "name": "Jeffrey Carroll",
+          "position": "3 - Ailier",
+          "gs40": 16.52,
+          "minutes": 33,
+          "rating": {
+            "global": 94,
+            "tir": 95,
+            "creation": 57,
+            "rebond": 45,
+            "defense": 77,
+            "minutes_2026": 49,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Olivier Cortale",
+          "position": "5 - Pivot",
+          "gs40": 15.74,
+          "minutes": 31,
+          "rating": {
+            "global": 89,
+            "tir": 84,
+            "creation": 20,
+            "rebond": 98,
+            "defense": 14,
+            "minutes_2026": 60,
+            "fiabilite": 0.19
+          }
+        },
+        {
+          "name": "Duke Deen",
+          "position": "1 - Meneur",
+          "gs40": 14.55,
+          "minutes": 29,
+          "rating": {
+            "global": 80,
+            "tir": 71,
+            "creation": 94,
+            "rebond": 15,
+            "defense": 49,
+            "minutes_2026": 50,
+            "fiabilite": 0.17
+          }
+        },
+        {
+          "name": "Paul Billong",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 13.76,
+          "minutes": 27,
+          "rating": {
+            "global": 71,
+            "tir": 60,
+            "creation": 84,
+            "rebond": 18,
+            "defense": 94,
+            "minutes_2026": 35,
+            "fiabilite": 0.12
+          }
+        },
+        {
+          "name": "Lien Phillip",
+          "position": "4 - Ailier fort",
+          "gs40": 13.6,
+          "minutes": 25,
+          "rating": {
+            "global": 68,
+            "tir": 65,
+            "creation": 21,
+            "rebond": 81,
+            "defense": 0,
+            "minutes_2026": 53,
+            "fiabilite": 0.18
+          }
+        },
+        {
+          "name": "Christian Nelson",
+          "position": "4 - Ailier fort",
+          "gs40": 13.18,
+          "minutes": 20,
+          "rating": {
+            "global": 63,
+            "tir": 52,
+            "creation": 22,
+            "rebond": 74,
+            "defense": 89,
+            "minutes_2026": 27,
+            "fiabilite": 0.1
+          }
+        },
+        {
+          "name": "Moulaye Sow",
+          "position": "5 - Pivot",
+          "gs40": 13.12,
+          "minutes": 15,
+          "rating": {
+            "global": 61,
+            "tir": 66,
+            "creation": 11,
+            "rebond": 92,
+            "defense": 56,
+            "minutes_2026": 20,
+            "fiabilite": 0.07
+          }
+        },
+        {
+          "name": "Gaetan Meyniel",
+          "position": "1 - Meneur",
+          "gs40": 12.79,
+          "minutes": 10,
+          "rating": {
+            "global": 58,
+            "tir": 36,
+            "creation": 96,
+            "rebond": 57,
+            "defense": 81,
+            "minutes_2026": 37,
+            "fiabilite": 0.13
+          }
+        },
+        {
+          "name": "Maxime Sconard",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 11.68,
+          "minutes": 6,
+          "rating": {
+            "global": 42,
+            "tir": 44,
+            "creation": 76,
+            "rebond": 48,
+            "defense": 95,
+            "minutes_2026": 42,
+            "fiabilite": 0.14
+          }
+        },
+        {
+          "name": "Oscar Wembanyama",
+          "position": "3 - Ailier",
+          "gs40": 9.63,
+          "minutes": 4,
+          "rating": {
+            "global": 14,
+            "tir": 7,
+            "creation": 39,
+            "rebond": 58,
+            "defense": 87,
+            "minutes_2026": 27,
+            "fiabilite": 0.1
+          }
+        },
+        {
+          "name": "Raphael Tahet",
+          "position": "5 - Pivot",
+          "gs40": 7.89,
+          "minutes": 0,
+          "rating": {
+            "global": 2,
+            "tir": 3,
+            "creation": 11,
+            "rebond": 68,
+            "defense": 16,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        }
+      ],
+      "unrated_rotation": 0,
+      "rotation_size": 10,
+      "profile": {
+        "global": 74,
+        "tir": 69,
+        "creation": 51,
+        "rebond": 57,
+        "defense": 56,
+        "attaque": 60,
+        "defense_reb": 57
+      },
+      "power_rel": 1.65,
+      "wins": 19.8,
+      "losses": 18.2,
+      "rank_probs": [
+        0.0496,
+        0.0509,
+        0.0607,
+        0.065,
+        0.0692,
+        0.0667,
+        0.0643,
+        0.0628,
+        0.0644,
+        0.0568,
+        0.0543,
+        0.0537,
+        0.0502,
+        0.0483,
+        0.0455,
+        0.0361,
+        0.0331,
+        0.0287,
+        0.0247,
+        0.015
+      ],
+      "p_promotion": 0.0496,
+      "p_playoffs": 0.5536,
+      "p_relegation": 0.0397,
+      "complete": true
+    },
+    {
+      "id": 1875,
+      "name": "Antibes",
+      "code": "ANT",
+      "power": 70.9,
+      "players": [
+        {
+          "name": "Khalil Miller",
+          "position": "5 - Pivot",
+          "gs40": 16.82,
+          "minutes": 33,
+          "rating": {
+            "global": 96,
+            "tir": 61,
+            "creation": 26,
+            "rebond": 91,
+            "defense": 99,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Marcus WIlliams",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 16.1,
+          "minutes": 31,
+          "rating": {
+            "global": 90,
+            "tir": 93,
+            "creation": 86,
+            "rebond": 25,
+            "defense": 87,
+            "minutes_2026": 64,
+            "fiabilite": 0.2
+          }
+        },
+        {
+          "name": "Zeljko Sakic",
+          "position": "5 - Pivot",
+          "gs40": 14.52,
+          "minutes": 29,
+          "rating": {
+            "global": 80,
+            "tir": 83,
+            "creation": 49,
+            "rebond": 80,
+            "defense": 17,
+            "minutes_2026": 56,
+            "fiabilite": 0.18
+          }
+        },
+        {
+          "name": "Romain Parmentelot",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 14.29,
+          "minutes": 27,
+          "rating": {
+            "global": 78,
+            "tir": 65,
+            "creation": 91,
+            "rebond": 44,
+            "defense": 69,
+            "minutes_2026": 63,
+            "fiabilite": 0.2
+          }
+        },
+        {
+          "name": "Léopold Ca",
+          "position": "5 - Pivot",
+          "gs40": 13.38,
+          "minutes": 25,
+          "rating": {
+            "global": 66,
+            "tir": 34,
+            "creation": 37,
+            "rebond": 83,
+            "defense": 98,
+            "minutes_2026": 14,
+            "fiabilite": 0.05
+          }
+        },
+        {
+          "name": "Kyle Castlin",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 12.34,
+          "minutes": 20,
+          "rating": {
+            "global": 52,
+            "tir": 70,
+            "creation": 22,
+            "rebond": 43,
+            "defense": 29,
+            "minutes_2026": 60,
+            "fiabilite": 0.19
+          }
+        },
+        {
+          "name": "Bathiste Tchouaffe",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 11.93,
+          "minutes": 15,
+          "rating": {
+            "global": 45,
+            "tir": 60,
+            "creation": 42,
+            "rebond": 39,
+            "defense": 20,
+            "minutes_2026": 46,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Youri Golitin",
+          "position": "4 - Ailier fort",
+          "gs40": 11.47,
+          "minutes": 10,
+          "rating": {
+            "global": 37,
+            "tir": 29,
+            "creation": 45,
+            "rebond": 83,
+            "defense": 69,
+            "minutes_2026": 56,
+            "fiabilite": 0.18
+          }
+        },
+        {
+          "name": "Lenny Nahounou",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 10.5,
+          "minutes": 6,
+          "rating": {
+            "global": 24,
+            "tir": 20,
+            "creation": 17,
+            "rebond": 71,
+            "defense": 43,
+            "minutes_2026": 1,
+            "fiabilite": 0.01
+          }
+        },
+        {
+          "name": "Alexandre Nfomoum-Lomby",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 9.26,
+          "minutes": 4,
+          "rating": {
+            "global": 12,
+            "tir": 24,
+            "creation": 4,
+            "rebond": 56,
+            "defense": 30,
+            "minutes_2026": 15,
+            "fiabilite": 0.06
+          }
+        },
+        {
+          "name": "Jaime Diaz",
+          "position": "3 - Ailier",
+          "gs40": 9.14,
+          "minutes": 0,
+          "rating": {
+            "global": 10,
+            "tir": 5,
+            "creation": 54,
+            "rebond": 40,
+            "defense": 65,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Gabriel Veras",
+          "position": "1 - Meneur",
+          "gs40": 7.94,
+          "minutes": 0,
+          "rating": {
+            "global": 2,
+            "tir": 10,
+            "creation": 81,
+            "rebond": 8,
+            "defense": 27,
+            "minutes_2026": 25,
+            "fiabilite": 0.09
+          }
+        }
+      ],
+      "unrated_rotation": 0,
+      "rotation_size": 10,
+      "profile": {
+        "global": 72,
+        "tir": 64,
+        "creation": 50,
+        "rebond": 61,
+        "defense": 64,
+        "attaque": 57,
+        "defense_reb": 63
+      },
+      "power_rel": 0.96,
+      "wins": 19.6,
+      "losses": 18.4,
+      "rank_probs": [
+        0.0368,
+        0.0463,
+        0.0563,
+        0.0579,
+        0.0611,
+        0.0678,
+        0.0673,
+        0.0609,
+        0.06,
+        0.0597,
+        0.0584,
+        0.0565,
+        0.0509,
+        0.0535,
+        0.0489,
+        0.0429,
+        0.0398,
+        0.0308,
+        0.0244,
+        0.0198
+      ],
+      "p_promotion": 0.0368,
+      "p_playoffs": 0.5144,
+      "p_relegation": 0.0442,
+      "complete": true
+    },
+    {
+      "id": 1890,
+      "name": "Rouen",
+      "code": "ROU",
+      "power": 70.74,
+      "players": [
+        {
+          "name": "Jalen Moore",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 16.49,
+          "minutes": 33,
+          "rating": {
+            "global": 93,
+            "tir": 93,
+            "creation": 89,
+            "rebond": 23,
+            "defense": 57,
+            "minutes_2026": 30,
+            "fiabilite": 0.11
+          }
+        },
+        {
+          "name": "Jared Ambrose",
+          "position": "5 - Pivot",
+          "gs40": 15.77,
+          "minutes": 31,
+          "rating": {
+            "global": 89,
+            "tir": 97,
+            "creation": 5,
+            "rebond": 80,
+            "defense": 71,
+            "minutes_2026": 19,
+            "fiabilite": 0.07
+          }
+        },
+        {
+          "name": "Marchelus Avery",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 14.7,
+          "minutes": 29,
+          "rating": {
+            "global": 82,
+            "tir": 88,
+            "creation": 48,
+            "rebond": 45,
+            "defense": 80,
+            "minutes_2026": 27,
+            "fiabilite": 0.1
+          }
+        },
+        {
+          "name": "Akram Naji",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 14.29,
+          "minutes": 27,
+          "rating": {
+            "global": 77,
+            "tir": 74,
+            "creation": 79,
+            "rebond": 36,
+            "defense": 97,
+            "minutes_2026": 14,
+            "fiabilite": 0.05
+          }
+        },
+        {
+          "name": "Vincent Vent",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 12.73,
+          "minutes": 25,
+          "rating": {
+            "global": 57,
+            "tir": 79,
+            "creation": 1,
+            "rebond": 85,
+            "defense": 10,
+            "minutes_2026": 19,
+            "fiabilite": 0.07
+          }
+        },
+        {
+          "name": "Mohamed Choua",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 12.61,
+          "minutes": 20,
+          "rating": {
+            "global": 56,
+            "tir": 23,
+            "creation": 43,
+            "rebond": 86,
+            "defense": 46,
+            "minutes_2026": 25,
+            "fiabilite": 0.09
+          }
+        },
+        {
+          "name": "Dennis Ona Embo",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 12.29,
+          "minutes": 15,
+          "rating": {
+            "global": 49,
+            "tir": 55,
+            "creation": 92,
+            "rebond": 0,
+            "defense": 25,
+            "minutes_2026": 15,
+            "fiabilite": 0.06
+          }
+        },
+        {
+          "name": "Chris Mpaka",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 12.21,
+          "minutes": 10,
+          "rating": {
+            "global": 48,
+            "tir": 54,
+            "creation": 0,
+            "rebond": 82,
+            "defense": 91,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Igor Mintogo",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 11.68,
+          "minutes": 6,
+          "rating": {
+            "global": 41,
+            "tir": 60,
+            "creation": 47,
+            "rebond": 10,
+            "defense": 34,
+            "minutes_2026": 30,
+            "fiabilite": 0.11
+          }
+        },
+        {
+          "name": "Rosaire Malonga",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 9.38,
+          "minutes": 4,
+          "rating": {
+            "global": 14,
+            "tir": 21,
+            "creation": 76,
+            "rebond": 4,
+            "defense": 47,
+            "minutes_2026": 32,
+            "fiabilite": 0.11
+          }
+        },
+        {
+          "name": "Niels Pharose",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 8.79,
+          "minutes": 0,
+          "rating": {
+            "global": 7,
+            "tir": 17,
+            "creation": 31,
+            "rebond": 27,
+            "defense": 34,
+            "minutes_2026": 15,
+            "fiabilite": 0.06
+          }
+        }
+      ],
+      "unrated_rotation": 0,
+      "rotation_size": 10,
+      "profile": {
+        "global": 72,
+        "tir": 74,
+        "creation": 47,
+        "rebond": 51,
+        "defense": 59,
+        "attaque": 61,
+        "defense_reb": 55
+      },
+      "power_rel": 0.8,
+      "wins": 19.4,
+      "losses": 18.6,
+      "rank_probs": [
+        0.0336,
+        0.0476,
+        0.0534,
+        0.0598,
+        0.0599,
+        0.0618,
+        0.0618,
+        0.0618,
+        0.0595,
+        0.0613,
+        0.0568,
+        0.0559,
+        0.0547,
+        0.0549,
+        0.0444,
+        0.0458,
+        0.0392,
+        0.0364,
+        0.0328,
+        0.0186
+      ],
+      "p_promotion": 0.0336,
+      "p_playoffs": 0.4992,
+      "p_relegation": 0.0514,
+      "complete": true
+    },
+    {
+      "id": 1893,
+      "name": "Vichy",
+      "code": "VIC",
+      "power": 70.39,
+      "players": [
+        {
+          "name": "Ray'Sean Taylor",
+          "position": "1 - Meneur",
+          "gs40": 18.2,
+          "minutes": 33,
+          "rating": {
+            "global": 99,
+            "tir": 100,
+            "creation": 81,
+            "rebond": 26,
+            "defense": 51,
+            "minutes_2026": 52,
+            "fiabilite": 0.17
+          }
+        },
+        {
+          "name": "Drew Cissé",
+          "position": "5 - Pivot",
+          "gs40": 16.8,
+          "minutes": 31,
+          "rating": {
+            "global": 95,
+            "tir": 25,
+            "creation": 51,
+            "rebond": 100,
+            "defense": 100,
+            "minutes_2026": 41,
+            "fiabilite": 0.14
+          }
+        },
+        {
+          "name": "Jae'Lyn Withers",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 13.92,
+          "minutes": 29,
+          "rating": {
+            "global": 73,
+            "tir": 75,
+            "creation": 15,
+            "rebond": 77,
+            "defense": 83,
+            "minutes_2026": 50,
+            "fiabilite": 0.17
+          }
+        },
+        {
+          "name": "Théo Pichard",
+          "position": "1 - Meneur",
+          "gs40": 13.23,
+          "minutes": 27,
+          "rating": {
+            "global": 64,
+            "tir": 33,
+            "creation": 94,
+            "rebond": 40,
+            "defense": 50,
+            "minutes_2026": 47,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Illan Pietrus",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 12.32,
+          "minutes": 25,
+          "rating": {
+            "global": 50,
+            "tir": 77,
+            "creation": 77,
+            "rebond": 13,
+            "defense": 3,
+            "minutes_2026": 69,
+            "fiabilite": 0.22
+          }
+        },
+        {
+          "name": "Mervyn Muamba",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 11.82,
+          "minutes": 20,
+          "rating": {
+            "global": 44,
+            "tir": 49,
+            "creation": 18,
+            "rebond": 59,
+            "defense": 6,
+            "minutes_2026": 8,
+            "fiabilite": 0.03
+          }
+        },
+        {
+          "name": "Elian Benitez",
+          "position": "1 - Meneur",
+          "gs40": 11.57,
+          "minutes": 15,
+          "rating": {
+            "global": 38,
+            "tir": 37,
+            "creation": 92,
+            "rebond": 34,
+            "defense": 63,
+            "minutes_2026": 13,
+            "fiabilite": 0.05
+          }
+        },
+        {
+          "name": "Damien Nseke Ebele",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 11.07,
+          "minutes": 10,
+          "rating": {
+            "global": 29,
+            "tir": 45,
+            "creation": 44,
+            "rebond": 61,
+            "defense": 6,
+            "minutes_2026": 55,
+            "fiabilite": 0.18
+          }
+        },
+        {
+          "name": "Nolan Kingue",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 10.61,
+          "minutes": 6,
+          "rating": {
+            "global": 25,
+            "tir": 37,
+            "creation": 47,
+            "rebond": 51,
+            "defense": 76,
+            "minutes_2026": 49,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Raphael Djasrambaye",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 10.25,
+          "minutes": 4,
+          "rating": {
+            "global": 23,
+            "tir": 17,
+            "creation": 13,
+            "rebond": 65,
+            "defense": 9,
+            "minutes_2026": 32,
+            "fiabilite": 0.11
+          }
+        },
+        {
+          "name": "Emerson Galbrun",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 8.49,
+          "minutes": 0,
+          "rating": {
+            "global": 5,
+            "tir": 12,
+            "creation": 63,
+            "rebond": 15,
+            "defense": 5,
+            "minutes_2026": 8,
+            "fiabilite": 0.03
+          }
+        }
+      ],
+      "unrated_rotation": 0,
+      "rotation_size": 10,
+      "profile": {
+        "global": 66,
+        "tir": 57,
+        "creation": 58,
+        "rebond": 52,
+        "defense": 51,
+        "attaque": 58,
+        "defense_reb": 52
+      },
+      "power_rel": 0.45,
+      "wins": 19.2,
+      "losses": 18.8,
+      "rank_probs": [
+        0.0296,
+        0.0407,
+        0.0505,
+        0.0536,
+        0.0568,
+        0.0588,
+        0.0604,
+        0.0623,
+        0.0624,
+        0.0602,
+        0.0548,
+        0.0627,
+        0.0597,
+        0.0574,
+        0.0492,
+        0.0454,
+        0.0449,
+        0.0365,
+        0.0306,
+        0.0235
+      ],
+      "p_promotion": 0.0296,
+      "p_playoffs": 0.4751,
+      "p_relegation": 0.0541,
+      "complete": true
+    },
+    {
+      "id": 1874,
+      "name": "Aix-Maurienne",
+      "code": "MAU",
+      "power": 69.89,
+      "players": [
+        {
+          "name": "Ahren Freeman",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 16.41,
+          "minutes": 33,
+          "rating": {
+            "global": 92,
+            "tir": 91,
+            "creation": 60,
+            "rebond": 77,
+            "defense": 44,
+            "minutes_2026": 45,
+            "fiabilite": 0.15
+          }
+        },
+        {
+          "name": "Dorian Angloma",
+          "position": "2 - Arrière",
+          "gs40": 15.98,
+          "minutes": 31,
+          "rating": {
+            "global": 90,
+            "tir": 89,
+            "creation": 65,
+            "rebond": 66,
+            "defense": 96,
+            "minutes_2026": 54,
+            "fiabilite": 0.18
+          }
+        },
+        {
+          "name": "Shaquan Jules",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 14.25,
+          "minutes": 29,
+          "rating": {
+            "global": 77,
+            "tir": 82,
+            "creation": 3,
+            "rebond": 75,
+            "defense": 63,
+            "minutes_2026": 45,
+            "fiabilite": 0.15
+          }
+        },
+        {
+          "name": "Kamel Ammour",
+          "position": "3 - Ailier",
+          "gs40": 14.07,
+          "minutes": 27,
+          "rating": {
+            "global": 74,
+            "tir": 74,
+            "creation": 43,
+            "rebond": 73,
+            "defense": 20,
+            "minutes_2026": 62,
+            "fiabilite": 0.2
+          }
+        },
+        {
+          "name": "Enzo Oudart",
+          "position": "2 - Arrière",
+          "gs40": 13.23,
+          "minutes": 25,
+          "rating": {
+            "global": 63,
+            "tir": 61,
+            "creation": 55,
+            "rebond": 33,
+            "defense": 71,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Matéo Bordes",
+          "position": "2 - Arrière",
+          "gs40": 12.48,
+          "minutes": 20,
+          "rating": {
+            "global": 54,
+            "tir": 73,
+            "creation": 35,
+            "rebond": 51,
+            "defense": 49,
+            "minutes_2026": 19,
+            "fiabilite": 0.07
+          }
+        },
+        {
+          "name": "Ludovic Dufeal",
+          "position": "4 - Ailier fort",
+          "gs40": 11.64,
+          "minutes": 15,
+          "rating": {
+            "global": 40,
+            "tir": 21,
+            "creation": 29,
+            "rebond": 78,
+            "defense": 60,
+            "minutes_2026": 22,
+            "fiabilite": 0.08
+          }
+        },
+        {
+          "name": "Antoine Dudit",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 10.73,
+          "minutes": 10,
+          "rating": {
+            "global": 26,
+            "tir": 30,
+            "creation": 93,
+            "rebond": 3,
+            "defense": 39,
+            "minutes_2026": 39,
+            "fiabilite": 0.13
+          }
+        },
+        {
+          "name": "Kenny Courset",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 10.53,
+          "minutes": 6,
+          "rating": {
+            "global": 25,
+            "tir": 15,
+            "creation": 62,
+            "rebond": 46,
+            "defense": 68,
+            "minutes_2026": 43,
+            "fiabilite": 0.15
+          }
+        },
+        {
+          "name": "Christopher Ebunangombe",
+          "position": "1 - Meneur",
+          "gs40": 10.07,
+          "minutes": 4,
+          "rating": {
+            "global": 20,
+            "tir": 25,
+            "creation": 74,
+            "rebond": 24,
+            "defense": 60,
+            "minutes_2026": 56,
+            "fiabilite": 0.18
+          }
+        },
+        {
+          "name": "Cheikh Sane",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 10.04,
+          "minutes": 0,
+          "rating": {
+            "global": 19,
+            "tir": 1,
+            "creation": 49,
+            "rebond": 89,
+            "defense": 43,
+            "minutes_2026": 40,
+            "fiabilite": 0.14
+          }
+        },
+        {
+          "name": "Romain Hoeltzel",
+          "position": "1 - Meneur",
+          "gs40": 9.36,
+          "minutes": 0,
+          "rating": {
+            "global": 13,
+            "tir": 8,
+            "creation": 91,
+            "rebond": 14,
+            "defense": 67,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        }
+      ],
+      "unrated_rotation": 0,
+      "rotation_size": 10,
+      "profile": {
+        "global": 69,
+        "tir": 70,
+        "creation": 47,
+        "rebond": 61,
+        "defense": 57,
+        "attaque": 58,
+        "defense_reb": 59
+      },
+      "power_rel": -0.04,
+      "wins": 19.0,
+      "losses": 19.0,
+      "rank_probs": [
+        0.0278,
+        0.0375,
+        0.0444,
+        0.0503,
+        0.0552,
+        0.0529,
+        0.0593,
+        0.0566,
+        0.0572,
+        0.0625,
+        0.0609,
+        0.0577,
+        0.0584,
+        0.0576,
+        0.0577,
+        0.0514,
+        0.0488,
+        0.0425,
+        0.0355,
+        0.0258
+      ],
+      "p_promotion": 0.0278,
+      "p_playoffs": 0.4412,
+      "p_relegation": 0.0613,
+      "complete": true
+    },
+    {
+      "id": 1885,
+      "name": "Levallois",
+      "code": "LEV",
+      "power": 68.34,
+      "players": [
+        {
+          "name": "Tom Digbeu",
+          "position": "2 - Arrière",
+          "gs40": 16.85,
+          "minutes": 33,
+          "rating": {
+            "global": 96,
+            "tir": 97,
+            "creation": 60,
+            "rebond": 64,
+            "defense": 58,
+            "minutes_2026": 45,
+            "fiabilite": 0.15
+          }
+        },
+        {
+          "name": "Clifton Moore",
+          "position": "5 - Pivot",
+          "gs40": 15.19,
+          "minutes": 31,
+          "rating": {
+            "global": 87,
+            "tir": 78,
+            "creation": 7,
+            "rebond": 87,
+            "defense": 68,
+            "minutes_2026": 56,
+            "fiabilite": 0.18
+          }
+        },
+        {
+          "name": "Lionel Colson",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 14.68,
+          "minutes": 29,
+          "rating": {
+            "global": 82,
+            "tir": 86,
+            "creation": 9,
+            "rebond": 82,
+            "defense": 54,
+            "minutes_2026": 24,
+            "fiabilite": 0.09
+          }
+        },
+        {
+          "name": "Kezza Giffa",
+          "position": "1 - Meneur",
+          "gs40": 14.19,
+          "minutes": 27,
+          "rating": {
+            "global": 76,
+            "tir": 92,
+            "creation": 74,
+            "rebond": 6,
+            "defense": 21,
+            "minutes_2026": 60,
+            "fiabilite": 0.19
+          }
+        },
+        {
+          "name": "Kane Milling",
+          "position": "2 - Arrière",
+          "gs40": 12.4,
+          "minutes": 25,
+          "rating": {
+            "global": 54,
+            "tir": 57,
+            "creation": 65,
+            "rebond": 31,
+            "defense": 27,
+            "minutes_2026": 46,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Hugo Kamdem",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 11.58,
+          "minutes": 20,
+          "rating": {
+            "global": 39,
+            "tir": 71,
+            "creation": 26,
+            "rebond": 46,
+            "defense": 11,
+            "minutes_2026": 10,
+            "fiabilite": 0.04
+          }
+        },
+        {
+          "name": "Jayson Tchicamboud",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 11.23,
+          "minutes": 15,
+          "rating": {
+            "global": 30,
+            "tir": 13,
+            "creation": 98,
+            "rebond": 31,
+            "defense": 90,
+            "minutes_2026": 53,
+            "fiabilite": 0.18
+          }
+        },
+        {
+          "name": "Craig George Adzeh",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 9.68,
+          "minutes": 10,
+          "rating": {
+            "global": 15,
+            "tir": 40,
+            "creation": 8,
+            "rebond": 55,
+            "defense": 65,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Maxence Dadiet",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 9.23,
+          "minutes": 6,
+          "rating": {
+            "global": 11,
+            "tir": 30,
+            "creation": 62,
+            "rebond": 16,
+            "defense": 11,
+            "minutes_2026": 30,
+            "fiabilite": 0.11
+          }
+        },
+        {
+          "name": "Solly Stansbury",
+          "position": "3 - Ailier",
+          "gs40": 8.93,
+          "minutes": 4,
+          "rating": {
+            "global": 8,
+            "tir": 11,
+            "creation": 37,
+            "rebond": 18,
+            "defense": 46,
+            "minutes_2026": 19,
+            "fiabilite": 0.07
+          }
+        },
+        {
+          "name": "Kevin Thalien",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 8.81,
+          "minutes": 0,
+          "rating": {
+            "global": 8,
+            "tir": 6,
+            "creation": 90,
+            "rebond": 1,
+            "defense": 2,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Giovan Oniangue",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 8.38,
+          "minutes": 0,
+          "rating": {
+            "global": 4,
+            "tir": 10,
+            "creation": 17,
+            "rebond": 39,
+            "defense": 66,
+            "minutes_2026": 57,
+            "fiabilite": 0.19
+          }
+        },
+        {
+          "name": "Noah Philibert",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": null,
+          "minutes": 0,
+          "rating": null
+        }
+      ],
+      "unrated_rotation": 1,
+      "rotation_size": 10,
+      "profile": {
+        "global": 66,
+        "tir": 71,
+        "creation": 43,
+        "rebond": 51,
+        "defense": 46,
+        "attaque": 57,
+        "defense_reb": 49
+      },
+      "power_rel": -1.59,
+      "wins": 18.2,
+      "losses": 19.8,
+      "rank_probs": [
+        0.0166,
+        0.022,
+        0.0255,
+        0.0354,
+        0.0398,
+        0.0444,
+        0.0472,
+        0.0508,
+        0.0546,
+        0.0587,
+        0.0615,
+        0.0622,
+        0.0621,
+        0.0636,
+        0.0642,
+        0.0626,
+        0.0659,
+        0.058,
+        0.0557,
+        0.0492
+      ],
+      "p_promotion": 0.0166,
+      "p_playoffs": 0.3363,
+      "p_relegation": 0.1049,
+      "complete": false
+    },
+    {
+      "id": 1881,
+      "name": "Gries-Souffel",
+      "code": "GRI",
+      "power": 67.23,
+      "players": [
+        {
+          "name": "Allan Jeanne-Rose",
+          "position": "3 - Ailier",
+          "gs40": 15.2,
+          "minutes": 33,
+          "rating": {
+            "global": 87,
+            "tir": 69,
+            "creation": 63,
+            "rebond": 86,
+            "defense": 23,
+            "minutes_2026": 64,
+            "fiabilite": 0.2
+          }
+        },
+        {
+          "name": "Russell Jones Jr",
+          "position": "1 - Meneur",
+          "gs40": 14.62,
+          "minutes": 31,
+          "rating": {
+            "global": 81,
+            "tir": 85,
+            "creation": 83,
+            "rebond": 7,
+            "defense": 66,
+            "minutes_2026": 63,
+            "fiabilite": 0.2
+          }
+        },
+        {
+          "name": "Idrissa Ba",
+          "position": "5 - Pivot",
+          "gs40": 13.77,
+          "minutes": 29,
+          "rating": {
+            "global": 71,
+            "tir": 29,
+            "creation": 19,
+            "rebond": 99,
+            "defense": 91,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Jaden Bediako",
+          "position": "5 - Pivot",
+          "gs40": 13.24,
+          "minutes": 27,
+          "rating": {
+            "global": 64,
+            "tir": 42,
+            "creation": 12,
+            "rebond": 89,
+            "defense": 85,
+            "minutes_2026": 1,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Killian Malwaya",
+          "position": "3 - Ailier",
+          "gs40": 12.91,
+          "minutes": 25,
+          "rating": {
+            "global": 60,
+            "tir": 71,
+            "creation": 24,
+            "rebond": 47,
+            "defense": 88,
+            "minutes_2026": 45,
+            "fiabilite": 0.15
+          }
+        },
+        {
+          "name": "Petar Aranitovic",
+          "position": "2 - Arrière",
+          "gs40": 12.49,
+          "minutes": 20,
+          "rating": {
+            "global": 55,
+            "tir": 80,
+            "creation": 66,
+            "rebond": 30,
+            "defense": 35,
+            "minutes_2026": 53,
+            "fiabilite": 0.18
+          }
+        },
+        {
+          "name": "Ludovic Beyhurst",
+          "position": "1 - Meneur",
+          "gs40": 12.33,
+          "minutes": 15,
+          "rating": {
+            "global": 51,
+            "tir": 9,
+            "creation": 99,
+            "rebond": 37,
+            "defense": 86,
+            "minutes_2026": 51,
+            "fiabilite": 0.17
+          }
+        },
+        {
+          "name": "Nikola Knezevic",
+          "position": "3 - Ailier",
+          "gs40": 12.12,
+          "minutes": 10,
+          "rating": {
+            "global": 47,
+            "tir": 70,
+            "creation": 40,
+            "rebond": 27,
+            "defense": 74,
+            "minutes_2026": 49,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Louis Cassier",
+          "position": "4 - Ailier fort",
+          "gs40": 11.29,
+          "minutes": 6,
+          "rating": {
+            "global": 32,
+            "tir": 54,
+            "creation": 20,
+            "rebond": 78,
+            "defense": 4,
+            "minutes_2026": 54,
+            "fiabilite": 0.18
+          }
+        },
+        {
+          "name": "Cheikh Tandia",
+          "position": "1 - Meneur",
+          "gs40": 7.75,
+          "minutes": 4,
+          "rating": {
+            "global": 1,
+            "tir": 0,
+            "creation": 84,
+            "rebond": 7,
+            "defense": 45,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Matteo Kiefer",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 6.36,
+          "minutes": 0,
+          "rating": {
+            "global": 0,
+            "tir": 3,
+            "creation": 42,
+            "rebond": 13,
+            "defense": 2,
+            "minutes_2026": 20,
+            "fiabilite": 0.07
+          }
+        },
+        {
+          "name": "Dylan Kadima Ntoso",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": null,
+          "minutes": 0,
+          "rating": null
+        },
+        {
+          "name": "Vasilije Bacovic",
+          "position": "5 - Pivot",
+          "gs40": null,
+          "minutes": 0,
+          "rating": null
+        },
+        {
+          "name": "Jules Grotzinger",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": null,
+          "minutes": 0,
+          "rating": null
+        }
+      ],
+      "unrated_rotation": 1,
+      "rotation_size": 10,
+      "profile": {
+        "global": 66,
+        "tir": 57,
+        "creation": 49,
+        "rebond": 57,
+        "defense": 64,
+        "attaque": 53,
+        "defense_reb": 61
+      },
+      "power_rel": -2.71,
+      "wins": 17.6,
+      "losses": 20.4,
+      "rank_probs": [
+        0.0092,
+        0.015,
+        0.0223,
+        0.027,
+        0.0331,
+        0.0341,
+        0.0452,
+        0.0449,
+        0.0465,
+        0.0541,
+        0.0553,
+        0.0569,
+        0.0647,
+        0.0669,
+        0.0681,
+        0.0737,
+        0.0721,
+        0.0732,
+        0.0715,
+        0.0662
+      ],
+      "p_promotion": 0.0092,
+      "p_playoffs": 0.2773,
+      "p_relegation": 0.1377,
+      "complete": false
+    },
+    {
+      "id": 1880,
+      "name": "Evreux",
+      "code": "EVR",
+      "power": 66.71,
+      "players": [
+        {
+          "name": "Rigo Edzata",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 15.11,
+          "minutes": 33,
+          "rating": {
+            "global": 86,
+            "tir": 79,
+            "creation": 46,
+            "rebond": 76,
+            "defense": 31,
+            "minutes_2026": 38,
+            "fiabilite": 0.13
+          }
+        },
+        {
+          "name": "Jacobi Wood",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 15.09,
+          "minutes": 31,
+          "rating": {
+            "global": 86,
+            "tir": 88,
+            "creation": 95,
+            "rebond": 11,
+            "defense": 38,
+            "minutes_2026": 62,
+            "fiabilite": 0.2
+          }
+        },
+        {
+          "name": "Nicholas McMullen",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 13.53,
+          "minutes": 29,
+          "rating": {
+            "global": 67,
+            "tir": 63,
+            "creation": 1,
+            "rebond": 95,
+            "defense": 37,
+            "minutes_2026": 42,
+            "fiabilite": 0.14
+          }
+        },
+        {
+          "name": "Fabien Damase",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 13.05,
+          "minutes": 27,
+          "rating": {
+            "global": 60,
+            "tir": 76,
+            "creation": 33,
+            "rebond": 50,
+            "defense": 12,
+            "minutes_2026": 27,
+            "fiabilite": 0.1
+          }
+        },
+        {
+          "name": "Keziah Forest Lo",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 12.65,
+          "minutes": 25,
+          "rating": {
+            "global": 57,
+            "tir": 58,
+            "creation": 75,
+            "rebond": 14,
+            "defense": 81,
+            "minutes_2026": 26,
+            "fiabilite": 0.09
+          }
+        },
+        {
+          "name": "Elijah Lufile",
+          "position": "5 - Pivot",
+          "gs40": 11.96,
+          "minutes": 20,
+          "rating": {
+            "global": 46,
+            "tir": 27,
+            "creation": 7,
+            "rebond": 93,
+            "defense": 39,
+            "minutes_2026": 38,
+            "fiabilite": 0.13
+          }
+        },
+        {
+          "name": "Jagan Mosely",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 11.73,
+          "minutes": 15,
+          "rating": {
+            "global": 43,
+            "tir": 45,
+            "creation": 82,
+            "rebond": 26,
+            "defense": 32,
+            "minutes_2026": 49,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Birahima Sylla",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 11.46,
+          "minutes": 10,
+          "rating": {
+            "global": 36,
+            "tir": 48,
+            "creation": 52,
+            "rebond": 54,
+            "defense": 86,
+            "minutes_2026": 46,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Landry Djedje",
+          "position": "5 - Pivot",
+          "gs40": 11.31,
+          "minutes": 6,
+          "rating": {
+            "global": 32,
+            "tir": 42,
+            "creation": 5,
+            "rebond": 91,
+            "defense": 30,
+            "minutes_2026": 37,
+            "fiabilite": 0.13
+          }
+        },
+        {
+          "name": "Ilian Moungalla",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 10.88,
+          "minutes": 4,
+          "rating": {
+            "global": 27,
+            "tir": 28,
+            "creation": 88,
+            "rebond": 29,
+            "defense": 56,
+            "minutes_2026": 33,
+            "fiabilite": 0.12
+          }
+        },
+        {
+          "name": "Aaron Cozzani",
+          "position": "1 - Meneur",
+          "gs40": 10.0,
+          "minutes": 0,
+          "rating": {
+            "global": 17,
+            "tir": 26,
+            "creation": 71,
+            "rebond": 11,
+            "defense": 25,
+            "minutes_2026": 1,
+            "fiabilite": 0.01
+          }
+        },
+        {
+          "name": "Mathis Ngbondo-Siméau",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 7.45,
+          "minutes": 0,
+          "rating": {
+            "global": 0,
+            "tir": 2,
+            "creation": 23,
+            "rebond": 52,
+            "defense": 9,
+            "minutes_2026": 1,
+            "fiabilite": 0.0
+          }
+        }
+      ],
+      "unrated_rotation": 0,
+      "rotation_size": 10,
+      "profile": {
+        "global": 64,
+        "tir": 64,
+        "creation": 48,
+        "rebond": 54,
+        "defense": 41,
+        "attaque": 56,
+        "defense_reb": 47
+      },
+      "power_rel": -3.22,
+      "wins": 17.3,
+      "losses": 20.7,
+      "rank_probs": [
+        0.0071,
+        0.0148,
+        0.0191,
+        0.0211,
+        0.0277,
+        0.0345,
+        0.0353,
+        0.0416,
+        0.0438,
+        0.0493,
+        0.0547,
+        0.058,
+        0.061,
+        0.0671,
+        0.0724,
+        0.0729,
+        0.0776,
+        0.08,
+        0.0836,
+        0.0784
+      ],
+      "p_promotion": 0.0071,
+      "p_playoffs": 0.245,
+      "p_relegation": 0.162,
+      "complete": true
+    },
+    {
+      "id": 1884,
+      "name": "Le Havre",
+      "code": "LEH",
+      "power": 66.18,
+      "players": [
+        {
+          "name": "Ajare Sanni",
+          "position": "2 - Arrière",
+          "gs40": 16.18,
+          "minutes": 33,
+          "rating": {
+            "global": 91,
+            "tir": 98,
+            "creation": 67,
+            "rebond": 9,
+            "defense": 83,
+            "minutes_2026": 58,
+            "fiabilite": 0.19
+          }
+        },
+        {
+          "name": "Jonah Pierce",
+          "position": "5 - Pivot",
+          "gs40": 14.9,
+          "minutes": 31,
+          "rating": {
+            "global": 84,
+            "tir": 81,
+            "creation": 8,
+            "rebond": 86,
+            "defense": 75,
+            "minutes_2026": 35,
+            "fiabilite": 0.12
+          }
+        },
+        {
+          "name": "Jalin Anderson",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 14.3,
+          "minutes": 29,
+          "rating": {
+            "global": 78,
+            "tir": 80,
+            "creation": 85,
+            "rebond": 23,
+            "defense": 71,
+            "minutes_2026": 48,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Brano Djukanovic",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 12.88,
+          "minutes": 27,
+          "rating": {
+            "global": 60,
+            "tir": 86,
+            "creation": 72,
+            "rebond": 2,
+            "defense": 7,
+            "minutes_2026": 34,
+            "fiabilite": 0.12
+          }
+        },
+        {
+          "name": "Cedric Bah",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 11.46,
+          "minutes": 25,
+          "rating": {
+            "global": 36,
+            "tir": 24,
+            "creation": 48,
+            "rebond": 79,
+            "defense": 66,
+            "minutes_2026": 53,
+            "fiabilite": 0.18
+          }
+        },
+        {
+          "name": "Marc Gosselin",
+          "position": "4 - Ailier fort",
+          "gs40": 11.43,
+          "minutes": 20,
+          "rating": {
+            "global": 35,
+            "tir": 32,
+            "creation": 30,
+            "rebond": 74,
+            "defense": 63,
+            "minutes_2026": 42,
+            "fiabilite": 0.14
+          }
+        },
+        {
+          "name": "Yannick Nkombou",
+          "position": "5 - Pivot",
+          "gs40": 11.23,
+          "minutes": 15,
+          "rating": {
+            "global": 31,
+            "tir": 43,
+            "creation": 2,
+            "rebond": 83,
+            "defense": 72,
+            "minutes_2026": 26,
+            "fiabilite": 0.09
+          }
+        },
+        {
+          "name": "Steven Cayol",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 10.87,
+          "minutes": 10,
+          "rating": {
+            "global": 27,
+            "tir": 22,
+            "creation": 64,
+            "rebond": 34,
+            "defense": 53,
+            "minutes_2026": 32,
+            "fiabilite": 0.11
+          }
+        },
+        {
+          "name": "Thibault Desseignet",
+          "position": "1 - Meneur",
+          "gs40": 10.39,
+          "minutes": 6,
+          "rating": {
+            "global": 24,
+            "tir": 22,
+            "creation": 89,
+            "rebond": 0,
+            "defense": 74,
+            "minutes_2026": 43,
+            "fiabilite": 0.15
+          }
+        },
+        {
+          "name": "Maxime Galin",
+          "position": "3 - Ailier",
+          "gs40": 8.54,
+          "minutes": 4,
+          "rating": {
+            "global": 6,
+            "tir": 13,
+            "creation": 35,
+            "rebond": 60,
+            "defense": 26,
+            "minutes_2026": 29,
+            "fiabilite": 0.11
+          }
+        }
+      ],
+      "unrated_rotation": 0,
+      "rotation_size": 10,
+      "profile": {
+        "global": 60,
+        "tir": 63,
+        "creation": 50,
+        "rebond": 45,
+        "defense": 62,
+        "attaque": 57,
+        "defense_reb": 53
+      },
+      "power_rel": -3.76,
+      "wins": 17.1,
+      "losses": 20.9,
+      "rank_probs": [
+        0.0054,
+        0.0103,
+        0.0158,
+        0.0193,
+        0.0261,
+        0.0273,
+        0.0336,
+        0.0333,
+        0.0471,
+        0.0464,
+        0.0534,
+        0.0546,
+        0.0613,
+        0.0663,
+        0.0736,
+        0.0784,
+        0.0836,
+        0.0797,
+        0.0924,
+        0.0921
+      ],
+      "p_promotion": 0.0054,
+      "p_playoffs": 0.2182,
+      "p_relegation": 0.1845,
+      "complete": true
+    },
+    {
+      "id": 1878,
+      "name": "Châlons-Reims",
+      "code": "REI",
+      "power": 65.73,
+      "players": [
+        {
+          "name": "Valentin Vitale-Boiteux",
+          "position": "1 - Meneur",
+          "gs40": 15.32,
+          "minutes": 33,
+          "rating": {
+            "global": 88,
+            "tir": 83,
+            "creation": 93,
+            "rebond": 42,
+            "defense": 4,
+            "minutes_2026": 74,
+            "fiabilite": 0.23
+          }
+        },
+        {
+          "name": "Djordje Milosevic",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 13.68,
+          "minutes": 31,
+          "rating": {
+            "global": 70,
+            "tir": 39,
+            "creation": 80,
+            "rebond": 65,
+            "defense": 8,
+            "minutes_2026": 67,
+            "fiabilite": 0.21
+          }
+        },
+        {
+          "name": "Maxime Carene",
+          "position": "5 - Pivot",
+          "gs40": 13.57,
+          "minutes": 29,
+          "rating": {
+            "global": 67,
+            "tir": 50,
+            "creation": 9,
+            "rebond": 97,
+            "defense": 90,
+            "minutes_2026": 41,
+            "fiabilite": 0.14
+          }
+        },
+        {
+          "name": "Eddy Kayouloud",
+          "position": "4 - Ailier fort",
+          "gs40": 12.86,
+          "minutes": 27,
+          "rating": {
+            "global": 59,
+            "tir": 63,
+            "creation": 24,
+            "rebond": 70,
+            "defense": 29,
+            "minutes_2026": 54,
+            "fiabilite": 0.18
+          }
+        },
+        {
+          "name": "Alexandre Bouzidi",
+          "position": "1 - Meneur",
+          "gs40": 12.79,
+          "minutes": 25,
+          "rating": {
+            "global": 58,
+            "tir": 31,
+            "creation": 99,
+            "rebond": 42,
+            "defense": 86,
+            "minutes_2026": 17,
+            "fiabilite": 0.06
+          }
+        },
+        {
+          "name": "Mohammad Diop",
+          "position": "4 - Ailier fort",
+          "gs40": 12.33,
+          "minutes": 20,
+          "rating": {
+            "global": 51,
+            "tir": 51,
+            "creation": 2,
+            "rebond": 94,
+            "defense": 15,
+            "minutes_2026": 25,
+            "fiabilite": 0.09
+          }
+        },
+        {
+          "name": "Jito Kok",
+          "position": "5 - Pivot",
+          "gs40": 11.62,
+          "minutes": 15,
+          "rating": {
+            "global": 40,
+            "tir": 50,
+            "creation": 25,
+            "rebond": 69,
+            "defense": 22,
+            "minutes_2026": 37,
+            "fiabilite": 0.13
+          }
+        },
+        {
+          "name": "Jarrett Adderton",
+          "position": "2 - Arrière",
+          "gs40": 11.58,
+          "minutes": 10,
+          "rating": {
+            "global": 39,
+            "tir": 53,
+            "creation": 56,
+            "rebond": 28,
+            "defense": 62,
+            "minutes_2026": 52,
+            "fiabilite": 0.17
+          }
+        },
+        {
+          "name": "Alban Lambinet",
+          "position": "4 - Ailier fort",
+          "gs40": 10.29,
+          "minutes": 6,
+          "rating": {
+            "global": 23,
+            "tir": 20,
+            "creation": 26,
+            "rebond": 59,
+            "defense": 22,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Guillaume Eyango",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 10.19,
+          "minutes": 4,
+          "rating": {
+            "global": 22,
+            "tir": 29,
+            "creation": 54,
+            "rebond": 60,
+            "defense": 18,
+            "minutes_2026": 37,
+            "fiabilite": 0.13
+          }
+        },
+        {
+          "name": "Elliot Valcy",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 10.15,
+          "minutes": 0,
+          "rating": {
+            "global": 21,
+            "tir": 41,
+            "creation": 58,
+            "rebond": 5,
+            "defense": 44,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Dimitri Radnic",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 9.48,
+          "minutes": 0,
+          "rating": {
+            "global": 14,
+            "tir": 14,
+            "creation": 74,
+            "rebond": 16,
+            "defense": 78,
+            "minutes_2026": 21,
+            "fiabilite": 0.08
+          }
+        }
+      ],
+      "unrated_rotation": 0,
+      "rotation_size": 10,
+      "profile": {
+        "global": 61,
+        "tir": 52,
+        "creation": 51,
+        "rebond": 65,
+        "defense": 37,
+        "attaque": 52,
+        "defense_reb": 51
+      },
+      "power_rel": -4.2,
+      "wins": 16.8,
+      "losses": 21.2,
+      "rank_probs": [
+        0.0057,
+        0.0086,
+        0.0126,
+        0.0171,
+        0.0212,
+        0.0259,
+        0.0319,
+        0.031,
+        0.0421,
+        0.0479,
+        0.0479,
+        0.0527,
+        0.0615,
+        0.0622,
+        0.0715,
+        0.0808,
+        0.0838,
+        0.0896,
+        0.0999,
+        0.1061
+      ],
+      "p_promotion": 0.0057,
+      "p_playoffs": 0.1961,
+      "p_relegation": 0.206,
+      "complete": true
+    },
+    {
+      "id": 1889,
+      "name": "Quimper",
+      "code": "QUI",
+      "power": 64.64,
+      "players": [
+        {
+          "name": "Philipp Russell",
+          "position": "1 - Meneur",
+          "gs40": 14.19,
+          "minutes": 33,
+          "rating": {
+            "global": 76,
+            "tir": 82,
+            "creation": 89,
+            "rebond": 8,
+            "defense": 82,
+            "minutes_2026": 60,
+            "fiabilite": 0.19
+          }
+        },
+        {
+          "name": "Nathan Cayo",
+          "position": "4 - Ailier fort",
+          "gs40": 13.62,
+          "minutes": 31,
+          "rating": {
+            "global": 69,
+            "tir": 62,
+            "creation": 41,
+            "rebond": 72,
+            "defense": 43,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Daniel Oladapo",
+          "position": "5 - Pivot",
+          "gs40": 13.58,
+          "minutes": 29,
+          "rating": {
+            "global": 68,
+            "tir": 73,
+            "creation": 11,
+            "rebond": 75,
+            "defense": 23,
+            "minutes_2026": 41,
+            "fiabilite": 0.14
+          }
+        },
+        {
+          "name": "Victor Diallo",
+          "position": "4 - Ailier fort",
+          "gs40": 12.35,
+          "minutes": 27,
+          "rating": {
+            "global": 52,
+            "tir": 67,
+            "creation": 14,
+            "rebond": 69,
+            "defense": 54,
+            "minutes_2026": 33,
+            "fiabilite": 0.12
+          }
+        },
+        {
+          "name": "Benoit Mbala",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 12.32,
+          "minutes": 25,
+          "rating": {
+            "global": 50,
+            "tir": 57,
+            "creation": 13,
+            "rebond": 80,
+            "defense": 78,
+            "minutes_2026": 33,
+            "fiabilite": 0.12
+          }
+        },
+        {
+          "name": "Florian Pouaveyoun",
+          "position": "5 - Pivot",
+          "gs40": 12.24,
+          "minutes": 20,
+          "rating": {
+            "global": 49,
+            "tir": 12,
+            "creation": 16,
+            "rebond": 90,
+            "defense": 88,
+            "minutes_2026": 42,
+            "fiabilite": 0.14
+          }
+        },
+        {
+          "name": "Anthony Da Silva",
+          "position": "1 - Meneur",
+          "gs40": 12.01,
+          "minutes": 15,
+          "rating": {
+            "global": 46,
+            "tir": 6,
+            "creation": 96,
+            "rebond": 62,
+            "defense": 89,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Jay Heath",
+          "position": "2 - Arrière",
+          "gs40": 11.94,
+          "minutes": 10,
+          "rating": {
+            "global": 46,
+            "tir": 62,
+            "creation": 50,
+            "rebond": 29,
+            "defense": 48,
+            "minutes_2026": 62,
+            "fiabilite": 0.2
+          }
+        },
+        {
+          "name": "Cameron Valcy",
+          "position": "3 - Ailier",
+          "gs40": 11.63,
+          "minutes": 6,
+          "rating": {
+            "global": 40,
+            "tir": 49,
+            "creation": 45,
+            "rebond": 34,
+            "defense": 72,
+            "minutes_2026": 25,
+            "fiabilite": 0.09
+          }
+        },
+        {
+          "name": "Damien Bouquet",
+          "position": "3 - Ailier",
+          "gs40": 11.41,
+          "minutes": 4,
+          "rating": {
+            "global": 34,
+            "tir": 18,
+            "creation": 69,
+            "rebond": 52,
+            "defense": 69,
+            "minutes_2026": 59,
+            "fiabilite": 0.19
+          }
+        },
+        {
+          "name": "Alain Nkombe",
+          "position": "1 - Meneur",
+          "gs40": 10.02,
+          "minutes": 0,
+          "rating": {
+            "global": 17,
+            "tir": 31,
+            "creation": 70,
+            "rebond": 21,
+            "defense": 41,
+            "minutes_2026": 7,
+            "fiabilite": 0.03
+          }
+        },
+        {
+          "name": "Junior Ouattara",
+          "position": "2 - Arrière",
+          "gs40": 9.26,
+          "minutes": 0,
+          "rating": {
+            "global": 12,
+            "tir": 33,
+            "creation": 40,
+            "rebond": 26,
+            "defense": 8,
+            "minutes_2026": 38,
+            "fiabilite": 0.13
+          }
+        },
+        {
+          "name": "Nathanael Criart-Joset",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": null,
+          "minutes": 0,
+          "rating": null
+        },
+        {
+          "name": "Lucas Dvorak",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": null,
+          "minutes": 0,
+          "rating": null
+        }
+      ],
+      "unrated_rotation": 0,
+      "rotation_size": 10,
+      "profile": {
+        "global": 59,
+        "tir": 56,
+        "creation": 40,
+        "rebond": 60,
+        "defense": 62,
+        "attaque": 48,
+        "defense_reb": 61
+      },
+      "power_rel": -5.3,
+      "wins": 16.3,
+      "losses": 21.7,
+      "rank_probs": [
+        0.0027,
+        0.006,
+        0.0077,
+        0.013,
+        0.0167,
+        0.0206,
+        0.0231,
+        0.0243,
+        0.0337,
+        0.0402,
+        0.0442,
+        0.0505,
+        0.0543,
+        0.062,
+        0.0694,
+        0.0778,
+        0.091,
+        0.1108,
+        0.1178,
+        0.1342
+      ],
+      "p_promotion": 0.0027,
+      "p_playoffs": 0.1478,
+      "p_relegation": 0.252,
+      "complete": true
+    },
+    {
+      "id": 1888,
+      "name": "Poitiers",
+      "code": "PTR",
+      "power": 64.25,
+      "players": [
+        {
+          "name": "Keaston Willis",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 14.89,
+          "minutes": 33,
+          "rating": {
+            "global": 84,
+            "tir": 94,
+            "creation": 61,
+            "rebond": 12,
+            "defense": 41,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Christopher Dauby",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 14.39,
+          "minutes": 31,
+          "rating": {
+            "global": 80,
+            "tir": 66,
+            "creation": 59,
+            "rebond": 61,
+            "defense": 77,
+            "minutes_2026": 27,
+            "fiabilite": 0.1
+          }
+        },
+        {
+          "name": "Noel Brown",
+          "position": "5 - Pivot",
+          "gs40": 13.91,
+          "minutes": 29,
+          "rating": {
+            "global": 72,
+            "tir": 78,
+            "creation": 18,
+            "rebond": 71,
+            "defense": 5,
+            "minutes_2026": 31,
+            "fiabilite": 0.11
+          }
+        },
+        {
+          "name": "Jordan Ratton",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 13.72,
+          "minutes": 27,
+          "rating": {
+            "global": 70,
+            "tir": 63,
+            "creation": 28,
+            "rebond": 88,
+            "defense": 83,
+            "minutes_2026": 21,
+            "fiabilite": 0.08
+          }
+        },
+        {
+          "name": "Imanol Prot",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 11.54,
+          "minutes": 25,
+          "rating": {
+            "global": 37,
+            "tir": 47,
+            "creation": 50,
+            "rebond": 57,
+            "defense": 53,
+            "minutes_2026": 28,
+            "fiabilite": 0.1
+          }
+        },
+        {
+          "name": "Ivan Ramljak",
+          "position": "4 - Ailier fort",
+          "gs40": 11.38,
+          "minutes": 20,
+          "rating": {
+            "global": 34,
+            "tir": 6,
+            "creation": 69,
+            "rebond": 74,
+            "defense": 84,
+            "minutes_2026": 19,
+            "fiabilite": 0.07
+          }
+        },
+        {
+          "name": "Isaac Guedegbe",
+          "position": "1 - Meneur",
+          "gs40": 10.04,
+          "minutes": 15,
+          "rating": {
+            "global": 18,
+            "tir": 35,
+            "creation": 77,
+            "rebond": 2,
+            "defense": 9,
+            "minutes_2026": 13,
+            "fiabilite": 0.05
+          }
+        },
+        {
+          "name": "Keny Vado",
+          "position": "5 - Pivot",
+          "gs40": 9.96,
+          "minutes": 10,
+          "rating": {
+            "global": 17,
+            "tir": 28,
+            "creation": 9,
+            "rebond": 63,
+            "defense": 40,
+            "minutes_2026": 9,
+            "fiabilite": 0.04
+          }
+        },
+        {
+          "name": "Matthys Mahop",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 9.26,
+          "minutes": 6,
+          "rating": {
+            "global": 13,
+            "tir": 15,
+            "creation": 80,
+            "rebond": 22,
+            "defense": 58,
+            "minutes_2026": 22,
+            "fiabilite": 0.08
+          }
+        },
+        {
+          "name": "Baba Coulibaly",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 9.18,
+          "minutes": 4,
+          "rating": {
+            "global": 11,
+            "tir": 9,
+            "creation": 25,
+            "rebond": 41,
+            "defense": 10,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Kevin Harley",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 9.11,
+          "minutes": 0,
+          "rating": {
+            "global": 10,
+            "tir": 23,
+            "creation": 71,
+            "rebond": 31,
+            "defense": 13,
+            "minutes_2026": 30,
+            "fiabilite": 0.11
+          }
+        },
+        {
+          "name": "Elie Ntowoa",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 8.94,
+          "minutes": 0,
+          "rating": {
+            "global": 9,
+            "tir": 2,
+            "creation": 33,
+            "rebond": 69,
+            "defense": 50,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Nya-Julien Doumbia",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": null,
+          "minutes": 0,
+          "rating": null
+        },
+        {
+          "name": "Yves Castanier",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": null,
+          "minutes": 0,
+          "rating": null
+        }
+      ],
+      "unrated_rotation": 2,
+      "rotation_size": 10,
+      "profile": {
+        "global": 57,
+        "tir": 57,
+        "creation": 48,
+        "rebond": 53,
+        "defense": 50,
+        "attaque": 52,
+        "defense_reb": 52
+      },
+      "power_rel": -5.69,
+      "wins": 16.1,
+      "losses": 21.9,
+      "rank_probs": [
+        0.0021,
+        0.0064,
+        0.0064,
+        0.0115,
+        0.0113,
+        0.0172,
+        0.0204,
+        0.0261,
+        0.0324,
+        0.0365,
+        0.0428,
+        0.053,
+        0.052,
+        0.059,
+        0.0702,
+        0.0794,
+        0.0934,
+        0.1113,
+        0.1198,
+        0.1488
+      ],
+      "p_promotion": 0.0021,
+      "p_playoffs": 0.1338,
+      "p_relegation": 0.2686,
+      "complete": false
+    },
+    {
+      "id": 1930,
+      "name": "Fos-sur-Mer",
+      "code": "FOS",
+      "power": 64.09,
+      "players": [
+        {
+          "name": "Michael Oguine",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 15.15,
+          "minutes": 33,
+          "rating": {
+            "global": 86,
+            "tir": 91,
+            "creation": 77,
+            "rebond": 20,
+            "defense": 84,
+            "minutes_2026": 47,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Garlon Green",
+          "position": "3/4 - Ailier/Ailier fort",
+          "gs40": 14.77,
+          "minutes": 31,
+          "rating": {
+            "global": 83,
+            "tir": 85,
+            "creation": 32,
+            "rebond": 66,
+            "defense": 14,
+            "minutes_2026": 31,
+            "fiabilite": 0.11
+          }
+        },
+        {
+          "name": "Ludgy Debaut",
+          "position": "5 - Pivot",
+          "gs40": 13.95,
+          "minutes": 29,
+          "rating": {
+            "global": 73,
+            "tir": 59,
+            "creation": 6,
+            "rebond": 91,
+            "defense": 55,
+            "minutes_2026": 0,
+            "fiabilite": 0.0
+          }
+        },
+        {
+          "name": "Junior Etou",
+          "position": "4 - Ailier fort",
+          "gs40": 11.84,
+          "minutes": 27,
+          "rating": {
+            "global": 45,
+            "tir": 40,
+            "creation": 32,
+            "rebond": 72,
+            "defense": 49,
+            "minutes_2026": 58,
+            "fiabilite": 0.19
+          }
+        },
+        {
+          "name": "Raijon Kelly",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 11.72,
+          "minutes": 25,
+          "rating": {
+            "global": 43,
+            "tir": 49,
+            "creation": 88,
+            "rebond": 6,
+            "defense": 17,
+            "minutes_2026": 52,
+            "fiabilite": 0.17
+          }
+        },
+        {
+          "name": "Mathis Keita",
+          "position": "1/2 - Meneur/Arrière",
+          "gs40": 11.24,
+          "minutes": 20,
+          "rating": {
+            "global": 31,
+            "tir": 19,
+            "creation": 86,
+            "rebond": 48,
+            "defense": 31,
+            "minutes_2026": 49,
+            "fiabilite": 0.16
+          }
+        },
+        {
+          "name": "Seydou Diallo",
+          "position": "4 - Ailier fort",
+          "gs40": 11.22,
+          "minutes": 15,
+          "rating": {
+            "global": 30,
+            "tir": 43,
+            "creation": 29,
+            "rebond": 54,
+            "defense": 47,
+            "minutes_2026": 29,
+            "fiabilite": 0.11
+          }
+        },
+        {
+          "name": "Melvyn Da Silva",
+          "position": "4 - Ailier fort",
+          "gs40": 10.29,
+          "minutes": 10,
+          "rating": {
+            "global": 23,
+            "tir": 55,
+            "creation": 16,
+            "rebond": 33,
+            "defense": 0,
+            "minutes_2026": 23,
+            "fiabilite": 0.08
+          }
+        },
+        {
+          "name": "Maydenn N'nah-Ndong",
+          "position": "2/3 - Arrière/Ailier",
+          "gs40": 9.79,
+          "minutes": 6,
+          "rating": {
+            "global": 16,
+            "tir": 35,
+            "creation": 63,
+            "rebond": 6,
+            "defense": 35,
+            "minutes_2026": 42,
+            "fiabilite": 0.14
+          }
+        },
+        {
+          "name": "Warren Bouraima",
+          "position": "1 - Meneur",
+          "gs40": 8.42,
+          "minutes": 4,
+          "rating": {
+            "global": 4,
+            "tir": 4,
+            "creation": 79,
+            "rebond": 28,
+            "defense": 60,
+            "minutes_2026": 15,
+            "fiabilite": 0.06
+          }
+        },
+        {
+          "name": "Yannis Mendy",
+          "position": "4/5 - Ailier fort/Pivot",
+          "gs40": 7.97,
+          "minutes": 0,
+          "rating": {
+            "global": 3,
+            "tir": 3,
+            "creation": 34,
+            "rebond": 60,
+            "defense": 46,
+            "minutes_2026": 37,
+            "fiabilite": 0.13
+          }
+        },
+        {
+          "name": "David Kambi",
+          "position": "5 - Pivot",
+          "gs40": null,
+          "minutes": 0,
+          "rating": null
+        }
+      ],
+      "unrated_rotation": 1,
+      "rotation_size": 10,
+      "profile": {
+        "global": 56,
+        "tir": 57,
+        "creation": 49,
+        "rebond": 48,
+        "defense": 42,
+        "attaque": 53,
+        "defense_reb": 45
+      },
+      "power_rel": -5.85,
+      "wins": 15.9,
+      "losses": 22.1,
+      "rank_probs": [
+        0.002,
+        0.0049,
+        0.0079,
+        0.0101,
+        0.0126,
+        0.0164,
+        0.024,
+        0.0227,
+        0.0273,
+        0.0312,
+        0.0398,
+        0.0425,
+        0.0535,
+        0.0579,
+        0.0674,
+        0.0817,
+        0.0943,
+        0.1069,
+        0.1278,
+        0.1691
+      ],
+      "p_promotion": 0.002,
+      "p_playoffs": 0.1279,
+      "p_relegation": 0.2969,
+      "complete": false
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+Pages Proballers « Totaux » à enregistrer (Firefox > Page web, HTML uniquement > proballer-extract/)
+Les joueurs [rotation] d'abord. Recherche : https://www.proballers.com/fr/search?q=<nom>
+
+
+1. Aucune donnée : ni minutes LNB, ni page Proballers (21 joueurs)
+
+Levallois
+  [ ] Craig George Adzeh [rotation]  ->  proballers.com/fr/search?q=Craig%20George%20Adzeh
+  [ ] Hugo Kamdem [rotation]  ->  proballers.com/fr/search?q=Hugo%20Kamdem
+  [ ] Kane Milling [rotation]  ->  proballers.com/fr/search?q=Kane%20Milling
+  [ ] Kevin Thalien [rotation]  ->  proballers.com/fr/search?q=Kevin%20Thalien
+  [ ] Kezza Giffa [rotation]  ->  proballers.com/fr/search?q=Kezza%20Giffa
+  [ ] Lionel Colson [rotation]  ->  proballers.com/fr/search?q=Lionel%20Colson
+  [ ] Maxence Dadiet [rotation]  ->  proballers.com/fr/search?q=Maxence%20Dadiet
+  [ ] Solly Stansbury [rotation]  ->  proballers.com/fr/search?q=Solly%20Stansbury
+
+Poitiers
+  [ ] Keaston Willis [rotation]  ->  proballers.com/fr/search?q=Keaston%20Willis
+  [ ] Keny Vado [rotation]  ->  proballers.com/fr/search?q=Keny%20Vado
+  [ ] Matthys Mahop [rotation]  ->  proballers.com/fr/search?q=Matthys%20Mahop
+  [ ] Noel Brown [rotation]  ->  proballers.com/fr/search?q=Noel%20Brown
+
+Rouen
+  [ ] Chris Mpaka [rotation]  ->  proballers.com/fr/search?q=Chris%20Mpaka
+  [ ] Dennis Ona Embo [rotation]  ->  proballers.com/fr/search?q=Dennis%20Ona%20Embo
+  [ ] Igor Mintongo [rotation]  ->  proballers.com/fr/search?q=Igor%20Mintongo
+  [ ] Jalen Moore [rotation]  ->  proballers.com/fr/search?q=Jalen%20Moore
+  [ ] Jared Ambrose [rotation]  ->  proballers.com/fr/search?q=Jared%20Ambrose
+  [ ] Marchelus Avery [rotation]  ->  proballers.com/fr/search?q=Marchelus%20Avery
+
+Vichy
+  [ ] Drew Cissé [rotation]  ->  proballers.com/fr/search?q=Drew%20Ciss%C3%A9
+  [ ] Jae'Lyn Withers [rotation]  ->  proballers.com/fr/search?q=Jae%27Lyn%20Withers
+  [ ] Ray'Sean Taylor [rotation]  ->  proballers.com/fr/search?q=Ray%27Sean%20Taylor
+
+2. Quelques minutes LNB, pas de page Proballers (5 joueurs)
+
+Blois
+  [ ] Elyon Mosengo Masa  ->  proballers.com/fr/search?q=Elyon%20Mosengo%20Masa
+  [ ] Kara Sene [rotation]  ->  proballers.com/fr/search?q=Kara%20Sene
+  [ ] Quentin Le Carrer [rotation]  ->  proballers.com/fr/search?q=Quentin%20Le%20Carrer
+
+Poitiers
+  [ ] Nya-Julien Doumbia [rotation]  ->  proballers.com/fr/search?q=Nya-Julien%20Doumbia
+
+Vichy
+  [ ] Raphael Djasrambaye [rotation]  ->  proballers.com/fr/search?q=Raphael%20Djasrambaye

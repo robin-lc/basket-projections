@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Équipes Élite 2</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #fcfcfb; --surface-2: #f3f2ef; --border: #e2e1dc;
+    --text: #0b0b0b; --text-2: #52514e; --muted: #8a8984;
+    --blue: #2a78d6; --orange: #eb6834; --red: #e34948; --track: #e8e7e3;
+    --good: #0ca30c; --good-text: #087a08;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+  main { max-width: 1400px; margin: 0 auto; padding: 24px 16px 48px; }
+  nav { display: flex; gap: 16px; margin-bottom: 16px; }
+  nav a { color: var(--text-2); text-decoration: none; padding-bottom: 2px; }
+  nav a[aria-current] { color: var(--text); font-weight: 600; border-bottom: 2px solid var(--blue); }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 32px 0 4px; }
+  .sub, .note { color: var(--text-2); margin: 0 0 12px; }
+  .note { font-size: 13px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+  .tile { background: var(--surface-2); border-radius: 8px; padding: 12px 14px; }
+  .tile .k { color: var(--text-2); font-size: 12px; }
+  .tile .v { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tile .d { color: var(--text-2); font-size: 12px; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+  .card { border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; white-space: nowrap; }
+  th, td { padding: 5px 8px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-2); font-weight: 600; font-size: 12px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover, tbody tr.sel { background: var(--surface-2); }
+  tbody tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--orange); }
+  .muted { color: var(--muted); }
+  svg { display: block; overflow: visible; }
+  svg text { fill: var(--text-2); font-size: 11px; }
+  svg .lbl { fill: var(--text); }
+  .cell:hover, .cell:focus { stroke: var(--text); stroke-width: 1.5; outline: none; }
+  #tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--text);
+         border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-size: 12px;
+         box-shadow: 0 4px 12px rgb(0 0 0 / .15); display: none; z-index: 10; max-width: 260px; }
+  #tip b { font-size: 14px; }
+  select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border);
+           border-radius: 6px; padding: 6px 8px; }
+  .bar { display: inline-block; height: 6px; background: var(--blue); border-radius: 0 3px 3px 0; vertical-align: middle; }
+  .empty { padding: 24px; color: var(--text-2); }
+  .badge { font-size: 12px; padding: 1px 8px; border-radius: 10px; white-space: nowrap; }
+  .badge.ok { background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good-text); font-weight: 600; }
+  .badge.part { background: var(--surface-2); color: var(--text-2); }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="index.html">Joueurs</a><a href="equipes.html" aria-current="page">Équipes</a><a href="donnees.html">Données</a></nav>
+  <h1>Équipes d'Élite 2 : projection de la saison</h1>
+  <p class="sub" id="sub"></p>
+  <div class="tiles" id="tiles"></div>
+
+  <div class="grid2">
+    <div>
+      <h2>Tableau</h2>
+      <p class="note">Force = écart au Game Score par match moyen de la ligue (points de GS).</p>
+      <div class="card"><table>
+        <thead><tr><th class="num">#</th><th>Équipe</th><th class="num">V – D</th><th>Force</th>
+          <th class="num" id="h1"></th><th class="num" id="h9"></th><th class="num" id="hr"></th><th>Données</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </div>
+    <div>
+      <h2>Profil des effectifs</h2>
+      <p class="note">Notes moyennes des joueurs de la rotation, pondérées par les minutes (50 = joueur médian d'Élite 2).</p>
+      <div class="card"><svg id="scatter" role="img" aria-label="Attaque contre défense par équipe"></svg></div>
+    </div>
+  </div>
+
+  <h2>Fiche équipe</h2>
+  <p><select id="team" aria-label="Équipe"></select></p>
+  <div class="tiles" id="teamtiles"></div>
+  <div class="grid2">
+    <div class="card"><table>
+      <thead><tr><th>Joueur</th><th>Poste</th><th class="num">Min. projetées</th><th class="num">Note</th><th class="num">GS/40 projeté</th></tr></thead>
+      <tbody id="roster"></tbody>
+    </table></div>
+    <div class="card"><svg id="profile" role="img" aria-label="Profil de l'équipe"></svg></div>
+  </div>
+
+  <h2>Méthode</h2>
+  <p class="note" id="method"></p>
+</main>
+<div id="tip" role="tooltip"></div>
+<!-- build_page.py replaces the placeholder below with teams_2026.json -->
+<script>window.DATA = /*DATA*/null;</script>
+<script>
+const D = window.DATA;
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const pct = (x, d = 0) => `${(x * 100).toFixed(d)} %`;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+function el(tag, attrs = {}, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function h(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text != null) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+// Tooltip: value first, label second; same content on hover and keyboard focus
+const tip = $("tip");
+function showTip(e, value, label) {
+  tip.replaceChildren(h("b", value), document.createElement("br"), document.createTextNode(label));
+  tip.style.display = "block";
+  const r = e.target.getBoundingClientRect?.() || { left: e.clientX, top: e.clientY, width: 0 };
+  const x = (e.clientX ?? r.left + r.width / 2) + 12, y = (e.clientY ?? r.top) + 12;
+  tip.style.left = Math.min(x, innerWidth - tip.offsetWidth - 8) + "px";
+  tip.style.top = Math.min(y, innerHeight - tip.offsetHeight - 8) + "px";
+}
+const hideTip = () => tip.style.display = "none";
+function hover(node, value, label) {
+  node.setAttribute("tabindex", "0");
+  node.addEventListener("pointermove", e => showTip(e, value, label));
+  node.addEventListener("focus", e => showTip(e, value, label));
+  node.addEventListener("pointerleave", hideTip);
+  node.addEventListener("blur", hideTip);
+}
+
+if (!D) {
+  document.querySelector("main").replaceChildren(h("p", "Pas de données : lance rating.py puis projection.py, et ouvre equipes.html.", "empty"));
+  throw new Error("no data");
+}
+
+const Z = D.zones, N = D.teams.length;
+let selected = D.teams[0].id;
+
+// ---------- header ----------
+const cal = D.calibration;
+$("sub").textContent = `${D.competition} ${D.season} · ${N} équipes · ${D.games} matchs chacune · projection avant saison`;
+$("h1").textContent = Z.promotion === 1 ? "1er" : `Top ${Z.promotion}`;
+$("h9").textContent = `Top ${Z.playoffs}`;
+$("hr").textContent = `${Z.relegation} derniers`;
+const fav = [...D.teams].sort((a, b) => b.p_promotion - a.p_promotion)[0];
+const tiles = [
+  ["Favori", fav.name, `${pct(fav.p_promotion)} de finir 1er`],
+  ["Victoires attendues du favori", fav.wins.toFixed(1).replace(".", ","), `sur ${D.games} matchs`],
+  ["Avantage du terrain", pct(cal.home_win), "de victoires à domicile (saisons passées)"],
+  ["Données complètes", `${D.teams.filter(t => t.complete).length} / ${N} équipes`, "toute la rotation est notée (✓)"],
+  ["Fiabilité du modèle", `R² = ${cal.r2.toFixed(2).replace(".", ",")}`, `force → % de victoires, ${cal.team_seasons} saisons d'équipes`],
+];
+for (const [k, v, d] of tiles) {
+  const t = h("div", null, "tile");
+  t.append(h("div", k, "k"), h("div", v, "v"), h("div", d, "d"));
+  $("tiles").append(t);
+}
+$("method").textContent =
+  `Force d'une équipe = Game Score par match attendu : les joueurs notés sont classés par GS/40 projeté (voir SPECS.md) ` +
+  `et reçoivent des minutes selon une rotation type (33, 31, 29, 27, 25, 20, 15, 10, 6, 4). Les joueurs sans note sont ` +
+  `exclus du calcul (leur GS/40 ne serait qu'une estimation) ; si moins de 10 joueurs sont notés, la force est ramenée à 200 minutes. Sur les saisons d'Élite 2 passées, chaque point de force vaut ` +
+  `${(cal.k / 4 * 100).toFixed(1).replace(".", ",")} % de victoires ; la saison est simulée ${D.sims.toLocaleString("fr-FR")} fois ` +
+  `(aller-retour, avantage du terrain inclus). Limites : pas de blessures ni de transferts en cours de saison, ` +
+  `départage des égalités au hasard, zones de montée/playoffs/relégation à vérifier.`;
+
+// ---------- data completeness ----------
+const rated = t => t.rotation_size - t.unrated_rotation;
+function dataCell(t) {
+  const td = h("td");
+  const b = h("span", t.complete ? "✓ complètes" : `${rated(t)}/${t.rotation_size} notés`, t.complete ? "badge ok" : "badge part");
+  b.title = t.complete ? "Tous les joueurs de la rotation ont une note"
+                       : `${t.unrated_rotation} joueur(s) de la rotation sans note, exclu(s) du calcul de la force`;
+  td.append(b);
+  return td;
+}
+
+// ---------- table ----------
+function table() {
+  const maxAbs = Math.max(...D.teams.map(t => Math.abs(t.power_rel)));
+  $("rows").replaceChildren(...D.teams.map((t, i) => {
+    const tr = document.createElement("tr");
+    if (t.id === selected) tr.className = "sel";
+    tr.addEventListener("click", () => select(t.id));
+    const w = Math.round(40 * Math.abs(t.power_rel) / maxAbs);
+    const force = h("td");
+    force.innerHTML = `<svg width="84" height="12"><line x1="42" x2="42" y1="0" y2="12" stroke="${css("--muted")}"/>` +
+      `<rect x="${t.power_rel >= 0 ? 42 : 42 - w}" y="3" width="${w}" height="6" rx="2" fill="${t.power_rel >= 0 ? css("--blue") : css("--red")}"/></svg>`;
+    const f = h("span", ` ${t.power_rel > 0 ? "+" : ""}${t.power_rel.toFixed(1).replace(".", ",")}`, "muted");
+    force.firstChild.style.display = "inline-block"; force.firstChild.style.verticalAlign = "middle";
+    force.append(f);
+    tr.append(h("td", i + 1, "num"), h("td", t.name), h("td", `${Math.round(t.wins)} – ${Math.round(t.losses)}`, "num"), force,
+      h("td", pct(t.p_promotion), "num"), h("td", pct(t.p_playoffs), "num"), h("td", pct(t.p_relegation), "num"),
+      dataCell(t));
+    return tr;
+  }));
+}
+
+// ---------- scatter: attack vs defense ----------
+function scatter() {
+  const svg = $("scatter"); svg.replaceChildren();
+  const W = Math.max(300, svg.parentElement.clientWidth - 24), H = Math.min(W, 420), m = { l: 36, r: 12, t: 12, b: 34 };
+  svg.setAttribute("width", W); svg.setAttribute("height", H);
+  const pts = D.teams.filter(t => t.profile.attaque != null && t.profile.defense_reb != null);
+  if (!pts.length) { el("text", { x: 8, y: 20 }, svg, "Pas encore de notes."); return; }
+  const xs = pts.map(t => t.profile.attaque), ys = pts.map(t => t.profile.defense_reb);
+  const lo = Math.min(...xs, ...ys, 50) - 5, hi = Math.max(...xs, ...ys, 50) + 5;
+  const X = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r), Y = v => H - m.b - (v - lo) / (hi - lo) * (H - m.t - m.b);
+  const grid = css("--border");
+  for (let v = Math.ceil(lo / 10) * 10; v <= hi; v += 10) {
+    el("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, stroke: grid }, svg);
+    el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: grid }, svg);
+    el("text", { x: X(v), y: H - m.b + 14, "text-anchor": "middle" }, svg, v);
+    el("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }, svg, v);
+  }
+  el("line", { x1: X(50), x2: X(50), y1: m.t, y2: H - m.b, stroke: css("--muted"), "stroke-dasharray": "3 3" }, svg);
+  el("line", { x1: m.l, x2: W - m.r, y1: Y(50), y2: Y(50), stroke: css("--muted"), "stroke-dasharray": "3 3" }, svg);
+  el("text", { x: W - m.r, y: H - 4, "text-anchor": "end" }, svg, "Attaque (tir + création) →");
+  el("text", { x: 4, y: m.t - 2 }, svg, "↑ Défense (rebond + défense)");
+  for (const t of [...pts].sort((a, b) => (a.id === selected) - (b.id === selected))) {
+    const sel = t.id === selected, x = X(t.profile.attaque), y = Y(t.profile.defense_reb);
+    const g = el("g", { style: "cursor:pointer" }, svg);
+    el("circle", { cx: x, cy: y, r: 12, fill: "transparent" }, g);  // 24px hit area
+    el("circle", { cx: x, cy: y, r: sel ? 6 : 4.5, fill: sel ? css("--orange") : css("--blue"),
+      stroke: css("--surface"), "stroke-width": 2 }, g);
+    el("text", { x: x + 8, y: y + 4, class: "lbl", "font-weight": sel ? 700 : 400 }, g, t.code);
+    hover(g, `Attaque ${t.profile.attaque} · Défense ${t.profile.defense_reb}`, t.name);
+    g.addEventListener("click", () => select(t.id));
+  }
+}
+
+// ---------- team sheet ----------
+function sheet() {
+  const t = D.teams.find(t => t.id === selected), rank = D.teams.indexOf(t) + 1;
+  $("team").value = t.id;
+  const tt = [
+    ["Rang projeté", `${rank}${rank > 1 ? "e" : "er"}`, `${Math.round(t.wins)} V – ${Math.round(t.losses)} D attendues`],
+    [$("h1").textContent, pct(t.p_promotion), "de probabilité"],
+    [`Top ${Z.playoffs}`, pct(t.p_playoffs), "de probabilité"],
+    [`${Z.relegation} derniers`, pct(t.p_relegation), "de probabilité"],
+    ["Données", t.complete ? "✓ complètes" : `${rated(t)} / ${t.rotation_size}`,
+     t.complete ? "toute la rotation est notée" : `joueurs de la rotation notés : ${t.unrated_rotation} sans note, exclu(s) du calcul`],
+  ];
+  $("teamtiles").replaceChildren(...tt.map(([k, v, d]) => {
+    const e = h("div", null, "tile"); e.append(h("div", k, "k"), h("div", String(v), "v"), h("div", d, "d")); return e;
+  }));
+  const maxMin = Math.max(...t.players.map(p => p.minutes), 1);
+  $("roster").replaceChildren(...t.players.map(p => {
+    const tr = document.createElement("tr"); tr.style.cursor = "default";
+    const min = h("td", null, "num");
+    if (p.minutes) { const b = h("span", null, "bar"); b.style.width = `${Math.round(60 * p.minutes / maxMin)}px`; min.append(b, ` ${p.minutes}`); }
+    else min.append(h("span", "—", "muted"));
+    tr.append(h("td", p.name), h("td", p.position || "—"), min,
+      p.rating ? h("td", p.rating.global, "num") : h("td", "non noté", "num muted"),
+      p.gs40 == null ? h("td", "—", "num muted") : h("td", p.gs40.toFixed(1).replace(".", ","), "num"));
+    return tr;
+  }));
+  // profile: 4 sub-scores vs league median (50)
+  const svg = $("profile"); svg.replaceChildren();
+  const W = Math.max(280, svg.parentElement.clientWidth - 24), rowH = 34, left = 90, H = 4 * rowH + 30;
+  svg.setAttribute("width", W); svg.setAttribute("height", H);
+  el("text", { x: 0, y: 12, class: "lbl", "font-weight": 600 }, svg, `Profil de ${t.name}`);
+  const X = v => left + v / 100 * (W - left - 36);
+  [["Tir", "tir"], ["Création", "creation"], ["Rebond", "rebond"], ["Défense", "defense"]].forEach(([label, k], i) => {
+    const y = 28 + i * rowH, v = t.profile[k];
+    el("text", { x: left - 8, y: y + 14, "text-anchor": "end" }, svg, label);
+    el("rect", { x: X(0), y: y + 6, width: X(100) - X(0), height: 10, rx: 3, fill: css("--track") }, svg);
+    if (v != null) {
+      const r = el("rect", { x: X(0), y: y + 6, width: X(v) - X(0), height: 10, rx: 3, fill: css("--blue") }, svg);
+      hover(r, v, `${label} · moyenne pondérée de la rotation`);
+      el("text", { x: X(v) + 6, y: y + 15, class: "lbl" }, svg, v);
+    } else el("text", { x: X(0) + 6, y: y + 15 }, svg, "pas de joueur noté");
+  });
+  el("line", { x1: X(50), x2: X(50), y1: 24, y2: H - 4, stroke: css("--text-2"), "stroke-dasharray": "3 3" }, svg);
+  el("text", { x: X(50), y: H + 8, "text-anchor": "middle" }, svg, "médiane ligue");
+}
+
+function select(id) { selected = id; render(); }
+function render() { table(); scatter(); sheet(); }
+
+for (const t of [...D.teams].sort((a, b) => a.name.localeCompare(b.name))) $("team").add(new Option(t.name, t.id));
+$("team").addEventListener("input", e => select(+e.target.value));
+addEventListener("resize", () => { clearTimeout(window._rt); window._rt = setTimeout(render, 150); });
+render();
+</script>
+</body>
+</html>
