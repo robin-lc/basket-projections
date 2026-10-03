@@ -23,6 +23,11 @@
       "code": "ORL"
     },
     {
+      "id": 1876,
+      "name": "Blois",
+      "code": "BLO"
+    },
+    {
       "id": 1877,
       "name": "Caen",
       "code": "CAE"
@@ -31,11 +36,6 @@
       "id": 1883,
       "name": "La Rochelle",
       "code": "LAR"
-    },
-    {
-      "id": 1876,
-      "name": "Blois",
-      "code": "BLO"
     },
     {
       "id": 1882,
@@ -58,14 +58,14 @@
       "code": "ANT"
     },
     {
-      "id": 1891,
-      "name": "Saint-Chamond-Andrezieux-Bouthéon",
-      "code": "STC"
-    },
-    {
       "id": 1893,
       "name": "Vichy",
       "code": "VIC"
+    },
+    {
+      "id": 1891,
+      "name": "Saint-Chamond-Andrezieux-Bouthéon",
+      "code": "STC"
     },
     {
       "id": 1885,
@@ -78,14 +78,14 @@
       "code": "MAU"
     },
     {
-      "id": 1890,
-      "name": "Rouen",
-      "code": "ROU"
-    },
-    {
       "id": 1880,
       "name": "Evreux",
       "code": "EVR"
+    },
+    {
+      "id": 1890,
+      "name": "Rouen",
+      "code": "ROU"
     },
     {
       "id": 1881,
@@ -8941,7 +8941,7 @@
     },
     {
       "journee": 2,
-      "matches": 18,
+      "matches": 20,
       "teams": {
         "1874": {
           "power": 69.89,
@@ -8952,7 +8952,7 @@
               "gs40": 16.41,
               "minutes": 33,
               "rating": {
-                "global": 92,
+                "global": 93,
                 "tir": 91,
                 "creation": 60,
                 "rebond": 77,
@@ -8968,11 +8968,11 @@
               "gs40": 15.98,
               "minutes": 31,
               "rating": {
-                "global": 90,
+                "global": 89,
                 "tir": 89,
-                "creation": 65,
-                "rebond": 66,
-                "defense": 96,
+                "creation": 64,
+                "rebond": 65,
+                "defense": 95,
                 "minutes_2026": 54,
                 "fiabilite": 0.85
               },
@@ -8985,10 +8985,10 @@
               "minutes": 29,
               "rating": {
                 "global": 77,
-                "tir": 83,
+                "tir": 81,
                 "creation": 3,
-                "rebond": 75,
-                "defense": 63,
+                "rebond": 74,
+                "defense": 62,
                 "minutes_2026": 45,
                 "fiabilite": 0.74
               },
@@ -9000,8 +9000,8 @@
               "gs40": 14.07,
               "minutes": 27,
               "rating": {
-                "global": 74,
-                "tir": 74,
+                "global": 73,
+                "tir": 73,
                 "creation": 43,
                 "rebond": 73,
                 "defense": 20,
@@ -9019,8 +9019,8 @@
                 "global": 63,
                 "tir": 61,
                 "creation": 55,
-                "rebond": 33,
-                "defense": 71,
+                "rebond": 34,
+                "defense": 70,
                 "minutes_2026": 0,
                 "fiabilite": 0.74
               },
@@ -9032,11 +9032,11 @@
               "gs40": 12.48,
               "minutes": 20,
               "rating": {
-                "global": 54,
+                "global": 55,
                 "tir": 73,
                 "creation": 35,
                 "rebond": 51,
-                "defense": 49,
+                "defense": 48,
                 "minutes_2026": 19,
                 "fiabilite": 0.65
               },
@@ -9049,9 +9049,9 @@
               "minutes": 15,
               "rating": {
                 "global": 40,
-                "tir": 21,
-                "creation": 29,
-                "rebond": 78,
+                "tir": 22,
+                "creation": 28,
+                "rebond": 77,
                 "defense": 60,
                 "minutes_2026": 22,
                 "fiabilite": 0.7
@@ -9065,7 +9065,7 @@
               "minutes": 10,
               "rating": {
                 "global": 26,
-                "tir": 30,
+                "tir": 31,
                 "creation": 93,
                 "rebond": 3,
                 "defense": 39,
@@ -9081,10 +9081,10 @@
               "minutes": 6,
               "rating": {
                 "global": 25,
-                "tir": 15,
+                "tir": 16,
                 "creation": 62,
                 "rebond": 46,
-                "defense": 68,
+                "defense": 67,
                 "minutes_2026": 43,
                 "fiabilite": 0.67
               },
@@ -9100,7 +9100,7 @@
                 "tir": 25,
                 "creation": 74,
                 "rebond": 24,
-                "defense": 60,
+                "defense": 59,
                 "minutes_2026": 56,
                 "fiabilite": 0.79
               },
@@ -9115,8 +9115,8 @@
                 "global": 19,
                 "tir": 1,
                 "creation": 49,
-                "rebond": 89,
-                "defense": 43,
+                "rebond": 88,
+                "defense": 42,
                 "minutes_2026": 40,
                 "fiabilite": 0.71
               },
@@ -9128,11 +9128,11 @@
               "gs40": 9.36,
               "minutes": 0,
               "rating": {
-                "global": 13,
+                "global": 14,
                 "tir": 8,
                 "creation": 91,
                 "rebond": 14,
-                "defense": 67,
+                "defense": 66,
                 "minutes_2026": 0,
                 "fiabilite": 0.83
               },
@@ -9146,20 +9146,20 @@
             "global": 69,
             "tir": 70,
             "creation": 47,
-            "rebond": 61,
+            "rebond": 60,
             "defense": 57,
             "attaque": 58,
             "defense_reb": 59
           },
-          "power_rel": 0.03,
+          "power_rel": -0.14,
           "real_wins": 1,
           "real_losses": 1,
-          "wins": 19.0,
-          "losses": 19.0,
-          "p_promotion": 0.0245,
-          "p_playoffs": 0.2566,
-          "p_playin": 0.5014,
-          "p_relegation": 0.0535
+          "wins": 18.9,
+          "losses": 19.1,
+          "p_promotion": 0.023,
+          "p_playoffs": 0.2407,
+          "p_playin": 0.4834,
+          "p_relegation": 0.0606
         },
         "1875": {
           "power": 70.85,
@@ -9170,11 +9170,11 @@
               "gs40": 16.82,
               "minutes": 33,
               "rating": {
-                "global": 96,
+                "global": 97,
                 "tir": 61,
-                "creation": 26,
-                "rebond": 91,
-                "defense": 99,
+                "creation": 25,
+                "rebond": 92,
+                "defense": 98,
                 "minutes_2026": 0,
                 "fiabilite": 0.77
               },
@@ -9186,11 +9186,11 @@
               "gs40": 16.1,
               "minutes": 31,
               "rating": {
-                "global": 90,
-                "tir": 93,
+                "global": 91,
+                "tir": 92,
                 "creation": 86,
                 "rebond": 25,
-                "defense": 87,
+                "defense": 86,
                 "minutes_2026": 64,
                 "fiabilite": 0.72
               },
@@ -9202,8 +9202,8 @@
               "gs40": 14.45,
               "minutes": 29,
               "rating": {
-                "global": 80,
-                "tir": 82,
+                "global": 78,
+                "tir": 80,
                 "creation": 49,
                 "rebond": 80,
                 "defense": 17,
@@ -9218,7 +9218,7 @@
               "gs40": 14.29,
               "minutes": 27,
               "rating": {
-                "global": 78,
+                "global": 77,
                 "tir": 65,
                 "creation": 91,
                 "rebond": 44,
@@ -9234,11 +9234,11 @@
               "gs40": 13.38,
               "minutes": 25,
               "rating": {
-                "global": 66,
+                "global": 65,
                 "tir": 34,
-                "creation": 37,
-                "rebond": 83,
-                "defense": 98,
+                "creation": 36,
+                "rebond": 84,
+                "defense": 97,
                 "minutes_2026": 14,
                 "fiabilite": 0.81
               },
@@ -9250,9 +9250,9 @@
               "gs40": 12.34,
               "minutes": 20,
               "rating": {
-                "global": 52,
-                "tir": 70,
-                "creation": 22,
+                "global": 53,
+                "tir": 69,
+                "creation": 21,
                 "rebond": 43,
                 "defense": 29,
                 "minutes_2026": 60,
@@ -9266,9 +9266,9 @@
               "gs40": 11.93,
               "minutes": 15,
               "rating": {
-                "global": 45,
+                "global": 44,
                 "tir": 60,
-                "creation": 42,
+                "creation": 43,
                 "rebond": 39,
                 "defense": 20,
                 "minutes_2026": 46,
@@ -9286,7 +9286,7 @@
                 "tir": 29,
                 "creation": 45,
                 "rebond": 83,
-                "defense": 69,
+                "defense": 68,
                 "minutes_2026": 56,
                 "fiabilite": 0.88
               },
@@ -9299,7 +9299,7 @@
               "minutes": 6,
               "rating": {
                 "global": 24,
-                "tir": 20,
+                "tir": 21,
                 "creation": 17,
                 "rebond": 71,
                 "defense": 43,
@@ -9314,8 +9314,8 @@
               "gs40": 9.26,
               "minutes": 4,
               "rating": {
-                "global": 12,
-                "tir": 24,
+                "global": 13,
+                "tir": 25,
                 "creation": 4,
                 "rebond": 56,
                 "defense": 30,
@@ -9330,11 +9330,11 @@
               "gs40": 9.14,
               "minutes": 0,
               "rating": {
-                "global": 10,
+                "global": 11,
                 "tir": 5,
                 "creation": 54,
                 "rebond": 40,
-                "defense": 65,
+                "defense": 63,
                 "minutes_2026": 0,
                 "fiabilite": 0.72
               },
@@ -9347,10 +9347,10 @@
               "minutes": 0,
               "rating": {
                 "global": 2,
-                "tir": 11,
+                "tir": 10,
                 "creation": 81,
                 "rebond": 8,
-                "defense": 27,
+                "defense": 26,
                 "minutes_2026": 25,
                 "fiabilite": 0.77
               },
@@ -9361,71 +9361,71 @@
           "rotation_size": 10,
           "complete": true,
           "profile": {
-            "global": 72,
+            "global": 71,
             "tir": 63,
             "creation": 50,
-            "rebond": 61,
-            "defense": 64,
-            "attaque": 57,
-            "defense_reb": 63
+            "rebond": 62,
+            "defense": 63,
+            "attaque": 56,
+            "defense_reb": 62
           },
-          "power_rel": 0.99,
+          "power_rel": 0.82,
           "real_wins": 1,
           "real_losses": 1,
-          "wins": 19.5,
-          "losses": 18.5,
-          "p_promotion": 0.0378,
-          "p_playoffs": 0.3098,
-          "p_playin": 0.557,
-          "p_relegation": 0.0431
+          "wins": 19.4,
+          "losses": 18.6,
+          "p_promotion": 0.0333,
+          "p_playoffs": 0.2972,
+          "p_playin": 0.5524,
+          "p_relegation": 0.0416
         },
         "1876": {
-          "power": 74.7,
+          "power": 75.55,
           "players": [
             {
               "name": "Arthur Bouba",
               "position": "4 - Ailier fort",
-              "gs40": 16.92,
+              "gs40": 16.81,
               "minutes": 33,
               "rating": {
-                "global": 97,
-                "tir": 89,
-                "creation": 36,
-                "rebond": 87,
-                "defense": 70,
-                "minutes_2026": 22,
-                "fiabilite": 0.83
+                "global": 96,
+                "tir": 87,
+                "creation": 37,
+                "rebond": 86,
+                "defense": 77,
+                "minutes_2026": 42,
+                "fiabilite": 0.84
               },
               "absent": false
             },
             {
               "name": "Tidjan Keita",
               "position": "5 - Pivot",
-              "gs40": 16.51,
+              "gs40": 16.14,
               "minutes": 31,
               "rating": {
-                "global": 93,
-                "tir": 90,
-                "creation": 10,
-                "rebond": 93,
-                "defense": 89,
-                "minutes_2026": 14,
-                "fiabilite": 0.75
+                "global": 91,
+                "tir": 85,
+                "creation": 13,
+                "rebond": 89,
+                "defense": 90,
+                "minutes_2026": 32,
+                "fiabilite": 0.77
               },
               "absent": false
             },
             {
-              "name": "Lucas Demahis Ballou",
-              "position": "1/2 - Meneur/Arrière",
-              "gs40": 15.7,
+              "name": "Lois Grasshoff",
+              "position": "3 - Ailier",
+              "gs40": 15.94,
               "minutes": 29,
               "rating": {
-                "global": 88,
+                "global": 89,
                 "tir": 89,
-                "creation": 95,
-                "rebond": 17,
-                "defense": 21,
-                "minutes_2026": 20,
+                "creation": 29,
+                "rebond": 67,
+                "defense": 78,
+                "minutes_2026": 47,
                 "fiabilite": 0.81
               },
               "absent": false
@@ -9433,96 +9433,96 @@
             {
               "name": "Yasmin Mambo",
               "position": "5 - Pivot",
-              "gs40": 14.67,
+              "gs40": 15.49,
               "minutes": 27,
               "rating": {
-                "global": 81,
-                "tir": 78,
-                "creation": 31,
-                "rebond": 84,
-                "defense": 85,
-                "minutes_2026": 23,
-                "fiabilite": 0.87
+                "global": 87,
+                "tir": 83,
+                "creation": 32,
+                "rebond": 86,
+                "defense": 89,
+                "minutes_2026": 45,
+                "fiabilite": 0.88
               },
               "absent": false
             },
             {
-              "name": "Quinton Rose",
-              "position": "2/3 - Arrière/Ailier",
-              "gs40": 14.37,
+              "name": "Lucas Demahis Ballou",
+              "position": "1/2 - Meneur/Arrière",
+              "gs40": 14.21,
               "minutes": 25,
               "rating": {
-                "global": 79,
-                "tir": 81,
-                "creation": 49,
-                "rebond": 53,
-                "defense": 94,
-                "minutes_2026": 16,
-                "fiabilite": 0.62
-              },
-              "absent": false
-            },
-            {
-              "name": "Lois Grasshoff",
-              "position": "3 - Ailier",
-              "gs40": 14.36,
-              "minutes": 20,
-              "rating": {
-                "global": 79,
-                "tir": 74,
-                "creation": 34,
-                "rebond": 62,
-                "defense": 80,
-                "minutes_2026": 22,
-                "fiabilite": 0.79
-              },
-              "absent": false
-            },
-            {
-              "name": "Romuald Morency",
-              "position": "3/4 - Ailier/Ailier fort",
-              "gs40": 12.75,
-              "minutes": 15,
-              "rating": {
-                "global": 57,
-                "tir": 17,
-                "creation": 43,
-                "rebond": 94,
-                "defense": 59,
-                "minutes_2026": 22,
-                "fiabilite": 0.87
+                "global": 76,
+                "tir": 77,
+                "creation": 95,
+                "rebond": 13,
+                "defense": 14,
+                "minutes_2026": 37,
+                "fiabilite": 0.82
               },
               "absent": false
             },
             {
               "name": "David Coit",
               "position": "1 - Meneur",
-              "gs40": 11.82,
+              "gs40": 14.17,
+              "minutes": 20,
+              "rating": {
+                "global": 75,
+                "tir": 97,
+                "creation": 68,
+                "rebond": 3,
+                "defense": 5,
+                "minutes_2026": 59,
+                "fiabilite": 0.77
+              },
+              "absent": false
+            },
+            {
+              "name": "Quinton Rose",
+              "position": "2/3 - Arrière/Ailier",
+              "gs40": 13.97,
+              "minutes": 15,
+              "rating": {
+                "global": 73,
+                "tir": 68,
+                "creation": 52,
+                "rebond": 51,
+                "defense": 96,
+                "minutes_2026": 43,
+                "fiabilite": 0.66
+              },
+              "absent": false
+            },
+            {
+              "name": "Romuald Morency",
+              "position": "3/4 - Ailier/Ailier fort",
+              "gs40": 12.85,
               "minutes": 10,
               "rating": {
-                "global": 44,
-                "tir": 69,
-                "creation": 73,
-                "rebond": 4,
-                "defense": 11,
-                "minutes_2026": 30,
-                "fiabilite": 0.74
+                "global": 59,
+                "tir": 17,
+                "creation": 46,
+                "rebond": 89,
+                "defense": 83,
+                "minutes_2026": 41,
+                "fiabilite": 0.88
               },
               "absent": false
             },
             {
               "name": "Kara Sene",
               "position": "3 - Ailier",
-              "gs40": 11.72,
+              "gs40": 11.61,
               "minutes": 6,
               "rating": {
-                "global": 42,
-                "tir": 68,
-                "creation": 14,
-                "rebond": 49,
-                "defense": 64,
-                "minutes_2026": 14,
-                "fiabilite": 0.73
+                "global": 39,
+                "tir": 63,
+                "creation": 26,
+                "rebond": 48,
+                "defense": 56,
+                "minutes_2026": 30,
+                "fiabilite": 0.75
               },
               "absent": false
             },
@@ -9533,10 +9533,10 @@
               "minutes": 4,
               "rating": {
                 "global": 19,
-                "tir": 43,
-                "creation": 28,
+                "tir": 44,
+                "creation": 27,
                 "rebond": 32,
-                "defense": 67,
+                "defense": 66,
                 "minutes_2026": 0,
                 "fiabilite": 0.57
               },
@@ -9545,16 +9545,16 @@
             {
               "name": "Hugo Bequignon",
               "position": "2 - Arrière",
-              "gs40": 9.15,
+              "gs40": 8.78,
               "minutes": 0,
               "rating": {
-                "global": 11,
-                "tir": 26,
-                "creation": 64,
-                "rebond": 14,
-                "defense": 61,
-                "minutes_2026": 17,
-                "fiabilite": 0.69
+                "global": 8,
+                "tir": 23,
+                "creation": 65,
+                "rebond": 11,
+                "defense": 57,
+                "minutes_2026": 24,
+                "fiabilite": 0.7
               },
               "absent": false
             },
@@ -9565,9 +9565,9 @@
               "minutes": 0,
               "rating": {
                 "global": 5,
-                "tir": 27,
-                "creation": 23,
-                "rebond": 51,
+                "tir": 28,
+                "creation": 22,
+                "rebond": 52,
                 "defense": 15,
                 "minutes_2026": 0,
                 "fiabilite": 0.86
@@ -9595,23 +9595,23 @@
           "rotation_size": 10,
           "complete": false,
           "profile": {
-            "global": 80,
-            "tir": 77,
+            "global": 82,
+            "tir": 80,
             "creation": 43,
-            "rebond": 65,
-            "defense": 68,
-            "attaque": 60,
-            "defense_reb": 66
+            "rebond": 62,
+            "defense": 67,
+            "attaque": 61,
+            "defense_reb": 64
           },
-          "power_rel": 4.84,
-          "real_wins": 0,
+          "power_rel": 5.52,
+          "real_wins": 1,
           "real_losses": 1,
-          "wins": 21.0,
-          "losses": 17.0,
-          "p_promotion": 0.095,
-          "p_playoffs": 0.5098,
-          "p_playin": 0.747,
-          "p_relegation": 0.0138
+          "wins": 21.7,
+          "losses": 16.3,
+          "p_promotion": 0.1218,
+          "p_playoffs": 0.5999,
+          "p_playin": 0.8121,
+          "p_relegation": 0.0074
         },
         "1877": {
           "power": 72.57,
@@ -9626,7 +9626,7 @@
                 "tir": 99,
                 "creation": 94,
                 "rebond": 56,
-                "defense": 76,
+                "defense": 75,
                 "minutes_2026": 57,
                 "fiabilite": 0.77
               },
@@ -9639,10 +9639,10 @@
               "minutes": 31,
               "rating": {
                 "global": 98,
-                "tir": 98,
+                "tir": 99,
                 "creation": 54,
                 "rebond": 49,
-                "defense": 97,
+                "defense": 96,
                 "minutes_2026": 67,
                 "fiabilite": 0.84
               },
@@ -9654,11 +9654,11 @@
               "gs40": 14.16,
               "minutes": 29,
               "rating": {
-                "global": 75,
-                "tir": 72,
+                "global": 74,
+                "tir": 71,
                 "creation": 21,
-                "rebond": 81,
-                "defense": 70,
+                "rebond": 82,
+                "defense": 69,
                 "minutes_2026": 24,
                 "fiabilite": 0.87
               },
@@ -9674,7 +9674,7 @@
                 "tir": 19,
                 "creation": 3,
                 "rebond": 100,
-                "defense": 3,
+                "defense": 4,
                 "minutes_2026": 38,
                 "fiabilite": 0.81
               },
@@ -9686,7 +9686,7 @@
               "gs40": 12.35,
               "minutes": 25,
               "rating": {
-                "global": 53,
+                "global": 54,
                 "tir": 56,
                 "creation": 14,
                 "rebond": 94,
@@ -9704,8 +9704,8 @@
               "rating": {
                 "global": 33,
                 "tir": 39,
-                "creation": 51,
-                "rebond": 49,
+                "creation": 50,
+                "rebond": 50,
                 "defense": 33,
                 "minutes_2026": 51,
                 "fiabilite": 0.83
@@ -9718,7 +9718,7 @@
               "gs40": 11.18,
               "minutes": 15,
               "rating": {
-                "global": 29,
+                "global": 30,
                 "tir": 38,
                 "creation": 86,
                 "rebond": 19,
@@ -9735,7 +9735,7 @@
               "minutes": 10,
               "rating": {
                 "global": 20,
-                "tir": 41,
+                "tir": 42,
                 "creation": 51,
                 "rebond": 38,
                 "defense": 37,
@@ -9753,8 +9753,8 @@
                 "global": 15,
                 "tir": 10,
                 "creation": 87,
-                "rebond": 17,
-                "defense": 75,
+                "rebond": 18,
+                "defense": 74,
                 "minutes_2026": 36,
                 "fiabilite": 0.84
               },
@@ -9766,9 +9766,9 @@
               "gs40": 8.73,
               "minutes": 4,
               "rating": {
-                "global": 7,
+                "global": 8,
                 "tir": 8,
-                "creation": 46,
+                "creation": 47,
                 "rebond": 47,
                 "defense": 29,
                 "minutes_2026": 48,
@@ -9786,7 +9786,7 @@
                 "tir": 7,
                 "creation": 66,
                 "rebond": 12,
-                "defense": 24,
+                "defense": 23,
                 "minutes_2026": 0,
                 "fiabilite": 0.69
               },
@@ -9806,7 +9806,7 @@
               "gs40": 12.51,
               "minutes": 0,
               "rating": {
-                "global": 55,
+                "global": 56,
                 "tir": 54,
                 "creation": 80,
                 "rebond": 57,
@@ -9841,19 +9841,19 @@
             "tir": 61,
             "creation": 47,
             "rebond": 64,
-            "defense": 53,
+            "defense": 52,
             "attaque": 54,
             "defense_reb": 58
           },
-          "power_rel": 2.72,
+          "power_rel": 2.54,
           "real_wins": 2,
           "real_losses": 0,
-          "wins": 21.4,
-          "losses": 16.6,
-          "p_promotion": 0.1161,
-          "p_playoffs": 0.551,
-          "p_playin": 0.7841,
-          "p_relegation": 0.0126
+          "wins": 21.3,
+          "losses": 16.7,
+          "p_promotion": 0.1092,
+          "p_playoffs": 0.5441,
+          "p_playin": 0.774,
+          "p_relegation": 0.0106
         },
         "1878": {
           "power": 65.73,
@@ -9864,8 +9864,8 @@
               "gs40": 15.32,
               "minutes": 33,
               "rating": {
-                "global": 88,
-                "tir": 83,
+                "global": 87,
+                "tir": 82,
                 "creation": 93,
                 "rebond": 42,
                 "defense": 4,
@@ -9880,11 +9880,11 @@
               "gs40": 13.68,
               "minutes": 31,
               "rating": {
-                "global": 70,
-                "tir": 39,
+                "global": 69,
+                "tir": 40,
                 "creation": 80,
-                "rebond": 65,
-                "defense": 8,
+                "rebond": 64,
+                "defense": 9,
                 "minutes_2026": 67,
                 "fiabilite": 0.88
               },
@@ -9897,10 +9897,10 @@
               "minutes": 29,
               "rating": {
                 "global": 67,
-                "tir": 50,
+                "tir": 51,
                 "creation": 9,
                 "rebond": 97,
-                "defense": 90,
+                "defense": 91,
                 "minutes_2026": 41,
                 "fiabilite": 0.75
               },
@@ -9916,7 +9916,7 @@
                 "tir": 64,
                 "creation": 24,
                 "rebond": 70,
-                "defense": 29,
+                "defense": 28,
                 "minutes_2026": 54,
                 "fiabilite": 0.85
               },
@@ -9928,11 +9928,11 @@
               "gs40": 12.78,
               "minutes": 25,
               "rating": {
-                "global": 58,
+                "global": 57,
                 "tir": 31,
                 "creation": 99,
                 "rebond": 42,
-                "defense": 86,
+                "defense": 85,
                 "minutes_2026": 17,
                 "fiabilite": 0.79
               },
@@ -9944,11 +9944,11 @@
               "gs40": 12.33,
               "minutes": 20,
               "rating": {
-                "global": 51,
+                "global": 52,
                 "tir": 51,
                 "creation": 2,
                 "rebond": 94,
-                "defense": 15,
+                "defense": 16,
                 "minutes_2026": 25,
                 "fiabilite": 0.79
               },
@@ -9962,9 +9962,9 @@
               "rating": {
                 "global": 40,
                 "tir": 50,
-                "creation": 25,
+                "creation": 24,
                 "rebond": 69,
-                "defense": 22,
+                "defense": 21,
                 "minutes_2026": 37,
                 "fiabilite": 0.86
               },
@@ -9980,7 +9980,7 @@
                 "tir": 53,
                 "creation": 56,
                 "rebond": 28,
-                "defense": 62,
+                "defense": 61,
                 "minutes_2026": 52,
                 "fiabilite": 0.7
               },
@@ -10026,9 +10026,9 @@
               "rating": {
                 "global": 21,
                 "tir": 41,
-                "creation": 58,
+                "creation": 59,
                 "rebond": 5,
-                "defense": 44,
+                "defense": 43,
                 "minutes_2026": 0,
                 "fiabilite": 0.66
               },
@@ -10042,9 +10042,9 @@
               "rating": {
                 "global": 14,
                 "tir": 14,
-                "creation": 74,
+                "creation": 75,
                 "rebond": 16,
-                "defense": 78,
+                "defense": 79,
                 "minutes_2026": 21,
                 "fiabilite": 0.83
               },
@@ -10063,15 +10063,15 @@
             "attaque": 52,
             "defense_reb": 51
           },
-          "power_rel": -4.13,
+          "power_rel": -4.3,
           "real_wins": 1,
           "real_losses": 1,
           "wins": 17.1,
           "losses": 20.9,
-          "p_promotion": 0.0065,
-          "p_playoffs": 0.0974,
-          "p_playin": 0.2547,
-          "p_relegation": 0.1633
+          "p_promotion": 0.0048,
+          "p_playoffs": 0.0999,
+          "p_playin": 0.2611,
+          "p_relegation": 0.1749
         },
         "1879": {
           "power": 71.57,
@@ -10083,10 +10083,10 @@
               "minutes": 33,
               "rating": {
                 "global": 94,
-                "tir": 95,
+                "tir": 94,
                 "creation": 57,
                 "rebond": 45,
-                "defense": 77,
+                "defense": 78,
                 "minutes_2026": 49,
                 "fiabilite": 0.72
               },
@@ -10098,8 +10098,8 @@
               "gs40": 15.72,
               "minutes": 31,
               "rating": {
-                "global": 89,
-                "tir": 84,
+                "global": 88,
+                "tir": 83,
                 "creation": 20,
                 "rebond": 98,
                 "defense": 14,
@@ -10114,11 +10114,11 @@
               "gs40": 14.55,
               "minutes": 29,
               "rating": {
-                "global": 80,
+                "global": 79,
                 "tir": 71,
                 "creation": 94,
                 "rebond": 15,
-                "defense": 49,
+                "defense": 47,
                 "minutes_2026": 50,
                 "fiabilite": 0.78
               },
@@ -10130,11 +10130,11 @@
               "gs40": 13.76,
               "minutes": 27,
               "rating": {
-                "global": 71,
+                "global": 70,
                 "tir": 60,
                 "creation": 84,
-                "rebond": 18,
-                "defense": 94,
+                "rebond": 19,
+                "defense": 93,
                 "minutes_2026": 35,
                 "fiabilite": 0.84
               },
@@ -10148,9 +10148,9 @@
               "rating": {
                 "global": 68,
                 "tir": 65,
-                "creation": 21,
+                "creation": 20,
                 "rebond": 81,
-                "defense": 0,
+                "defense": 1,
                 "minutes_2026": 53,
                 "fiabilite": 0.91
               },
@@ -10162,10 +10162,10 @@
               "gs40": 13.18,
               "minutes": 20,
               "rating": {
-                "global": 63,
-                "tir": 52,
+                "global": 62,
+                "tir": 53,
                 "creation": 22,
-                "rebond": 74,
+                "rebond": 73,
                 "defense": 89,
                 "minutes_2026": 27,
                 "fiabilite": 0.75
@@ -10194,11 +10194,11 @@
               "gs40": 12.79,
               "minutes": 10,
               "rating": {
-                "global": 58,
+                "global": 57,
                 "tir": 36,
                 "creation": 96,
                 "rebond": 57,
-                "defense": 81,
+                "defense": 80,
                 "minutes_2026": 37,
                 "fiabilite": 0.87
               },
@@ -10211,10 +10211,10 @@
               "minutes": 6,
               "rating": {
                 "global": 41,
-                "tir": 44,
-                "creation": 76,
-                "rebond": 48,
-                "defense": 95,
+                "tir": 45,
+                "creation": 77,
+                "rebond": 49,
+                "defense": 94,
                 "minutes_2026": 42,
                 "fiabilite": 0.85
               },
@@ -10230,7 +10230,7 @@
                 "tir": 7,
                 "creation": 39,
                 "rebond": 58,
-                "defense": 87,
+                "defense": 86,
                 "minutes_2026": 27,
                 "fiabilite": 0.67
               },
@@ -10245,7 +10245,7 @@
                 "global": 2,
                 "tir": 3,
                 "creation": 11,
-                "rebond": 68,
+                "rebond": 67,
                 "defense": 16,
                 "minutes_2026": 0,
                 "fiabilite": 0.57
@@ -10258,22 +10258,22 @@
           "complete": true,
           "profile": {
             "global": 74,
-            "tir": 69,
+            "tir": 68,
             "creation": 51,
             "rebond": 57,
             "defense": 56,
             "attaque": 60,
             "defense_reb": 57
           },
-          "power_rel": 1.71,
+          "power_rel": 1.54,
           "real_wins": 2,
           "real_losses": 0,
-          "wins": 20.8,
-          "losses": 17.2,
-          "p_promotion": 0.0856,
-          "p_playoffs": 0.4892,
-          "p_playin": 0.7281,
-          "p_relegation": 0.0151
+          "wins": 20.7,
+          "losses": 17.3,
+          "p_promotion": 0.0686,
+          "p_playoffs": 0.4764,
+          "p_playin": 0.7195,
+          "p_relegation": 0.0187
         },
         "1880": {
           "power": 66.71,
@@ -10284,9 +10284,9 @@
               "gs40": 15.11,
               "minutes": 33,
               "rating": {
-                "global": 86,
-                "tir": 79,
-                "creation": 46,
+                "global": 85,
+                "tir": 78,
+                "creation": 47,
                 "rebond": 76,
                 "defense": 31,
                 "minutes_2026": 38,
@@ -10300,7 +10300,7 @@
               "gs40": 15.09,
               "minutes": 31,
               "rating": {
-                "global": 86,
+                "global": 84,
                 "tir": 88,
                 "creation": 95,
                 "rebond": 11,
@@ -10316,7 +10316,7 @@
               "gs40": 13.53,
               "minutes": 29,
               "rating": {
-                "global": 67,
+                "global": 66,
                 "tir": 63,
                 "creation": 1,
                 "rebond": 95,
@@ -10334,7 +10334,7 @@
               "rating": {
                 "global": 60,
                 "tir": 76,
-                "creation": 33,
+                "creation": 32,
                 "rebond": 50,
                 "defense": 12,
                 "minutes_2026": 27,
@@ -10348,9 +10348,9 @@
               "gs40": 12.65,
               "minutes": 25,
               "rating": {
-                "global": 57,
+                "global": 56,
                 "tir": 58,
-                "creation": 75,
+                "creation": 76,
                 "rebond": 14,
                 "defense": 81,
                 "minutes_2026": 26,
@@ -10368,7 +10368,7 @@
                 "tir": 27,
                 "creation": 7,
                 "rebond": 93,
-                "defense": 39,
+                "defense": 40,
                 "minutes_2026": 38,
                 "fiabilite": 0.78
               },
@@ -10381,7 +10381,7 @@
               "minutes": 15,
               "rating": {
                 "global": 43,
-                "tir": 45,
+                "tir": 46,
                 "creation": 82,
                 "rebond": 26,
                 "defense": 32,
@@ -10398,7 +10398,7 @@
               "rating": {
                 "global": 36,
                 "tir": 48,
-                "creation": 52,
+                "creation": 51,
                 "rebond": 54,
                 "defense": 86,
                 "minutes_2026": 46,
@@ -10412,7 +10412,7 @@
               "gs40": 11.31,
               "minutes": 6,
               "rating": {
-                "global": 32,
+                "global": 33,
                 "tir": 42,
                 "creation": 5,
                 "rebond": 91,
@@ -10428,11 +10428,11 @@
               "gs40": 10.88,
               "minutes": 4,
               "rating": {
-                "global": 27,
+                "global": 28,
                 "tir": 28,
                 "creation": 88,
                 "rebond": 29,
-                "defense": 56,
+                "defense": 57,
                 "minutes_2026": 33,
                 "fiabilite": 0.8
               },
@@ -10444,11 +10444,11 @@
               "gs40": 10.0,
               "minutes": 0,
               "rating": {
-                "global": 17,
-                "tir": 26,
+                "global": 18,
+                "tir": 27,
                 "creation": 71,
-                "rebond": 11,
-                "defense": 25,
+                "rebond": 10,
+                "defense": 24,
                 "minutes_2026": 1,
                 "fiabilite": 0.69
               },
@@ -10463,8 +10463,8 @@
                 "global": 0,
                 "tir": 2,
                 "creation": 23,
-                "rebond": 52,
-                "defense": 9,
+                "rebond": 53,
+                "defense": 10,
                 "minutes_2026": 1,
                 "fiabilite": 0.64
               },
@@ -10475,7 +10475,7 @@
           "rotation_size": 10,
           "complete": true,
           "profile": {
-            "global": 64,
+            "global": 63,
             "tir": 64,
             "creation": 48,
             "rebond": 54,
@@ -10483,15 +10483,15 @@
             "attaque": 56,
             "defense_reb": 47
           },
-          "power_rel": -3.15,
+          "power_rel": -3.32,
           "real_wins": 2,
           "real_losses": 0,
           "wins": 18.3,
           "losses": 19.7,
-          "p_promotion": 0.0173,
-          "p_playoffs": 0.1903,
-          "p_playin": 0.4091,
-          "p_relegation": 0.0852
+          "p_promotion": 0.0125,
+          "p_playoffs": 0.1865,
+          "p_playin": 0.3972,
+          "p_relegation": 0.0873
         },
         "1930": {
           "power": 64.09,
@@ -10502,8 +10502,8 @@
               "gs40": 15.15,
               "minutes": 33,
               "rating": {
-                "global": 87,
-                "tir": 91,
+                "global": 86,
+                "tir": 90,
                 "creation": 77,
                 "rebond": 20,
                 "defense": 84,
@@ -10518,11 +10518,11 @@
               "gs40": 14.77,
               "minutes": 31,
               "rating": {
-                "global": 83,
-                "tir": 85,
-                "creation": 32,
+                "global": 81,
+                "tir": 84,
+                "creation": 31,
                 "rebond": 66,
-                "defense": 14,
+                "defense": 15,
                 "minutes_2026": 31,
                 "fiabilite": 0.9
               },
@@ -10534,7 +10534,7 @@
               "gs40": 13.95,
               "minutes": 29,
               "rating": {
-                "global": 73,
+                "global": 72,
                 "tir": 59,
                 "creation": 6,
                 "rebond": 91,
@@ -10550,10 +10550,10 @@
               "gs40": 11.84,
               "minutes": 27,
               "rating": {
-                "global": 45,
+                "global": 43,
                 "tir": 40,
-                "creation": 32,
-                "rebond": 72,
+                "creation": 31,
+                "rebond": 71,
                 "defense": 49,
                 "minutes_2026": 58,
                 "fiabilite": 0.74
@@ -10566,11 +10566,11 @@
               "gs40": 11.72,
               "minutes": 25,
               "rating": {
-                "global": 43,
+                "global": 42,
                 "tir": 49,
-                "creation": 88,
+                "creation": 89,
                 "rebond": 6,
-                "defense": 17,
+                "defense": 18,
                 "minutes_2026": 52,
                 "fiabilite": 0.83
               },
@@ -10582,7 +10582,7 @@
               "gs40": 11.24,
               "minutes": 20,
               "rating": {
-                "global": 31,
+                "global": 32,
                 "tir": 19,
                 "creation": 86,
                 "rebond": 48,
@@ -10598,11 +10598,11 @@
               "gs40": 11.22,
               "minutes": 15,
               "rating": {
-                "global": 30,
+                "global": 31,
                 "tir": 44,
                 "creation": 29,
                 "rebond": 54,
-                "defense": 47,
+                "defense": 46,
                 "minutes_2026": 29,
                 "fiabilite": 0.65
               },
@@ -10633,7 +10633,7 @@
                 "global": 16,
                 "tir": 35,
                 "creation": 63,
-                "rebond": 6,
+                "rebond": 5,
                 "defense": 35,
                 "minutes_2026": 42,
                 "fiabilite": 0.83
@@ -10685,7 +10685,7 @@
           "rotation_size": 10,
           "complete": false,
           "profile": {
-            "global": 56,
+            "global": 55,
             "tir": 57,
             "creation": 49,
             "rebond": 48,
@@ -10693,15 +10693,15 @@
             "attaque": 53,
             "defense_reb": 45
           },
-          "power_rel": -5.77,
+          "power_rel": -5.94,
           "real_wins": 0,
           "real_losses": 2,
-          "wins": 15.2,
-          "losses": 22.8,
-          "p_promotion": 0.0013,
-          "p_playoffs": 0.029,
-          "p_playin": 0.0966,
-          "p_relegation": 0.3863
+          "wins": 15.1,
+          "losses": 22.9,
+          "p_promotion": 0.001,
+          "p_playoffs": 0.028,
+          "p_playin": 0.0983,
+          "p_relegation": 0.3926
         },
         "1881": {
           "power": 67.23,
@@ -10712,7 +10712,7 @@
               "gs40": 15.2,
               "minutes": 33,
               "rating": {
-                "global": 87,
+                "global": 86,
                 "tir": 69,
                 "creation": 63,
                 "rebond": 86,
@@ -10728,11 +10728,11 @@
               "gs40": 14.62,
               "minutes": 31,
               "rating": {
-                "global": 81,
-                "tir": 85,
+                "global": 80,
+                "tir": 84,
                 "creation": 83,
-                "rebond": 7,
-                "defense": 66,
+                "rebond": 6,
+                "defense": 64,
                 "minutes_2026": 63,
                 "fiabilite": 0.77
               },
@@ -10746,7 +10746,7 @@
               "rating": {
                 "global": 71,
                 "tir": 29,
-                "creation": 19,
+                "creation": 18,
                 "rebond": 99,
                 "defense": 91,
                 "minutes_2026": 0,
@@ -10760,11 +10760,11 @@
               "gs40": 13.24,
               "minutes": 27,
               "rating": {
-                "global": 64,
-                "tir": 42,
+                "global": 63,
+                "tir": 43,
                 "creation": 12,
                 "rebond": 89,
-                "defense": 85,
+                "defense": 84,
                 "minutes_2026": 1,
                 "fiabilite": 0.77
               },
@@ -10777,10 +10777,10 @@
               "minutes": 25,
               "rating": {
                 "global": 60,
-                "tir": 71,
-                "creation": 24,
+                "tir": 70,
+                "creation": 23,
                 "rebond": 47,
-                "defense": 88,
+                "defense": 87,
                 "minutes_2026": 45,
                 "fiabilite": 0.86
               },
@@ -10793,7 +10793,7 @@
               "minutes": 20,
               "rating": {
                 "global": 55,
-                "tir": 80,
+                "tir": 79,
                 "creation": 66,
                 "rebond": 30,
                 "defense": 35,
@@ -10812,7 +10812,7 @@
                 "tir": 9,
                 "creation": 99,
                 "rebond": 37,
-                "defense": 86,
+                "defense": 85,
                 "minutes_2026": 51,
                 "fiabilite": 0.66
               },
@@ -10824,7 +10824,7 @@
               "gs40": 12.12,
               "minutes": 10,
               "rating": {
-                "global": 47,
+                "global": 46,
                 "tir": 70,
                 "creation": 40,
                 "rebond": 27,
@@ -10844,7 +10844,7 @@
                 "tir": 54,
                 "creation": 20,
                 "rebond": 78,
-                "defense": 4,
+                "defense": 5,
                 "minutes_2026": 54,
                 "fiabilite": 0.83
               },
@@ -10875,7 +10875,7 @@
                 "global": 0,
                 "tir": 3,
                 "creation": 42,
-                "rebond": 13,
+                "rebond": 14,
                 "defense": 2,
                 "minutes_2026": 20,
                 "fiabilite": 0.69
@@ -10917,17 +10917,17 @@
             "rebond": 57,
             "defense": 64,
             "attaque": 53,
-            "defense_reb": 61
+            "defense_reb": 60
           },
-          "power_rel": -2.63,
+          "power_rel": -2.8,
           "real_wins": 1,
           "real_losses": 1,
           "wins": 17.7,
           "losses": 20.3,
-          "p_promotion": 0.0099,
-          "p_playoffs": 0.1382,
-          "p_playin": 0.3231,
-          "p_relegation": 0.1211
+          "p_promotion": 0.008,
+          "p_playoffs": 0.1414,
+          "p_playin": 0.332,
+          "p_relegation": 0.1218
         },
         "1882": {
           "power": 71.76,
@@ -10941,8 +10941,8 @@
                 "global": 94,
                 "tir": 100,
                 "creation": 83,
-                "rebond": 5,
-                "defense": 62,
+                "rebond": 4,
+                "defense": 61,
                 "minutes_2026": 59,
                 "fiabilite": 0.81
               },
@@ -10955,9 +10955,9 @@
               "minutes": 31,
               "rating": {
                 "global": 92,
-                "tir": 95,
+                "tir": 94,
                 "creation": 15,
-                "rebond": 76,
+                "rebond": 75,
                 "defense": 55,
                 "minutes_2026": 53,
                 "fiabilite": 0.9
@@ -10970,11 +10970,11 @@
               "gs40": 16.29,
               "minutes": 29,
               "rating": {
-                "global": 91,
+                "global": 92,
                 "tir": 72,
-                "creation": 44,
+                "creation": 43,
                 "rebond": 97,
-                "defense": 61,
+                "defense": 60,
                 "minutes_2026": 46,
                 "fiabilite": 0.83
               },
@@ -10986,10 +10986,10 @@
               "gs40": 13.79,
               "minutes": 27,
               "rating": {
-                "global": 72,
+                "global": 71,
                 "tir": 43,
                 "creation": 100,
-                "rebond": 34,
+                "rebond": 35,
                 "defense": 36,
                 "minutes_2026": 0,
                 "fiabilite": 0.84
@@ -11004,9 +11004,9 @@
               "rating": {
                 "global": 66,
                 "tir": 46,
-                "creation": 20,
+                "creation": 19,
                 "rebond": 95,
-                "defense": 37,
+                "defense": 38,
                 "minutes_2026": 33,
                 "fiabilite": 0.78
               },
@@ -11022,7 +11022,7 @@
                 "tir": 47,
                 "creation": 90,
                 "rebond": 29,
-                "defense": 42,
+                "defense": 41,
                 "minutes_2026": 38,
                 "fiabilite": 0.75
               },
@@ -11037,7 +11037,7 @@
                 "global": 41,
                 "tir": 37,
                 "creation": 38,
-                "rebond": 67,
+                "rebond": 66,
                 "defense": 40,
                 "minutes_2026": 47,
                 "fiabilite": 0.76
@@ -11053,7 +11053,7 @@
                 "global": 34,
                 "tir": 46,
                 "creation": 29,
-                "rebond": 36,
+                "rebond": 37,
                 "defense": 77,
                 "minutes_2026": 38,
                 "fiabilite": 0.86
@@ -11070,7 +11070,7 @@
                 "tir": 57,
                 "creation": 56,
                 "rebond": 1,
-                "defense": 28,
+                "defense": 27,
                 "minutes_2026": 22,
                 "fiabilite": 0.75
               },
@@ -11083,7 +11083,7 @@
               "minutes": 4,
               "rating": {
                 "global": 6,
-                "tir": 0,
+                "tir": 1,
                 "creation": 71,
                 "rebond": 64,
                 "defense": 19,
@@ -11121,14 +11121,14 @@
             "attaque": 60,
             "defense_reb": 52
           },
-          "power_rel": 1.9,
+          "power_rel": 1.73,
           "real_wins": 2,
           "real_losses": 0,
-          "wins": 20.9,
-          "losses": 17.1,
-          "p_promotion": 0.088,
-          "p_playoffs": 0.496,
-          "p_playin": 0.7318,
+          "wins": 20.8,
+          "losses": 17.2,
+          "p_promotion": 0.077,
+          "p_playoffs": 0.4859,
+          "p_playin": 0.7334,
           "p_relegation": 0.0141
         },
         "1883": {
@@ -11141,10 +11141,10 @@
               "minutes": 33,
               "rating": {
                 "global": 97,
-                "tir": 68,
+                "tir": 67,
                 "creation": 98,
                 "rebond": 44,
-                "defense": 73,
+                "defense": 72,
                 "minutes_2026": 60,
                 "fiabilite": 0.8
               },
@@ -11157,8 +11157,8 @@
               "minutes": 31,
               "rating": {
                 "global": 95,
-                "tir": 96,
-                "creation": 57,
+                "tir": 95,
+                "creation": 58,
                 "rebond": 63,
                 "defense": 52,
                 "minutes_2026": 60,
@@ -11172,11 +11172,11 @@
               "gs40": 14.73,
               "minutes": 29,
               "rating": {
-                "global": 83,
+                "global": 81,
                 "tir": 96,
                 "creation": 67,
-                "rebond": 19,
-                "defense": 33,
+                "rebond": 20,
+                "defense": 34,
                 "minutes_2026": 17,
                 "fiabilite": 0.54
               },
@@ -11188,9 +11188,9 @@
               "gs40": 14.16,
               "minutes": 27,
               "rating": {
-                "global": 75,
-                "tir": 84,
-                "creation": 0,
+                "global": 74,
+                "tir": 83,
+                "creation": 1,
                 "rebond": 98,
                 "defense": 19,
                 "minutes_2026": 33,
@@ -11204,7 +11204,7 @@
               "gs40": 13.74,
               "minutes": 25,
               "rating": {
-                "global": 71,
+                "global": 70,
                 "tir": 52,
                 "creation": 23,
                 "rebond": 85,
@@ -11220,11 +11220,11 @@
               "gs40": 13.6,
               "minutes": 20,
               "rating": {
-                "global": 69,
+                "global": 68,
                 "tir": 48,
                 "creation": 61,
                 "rebond": 70,
-                "defense": 93,
+                "defense": 92,
                 "minutes_2026": 59,
                 "fiabilite": 0.81
               },
@@ -11236,10 +11236,10 @@
               "gs40": 13.32,
               "minutes": 15,
               "rating": {
-                "global": 66,
+                "global": 65,
                 "tir": 77,
                 "creation": 53,
-                "rebond": 22,
+                "rebond": 21,
                 "defense": 57,
                 "minutes_2026": 24,
                 "fiabilite": 0.75
@@ -11252,11 +11252,11 @@
               "gs40": 13.31,
               "minutes": 10,
               "rating": {
-                "global": 65,
-                "tir": 75,
-                "creation": 79,
+                "global": 64,
+                "tir": 74,
+                "creation": 78,
                 "rebond": 40,
-                "defense": 64,
+                "defense": 63,
                 "minutes_2026": 48,
                 "fiabilite": 0.81
               },
@@ -11268,7 +11268,7 @@
               "gs40": 12.84,
               "minutes": 6,
               "rating": {
-                "global": 59,
+                "global": 58,
                 "tir": 26,
                 "creation": 19,
                 "rebond": 77,
@@ -11284,7 +11284,7 @@
               "gs40": 12.17,
               "minutes": 4,
               "rating": {
-                "global": 48,
+                "global": 47,
                 "tir": 59,
                 "creation": 87,
                 "rebond": 3,
@@ -11302,7 +11302,7 @@
               "rating": {
                 "global": 30,
                 "tir": 40,
-                "creation": 66,
+                "creation": 67,
                 "rebond": 55,
                 "defense": 23,
                 "minutes_2026": 38,
@@ -11316,10 +11316,10 @@
               "gs40": 10.8,
               "minutes": 0,
               "rating": {
-                "global": 26,
+                "global": 27,
                 "tir": 36,
                 "creation": 58,
-                "rebond": 35,
+                "rebond": 36,
                 "defense": 59,
                 "minutes_2026": 0,
                 "fiabilite": 0.74
@@ -11332,11 +11332,11 @@
               "gs40": 9.86,
               "minutes": 0,
               "rating": {
-                "global": 16,
-                "tir": 11,
+                "global": 17,
+                "tir": 12,
                 "creation": 37,
                 "rebond": 46,
-                "defense": 45,
+                "defense": 44,
                 "minutes_2026": 0,
                 "fiabilite": 0.7
               },
@@ -11348,7 +11348,7 @@
               "gs40": 9.03,
               "minutes": 0,
               "rating": {
-                "global": 9,
+                "global": 10,
                 "tir": 4,
                 "creation": 85,
                 "rebond": 23,
@@ -11363,7 +11363,7 @@
           "rotation_size": 10,
           "complete": true,
           "profile": {
-            "global": 80,
+            "global": 79,
             "tir": 74,
             "creation": 54,
             "rebond": 57,
@@ -11371,15 +11371,15 @@
             "attaque": 64,
             "defense_reb": 55
           },
-          "power_rel": 4.25,
+          "power_rel": 4.07,
           "real_wins": 1,
           "real_losses": 1,
-          "wins": 21.1,
-          "losses": 16.9,
-          "p_promotion": 0.0963,
-          "p_playoffs": 0.5246,
-          "p_playin": 0.755,
-          "p_relegation": 0.0133
+          "wins": 21.0,
+          "losses": 17.0,
+          "p_promotion": 0.0821,
+          "p_playoffs": 0.5026,
+          "p_playin": 0.748,
+          "p_relegation": 0.0158
         },
         "1884": {
           "power": 66.18,
@@ -11392,9 +11392,9 @@
               "rating": {
                 "global": 91,
                 "tir": 98,
-                "creation": 67,
-                "rebond": 9,
-                "defense": 83,
+                "creation": 68,
+                "rebond": 8,
+                "defense": 82,
                 "minutes_2026": 58,
                 "fiabilite": 0.75
               },
@@ -11406,8 +11406,8 @@
               "gs40": 14.9,
               "minutes": 31,
               "rating": {
-                "global": 84,
-                "tir": 81,
+                "global": 82,
+                "tir": 80,
                 "creation": 8,
                 "rebond": 87,
                 "defense": 75,
@@ -11423,10 +11423,10 @@
               "minutes": 29,
               "rating": {
                 "global": 78,
-                "tir": 80,
+                "tir": 78,
                 "creation": 85,
                 "rebond": 23,
-                "defense": 71,
+                "defense": 70,
                 "minutes_2026": 48,
                 "fiabilite": 0.81
               },
@@ -11440,9 +11440,9 @@
               "rating": {
                 "global": 60,
                 "tir": 86,
-                "creation": 72,
+                "creation": 73,
                 "rebond": 2,
-                "defense": 7,
+                "defense": 8,
                 "minutes_2026": 34,
                 "fiabilite": 0.75
               },
@@ -11456,9 +11456,9 @@
               "rating": {
                 "global": 36,
                 "tir": 24,
-                "creation": 48,
+                "creation": 49,
                 "rebond": 79,
-                "defense": 66,
+                "defense": 65,
                 "minutes_2026": 53,
                 "fiabilite": 0.76
               },
@@ -11472,7 +11472,7 @@
               "rating": {
                 "global": 35,
                 "tir": 32,
-                "creation": 30,
+                "creation": 31,
                 "rebond": 74,
                 "defense": 63,
                 "minutes_2026": 42,
@@ -11490,7 +11490,7 @@
                 "tir": 43,
                 "creation": 2,
                 "rebond": 83,
-                "defense": 73,
+                "defense": 72,
                 "minutes_2026": 26,
                 "fiabilite": 0.79
               },
@@ -11503,10 +11503,10 @@
               "minutes": 10,
               "rating": {
                 "global": 27,
-                "tir": 22,
+                "tir": 23,
                 "creation": 64,
                 "rebond": 34,
-                "defense": 53,
+                "defense": 52,
                 "minutes_2026": 32,
                 "fiabilite": 0.82
               },
@@ -11535,10 +11535,10 @@
               "minutes": 4,
               "rating": {
                 "global": 6,
-                "tir": 13,
+                "tir": 14,
                 "creation": 35,
                 "rebond": 60,
-                "defense": 26,
+                "defense": 25,
                 "minutes_2026": 29,
                 "fiabilite": 0.86
               },
@@ -11551,21 +11551,21 @@
           "profile": {
             "global": 60,
             "tir": 63,
-            "creation": 50,
+            "creation": 51,
             "rebond": 45,
             "defense": 62,
             "attaque": 57,
             "defense_reb": 53
           },
-          "power_rel": -3.68,
+          "power_rel": -3.85,
           "real_wins": 1,
           "real_losses": 1,
           "wins": 17.2,
           "losses": 20.8,
-          "p_promotion": 0.0051,
-          "p_playoffs": 0.1089,
-          "p_playin": 0.2741,
-          "p_relegation": 0.1546
+          "p_promotion": 0.0048,
+          "p_playoffs": 0.1025,
+          "p_playin": 0.2664,
+          "p_relegation": 0.1659
         },
         "1885": {
           "power": 68.23,
@@ -11579,8 +11579,8 @@
                 "global": 95,
                 "tir": 97,
                 "creation": 60,
-                "rebond": 64,
-                "defense": 57,
+                "rebond": 63,
+                "defense": 58,
                 "minutes_2026": 45,
                 "fiabilite": 0.55
               },
@@ -11592,11 +11592,11 @@
               "gs40": 15.11,
               "minutes": 31,
               "rating": {
-                "global": 86,
-                "tir": 77,
+                "global": 85,
+                "tir": 76,
                 "creation": 7,
-                "rebond": 86,
-                "defense": 68,
+                "rebond": 87,
+                "defense": 66,
                 "minutes_2026": 56,
                 "fiabilite": 0.81
               },
@@ -11608,11 +11608,11 @@
               "gs40": 14.68,
               "minutes": 29,
               "rating": {
-                "global": 82,
-                "tir": 86,
+                "global": 80,
+                "tir": 85,
                 "creation": 9,
                 "rebond": 82,
-                "defense": 54,
+                "defense": 53,
                 "minutes_2026": 24,
                 "fiabilite": 0.73
               },
@@ -11625,7 +11625,7 @@
               "minutes": 27,
               "rating": {
                 "global": 76,
-                "tir": 92,
+                "tir": 91,
                 "creation": 74,
                 "rebond": 6,
                 "defense": 21,
@@ -11643,7 +11643,7 @@
                 "global": 54,
                 "tir": 57,
                 "creation": 65,
-                "rebond": 31,
+                "rebond": 30,
                 "defense": 27,
                 "minutes_2026": 46,
                 "fiabilite": 0.8
@@ -11656,11 +11656,11 @@
               "gs40": 11.58,
               "minutes": 20,
               "rating": {
-                "global": 39,
+                "global": 38,
                 "tir": 71,
                 "creation": 26,
-                "rebond": 46,
-                "defense": 11,
+                "rebond": 45,
+                "defense": 12,
                 "minutes_2026": 10,
                 "fiabilite": 0.64
               },
@@ -11676,7 +11676,7 @@
                 "tir": 13,
                 "creation": 98,
                 "rebond": 31,
-                "defense": 90,
+                "defense": 89,
                 "minutes_2026": 53,
                 "fiabilite": 0.64
               },
@@ -11689,10 +11689,10 @@
               "minutes": 10,
               "rating": {
                 "global": 15,
-                "tir": 40,
-                "creation": 8,
+                "tir": 41,
+                "creation": 9,
                 "rebond": 55,
-                "defense": 65,
+                "defense": 64,
                 "minutes_2026": 0,
                 "fiabilite": 0.69
               },
@@ -11704,7 +11704,7 @@
               "gs40": 9.23,
               "minutes": 6,
               "rating": {
-                "global": 11,
+                "global": 12,
                 "tir": 30,
                 "creation": 62,
                 "rebond": 16,
@@ -11720,11 +11720,11 @@
               "gs40": 8.93,
               "minutes": 4,
               "rating": {
-                "global": 8,
+                "global": 9,
                 "tir": 11,
                 "creation": 37,
                 "rebond": 18,
-                "defense": 46,
+                "defense": 45,
                 "minutes_2026": 19,
                 "fiabilite": 0.79
               },
@@ -11736,10 +11736,10 @@
               "gs40": 8.81,
               "minutes": 0,
               "rating": {
-                "global": 8,
+                "global": 9,
                 "tir": 6,
                 "creation": 90,
-                "rebond": 1,
+                "rebond": 0,
                 "defense": 2,
                 "minutes_2026": 0,
                 "fiabilite": 0.79
@@ -11756,7 +11756,7 @@
                 "tir": 9,
                 "creation": 17,
                 "rebond": 39,
-                "defense": 66,
+                "defense": 65,
                 "minutes_2026": 57,
                 "fiabilite": 0.88
               },
@@ -11781,17 +11781,17 @@
             "rebond": 51,
             "defense": 46,
             "attaque": 57,
-            "defense_reb": 49
+            "defense_reb": 48
           },
-          "power_rel": -1.63,
+          "power_rel": -1.8,
           "real_wins": 2,
           "real_losses": 0,
-          "wins": 19.2,
-          "losses": 18.8,
-          "p_promotion": 0.0299,
-          "p_playoffs": 0.2738,
-          "p_playin": 0.5126,
-          "p_relegation": 0.0565
+          "wins": 19.0,
+          "losses": 19.0,
+          "p_promotion": 0.0227,
+          "p_playoffs": 0.2543,
+          "p_playin": 0.494,
+          "p_relegation": 0.0585
         },
         "1886": {
           "power": 71.97,
@@ -11803,7 +11803,7 @@
               "minutes": 33,
               "rating": {
                 "global": 99,
-                "tir": 94,
+                "tir": 92,
                 "creation": 73,
                 "rebond": 79,
                 "defense": 99,
@@ -11819,10 +11819,10 @@
               "minutes": 31,
               "rating": {
                 "global": 94,
-                "tir": 94,
+                "tir": 93,
                 "creation": 91,
-                "rebond": 32,
-                "defense": 38,
+                "rebond": 31,
+                "defense": 39,
                 "minutes_2026": 53,
                 "fiabilite": 0.9
               },
@@ -11834,8 +11834,8 @@
               "gs40": 14.8,
               "minutes": 29,
               "rating": {
-                "global": 83,
-                "tir": 51,
+                "global": 82,
+                "tir": 52,
                 "creation": 12,
                 "rebond": 97,
                 "defense": 95,
@@ -11854,7 +11854,7 @@
                 "tir": 67,
                 "creation": 72,
                 "rebond": 43,
-                "defense": 74,
+                "defense": 73,
                 "minutes_2026": 42,
                 "fiabilite": 0.88
               },
@@ -11867,10 +11867,10 @@
               "minutes": 25,
               "rating": {
                 "global": 51,
-                "tir": 83,
+                "tir": 82,
                 "creation": 3,
                 "rebond": 71,
-                "defense": 7,
+                "defense": 9,
                 "minutes_2026": 44,
                 "fiabilite": 0.81
               },
@@ -11882,10 +11882,10 @@
               "gs40": 12.27,
               "minutes": 20,
               "rating": {
-                "global": 49,
+                "global": 50,
                 "tir": 58,
                 "creation": 17,
-                "rebond": 73,
+                "rebond": 72,
                 "defense": 3,
                 "minutes_2026": 45,
                 "fiabilite": 0.89
@@ -11915,10 +11915,10 @@
               "minutes": 10,
               "rating": {
                 "global": 35,
-                "tir": 14,
+                "tir": 15,
                 "creation": 10,
-                "rebond": 92,
-                "defense": 93,
+                "rebond": 93,
+                "defense": 92,
                 "minutes_2026": 26,
                 "fiabilite": 0.72
               },
@@ -11930,10 +11930,10 @@
               "gs40": 11.35,
               "minutes": 6,
               "rating": {
-                "global": 33,
-                "tir": 16,
+                "global": 34,
+                "tir": 17,
                 "creation": 97,
-                "rebond": 21,
+                "rebond": 20,
                 "defense": 26,
                 "minutes_2026": 54,
                 "fiabilite": 0.91
@@ -11948,9 +11948,9 @@
               "rating": {
                 "global": 22,
                 "tir": 20,
-                "creation": 68,
-                "rebond": 24,
-                "defense": 48,
+                "creation": 69,
+                "rebond": 25,
+                "defense": 47,
                 "minutes_2026": 0,
                 "fiabilite": 0.65
               },
@@ -11978,7 +11978,7 @@
               "gs40": 8.71,
               "minutes": 0,
               "rating": {
-                "global": 6,
+                "global": 7,
                 "tir": 5,
                 "creation": 40,
                 "rebond": 53,
@@ -12001,64 +12001,80 @@
             "attaque": 58,
             "defense_reb": 58
           },
-          "power_rel": 2.11,
+          "power_rel": 1.94,
           "real_wins": 1,
           "real_losses": 1,
-          "wins": 20.0,
-          "losses": 18.0,
-          "p_promotion": 0.0499,
-          "p_playoffs": 0.3725,
-          "p_playin": 0.6268,
-          "p_relegation": 0.0271
+          "wins": 19.9,
+          "losses": 18.1,
+          "p_promotion": 0.0434,
+          "p_playoffs": 0.3631,
+          "p_playin": 0.6105,
+          "p_relegation": 0.0331
         },
         "1887": {
-          "power": 78.76,
+          "power": 79.86,
           "players": [
             {
               "name": "Jonathan Jeanne",
               "position": "5 - Pivot",
-              "gs40": 20.73,
+              "gs40": 20.49,
               "minutes": 33,
               "rating": {
                 "global": 100,
-                "tir": 99,
+                "tir": 98,
                 "creation": 6,
                 "rebond": 99,
-                "defense": 92,
-                "minutes_2026": 25,
-                "fiabilite": 0.82
+                "defense": 94,
+                "minutes_2026": 43,
+                "fiabilite": 0.83
               },
               "absent": false
             },
             {
               "name": "Badr Moujib",
               "position": "5 - Pivot",
-              "gs40": 17.19,
+              "gs40": 17.47,
               "minutes": 31,
               "rating": {
                 "global": 97,
-                "tir": 91,
-                "creation": 27,
-                "rebond": 89,
-                "defense": 94,
-                "minutes_2026": 20,
-                "fiabilite": 0.87
+                "tir": 90,
+                "creation": 30,
+                "rebond": 91,
+                "defense": 93,
+                "minutes_2026": 42,
+                "fiabilite": 0.88
               },
               "absent": false
             },
             {
               "name": "Siriman Kanouté",
               "position": "1 - Meneur",
-              "gs40": 16.29,
+              "gs40": 16.4,
               "minutes": 29,
               "rating": {
-                "global": 91,
-                "tir": 92,
+                "global": 93,
+                "tir": 89,
                 "creation": 97,
                 "rebond": 54,
-                "defense": 96,
-                "minutes_2026": 23,
-                "fiabilite": 0.86
+                "defense": 98,
+                "minutes_2026": 46,
+                "fiabilite": 0.87
+              },
+              "absent": false
+            },
+            {
+              "name": "Jordan Shepherd",
+              "position": "2 - Arrière",
+              "gs40": 15.07,
+              "minutes": 27,
+              "rating": {
+                "global": 84,
+                "tir": 94,
+                "creation": 72,
+                "rebond": 23,
+                "defense": 67,
+                "minutes_2026": 50,
+                "fiabilite": 0.88
               },
               "absent": false
             },
@@ -12066,9 +12082,9 @@
               "name": "Lionel Kouadio",
               "position": "2 - Arrière",
               "gs40": 14.96,
-              "minutes": 27,
+              "minutes": 25,
               "rating": {
-                "global": 85,
+                "global": 83,
                 "tir": 64,
                 "creation": 53,
                 "rebond": 63,
@@ -12079,113 +12095,97 @@
               "absent": false
             },
             {
-              "name": "Jordan Shepherd",
-              "position": "2 - Arrière",
-              "gs40": 13.96,
-              "minutes": 25,
-              "rating": {
-                "global": 74,
-                "tir": 90,
-                "creation": 69,
-                "rebond": 20,
-                "defense": 52,
-                "minutes_2026": 26,
-                "fiabilite": 0.87
-              },
-              "absent": false
-            },
-            {
-              "name": "Samir Gbetkom Bikantchou",
-              "position": "1/2 - Meneur/Arrière",
-              "gs40": 13.17,
-              "minutes": 20,
-              "rating": {
-                "global": 62,
-                "tir": 86,
-                "creation": 68,
-                "rebond": 20,
-                "defense": 18,
-                "minutes_2026": 27,
-                "fiabilite": 0.89
-              },
-              "absent": false
-            },
-            {
               "name": "Tomislav Gabric",
               "position": "4 - Ailier fort",
-              "gs40": 13.16,
-              "minutes": 15,
+              "gs40": 13.77,
+              "minutes": 20,
               "rating": {
-                "global": 62,
-                "tir": 87,
+                "global": 71,
+                "tir": 93,
                 "creation": 30,
-                "rebond": 50,
-                "defense": 1,
-                "minutes_2026": 24,
-                "fiabilite": 0.87
+                "rebond": 46,
+                "defense": 0,
+                "minutes_2026": 45,
+                "fiabilite": 0.88
               },
               "absent": false
             },
             {
               "name": "Arthur Bruyas",
               "position": "3 - Ailier",
-              "gs40": 12.63,
-              "minutes": 10,
+              "gs40": 13.42,
+              "minutes": 15,
               "rating": {
-                "global": 56,
-                "tir": 76,
-                "creation": 34,
-                "rebond": 37,
-                "defense": 17,
-                "minutes_2026": 29,
-                "fiabilite": 0.86
-              },
-              "absent": false
-            },
-            {
-              "name": "Jean-Baptiste Maille",
-              "position": "1 - Meneur",
-              "gs40": 12.29,
-              "minutes": 6,
-              "rating": {
-                "global": 50,
-                "tir": 10,
-                "creation": 97,
-                "rebond": 65,
-                "defense": 91,
-                "minutes_2026": 24,
-                "fiabilite": 0.81
+                "global": 66,
+                "tir": 87,
+                "creation": 33,
+                "rebond": 34,
+                "defense": 34,
+                "minutes_2026": 47,
+                "fiabilite": 0.87
               },
               "absent": false
             },
             {
               "name": "Ludovic Negrobar",
               "position": "4/5 - Ailier fort/Pivot",
-              "gs40": 11.8,
+              "gs40": 12.26,
+              "minutes": 10,
+              "rating": {
+                "global": 49,
+                "tir": 24,
+                "creation": 28,
+                "rebond": 74,
+                "defense": 94,
+                "minutes_2026": 39,
+                "fiabilite": 0.88
+              },
+              "absent": false
+            },
+            {
+              "name": "Samir Gbetkom Bikantchou",
+              "position": "1/2 - Meneur/Arrière",
+              "gs40": 12.19,
+              "minutes": 6,
+              "rating": {
+                "global": 48,
+                "tir": 81,
+                "creation": 60,
+                "rebond": 17,
+                "defense": 10,
+                "minutes_2026": 53,
+                "fiabilite": 0.9
+              },
+              "absent": false
+            },
+            {
+              "name": "Jean-Baptiste Maille",
+              "position": "1 - Meneur",
+              "gs40": 11.95,
               "minutes": 4,
               "rating": {
-                "global": 43,
-                "tir": 18,
-                "creation": 31,
+                "global": 45,
+                "tir": 6,
+                "creation": 97,
                 "rebond": 68,
-                "defense": 92,
-                "minutes_2026": 21,
-                "fiabilite": 0.87
+                "defense": 88,
+                "minutes_2026": 45,
+                "fiabilite": 0.82
               },
               "absent": false
             },
             {
               "name": "Maxence Millet",
               "position": "1/2 - Meneur/Arrière",
-              "gs40": 10.91,
+              "gs40": 10.69,
               "minutes": 0,
               "rating": {
-                "global": 28,
-                "tir": 32,
-                "creation": 75,
-                "rebond": 25,
-                "defense": 51,
-                "minutes_2026": 0,
+                "global": 26,
+                "tir": 30,
+                "creation": 76,
+                "rebond": 24,
+                "defense": 49,
+                "minutes_2026": 3,
                 "fiabilite": 0.63
               },
               "absent": false
@@ -12193,15 +12193,15 @@
             {
               "name": "Junior Elouma",
               "position": "3 - Ailier",
-              "gs40": 7.78,
+              "gs40": 7.61,
               "minutes": 0,
               "rating": {
                 "global": 1,
-                "tir": 1,
-                "creation": 59,
-                "rebond": 30,
-                "defense": 79,
-                "minutes_2026": 6,
+                "tir": 0,
+                "creation": 57,
+                "rebond": 33,
+                "defense": 77,
+                "minutes_2026": 13,
                 "fiabilite": 0.74
               },
               "absent": false
@@ -12219,71 +12219,39 @@
           "rotation_size": 10,
           "complete": true,
           "profile": {
-            "global": 81,
+            "global": 84,
             "tir": 83,
-            "creation": 49,
-            "rebond": 60,
-            "defense": 71,
-            "attaque": 66,
-            "defense_reb": 65
+            "creation": 47,
+            "rebond": 62,
+            "defense": 75,
+            "attaque": 65,
+            "defense_reb": 68
           },
-          "power_rel": 8.9,
-          "real_wins": 0,
+          "power_rel": 9.83,
+          "real_wins": 1,
           "real_losses": 1,
-          "wins": 22.8,
-          "losses": 15.2,
-          "p_promotion": 0.2414,
-          "p_playoffs": 0.7249,
-          "p_playin": 0.8922,
-          "p_relegation": 0.0039
+          "wins": 23.5,
+          "losses": 14.5,
+          "p_promotion": 0.3134,
+          "p_playoffs": 0.8152,
+          "p_playin": 0.9387,
+          "p_relegation": 0.0009
         },
         "1888": {
-          "power": 64.25,
+          "power": 66.25,
           "players": [
             {
               "name": "Keaston Willis",
               "position": "1/2 - Meneur/Arrière",
-              "gs40": 14.89,
+              "gs40": 16.05,
               "minutes": 33,
               "rating": {
-                "global": 84,
-                "tir": 94,
-                "creation": 61,
-                "rebond": 12,
-                "defense": 41,
-                "minutes_2026": 0,
-                "fiabilite": 0.74
-              },
-              "absent": false
-            },
-            {
-              "name": "Christopher Dauby",
-              "position": "2/3 - Arrière/Ailier",
-              "gs40": 14.39,
-              "minutes": 31,
-              "rating": {
-                "global": 80,
-                "tir": 66,
-                "creation": 59,
-                "rebond": 61,
-                "defense": 77,
-                "minutes_2026": 27,
-                "fiabilite": 0.89
-              },
-              "absent": false
-            },
-            {
-              "name": "Noel Brown",
-              "position": "5 - Pivot",
-              "gs40": 13.91,
-              "minutes": 29,
-              "rating": {
-                "global": 72,
-                "tir": 78,
-                "creation": 18,
-                "rebond": 71,
-                "defense": 5,
-                "minutes_2026": 31,
+                "global": 90,
+                "tir": 96,
+                "creation": 66,
+                "rebond": 17,
+                "defense": 68,
+                "minutes_2026": 30,
                 "fiabilite": 0.76
               },
               "absent": false
@@ -12291,63 +12259,95 @@
             {
               "name": "Jordan Ratton",
               "position": "4/5 - Ailier fort/Pivot",
-              "gs40": 13.72,
-              "minutes": 27,
+              "gs40": 15.23,
+              "minutes": 31,
               "rating": {
-                "global": 70,
-                "tir": 63,
-                "creation": 28,
-                "rebond": 88,
-                "defense": 83,
-                "minutes_2026": 21,
-                "fiabilite": 0.78
+                "global": 86,
+                "tir": 74,
+                "creation": 34,
+                "rebond": 94,
+                "defense": 76,
+                "minutes_2026": 40,
+                "fiabilite": 0.8
               },
               "absent": false
             },
             {
-              "name": "Imanol Prot",
+              "name": "Christopher Dauby",
               "position": "2/3 - Arrière/Ailier",
-              "gs40": 11.54,
-              "minutes": 25,
+              "gs40": 14.66,
+              "minutes": 29,
               "rating": {
-                "global": 37,
-                "tir": 47,
-                "creation": 50,
-                "rebond": 57,
-                "defense": 53,
-                "minutes_2026": 28,
-                "fiabilite": 0.86
+                "global": 80,
+                "tir": 69,
+                "creation": 59,
+                "rebond": 61,
+                "defense": 83,
+                "minutes_2026": 50,
+                "fiabilite": 0.9
+              },
+              "absent": false
+            },
+            {
+              "name": "Noel Brown",
+              "position": "5 - Pivot",
+              "gs40": 12.83,
+              "minutes": 27,
+              "rating": {
+                "global": 58,
+                "tir": 74,
+                "creation": 8,
+                "rebond": 68,
+                "defense": 3,
+                "minutes_2026": 56,
+                "fiabilite": 0.78
               },
               "absent": false
             },
             {
               "name": "Ivan Ramljak",
               "position": "4 - Ailier fort",
-              "gs40": 11.38,
+              "gs40": 12.67,
+              "minutes": 25,
+              "rating": {
+                "global": 57,
+                "tir": 11,
+                "creation": 71,
+                "rebond": 78,
+                "defense": 90,
+                "minutes_2026": 46,
+                "fiabilite": 0.9
+              },
+              "absent": false
+            },
+            {
+              "name": "Imanol Prot",
+              "position": "2/3 - Arrière/Ailier",
+              "gs40": 11.07,
               "minutes": 20,
               "rating": {
-                "global": 34,
-                "tir": 6,
-                "creation": 69,
-                "rebond": 74,
-                "defense": 84,
-                "minutes_2026": 19,
-                "fiabilite": 0.89
+                "global": 29,
+                "tir": 39,
+                "creation": 48,
+                "rebond": 58,
+                "defense": 54,
+                "minutes_2026": 50,
+                "fiabilite": 0.87
               },
               "absent": false
             },
             {
               "name": "Isaac Guedegbe",
               "position": "1 - Meneur",
-              "gs40": 10.04,
+              "gs40": 9.96,
               "minutes": 15,
               "rating": {
-                "global": 18,
-                "tir": 35,
-                "creation": 77,
+                "global": 17,
+                "tir": 34,
+                "creation": 79,
                 "rebond": 2,
-                "defense": 9,
-                "minutes_2026": 13,
+                "defense": 8,
+                "minutes_2026": 22,
                 "fiabilite": 0.78
               },
               "absent": false
@@ -12355,32 +12355,16 @@
             {
               "name": "Keny Vado",
               "position": "5 - Pivot",
-              "gs40": 9.96,
+              "gs40": 9.77,
               "minutes": 10,
               "rating": {
-                "global": 17,
-                "tir": 28,
-                "creation": 9,
-                "rebond": 63,
-                "defense": 40,
-                "minutes_2026": 9,
-                "fiabilite": 0.7
-              },
-              "absent": false
-            },
-            {
-              "name": "Matthys Mahop",
-              "position": "1/2 - Meneur/Arrière",
-              "gs40": 9.26,
-              "minutes": 6,
-              "rating": {
-                "global": 13,
-                "tir": 15,
-                "creation": 80,
-                "rebond": 22,
-                "defense": 58,
-                "minutes_2026": 22,
-                "fiabilite": 0.68
+                "global": 16,
+                "tir": 26,
+                "creation": 10,
+                "rebond": 62,
+                "defense": 36,
+                "minutes_2026": 18,
+                "fiabilite": 0.71
               },
               "absent": false
             },
@@ -12388,31 +12372,31 @@
               "name": "Baba Coulibaly",
               "position": "3/4 - Ailier/Ailier fort",
               "gs40": 9.18,
-              "minutes": 4,
+              "minutes": 6,
               "rating": {
-                "global": 11,
+                "global": 12,
                 "tir": 9,
                 "creation": 25,
                 "rebond": 41,
-                "defense": 10,
+                "defense": 11,
                 "minutes_2026": 0,
                 "fiabilite": 0.71
               },
               "absent": false
             },
             {
-              "name": "Kevin Harley",
-              "position": "2/3 - Arrière/Ailier",
-              "gs40": 9.11,
-              "minutes": 0,
+              "name": "Matthys Mahop",
+              "position": "1/2 - Meneur/Arrière",
+              "gs40": 9.05,
+              "minutes": 4,
               "rating": {
-                "global": 10,
-                "tir": 23,
-                "creation": 71,
-                "rebond": 31,
-                "defense": 13,
-                "minutes_2026": 30,
-                "fiabilite": 0.87
+                "global": 11,
+                "tir": 20,
+                "creation": 74,
+                "rebond": 22,
+                "defense": 50,
+                "minutes_2026": 38,
+                "fiabilite": 0.7
               },
               "absent": false
             },
@@ -12429,6 +12413,22 @@
                 "defense": 50,
                 "minutes_2026": 0,
                 "fiabilite": 0.55
+              },
+              "absent": false
+            },
+            {
+              "name": "Kevin Harley",
+              "position": "2/3 - Arrière/Ailier",
+              "gs40": 8.71,
+              "minutes": 0,
+              "rating": {
+                "global": 7,
+                "tir": 21,
+                "creation": 69,
+                "rebond": 31,
+                "defense": 17,
+                "minutes_2026": 50,
+                "fiabilite": 0.88
               },
               "absent": false
             },
@@ -12453,23 +12453,23 @@
           "rotation_size": 10,
           "complete": false,
           "profile": {
-            "global": 57,
+            "global": 60,
             "tir": 57,
             "creation": 48,
-            "rebond": 53,
-            "defense": 50,
-            "attaque": 52,
-            "defense_reb": 52
+            "rebond": 56,
+            "defense": 56,
+            "attaque": 53,
+            "defense_reb": 56
           },
-          "power_rel": -5.61,
+          "power_rel": -3.78,
           "real_wins": 0,
-          "real_losses": 1,
-          "wins": 15.5,
-          "losses": 22.5,
-          "p_promotion": 0.0009,
-          "p_playoffs": 0.0386,
-          "p_playin": 0.1202,
-          "p_relegation": 0.3413
+          "real_losses": 2,
+          "wins": 16.1,
+          "losses": 21.9,
+          "p_promotion": 0.0029,
+          "p_playoffs": 0.0599,
+          "p_playin": 0.1733,
+          "p_relegation": 0.2615
         },
         "1889": {
           "power": 64.64,
@@ -12480,10 +12480,10 @@
               "gs40": 14.19,
               "minutes": 33,
               "rating": {
-                "global": 76,
-                "tir": 82,
+                "global": 75,
+                "tir": 80,
                 "creation": 89,
-                "rebond": 8,
+                "rebond": 7,
                 "defense": 82,
                 "minutes_2026": 60,
                 "fiabilite": 0.78
@@ -12512,11 +12512,11 @@
               "gs40": 13.58,
               "minutes": 29,
               "rating": {
-                "global": 68,
-                "tir": 73,
+                "global": 67,
+                "tir": 72,
                 "creation": 11,
                 "rebond": 75,
-                "defense": 23,
+                "defense": 22,
                 "minutes_2026": 41,
                 "fiabilite": 0.81
               },
@@ -12529,7 +12529,7 @@
               "minutes": 27,
               "rating": {
                 "global": 53,
-                "tir": 67,
+                "tir": 66,
                 "creation": 14,
                 "rebond": 69,
                 "defense": 54,
@@ -12548,7 +12548,7 @@
                 "tir": 57,
                 "creation": 13,
                 "rebond": 80,
-                "defense": 78,
+                "defense": 79,
                 "minutes_2026": 33,
                 "fiabilite": 0.63
               },
@@ -12564,7 +12564,7 @@
                 "tir": 12,
                 "creation": 16,
                 "rebond": 90,
-                "defense": 88,
+                "defense": 87,
                 "minutes_2026": 42,
                 "fiabilite": 0.82
               },
@@ -12580,7 +12580,7 @@
                 "tir": 6,
                 "creation": 96,
                 "rebond": 62,
-                "defense": 89,
+                "defense": 88,
                 "minutes_2026": 0,
                 "fiabilite": 0.86
               },
@@ -12592,11 +12592,11 @@
               "gs40": 11.94,
               "minutes": 10,
               "rating": {
-                "global": 46,
+                "global": 45,
                 "tir": 62,
                 "creation": 50,
                 "rebond": 29,
-                "defense": 48,
+                "defense": 46,
                 "minutes_2026": 62,
                 "fiabilite": 0.73
               },
@@ -12609,10 +12609,10 @@
               "minutes": 6,
               "rating": {
                 "global": 40,
-                "tir": 49,
-                "creation": 45,
-                "rebond": 35,
-                "defense": 72,
+                "tir": 50,
+                "creation": 44,
+                "rebond": 36,
+                "defense": 71,
                 "minutes_2026": 25,
                 "fiabilite": 0.73
               },
@@ -12656,11 +12656,11 @@
               "gs40": 9.26,
               "minutes": 0,
               "rating": {
-                "global": 12,
+                "global": 13,
                 "tir": 33,
                 "creation": 40,
                 "rebond": 26,
-                "defense": 8,
+                "defense": 9,
                 "minutes_2026": 38,
                 "fiabilite": 0.81
               },
@@ -12695,31 +12695,47 @@
             "attaque": 48,
             "defense_reb": 61
           },
-          "power_rel": -5.22,
+          "power_rel": -5.39,
           "real_wins": 0,
           "real_losses": 2,
           "wins": 15.4,
           "losses": 22.6,
-          "p_promotion": 0.0015,
-          "p_playoffs": 0.0299,
-          "p_playin": 0.109,
-          "p_relegation": 0.3452
+          "p_promotion": 0.0005,
+          "p_playoffs": 0.0329,
+          "p_playin": 0.1173,
+          "p_relegation": 0.3554
         },
         "1890": {
-          "power": 70.73,
+          "power": 70.22,
           "players": [
             {
               "name": "Jalen Moore",
               "position": "3/4 - Ailier/Ailier fort",
-              "gs40": 16.49,
+              "gs40": 16.04,
               "minutes": 33,
               "rating": {
-                "global": 93,
-                "tir": 93,
-                "creation": 89,
-                "rebond": 23,
-                "defense": 57,
-                "minutes_2026": 30,
+                "global": 90,
+                "tir": 91,
+                "creation": 88,
+                "rebond": 22,
+                "defense": 53,
+                "minutes_2026": 61,
+                "fiabilite": 0.8
+              },
+              "absent": false
+            },
+            {
+              "name": "Akram Naji",
+              "position": "2/3 - Arrière/Ailier",
+              "gs40": 15.81,
+              "minutes": 31,
+              "rating": {
+                "global": 89,
+                "tir": 88,
+                "creation": 80,
+                "rebond": 32,
+                "defense": 99,
+                "minutes_2026": 33,
                 "fiabilite": 0.77
               },
               "absent": false
@@ -12727,47 +12743,31 @@
             {
               "name": "Jared Ambrose",
               "position": "5 - Pivot",
-              "gs40": 15.77,
-              "minutes": 31,
+              "gs40": 15.04,
+              "minutes": 29,
               "rating": {
-                "global": 89,
-                "tir": 97,
+                "global": 83,
+                "tir": 95,
                 "creation": 5,
                 "rebond": 80,
-                "defense": 71,
-                "minutes_2026": 19,
-                "fiabilite": 0.74
+                "defense": 73,
+                "minutes_2026": 29,
+                "fiabilite": 0.75
               },
               "absent": false
             },
             {
               "name": "Marchelus Avery",
               "position": "1/2 - Meneur/Arrière",
-              "gs40": 14.7,
-              "minutes": 29,
-              "rating": {
-                "global": 82,
-                "tir": 88,
-                "creation": 48,
-                "rebond": 45,
-                "defense": 80,
-                "minutes_2026": 27,
-                "fiabilite": 0.74
-              },
-              "absent": false
-            },
-            {
-              "name": "Akram Naji",
-              "position": "2/3 - Arrière/Ailier",
-              "gs40": 14.28,
+              "gs40": 14.57,
               "minutes": 27,
               "rating": {
-                "global": 77,
-                "tir": 74,
-                "creation": 78,
-                "rebond": 36,
-                "defense": 97,
-                "minutes_2026": 14,
+                "global": 79,
+                "tir": 86,
+                "creation": 45,
+                "rebond": 49,
+                "defense": 71,
+                "minutes_2026": 57,
                 "fiabilite": 0.76
               },
               "absent": false
@@ -12775,48 +12775,16 @@
             {
               "name": "Vincent Vent",
               "position": "4/5 - Ailier fort/Pivot",
-              "gs40": 12.73,
+              "gs40": 12.3,
               "minutes": 25,
               "rating": {
-                "global": 57,
-                "tir": 79,
-                "creation": 1,
-                "rebond": 85,
-                "defense": 10,
-                "minutes_2026": 19,
-                "fiabilite": 0.84
-              },
-              "absent": false
-            },
-            {
-              "name": "Mohamed Choua",
-              "position": "3/4 - Ailier/Ailier fort",
-              "gs40": 12.61,
-              "minutes": 20,
-              "rating": {
-                "global": 56,
-                "tir": 23,
-                "creation": 43,
-                "rebond": 86,
-                "defense": 46,
-                "minutes_2026": 25,
-                "fiabilite": 0.88
-              },
-              "absent": false
-            },
-            {
-              "name": "Dennis Ona Embo",
-              "position": "1/2 - Meneur/Arrière",
-              "gs40": 12.29,
-              "minutes": 15,
-              "rating": {
-                "global": 49,
-                "tir": 55,
-                "creation": 92,
-                "rebond": 0,
-                "defense": 25,
-                "minutes_2026": 15,
-                "fiabilite": 0.82
+                "global": 50,
+                "tir": 75,
+                "creation": 0,
+                "rebond": 81,
+                "defense": 7,
+                "minutes_2026": 32,
+                "fiabilite": 0.85
               },
               "absent": false
             },
@@ -12824,12 +12792,12 @@
               "name": "Chris Mpaka",
               "position": "4/5 - Ailier fort/Pivot",
               "gs40": 12.21,
-              "minutes": 10,
+              "minutes": 20,
               "rating": {
-                "global": 48,
-                "tir": 54,
+                "global": 49,
+                "tir": 55,
                 "creation": 0,
-                "rebond": 82,
+                "rebond": 83,
                 "defense": 91,
                 "minutes_2026": 0,
                 "fiabilite": 0.62
@@ -12837,50 +12805,82 @@
               "absent": false
             },
             {
+              "name": "Mohamed Choua",
+              "position": "3/4 - Ailier/Ailier fort",
+              "gs40": 12.18,
+              "minutes": 15,
+              "rating": {
+                "global": 48,
+                "tir": 14,
+                "creation": 46,
+                "rebond": 84,
+                "defense": 51,
+                "minutes_2026": 54,
+                "fiabilite": 0.89
+              },
+              "absent": false
+            },
+            {
+              "name": "Dennis Ona Embo",
+              "position": "1/2 - Meneur/Arrière",
+              "gs40": 11.92,
+              "minutes": 10,
+              "rating": {
+                "global": 44,
+                "tir": 49,
+                "creation": 92,
+                "rebond": 1,
+                "defense": 33,
+                "minutes_2026": 24,
+                "fiabilite": 0.82
+              },
+              "absent": false
+            },
+            {
               "name": "Igor Mintogo",
               "position": "3/4 - Ailier/Ailier fort",
-              "gs40": 11.68,
+              "gs40": 11.69,
               "minutes": 6,
               "rating": {
                 "global": 42,
                 "tir": 60,
-                "creation": 47,
-                "rebond": 10,
-                "defense": 34,
-                "minutes_2026": 30,
-                "fiabilite": 0.8
+                "creation": 42,
+                "rebond": 9,
+                "defense": 25,
+                "minutes_2026": 56,
+                "fiabilite": 0.82
               },
               "absent": false
             },
             {
               "name": "Rosaire Malonga",
               "position": "1/2 - Meneur/Arrière",
-              "gs40": 9.38,
+              "gs40": 8.98,
               "minutes": 4,
               "rating": {
-                "global": 14,
-                "tir": 21,
-                "creation": 76,
-                "rebond": 4,
-                "defense": 47,
-                "minutes_2026": 32,
-                "fiabilite": 0.8
+                "global": 10,
+                "tir": 11,
+                "creation": 75,
+                "rebond": 13,
+                "defense": 48,
+                "minutes_2026": 51,
+                "fiabilite": 0.81
               },
               "absent": false
             },
             {
               "name": "Niels Pharose",
               "position": "3/4 - Ailier/Ailier fort",
-              "gs40": 8.79,
+              "gs40": 8.64,
               "minutes": 0,
               "rating": {
-                "global": 7,
-                "tir": 17,
-                "creation": 31,
-                "rebond": 27,
-                "defense": 34,
-                "minutes_2026": 15,
-                "fiabilite": 0.74
+                "global": 6,
+                "tir": 16,
+                "creation": 34,
+                "rebond": 26,
+                "defense": 29,
+                "minutes_2026": 28,
+                "fiabilite": 0.75
               },
               "absent": false
             }
@@ -12889,23 +12889,23 @@
           "rotation_size": 10,
           "complete": true,
           "profile": {
-            "global": 72,
+            "global": 70,
             "tir": 74,
-            "creation": 47,
-            "rebond": 51,
-            "defense": 59,
-            "attaque": 61,
-            "defense_reb": 55
+            "creation": 45,
+            "rebond": 52,
+            "defense": 61,
+            "attaque": 59,
+            "defense_reb": 57
           },
-          "power_rel": 0.88,
+          "power_rel": 0.19,
           "real_wins": 0,
-          "real_losses": 1,
-          "wins": 18.8,
-          "losses": 19.2,
-          "p_promotion": 0.0244,
-          "p_playoffs": 0.2422,
-          "p_playin": 0.4716,
-          "p_relegation": 0.067
+          "real_losses": 2,
+          "wins": 18.2,
+          "losses": 19.8,
+          "p_promotion": 0.0138,
+          "p_playoffs": 0.183,
+          "p_playin": 0.3929,
+          "p_relegation": 0.0921
         },
         "1891": {
           "power": 72.82,
@@ -12920,7 +12920,7 @@
                 "tir": 97,
                 "creation": 4,
                 "rebond": 90,
-                "defense": 72,
+                "defense": 71,
                 "minutes_2026": 46,
                 "fiabilite": 0.8
               },
@@ -12932,11 +12932,11 @@
               "gs40": 15.71,
               "minutes": 31,
               "rating": {
-                "global": 89,
+                "global": 88,
                 "tir": 38,
                 "creation": 82,
                 "rebond": 88,
-                "defense": 98,
+                "defense": 97,
                 "minutes_2026": 41,
                 "fiabilite": 0.82
               },
@@ -12948,11 +12948,11 @@
               "gs40": 14.91,
               "minutes": 29,
               "rating": {
-                "global": 85,
-                "tir": 53,
+                "global": 83,
+                "tir": 54,
                 "creation": 36,
                 "rebond": 96,
-                "defense": 36,
+                "defense": 37,
                 "minutes_2026": 33,
                 "fiabilite": 0.86
               },
@@ -12965,10 +12965,10 @@
               "minutes": 27,
               "rating": {
                 "global": 77,
-                "tir": 46,
-                "creation": 60,
-                "rebond": 84,
-                "defense": 82,
+                "tir": 47,
+                "creation": 61,
+                "rebond": 85,
+                "defense": 81,
                 "minutes_2026": 52,
                 "fiabilite": 0.87
               },
@@ -12980,8 +12980,8 @@
               "gs40": 13.27,
               "minutes": 25,
               "rating": {
-                "global": 65,
-                "tir": 87,
+                "global": 64,
+                "tir": 86,
                 "creation": 78,
                 "rebond": 11,
                 "defense": 24,
@@ -12996,11 +12996,11 @@
               "gs40": 13.18,
               "minutes": 20,
               "rating": {
-                "global": 63,
-                "tir": 69,
+                "global": 62,
+                "tir": 68,
                 "creation": 41,
-                "rebond": 67,
-                "defense": 12,
+                "rebond": 66,
+                "defense": 13,
                 "minutes_2026": 51,
                 "fiabilite": 0.89
               },
@@ -13013,9 +13013,9 @@
               "minutes": 15,
               "rating": {
                 "global": 61,
-                "tir": 80,
+                "tir": 79,
                 "creation": 83,
-                "rebond": 3,
+                "rebond": 4,
                 "defense": 13,
                 "minutes_2026": 65,
                 "fiabilite": 0.9
@@ -13029,7 +13029,7 @@
               "minutes": 10,
               "rating": {
                 "global": 47,
-                "tir": 31,
+                "tir": 32,
                 "creation": 6,
                 "rebond": 96,
                 "defense": 80,
@@ -13045,10 +13045,10 @@
               "minutes": 6,
               "rating": {
                 "global": 38,
-                "tir": 14,
+                "tir": 15,
                 "creation": 100,
                 "rebond": 38,
-                "defense": 79,
+                "defense": 80,
                 "minutes_2026": 19,
                 "fiabilite": 0.84
               },
@@ -13063,7 +13063,7 @@
                 "global": 29,
                 "tir": 34,
                 "creation": 27,
-                "rebond": 58,
+                "rebond": 57,
                 "defense": 31,
                 "minutes_2026": 0,
                 "fiabilite": 0.72
@@ -13077,7 +13077,7 @@
               "minutes": 0,
               "rating": {
                 "global": 28,
-                "tir": 34,
+                "tir": 35,
                 "creation": 70,
                 "rebond": 37,
                 "defense": 58,
@@ -13108,11 +13108,11 @@
               "gs40": 9.09,
               "minutes": 0,
               "rating": {
-                "global": 9,
-                "tir": 16,
+                "global": 11,
+                "tir": 17,
                 "creation": 38,
                 "rebond": 41,
-                "defense": 16,
+                "defense": 17,
                 "minutes_2026": 0,
                 "fiabilite": 0.54
               },
@@ -13139,23 +13139,23 @@
           "rotation_size": 10,
           "complete": true,
           "profile": {
-            "global": 76,
+            "global": 75,
             "tir": 62,
             "creation": 51,
             "rebond": 69,
-            "defense": 56,
-            "attaque": 56,
+            "defense": 55,
+            "attaque": 57,
             "defense_reb": 62
           },
-          "power_rel": 2.96,
+          "power_rel": 2.79,
           "real_wins": 0,
           "real_losses": 2,
-          "wins": 19.4,
-          "losses": 18.6,
-          "p_promotion": 0.0344,
-          "p_playoffs": 0.3036,
-          "p_playin": 0.5503,
-          "p_relegation": 0.0418
+          "wins": 19.3,
+          "losses": 18.7,
+          "p_promotion": 0.0284,
+          "p_playoffs": 0.2893,
+          "p_playin": 0.5451,
+          "p_relegation": 0.0421
         },
         "1893": {
           "power": 70.38,
@@ -13169,7 +13169,7 @@
                 "global": 99,
                 "tir": 100,
                 "creation": 81,
-                "rebond": 26,
+                "rebond": 27,
                 "defense": 51,
                 "minutes_2026": 52,
                 "fiabilite": 0.8
@@ -13183,7 +13183,7 @@
               "minutes": 31,
               "rating": {
                 "global": 96,
-                "tir": 25,
+                "tir": 26,
                 "creation": 51,
                 "rebond": 100,
                 "defense": 100,
@@ -13198,10 +13198,10 @@
               "gs40": 13.92,
               "minutes": 29,
               "rating": {
-                "global": 73,
+                "global": 72,
                 "tir": 75,
                 "creation": 15,
-                "rebond": 77,
+                "rebond": 76,
                 "defense": 83,
                 "minutes_2026": 50,
                 "fiabilite": 0.73
@@ -13214,11 +13214,11 @@
               "gs40": 13.23,
               "minutes": 27,
               "rating": {
-                "global": 64,
+                "global": 63,
                 "tir": 33,
                 "creation": 94,
                 "rebond": 40,
-                "defense": 50,
+                "defense": 49,
                 "minutes_2026": 47,
                 "fiabilite": 0.6
               },
@@ -13230,10 +13230,10 @@
               "gs40": 12.31,
               "minutes": 25,
               "rating": {
-                "global": 50,
+                "global": 51,
                 "tir": 77,
                 "creation": 77,
-                "rebond": 13,
+                "rebond": 12,
                 "defense": 3,
                 "minutes_2026": 69,
                 "fiabilite": 0.84
@@ -13246,7 +13246,7 @@
               "gs40": 11.82,
               "minutes": 20,
               "rating": {
-                "global": 44,
+                "global": 43,
                 "tir": 49,
                 "creation": 18,
                 "rebond": 59,
@@ -13262,11 +13262,11 @@
               "gs40": 11.57,
               "minutes": 15,
               "rating": {
-                "global": 38,
+                "global": 37,
                 "tir": 37,
                 "creation": 92,
-                "rebond": 34,
-                "defense": 63,
+                "rebond": 35,
+                "defense": 62,
                 "minutes_2026": 13,
                 "fiabilite": 0.71
               },
@@ -13282,7 +13282,7 @@
                 "tir": 45,
                 "creation": 44,
                 "rebond": 61,
-                "defense": 6,
+                "defense": 7,
                 "minutes_2026": 55,
                 "fiabilite": 0.83
               },
@@ -13296,7 +13296,7 @@
               "rating": {
                 "global": 25,
                 "tir": 37,
-                "creation": 47,
+                "creation": 48,
                 "rebond": 51,
                 "defense": 76,
                 "minutes_2026": 49,
@@ -13311,10 +13311,10 @@
               "minutes": 4,
               "rating": {
                 "global": 23,
-                "tir": 17,
-                "creation": 13,
-                "rebond": 66,
-                "defense": 9,
+                "tir": 18,
+                "creation": 14,
+                "rebond": 65,
+                "defense": 11,
                 "minutes_2026": 32,
                 "fiabilite": 0.79
               },
@@ -13327,10 +13327,10 @@
               "minutes": 0,
               "rating": {
                 "global": 5,
-                "tir": 12,
+                "tir": 13,
                 "creation": 63,
                 "rebond": 15,
-                "defense": 5,
+                "defense": 6,
                 "minutes_2026": 8,
                 "fiabilite": 0.59
               },
@@ -13341,7 +13341,7 @@
           "rotation_size": 10,
           "complete": true,
           "profile": {
-            "global": 67,
+            "global": 66,
             "tir": 57,
             "creation": 58,
             "rebond": 52,
@@ -13349,15 +13349,15 @@
             "attaque": 58,
             "defense_reb": 52
           },
-          "power_rel": 0.53,
+          "power_rel": 0.35,
           "real_wins": 1,
           "real_losses": 1,
           "wins": 19.4,
           "losses": 18.6,
-          "p_promotion": 0.0342,
-          "p_playoffs": 0.3137,
-          "p_playin": 0.5553,
-          "p_relegation": 0.0412
+          "p_promotion": 0.0288,
+          "p_playoffs": 0.2972,
+          "p_playin": 0.5504,
+          "p_relegation": 0.0451
         }
       }
     }
@@ -13873,7 +13873,7 @@
       6,
       4
     ],
-    "matches_played": 18
+    "matches_played": 20
   },
   "absents": [
     {
