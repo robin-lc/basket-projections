@@ -1,5 +1,5 @@
 {
-  "reference": "France Pro B (Élite 2) = 1.00",
+  "reference": "France Élite 2 (ex-Pro B) = 1.00",
   "usage": "stat40 convertie en équivalent Élite 2 = stat40 × coef (SPECS.md §7)",
   "source": "estimations (classements Eurohoops 2025-26, German Basketball Analytics 2025, coefficients FIBA BCL) ; à remplacer par des coefficients calculés dès qu'une ligue compte assez de transferts vers ou depuis l'Élite 2",
   "leagues": [
@@ -249,7 +249,7 @@
       ]
     },
     {
-      "name": "France Pro B",
+      "name": "France Élite 2",
       "country": "France",
       "level": 2,
       "coef": 1.0,
@@ -615,7 +615,7 @@
       ]
     },
     {
-      "name": "France Espoirs Pro B",
+      "name": "France Espoirs Élite 2",
       "country": "France",
       "level": "jeunes",
       "coef": 0.55,

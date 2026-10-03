@@ -15,8 +15,9 @@ K = 250                            # minutes, prior weight and rating threshold
 AGE_YOUNG, AGE_OLD, AGE_UP, AGE_DOWN = 25, 31, 1.05, 0.95
 CALIB_MIN, CALIB_PAIRS = 300, 15
 # Provisional coefficients from leagues.json (SPECS §7), replaced by calibration when enough transfers exist
-LNB_LEAGUES = {"PROB": "France Pro B", "PROA": "France Betclic Elite",
-               "ESPA": "France Espoirs Betclic Elite", "ESPB": "France Espoirs Pro B"}
+LNB_LEAGUES = {  # LNB API codes (PROB = Élite 2, ex-Pro B) -> leagues.json names
+               "PROB": "France Élite 2", "PROA": "France Betclic Elite",
+               "ESPA": "France Espoirs Betclic Elite", "ESPB": "France Espoirs Élite 2"}
 LEAGUES = json.load(open("leagues.json", encoding="utf-8"))
 _coefs = {l["name"]: l["coef"] for l in LEAGUES["leagues"]}
 PROVISIONAL = {abbrev: _coefs[name] for abbrev, name in LNB_LEAGUES.items()}

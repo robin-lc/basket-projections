@@ -51,7 +51,7 @@ def main():
             if details:
                 line += " — " + ", ".join(details)
             if prev:
-                line += f' — dernier club : {prev[-1]["title"]} ({prev[-1]["year"]})'
+                line += f' — dernier club : {re.sub(r"(?i)pro b\b", "Élite 2", prev[-1]["title"])} ({prev[-1]["year"]})'
             if pid in pb_pages:
                 groups["page"].append((t["name"], line))
             elif eff:
