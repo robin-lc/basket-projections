@@ -1,0 +1,10 @@
+# Publie site/ (déjà généré par scripts/build_page.py et commité) sur GitLab Pages
+pages:
+  image: alpine
+  script:
+    - cp -r site public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
