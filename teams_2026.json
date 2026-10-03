@@ -5,7 +5,8 @@
   "sims": 10000,
   "zones": {
     "promotion": 1,
-    "playoffs": 9,
+    "playoffs": 6,
+    "playin": 10,
     "relegation": 2
   },
   "calibration": {
@@ -328,7 +329,8 @@
           "wins": 16.5,
           "losses": 21.5,
           "p_promotion": 0.0026,
-          "p_playoffs": 0.1745,
+          "p_playoffs": 0.0762,
+          "p_playin": 0.2162,
           "p_relegation": 0.2199
         },
         "1875": {
@@ -545,7 +547,8 @@
           "wins": 20.2,
           "losses": 17.8,
           "p_promotion": 0.0433,
-          "p_playoffs": 0.6026,
+          "p_playoffs": 0.4008,
+          "p_playin": 0.6599,
           "p_relegation": 0.027
         },
         "1876": {
@@ -778,7 +781,8 @@
           "wins": 22.5,
           "losses": 15.5,
           "p_promotion": 0.1575,
-          "p_playoffs": 0.8404,
+          "p_playoffs": 0.6908,
+          "p_playin": 0.8761,
           "p_relegation": 0.005
         },
         "1877": {
@@ -1019,7 +1023,8 @@
           "wins": 19.7,
           "losses": 18.3,
           "p_promotion": 0.0313,
-          "p_playoffs": 0.5385,
+          "p_playoffs": 0.3455,
+          "p_playin": 0.6011,
           "p_relegation": 0.0371
         },
         "1878": {
@@ -1236,7 +1241,8 @@
           "wins": 18.1,
           "losses": 19.9,
           "p_promotion": 0.0088,
-          "p_playoffs": 0.3366,
+          "p_playoffs": 0.1716,
+          "p_playin": 0.3978,
           "p_relegation": 0.0974
         },
         "1879": {
@@ -1437,7 +1443,8 @@
           "wins": 19.7,
           "losses": 18.3,
           "p_promotion": 0.0331,
-          "p_playoffs": 0.539,
+          "p_playoffs": 0.3397,
+          "p_playin": 0.5991,
           "p_relegation": 0.0387
         },
         "1880": {
@@ -1654,7 +1661,8 @@
           "wins": 16.5,
           "losses": 21.5,
           "p_promotion": 0.0026,
-          "p_playoffs": 0.1664,
+          "p_playoffs": 0.0731,
+          "p_playin": 0.2077,
           "p_relegation": 0.2205
         },
         "1930": {
@@ -1863,7 +1871,8 @@
           "wins": 16.3,
           "losses": 21.7,
           "p_promotion": 0.0019,
-          "p_playoffs": 0.1521,
+          "p_playoffs": 0.0664,
+          "p_playin": 0.1905,
           "p_relegation": 0.2402
         },
         "1881": {
@@ -2088,7 +2097,8 @@
           "wins": 17.0,
           "losses": 21.0,
           "p_promotion": 0.0036,
-          "p_playoffs": 0.2175,
+          "p_playoffs": 0.0999,
+          "p_playin": 0.2617,
           "p_relegation": 0.1723
         },
         "1882": {
@@ -2289,7 +2299,8 @@
           "wins": 19.5,
           "losses": 18.5,
           "p_promotion": 0.025,
-          "p_playoffs": 0.5156,
+          "p_playoffs": 0.3189,
+          "p_playin": 0.5798,
           "p_relegation": 0.0409
         },
         "1883": {
@@ -2538,7 +2549,8 @@
           "wins": 20.6,
           "losses": 17.4,
           "p_promotion": 0.0491,
-          "p_playoffs": 0.6511,
+          "p_playoffs": 0.455,
+          "p_playin": 0.7041,
           "p_relegation": 0.0188
         },
         "1884": {
@@ -2723,7 +2735,8 @@
           "wins": 17.1,
           "losses": 20.9,
           "p_promotion": 0.0041,
-          "p_playoffs": 0.2298,
+          "p_playoffs": 0.1073,
+          "p_playin": 0.287,
           "p_relegation": 0.162
         },
         "1885": {
@@ -2940,7 +2953,8 @@
           "wins": 15.7,
           "losses": 22.3,
           "p_promotion": 0.0013,
-          "p_playoffs": 0.1114,
+          "p_playoffs": 0.0441,
+          "p_playin": 0.145,
           "p_relegation": 0.3119
         },
         "1886": {
@@ -3157,7 +3171,8 @@
           "wins": 21.2,
           "losses": 16.8,
           "p_promotion": 0.0813,
-          "p_playoffs": 0.7301,
+          "p_playoffs": 0.5398,
+          "p_playin": 0.7776,
           "p_relegation": 0.0119
         },
         "1887": {
@@ -3382,7 +3397,8 @@
           "wins": 24.7,
           "losses": 13.3,
           "p_promotion": 0.4249,
-          "p_playoffs": 0.9549,
+          "p_playoffs": 0.8878,
+          "p_playin": 0.9672,
           "p_relegation": 0.0004
         },
         "1888": {
@@ -3615,7 +3631,8 @@
           "wins": 16.6,
           "losses": 21.4,
           "p_promotion": 0.0033,
-          "p_playoffs": 0.1804,
+          "p_playoffs": 0.0766,
+          "p_playin": 0.2254,
           "p_relegation": 0.2009
         },
         "1889": {
@@ -3848,7 +3865,8 @@
           "wins": 18.1,
           "losses": 19.9,
           "p_promotion": 0.0082,
-          "p_playoffs": 0.3337,
+          "p_playoffs": 0.1769,
+          "p_playin": 0.3942,
           "p_relegation": 0.0961
         },
         "1890": {
@@ -4049,7 +4067,8 @@
           "wins": 19.6,
           "losses": 18.4,
           "p_promotion": 0.026,
-          "p_playoffs": 0.5221,
+          "p_playoffs": 0.3233,
+          "p_playin": 0.5846,
           "p_relegation": 0.0435
         },
         "1891": {
@@ -4298,7 +4317,8 @@
           "wins": 20.8,
           "losses": 17.2,
           "p_promotion": 0.0634,
-          "p_playoffs": 0.6742,
+          "p_playoffs": 0.4759,
+          "p_playin": 0.7309,
           "p_relegation": 0.0179
         },
         "1893": {
@@ -4499,7 +4519,8 @@
           "wins": 19.6,
           "losses": 18.4,
           "p_promotion": 0.0287,
-          "p_playoffs": 0.5291,
+          "p_playoffs": 0.3304,
+          "p_playin": 0.5941,
           "p_relegation": 0.0376
         }
       }
@@ -4722,7 +4743,8 @@
           "wins": 18.0,
           "losses": 20.0,
           "p_promotion": 0.0114,
-          "p_playoffs": 0.3096,
+          "p_playoffs": 0.1608,
+          "p_playin": 0.3621,
           "p_relegation": 0.1128
         },
         "1875": {
@@ -4939,7 +4961,8 @@
           "wins": 20.5,
           "losses": 17.5,
           "p_promotion": 0.073,
-          "p_playoffs": 0.6395,
+          "p_playoffs": 0.4519,
+          "p_playin": 0.6964,
           "p_relegation": 0.0226
         },
         "1876": {
@@ -5172,7 +5195,8 @@
           "wins": 21.4,
           "losses": 16.6,
           "p_promotion": 0.1055,
-          "p_playoffs": 0.7459,
+          "p_playoffs": 0.5618,
+          "p_playin": 0.7926,
           "p_relegation": 0.0099
         },
         "1877": {
@@ -5413,7 +5437,8 @@
           "wins": 20.0,
           "losses": 18.0,
           "p_promotion": 0.0505,
-          "p_playoffs": 0.5656,
+          "p_playoffs": 0.3707,
+          "p_playin": 0.623,
           "p_relegation": 0.0303
         },
         "1878": {
@@ -5630,7 +5655,8 @@
           "wins": 18.7,
           "losses": 19.3,
           "p_promotion": 0.0216,
-          "p_playoffs": 0.4013,
+          "p_playoffs": 0.2382,
+          "p_playin": 0.4618,
           "p_relegation": 0.0742
         },
         "1879": {
@@ -5831,7 +5857,8 @@
           "wins": 20.1,
           "losses": 17.9,
           "p_promotion": 0.0562,
-          "p_playoffs": 0.5743,
+          "p_playoffs": 0.386,
+          "p_playin": 0.6304,
           "p_relegation": 0.0315
         },
         "1880": {
@@ -6048,7 +6075,8 @@
           "wins": 17.2,
           "losses": 20.8,
           "p_promotion": 0.005,
-          "p_playoffs": 0.2266,
+          "p_playoffs": 0.1056,
+          "p_playin": 0.274,
           "p_relegation": 0.1727
         },
         "1930": {
@@ -6257,7 +6285,8 @@
           "wins": 15.7,
           "losses": 22.3,
           "p_promotion": 0.0016,
-          "p_playoffs": 0.1125,
+          "p_playoffs": 0.0446,
+          "p_playin": 0.1401,
           "p_relegation": 0.3265
         },
         "1881": {
@@ -6482,7 +6511,8 @@
           "wins": 17.4,
           "losses": 20.6,
           "p_promotion": 0.0068,
-          "p_playoffs": 0.2409,
+          "p_playoffs": 0.1223,
+          "p_playin": 0.2936,
           "p_relegation": 0.1563
         },
         "1882": {
@@ -6683,7 +6713,8 @@
           "wins": 20.1,
           "losses": 17.9,
           "p_promotion": 0.0559,
-          "p_playoffs": 0.5826,
+          "p_playoffs": 0.3912,
+          "p_playin": 0.6435,
           "p_relegation": 0.0314
         },
         "1883": {
@@ -6932,7 +6963,8 @@
           "wins": 21.6,
           "losses": 16.4,
           "p_promotion": 0.1275,
-          "p_playoffs": 0.7614,
+          "p_playoffs": 0.5978,
+          "p_playin": 0.8041,
           "p_relegation": 0.0099
         },
         "1884": {
@@ -7117,7 +7149,8 @@
           "wins": 18.1,
           "losses": 19.9,
           "p_promotion": 0.0129,
-          "p_playoffs": 0.3242,
+          "p_playoffs": 0.174,
+          "p_playin": 0.3863,
           "p_relegation": 0.102
         },
         "1885": {
@@ -7334,7 +7367,8 @@
           "wins": 16.4,
           "losses": 21.6,
           "p_promotion": 0.0034,
-          "p_playoffs": 0.1561,
+          "p_playoffs": 0.0696,
+          "p_playin": 0.1927,
           "p_relegation": 0.2384
         },
         "1886": {
@@ -7551,7 +7585,8 @@
           "wins": 19.9,
           "losses": 18.1,
           "p_promotion": 0.0485,
-          "p_playoffs": 0.5597,
+          "p_playoffs": 0.3726,
+          "p_playin": 0.6189,
           "p_relegation": 0.0318
         },
         "1887": {
@@ -7776,7 +7811,8 @@
           "wins": 23.2,
           "losses": 14.8,
           "p_promotion": 0.2774,
-          "p_playoffs": 0.891,
+          "p_playoffs": 0.7751,
+          "p_playin": 0.9166,
           "p_relegation": 0.0022
         },
         "1888": {
@@ -8009,7 +8045,8 @@
           "wins": 16.0,
           "losses": 22.0,
           "p_promotion": 0.0025,
-          "p_playoffs": 0.1259,
+          "p_playoffs": 0.0532,
+          "p_playin": 0.1634,
           "p_relegation": 0.2931
         },
         "1889": {
@@ -8242,7 +8279,8 @@
           "wins": 16.5,
           "losses": 21.5,
           "p_promotion": 0.003,
-          "p_playoffs": 0.1599,
+          "p_playoffs": 0.0726,
+          "p_playin": 0.1988,
           "p_relegation": 0.2367
         },
         "1890": {
@@ -8443,7 +8481,8 @@
           "wins": 19.2,
           "losses": 18.8,
           "p_promotion": 0.0311,
-          "p_playoffs": 0.4678,
+          "p_playoffs": 0.2818,
+          "p_playin": 0.5317,
           "p_relegation": 0.0562
         },
         "1891": {
@@ -8692,7 +8731,8 @@
           "wins": 20.0,
           "losses": 18.0,
           "p_promotion": 0.0534,
-          "p_playoffs": 0.572,
+          "p_playoffs": 0.3827,
+          "p_playin": 0.6291,
           "p_relegation": 0.031
         },
         "1893": {
@@ -8893,7 +8933,8 @@
           "wins": 20.1,
           "losses": 17.9,
           "p_promotion": 0.0528,
-          "p_playoffs": 0.5832,
+          "p_playoffs": 0.3875,
+          "p_playin": 0.6409,
           "p_relegation": 0.0305
         }
       }
@@ -9116,7 +9157,8 @@
           "wins": 19.0,
           "losses": 19.0,
           "p_promotion": 0.0245,
-          "p_playoffs": 0.4401,
+          "p_playoffs": 0.2566,
+          "p_playin": 0.5014,
           "p_relegation": 0.0535
         },
         "1875": {
@@ -9333,7 +9375,8 @@
           "wins": 19.5,
           "losses": 18.5,
           "p_promotion": 0.0378,
-          "p_playoffs": 0.4968,
+          "p_playoffs": 0.3098,
+          "p_playin": 0.557,
           "p_relegation": 0.0431
         },
         "1876": {
@@ -9566,7 +9609,8 @@
           "wins": 21.0,
           "losses": 17.0,
           "p_promotion": 0.095,
-          "p_playoffs": 0.696,
+          "p_playoffs": 0.5098,
+          "p_playin": 0.747,
           "p_relegation": 0.0138
         },
         "1877": {
@@ -9807,7 +9851,8 @@
           "wins": 21.4,
           "losses": 16.6,
           "p_promotion": 0.1161,
-          "p_playoffs": 0.7353,
+          "p_playoffs": 0.551,
+          "p_playin": 0.7841,
           "p_relegation": 0.0126
         },
         "1878": {
@@ -10024,7 +10069,8 @@
           "wins": 17.1,
           "losses": 20.9,
           "p_promotion": 0.0065,
-          "p_playoffs": 0.2105,
+          "p_playoffs": 0.0974,
+          "p_playin": 0.2547,
           "p_relegation": 0.1633
         },
         "1879": {
@@ -10225,7 +10271,8 @@
           "wins": 20.8,
           "losses": 17.2,
           "p_promotion": 0.0856,
-          "p_playoffs": 0.6763,
+          "p_playoffs": 0.4892,
+          "p_playin": 0.7281,
           "p_relegation": 0.0151
         },
         "1880": {
@@ -10442,7 +10489,8 @@
           "wins": 18.3,
           "losses": 19.7,
           "p_promotion": 0.0173,
-          "p_playoffs": 0.3497,
+          "p_playoffs": 0.1903,
+          "p_playin": 0.4091,
           "p_relegation": 0.0852
         },
         "1930": {
@@ -10651,7 +10699,8 @@
           "wins": 15.2,
           "losses": 22.8,
           "p_promotion": 0.0013,
-          "p_playoffs": 0.0729,
+          "p_playoffs": 0.029,
+          "p_playin": 0.0966,
           "p_relegation": 0.3863
         },
         "1881": {
@@ -10876,7 +10925,8 @@
           "wins": 17.7,
           "losses": 20.3,
           "p_promotion": 0.0099,
-          "p_playoffs": 0.2688,
+          "p_playoffs": 0.1382,
+          "p_playin": 0.3231,
           "p_relegation": 0.1211
         },
         "1882": {
@@ -11077,7 +11127,8 @@
           "wins": 20.9,
           "losses": 17.1,
           "p_promotion": 0.088,
-          "p_playoffs": 0.6761,
+          "p_playoffs": 0.496,
+          "p_playin": 0.7318,
           "p_relegation": 0.0141
         },
         "1883": {
@@ -11326,7 +11377,8 @@
           "wins": 21.1,
           "losses": 16.9,
           "p_promotion": 0.0963,
-          "p_playoffs": 0.7064,
+          "p_playoffs": 0.5246,
+          "p_playin": 0.755,
           "p_relegation": 0.0133
         },
         "1884": {
@@ -11511,7 +11563,8 @@
           "wins": 17.2,
           "losses": 20.8,
           "p_promotion": 0.0051,
-          "p_playoffs": 0.2252,
+          "p_playoffs": 0.1089,
+          "p_playin": 0.2741,
           "p_relegation": 0.1546
         },
         "1885": {
@@ -11736,7 +11789,8 @@
           "wins": 19.2,
           "losses": 18.8,
           "p_promotion": 0.0299,
-          "p_playoffs": 0.4522,
+          "p_playoffs": 0.2738,
+          "p_playin": 0.5126,
           "p_relegation": 0.0565
         },
         "1886": {
@@ -11953,7 +12007,8 @@
           "wins": 20.0,
           "losses": 18.0,
           "p_promotion": 0.0499,
-          "p_playoffs": 0.5662,
+          "p_playoffs": 0.3725,
+          "p_playin": 0.6268,
           "p_relegation": 0.0271
         },
         "1887": {
@@ -12178,7 +12233,8 @@
           "wins": 22.8,
           "losses": 15.2,
           "p_promotion": 0.2414,
-          "p_playoffs": 0.8597,
+          "p_playoffs": 0.7249,
+          "p_playin": 0.8922,
           "p_relegation": 0.0039
         },
         "1888": {
@@ -12411,7 +12467,8 @@
           "wins": 15.5,
           "losses": 22.5,
           "p_promotion": 0.0009,
-          "p_playoffs": 0.0936,
+          "p_playoffs": 0.0386,
+          "p_playin": 0.1202,
           "p_relegation": 0.3413
         },
         "1889": {
@@ -12644,7 +12701,8 @@
           "wins": 15.4,
           "losses": 22.6,
           "p_promotion": 0.0015,
-          "p_playoffs": 0.0827,
+          "p_playoffs": 0.0299,
+          "p_playin": 0.109,
           "p_relegation": 0.3452
         },
         "1890": {
@@ -12845,7 +12903,8 @@
           "wins": 18.8,
           "losses": 19.2,
           "p_promotion": 0.0244,
-          "p_playoffs": 0.4068,
+          "p_playoffs": 0.2422,
+          "p_playin": 0.4716,
           "p_relegation": 0.067
         },
         "1891": {
@@ -13094,7 +13153,8 @@
           "wins": 19.4,
           "losses": 18.6,
           "p_promotion": 0.0344,
-          "p_playoffs": 0.4874,
+          "p_playoffs": 0.3036,
+          "p_playin": 0.5503,
           "p_relegation": 0.0418
         },
         "1893": {
@@ -13295,7 +13355,8 @@
           "wins": 19.4,
           "losses": 18.6,
           "p_promotion": 0.0342,
-          "p_playoffs": 0.4973,
+          "p_playoffs": 0.3137,
+          "p_playin": 0.5553,
           "p_relegation": 0.0412
         }
       }

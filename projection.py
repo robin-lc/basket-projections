@@ -20,8 +20,8 @@ from rating import SEASON, game_score, played_matches, prepare, rate_players, to
 
 ROTATION = [33, 31, 29, 27, 25, 20, 15, 10, 6, 4]  # minutes by rank in the team, sums to 200 = 5 × 40
 SIMS = 10_000
-# ponytail: indicative zones, check the 2026/27 Élite 2 rules and adjust
-PROMOTION, PLAYOFFS, RELEGATION = 1, 9, 2      # 1st, top 9, last 2
+# Élite 2 2026/27: 1st promoted, 2-6 play-offs, 7-10 play-in, last 2 relegated. Probabilities are cumulative: top 6, top 10
+PROMOTION, PLAYOFFS, PLAYIN, RELEGATION = 1, 6, 10, 2
 
 
 def team_records(comp_id, lnb):
@@ -170,6 +170,7 @@ def main():
                 "real_wins": real[t["id"]], "real_losses": sum(t["id"] in (m[1], m[2]) for m in done) - real[t["id"]],
                 "wins": round(wins[t["id"]], 1), "losses": round(games - wins[t["id"]], 1),
                 "p_promotion": round(sum(r[:PROMOTION]), 4), "p_playoffs": round(sum(r[:PLAYOFFS]), 4),
+                "p_playin": round(sum(r[:PLAYIN]), 4),
                 "p_relegation": round(sum(r[-RELEGATION:]), 4),
             })
         history.append({"journee": j, "matches": len(done), "teams": {t["id"]: t for t in teams}})
@@ -182,14 +183,14 @@ def main():
     teams = sorted(({"id": t["id"], "name": t["name"], "code": t["code"]} for t in roster["teams"]),
                    key=lambda t: -last[t["id"]]["wins"])
     out = {"season": roster["season"], "competition": roster["competition"], "games": games, "sims": SIMS,
-           "zones": {"promotion": PROMOTION, "playoffs": PLAYOFFS, "relegation": RELEGATION},
+           "zones": {"promotion": PROMOTION, "playoffs": PLAYOFFS, "playin": PLAYIN, "relegation": RELEGATION},
            "calibration": cal, "teams": teams, "history": history}
     with open("teams_2026.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
     for i, t in enumerate(teams, 1):
         h = last[t["id"]]
         print(f"{i:2} {t['name']:<36} {h['wins']:4.1f}-{h['losses']:4.1f}  power {h['power_rel']:+.2f}  "
-              f"1er {h['p_promotion']:5.1%}  top{PLAYOFFS} {h['p_playoffs']:5.1%}  releg {h['p_relegation']:5.1%}")
+              f"1er {h['p_promotion']:5.1%}  PO {h['p_playoffs']:5.1%}  PI {h['p_playin']:5.1%}  releg {h['p_relegation']:5.1%}")
     build_page.main()
 
 
