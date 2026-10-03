@@ -1,7 +1,9 @@
-# Joueurs retirés de la rotation (blessure longue, départ...) : un « Prénom Nom » par ligne, comme sur la page Notes.
-# Ils gardent leur note mais ne jouent plus de minutes dans la force d'équipe. Relancer projection.py après modification.
+# Absents longue durée (blessure, mise à l'écart...), affichés dans l'onglet Absents et retirés de la rotation.
+# Une ligne par joueur :  Prénom Nom | raison | début | fin | source
+#   - nom comme sur la page Joueurs ; dates AAAA-MM-JJ ; début vide = depuis le début de saison ; fin vide = inconnue
+#   - le joueur est retiré des journées où il est absent (début <= date < fin). Relancer projection.py après modification.
 # Exemple :
-# Lee Moore  # blessure au genou, retour en janvier
+# Lee Moore | Blessure au genou | 2026-10-10 | 2027-01-15 | https://...
 
-Sofiane Briki  # Caen : hors projet sportif 2026-27 selon le président, s'entraîne en attendant un départ (BeBasket)
-Karl-Randell Kouame-Zeze  # Caen : retiré à la main, cause non trouvée en ligne (toujours n°14 sur le site du club)
+Sofiane Briki | Hors projet sportif 2026-27 malgré son contrat, s'entraîne en attendant un départ | 2026-08-13 | | https://www.bebasket.fr/malgre-son-contrat-sofiane-briki-ne-fait-pas-partie-du-projet-sportif-de-caen
+Karl-Randell Kouame-Zeze | Choix d'un projet personnel, décision mal reçue par le club | 2026-09-21 | | https://www.ouest-france.fr/sport/basket/caen-bc/caen-bc-il-ny-a-que-son-projet-personnel-qui-compte-karl-kouame-une-decision-qui-ne-passe-pas-aupres-du-cbc-21b2bf5a-b5c8-11f1-b63d-de500e5af22f

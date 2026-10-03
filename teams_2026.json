@@ -13361,5 +13361,25 @@
         }
       }
     }
+  ],
+  "absents": [
+    {
+      "name": "Sofiane Briki",
+      "reason": "Hors projet sportif 2026-27 malgré son contrat, s'entraîne en attendant un départ",
+      "start": "2026-08-13",
+      "end": "",
+      "source": "https://www.bebasket.fr/malgre-son-contrat-sofiane-briki-ne-fait-pas-partie-du-projet-sportif-de-caen",
+      "team": "Caen",
+      "position": "2 - Arrière"
+    },
+    {
+      "name": "Karl-Randell Kouame-Zeze",
+      "reason": "Choix d'un projet personnel, décision mal reçue par le club",
+      "start": "2026-09-21",
+      "end": "",
+      "source": "https://www.ouest-france.fr/sport/basket/caen-bc/caen-bc-il-ny-a-que-son-projet-personnel-qui-compte-karl-kouame-une-decision-qui-ne-passe-pas-aupres-du-cbc-21b2bf5a-b5c8-11f1-b63d-de500e5af22f",
+      "team": "Caen",
+      "position": "2 - Arrière"
+    }
   ]
 }

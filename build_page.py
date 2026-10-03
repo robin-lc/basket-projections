@@ -6,6 +6,7 @@ PAGES = [  # template, data, output
     ("page_template.html", "elite2_2026.json", "index.html"),
     ("teams_template.html", "teams_2026.json", "equipes.html"),
     ("donnees_template.html", "elite2_2026.json", "donnees.html"),
+    ("absents_template.html", "teams_2026.json", "absents.html"),
 ]
 
 

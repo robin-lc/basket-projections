@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Absents Élite 2</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #fcfcfb; --surface-2: #f3f2ef; --border: #e2e1dc;
+    --text: #0b0b0b; --text-2: #52514e; --muted: #8a8984;
+    --bar: #2a78d6; --good: #0ca30c; --good-text: #087a08; --warn: #eb6834; --bad-text: #c23b3a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+  main { max-width: 1600px; margin: 0 auto; padding: 24px 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  nav { display: flex; gap: 16px; margin-bottom: 16px; }
+  nav a { color: var(--text-2); text-decoration: none; padding-bottom: 2px; }
+  nav a[aria-current] { color: var(--text); font-weight: 600; border-bottom: 2px solid var(--bar); }
+  .sub { color: var(--text-2); margin: 0 0 16px; }
+  .wrap { overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-2); color: var(--text-2); font-weight: 600; white-space: nowrap; }
+  td.nw { white-space: nowrap; }
+  tbody tr:hover { background: var(--surface-2); }
+  a { color: var(--bar); }
+  .muted { color: var(--muted); }
+  .badge { font-size: 12px; padding: 1px 8px; border-radius: 10px; white-space: nowrap; background: var(--surface-2); color: var(--text-2); }
+  .badge.on { background: color-mix(in oklab, var(--warn) 16%, var(--surface)); color: var(--bad-text); font-weight: 600; }
+  .badge.off { background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good-text); }
+  .empty { padding: 24px; text-align: center; color: var(--text-2); }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="equipes.html">Équipes</a><a href="index.html">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html" aria-current="page">Absents</a></nav>
+  <h1>Absents longue durée</h1>
+  <p class="sub">Blessures et mises à l'écart saisies dans <code>absents.txt</code>. Un joueur absent ne reçoit pas de minutes dans la force
+    de son équipe pour les journées où il est absent ; il garde sa note.</p>
+  <div class="wrap">
+    <table>
+      <thead><tr><th>Joueur</th><th>Équipe</th><th>Poste</th><th>Raison</th><th>Début</th><th>Fin</th><th>Statut</th><th>Source</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+<!-- build_page.py replaces the placeholder below with teams_2026.json -->
+<script>window.DATA = /*DATA*/null;</script>
+<script>
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const fr = d => d ? d.split("-").reverse().join("/") : "";
+const today = new Date().toISOString().slice(0, 10);
+const status = a => a.start && today < a.start ? ["À venir", ""] : a.end && today >= a.end ? ["Terminé", "off"] : ["En cours", "on"];
+const list = [...(window.DATA?.absents || [])].sort((x, y) => x.team.localeCompare(y.team) || x.name.localeCompare(y.name));
+document.getElementById("rows").innerHTML = list.length ? list.map(a => {
+  const [s, cls] = status(a);
+  let host = "";
+  try { host = a.source && new URL(a.source).hostname.replace(/^www\./, ""); } catch { host = a.source; }
+  return `<tr><td class="nw">${esc(a.name)}</td><td class="nw">${esc(a.team)}</td><td>${esc(a.position || "—")}</td>` +
+    `<td>${esc(a.reason) || '<span class="muted">—</span>'}</td>` +
+    `<td class="nw">${a.start ? fr(a.start) : '<span class="muted">début de saison</span>'}</td>` +
+    `<td class="nw">${a.end ? fr(a.end) : '<span class="muted">inconnue</span>'}</td>` +
+    `<td><span class="badge ${cls}">${s}</span></td>` +
+    `<td>${a.source ? `<a href="${esc(a.source)}" target="_blank" rel="noopener">${esc(host)}</a>` : '<span class="muted">—</span>'}</td></tr>`;
+}).join("") : `<tr><td class="empty" colspan="8">${window.DATA ? "Aucun absent saisi dans absents.txt." : "Pas de données : ouvre absents.html généré par build_page.py, pas le modèle."}</td></tr>`;
+</script>
+</body>
+</html>

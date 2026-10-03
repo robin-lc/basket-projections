@@ -8,6 +8,7 @@ Calibration on past Élite 2 seasons (from lnb_stats.json game logs):
   win% ≈ 0.5 + b × (power − season mean)   ->  game model P(A beats B) = logistic(4b × (pA − pB) ± h)
   h = home advantage, logit of the home win rate.
 """
+import datetime
 import json
 import math
 import os
@@ -93,18 +94,30 @@ def simulate(powers, k, h, sims=SIMS, seed=2026, played=(), base=None):
 
 
 def absents():
-    """Players left out of the rotation (long injury...): absents.txt, one "Prénom Nom" per line, # = comment."""
+    """Long absences (injury...) from absents.txt: "Prénom Nom | raison | début | fin | source" per line, dates AAAA-MM-JJ,
+    empty start = since the start of the season, empty end = unknown. Lines starting with # are comments."""
     if not os.path.exists("absents.txt"):
-        return set()
-    lines = (l.split("#")[0].strip() for l in open("absents.txt", encoding="utf-8"))
-    return {l.casefold() for l in lines if l}
+        return []
+    out = []
+    for line in open("absents.txt", encoding="utf-8"):
+        if line.strip() and not line.lstrip().startswith("#"):
+            name, reason, start, end, source = ([f.strip() for f in line.split("|")] + [""] * 4)[:5]
+            out.append({"name": name, "reason": reason, "start": start, "end": end, "source": source})
+    return out
 
 
-def build_teams(roster, info):
+def absent_on(day):
+    """Names (casefolded) of the players absent on `day` (AAAA-MM-JJ): start <= day < end."""
+    return {a["name"].casefold() for a in absents()
+            if (not a["start"] or a["start"] <= day) and (not a["end"] or day < a["end"])}
+
+
+def build_teams(roster, info, day="9999"):
     """Team strength from the players' ratings `info` (rating.rate_players). Rated players take the rotation minutes
-    first (by GS40); unrated players, whose GS40 is mostly their position mean, only fill the remaining slots."""
+    first (by GS40); unrated players, whose GS40 is mostly their position mean, only fill the remaining slots.
+    Players absent on `day` play no minutes."""
     teams = []
-    out = absents()
+    out = absent_on(day)
     for t in roster["teams"]:
         ps = [(p, info[str(p["id"])]) for p in t["players"]]
         is_out = lambda p: f"{p['first_name']} {p['last_name']}".casefold() in out
@@ -140,9 +153,10 @@ def build_teams(roster, info):
 def main():
     lnb = json.load(open("lnb_stats.json", encoding="utf-8"))
     roster = json.load(open("elite2_2026.json", encoding="utf-8"))
-    names = {f"{p['first_name']} {p['last_name']}".casefold() for t in roster["teams"] for p in t["players"]}
-    for n in absents() - names:
-        print(f"absents.txt : « {n} » introuvable dans l'effectif (orthographe de la page Notes)")
+    players = {f"{p['first_name']} {p['last_name']}".casefold(): (p, t) for t in roster["teams"] for p in t["players"]}
+    for a in absents():
+        if a["name"].casefold() not in players:
+            print(f"absents.txt : « {a['name']} » introuvable dans l'effectif (orthographe de la page Joueurs)")
     cal = calibrate(lnb)
     print(f"calibration: k={cal['k']:.3f}, home win {cal['home_win']:.1%}, R²={cal['r2']:.2f} "
           f"on {cal['team_seasons']} team-seasons")
@@ -154,11 +168,16 @@ def main():
     # History: one snapshot per journée, J0 = before the season. Real results up to journée j are kept, the rest is
     # simulated, and players are re-rated with the games played up to then (rating.rate_players).
     history = []
-    for j in range(max([m[0] for m in matches], default=0) + 1):
+    today = datetime.date.today().isoformat()
+    last_j = max([m[0] for m in matches], default=0)
+    for j in range(last_j + 1):
         done = [m for m in matches if m[0] <= j]
         # ponytail: a match postponed to a later date than journée j's last match leaks into j's ratings, tiny effect
         cutoff = max((m[4] for m in done), default="")
-        teams = build_teams(roster, rate_players(ctx, roster, cutoff))
+        # absences as of the snapshot: last match played (J0: first match of the season), the latest one is today
+        day = cutoff[:10] or min((m[4][:10] for m in matches), default=today)
+        # ponytail: an absent player stays out for every remaining game, even with a known return date
+        teams = build_teams(roster, rate_players(ctx, roster, cutoff), max(day, today) if j == last_j else day)
         real = Counter()
         for _, home, away, home_won, _ in done:
             real[home if home_won else away] += 1
@@ -184,7 +203,10 @@ def main():
                    key=lambda t: -last[t["id"]]["wins"])
     out = {"season": roster["season"], "competition": roster["competition"], "games": games, "sims": SIMS,
            "zones": {"promotion": PROMOTION, "playoffs": PLAYOFFS, "playin": PLAYIN, "relegation": RELEGATION},
-           "calibration": cal, "teams": teams, "history": history}
+           "calibration": cal, "teams": teams, "history": history,
+           "absents": [a | {"team": t["name"], "position": p["position"]}
+                       for a in absents() if a["name"].casefold() in players
+                       for p, t in [players[a["name"].casefold()]]]}
     with open("teams_2026.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
     for i, t in enumerate(teams, 1):
