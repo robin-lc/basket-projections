@@ -42,6 +42,8 @@
   tbody tr:hover, tbody tr.sel { background: var(--surface-2); }
   tbody tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--orange); }
   .muted { color: var(--muted); }
+  tbody tr.rot { background: color-mix(in oklab, var(--good) 14%, var(--surface)); }
+  tbody tr.flag { background: color-mix(in oklab, var(--orange) 16%, var(--surface)); }
   .up { color: var(--good-text); }
   .down { color: var(--red); }
   svg { display: block; overflow: visible; }
@@ -194,7 +196,7 @@ function dataCell(t) {
   const td = h("td");
   const b = h("span", t.complete ? "✓ complètes" : `${rated(t)}/${t.rotation_size} notés`, t.complete ? "badge ok" : "badge part");
   b.title = t.complete ? "Tous les joueurs de la rotation ont une note"
-                       : `${t.unrated_rotation} joueur(s) de la rotation sans note, exclu(s) du calcul de la force`;
+                       : `${t.unrated_rotation} joueur(s) de la rotation sans note, estimé(s) à la moyenne du poste`;
   td.append(b);
   return td;
 }
@@ -284,12 +286,15 @@ function sheet() {
     const e = h("div", null, "tile"); e.append(h("div", k, "k"), h("div", String(v), "v"), h("div", d, "d")); return e;
   }));
   const maxMin = Math.max(...t.players.map(p => p.minutes), 1);
+  // same 10 as the badge (projection.py): best GS40 among the players who are not absent
+  const top = new Set(t.players.filter(p => !p.absent).sort((a, b) => b.gs40 - a.gs40).slice(0, t.rotation_size));
   $("roster").replaceChildren(...t.players.map(p => {
     const tr = document.createElement("tr"); tr.style.cursor = "default";
     const min = h("td", null, "num");
     if (p.minutes) { const b = h("span", null, "bar"); b.style.width = `${Math.round(60 * p.minutes / maxMin)}px`; min.append(b, ` ${p.minutes}`); }
     else min.append(h("span", p.absent ? "absent" : "—", "muted"));
     if (p.absent) tr.style.opacity = 0.5;
+    if (top.has(p)) tr.className = p.rating ? "rot" : "flag";  // green + red = the 10 of the "N/10 notés" badge
     tr.append(h("td", p.name), h("td", p.position || "—"), min,
       p.rating ? h("td", p.rating.global, "num") : h("td", "non noté", "num muted"),
       p.gs40 == null ? h("td", "—", "num muted") : h("td", p.gs40.toFixed(1).replace(".", ","), "num"));
