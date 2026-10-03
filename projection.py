@@ -92,26 +92,24 @@ def simulate(powers, k, h, sims=SIMS, seed=2026, played=(), base=None):
 
 
 def build_teams(roster, info):
-    """Team strength from the players' ratings `info` (rating.rate_players). Only rated players count: an unrated
-    player's GS40 is a position-mean estimate, too uncertain for the power."""
+    """Team strength from the players' ratings `info` (rating.rate_players). Rated players take the rotation minutes
+    first (by GS40); unrated players, whose GS40 is mostly their position mean, only fill the remaining slots."""
     teams = []
     for t in roster["teams"]:
         ps = [(p, info[str(p["id"])]) for p in t["players"]]
-        rated = sorted((x for x in ps if x[1]["rating"]), key=lambda x: -x[1]["gs40"])
-        unrated = [x for x in ps if not x[1]["rating"]]
+        order = sorted(ps, key=lambda x: (not x[1]["rating"], -x[1]["gs40"]))
         rotation = [{
             "name": f"{p['first_name']} {p['last_name']}", "position": p["position"],
             "gs40": i["gs40"], "minutes": m, "rating": i["rating"],
-        } for (p, i), m in zip(rated, ROTATION + [0] * len(rated))]
-        rotation += [{"name": f"{p['first_name']} {p['last_name']}", "position": p["position"],
-                      "gs40": None, "minutes": 0, "rating": None} for p, _ in unrated]
-        mins = sum(p["minutes"] for p in rotation)  # < 200 when fewer than 10 players are rated
+        } for (p, i), m in zip(order, ROTATION + [0] * len(order))]
+        mins = sum(p["minutes"] for p in rotation)  # < 200 only when the roster has fewer than 10 players
         power = sum(p["minutes"] * p["gs40"] for p in rotation if p["minutes"]) / (mins or 1) * 5  # 5 = 200 min / 40
         # data gap = unrated players who would be in the rotation, ranked by their estimated GS40 (diagnostic only)
         top10 = sorted((i for _, i in ps), key=lambda i: -i["gs40"])[:len(ROTATION)]
-        rated = [p for p in rotation if p["minutes"]]
-        avg = lambda *keys: (round(sum(p["minutes"] * sum(p["rating"][k] for k in keys) / len(keys) for p in rated) / mins)
-                             if mins else None)
+        rated = [p for p in rotation if p["minutes"] and p["rating"]]
+        rated_mins = sum(p["minutes"] for p in rated)
+        avg = lambda *keys: (round(sum(p["minutes"] * sum(p["rating"][k] for k in keys) / len(keys) for p in rated)
+                                   / rated_mins) if rated_mins else None)
         unrated_rotation = sum(1 for i in top10 if not i["rating"])
         teams.append({
             "id": t["id"], "power": power, "players": rotation,

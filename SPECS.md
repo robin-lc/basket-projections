@@ -60,8 +60,10 @@ Joueur sans historique → `prior40 = moyenne_poste40`.
 
 ```
 stat40_final = (stat40_2026 × minutes_2026 + prior40 × K) / (minutes_2026 + K)
-fiabilite    = minutes_2026 / (minutes_2026 + K)
+fiabilite    = 1 − K² / ((minutes_2026 + K) × (minutes_eff + K))
 ```
+
+`fiabilite` = part des données du joueur (historique + saison) dans `stat40_final`, le reste étant la moyenne du poste.
 
 ### Seuil de notation
 
@@ -95,12 +97,13 @@ Les notes sont donc réparties uniformément (autant de joueurs entre 40 et 50 q
 **Calcul** : pour les joueurs ayant joué ≥ 300 min en ligue A (saison N) puis ≥ 300 min en Élite 2 (saison N+1) :
 
 ```
-coef[A] = Σ minutes × GS40_E2  /  Σ minutes × GS40_A      (pondéré par les minutes)
+coef[A] = Σ w × GS40_E2  /  Σ w × GS40_A      avec w = min(minutes en A, minutes en E2)
 ```
 
-- On compte les transferts dans les deux sens (A → E2 : `coef`, E2 → A : `1 / coef`).
+- On compte les transferts dans les deux sens (A → E2 et E2 → A) ; le rapport GS40_E2 / GS40_A estime le même coefficient.
 - Moins de 15 transferts pour une ligue → on la range dans un **niveau** et on prend le coefficient de ce niveau.
-- Biais connu : un joueur qui monte d'une ligue sort souvent de sa meilleure saison, donc son GS40 suivant a tendance à baisser et le coefficient sera un peu sous-estimé. On l'accepte en v1.
+- Biais connu : on change de ligue après une saison atypique (on monte après une bonne saison, on descend après une mauvaise). Pour une ligue plus forte (Betclic Élite), les deux sens **surestiment** le coefficient ; pour une ligue plus faible, ils le sous-estiment. On l'accepte en v1.
+- Espoirs : trop peu de transferts d'une saison à l'autre. Les joueurs qui jouent Espoirs et Élite 2 la même saison donnent un coefficient ≈ 0.3, biaisé à la baisse (leader en Espoirs, fin de banc en pro) : non retenu, on garde les valeurs provisoires.
 
 **Valeurs provisoires** : `leagues.json`, 69 ligues classées par force, avec l'Élite 2 = 1.00 (NBA 2.40, Liga Endesa 1.65, Betclic Élite 1.30, NM1 0.75, Espoirs Élite 0.65…). Ce sont des estimations fondées sur les classements Eurohoops 2025-26, German Basketball Analytics 2025 et les coefficients FIBA BCL. Chaque coefficient est remplacé par le calcul dès que la ligue compte assez de transferts. `rating.py` y lit les valeurs des ligues LNB.
 

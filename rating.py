@@ -84,22 +84,23 @@ def calibrate(seasons_by_player, comps):
         by_year = defaultdict(dict)
         for cid, t in seasons.items():
             if t["min"] >= CALIB_MIN:
-                by_year[comps[cid]["year"]][comps[cid]["abbrev"]] = game_score(per40(t))
+                by_year[comps[cid]["year"]][comps[cid]["abbrev"]] = (game_score(per40(t)), t["min"])
         for y, leagues in by_year.items():
-            for a, gs_a in leagues.items():
+            for a, (gs_a, min_a) in leagues.items():
                 if a == "PROB":
                     continue
                 e2_next = by_year.get(y + 1, {}).get("PROB")   # league A then Élite 2
                 e2_prev = by_year.get(y - 1, {}).get("PROB")   # Élite 2 then league A
-                for gs_e2 in (e2_next, e2_prev):
-                    if gs_e2 is not None:
-                        pairs[a].append((gs_a, gs_e2))
+                for e2 in (e2_next, e2_prev):
+                    if e2 is not None:
+                        pairs[a].append((gs_a, e2[0], min(min_a, e2[1])))  # weight: the smaller sample of the two
     coefs = {"PROB": (1.0, True)}
     for league, prov in PROVISIONAL.items():
         p = pairs.get(league, [])
         if league != "PROB":
-            ok = len(p) >= CALIB_PAIRS and sum(a for a, _ in p) > 0
-            coefs[league] = (sum(e for _, e in p) / sum(a for a, _ in p), True) if ok else (prov, False)
+            den = sum(w * a for a, _, w in p)
+            ok = len(p) >= CALIB_PAIRS and den > 0
+            coefs[league] = (sum(w * e for _, e, w in p) / den, True) if ok else (prov, False)
             print(f"coef {league}: {coefs[league][0]:.2f} ({len(p)} transfers{'' if ok else ', provisional'})")
     return coefs
 
@@ -190,7 +191,9 @@ def prepare(lnb):
                        and comps[s["competition"]]["abbrev"] == "PROB" for g in s["games"]]
                  for pid, p in lnb["players"].items()}
     return {"comps": comps, "seasons": seasons, "coefs": coefs, "pb": proballers_history(), "pb_pages": pb_pages,
-            "pos40": {pos: per40(t) for pos, t in pos_tot.items() if t["min"]}, "cur_games": cur_games}
+            "pos40": {pos: per40(t) for pos, t in pos_tot.items() if t["min"]},
+            "all40": per40({k: sum(t[k] for t in pos_tot.values()) for k in STATS + ["min"]}),  # unknown position
+            "cur_games": cur_games}
 
 
 def rate_players(ctx, roster, cutoff=None):
@@ -224,7 +227,7 @@ def rate_players(ctx, roster, cutoff=None):
                     hist[k] += w * t[k] * 40 * f
                 w_min += w * t["min"]
                 min_eff += w / 3 * t["min"] * (1 if calibrated else 0.5)
-            ref = pos40.get(position(pl["position"])) or next(iter(pos40.values()))
+            ref = pos40.get(position(pl["position"])) or ctx["all40"]
             prior = {k: ((hist[k] / w_min) * min_eff + ref[k] * K) / (min_eff + K) if w_min else ref[k] for k in STATS}
             final = {k: (cur[k] * 40 + prior[k] * K) / (cur["min"] + K) for k in STATS}
             out[pid] = {"rating": None,
@@ -233,15 +236,16 @@ def rate_players(ctx, roster, cutoff=None):
                         # projected Game Score per 40 for everyone (unrated = mostly position mean), used by projection.py
                         "gs40": round(game_score(final), 2)}
             if min_eff + cur["min"] >= K:
-                rated.append((out[pid], sub_scores(final), cur["min"]))
+                rated.append((out[pid], sub_scores(final), cur["min"], min_eff))
 
     for key in ["global", "tir", "creation", "rebond", "defense"]:
-        for (o, _, m), n in zip(rated, notes([s[key] for _, s, _ in rated])):
+        for (o, *_), n in zip(rated, notes([s[key] for _, s, _, _ in rated])):
             o["rating"] = o["rating"] or {}
             o["rating"][key] = n
-    for o, _, m in rated:
+    for o, _, m, eff in rated:
         o["rating"]["minutes_2026"] = round(m)
-        o["rating"]["fiabilite"] = round(m / (m + K), 2)
+        # share of the player's own data (history + season) in the final stats, the rest is the position mean
+        o["rating"]["fiabilite"] = round(1 - K * K / ((m + K) * (eff + K)), 2)
     return out
 
 

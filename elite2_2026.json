@@ -23,7 +23,7 @@
             "rebond": 73,
             "defense": 20,
             "minutes_2026": 62,
-            "fiabilite": 0.2
+            "fiabilite": 0.9
           },
           "data": {
             "lnb": {
@@ -56,7 +56,7 @@
             "rebond": 14,
             "defense": 67,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.83
           },
           "data": {
             "lnb": {
@@ -88,7 +88,7 @@
             "rebond": 89,
             "defense": 43,
             "minutes_2026": 40,
-            "fiabilite": 0.14
+            "fiabilite": 0.71
           },
           "data": {
             "lnb": {
@@ -119,7 +119,7 @@
             "rebond": 78,
             "defense": 60,
             "minutes_2026": 22,
-            "fiabilite": 0.08
+            "fiabilite": 0.7
           },
           "data": {
             "lnb": {
@@ -150,7 +150,7 @@
             "rebond": 77,
             "defense": 44,
             "minutes_2026": 45,
-            "fiabilite": 0.15
+            "fiabilite": 0.56
           },
           "data": {
             "lnb": {
@@ -177,12 +177,12 @@
           "nationality": "United States of America",
           "rating": {
             "global": 77,
-            "tir": 82,
+            "tir": 83,
             "creation": 3,
             "rebond": 75,
             "defense": 63,
             "minutes_2026": 45,
-            "fiabilite": 0.15
+            "fiabilite": 0.74
           },
           "data": {
             "lnb": {
@@ -215,7 +215,7 @@
             "rebond": 66,
             "defense": 96,
             "minutes_2026": 54,
-            "fiabilite": 0.18
+            "fiabilite": 0.85
           },
           "data": {
             "lnb": {
@@ -248,7 +248,7 @@
             "rebond": 51,
             "defense": 49,
             "minutes_2026": 19,
-            "fiabilite": 0.07
+            "fiabilite": 0.65
           },
           "data": {
             "lnb": {
@@ -282,7 +282,7 @@
             "rebond": 24,
             "defense": 60,
             "minutes_2026": 56,
-            "fiabilite": 0.18
+            "fiabilite": 0.79
           },
           "data": {
             "lnb": {
@@ -298,7 +298,7 @@
             "eff": 734,
             "cur": 56
           },
-          "gs40": 10.07
+          "gs40": 10.05
         },
         {
           "id": 9991,
@@ -316,7 +316,7 @@
             "rebond": 46,
             "defense": 68,
             "minutes_2026": 43,
-            "fiabilite": 0.15
+            "fiabilite": 0.67
           },
           "data": {
             "lnb": {
@@ -351,7 +351,7 @@
             "rebond": 33,
             "defense": 71,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.74
           },
           "data": {
             "lnb": {
@@ -385,7 +385,7 @@
             "rebond": 3,
             "defense": 39,
             "minutes_2026": 39,
-            "fiabilite": 0.13
+            "fiabilite": 0.76
           },
           "data": {
             "lnb": {
@@ -421,12 +421,12 @@
           "nationality": "Croatia",
           "rating": {
             "global": 80,
-            "tir": 83,
+            "tir": 82,
             "creation": 49,
             "rebond": 80,
             "defense": 17,
             "minutes_2026": 56,
-            "fiabilite": 0.18
+            "fiabilite": 0.71
           },
           "data": {
             "lnb": {
@@ -439,7 +439,7 @@
             "eff": 456,
             "cur": 56
           },
-          "gs40": 14.52
+          "gs40": 14.45
         },
         {
           "id": 7431,
@@ -457,7 +457,7 @@
             "rebond": 39,
             "defense": 20,
             "minutes_2026": 46,
-            "fiabilite": 0.16
+            "fiabilite": 0.89
           },
           "data": {
             "lnb": {
@@ -490,7 +490,7 @@
             "rebond": 91,
             "defense": 99,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.77
           },
           "data": {
             "lnb": {},
@@ -521,7 +521,7 @@
             "rebond": 43,
             "defense": 29,
             "minutes_2026": 60,
-            "fiabilite": 0.19
+            "fiabilite": 0.84
           },
           "data": {
             "lnb": {
@@ -550,12 +550,12 @@
           "nationality": "France",
           "rating": {
             "global": 2,
-            "tir": 10,
+            "tir": 11,
             "creation": 81,
             "rebond": 8,
             "defense": 27,
             "minutes_2026": 25,
-            "fiabilite": 0.09
+            "fiabilite": 0.77
           },
           "data": {
             "lnb": {
@@ -590,7 +590,7 @@
             "rebond": 44,
             "defense": 69,
             "minutes_2026": 63,
-            "fiabilite": 0.2
+            "fiabilite": 0.9
           },
           "data": {
             "lnb": {
@@ -623,7 +623,7 @@
             "rebond": 83,
             "defense": 69,
             "minutes_2026": 56,
-            "fiabilite": 0.18
+            "fiabilite": 0.88
           },
           "data": {
             "lnb": {
@@ -656,7 +656,7 @@
             "rebond": 83,
             "defense": 98,
             "minutes_2026": 14,
-            "fiabilite": 0.05
+            "fiabilite": 0.81
           },
           "data": {
             "lnb": {
@@ -689,7 +689,7 @@
             "rebond": 25,
             "defense": 87,
             "minutes_2026": 64,
-            "fiabilite": 0.2
+            "fiabilite": 0.72
           },
           "data": {
             "lnb": {
@@ -722,7 +722,7 @@
             "rebond": 40,
             "defense": 65,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.72
           },
           "data": {
             "lnb": {
@@ -757,7 +757,7 @@
             "rebond": 56,
             "defense": 30,
             "minutes_2026": 15,
-            "fiabilite": 0.06
+            "fiabilite": 0.76
           },
           "data": {
             "lnb": {
@@ -792,7 +792,7 @@
             "rebond": 71,
             "defense": 43,
             "minutes_2026": 1,
-            "fiabilite": 0.01
+            "fiabilite": 0.56
           },
           "data": {
             "lnb": {
@@ -835,7 +835,7 @@
             "rebond": 87,
             "defense": 70,
             "minutes_2026": 22,
-            "fiabilite": 0.08
+            "fiabilite": 0.83
           },
           "data": {
             "lnb": {
@@ -868,7 +868,7 @@
             "rebond": 14,
             "defense": 61,
             "minutes_2026": 17,
-            "fiabilite": 0.06
+            "fiabilite": 0.69
           },
           "data": {
             "lnb": {
@@ -899,7 +899,7 @@
             "rebond": 17,
             "defense": 21,
             "minutes_2026": 20,
-            "fiabilite": 0.07
+            "fiabilite": 0.81
           },
           "data": {
             "lnb": {
@@ -929,12 +929,12 @@
           "nationality": "Congo, Democratic Republic of the",
           "rating": {
             "global": 81,
-            "tir": 77,
+            "tir": 78,
             "creation": 31,
             "rebond": 84,
             "defense": 85,
             "minutes_2026": 23,
-            "fiabilite": 0.08
+            "fiabilite": 0.87
           },
           "data": {
             "lnb": {
@@ -967,7 +967,7 @@
             "rebond": 94,
             "defense": 59,
             "minutes_2026": 22,
-            "fiabilite": 0.08
+            "fiabilite": 0.87
           },
           "data": {
             "lnb": {
@@ -1000,7 +1000,7 @@
             "rebond": 53,
             "defense": 94,
             "minutes_2026": 16,
-            "fiabilite": 0.06
+            "fiabilite": 0.62
           },
           "data": {
             "lnb": {
@@ -1057,7 +1057,7 @@
             "rebond": 32,
             "defense": 67,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.57
           },
           "data": {
             "lnb": {
@@ -1091,7 +1091,7 @@
             "rebond": 62,
             "defense": 80,
             "minutes_2026": 22,
-            "fiabilite": 0.08
+            "fiabilite": 0.79
           },
           "data": {
             "lnb": {
@@ -1109,7 +1109,7 @@
             "eff": 857,
             "cur": 22
           },
-          "gs40": 14.37
+          "gs40": 14.36
         },
         {
           "id": 9793,
@@ -1152,7 +1152,7 @@
             "rebond": 51,
             "defense": 15,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.86
           },
           "data": {
             "lnb": {
@@ -1184,7 +1184,7 @@
             "rebond": 4,
             "defense": 11,
             "minutes_2026": 30,
-            "fiabilite": 0.11
+            "fiabilite": 0.74
           },
           "data": {
             "lnb": {
@@ -1217,7 +1217,7 @@
             "rebond": 49,
             "defense": 64,
             "minutes_2026": 14,
-            "fiabilite": 0.05
+            "fiabilite": 0.73
           },
           "data": {
             "lnb": {
@@ -1252,7 +1252,7 @@
             "rebond": 93,
             "defense": 89,
             "minutes_2026": 14,
-            "fiabilite": 0.05
+            "fiabilite": 0.75
           },
           "data": {
             "lnb": {
@@ -1286,12 +1286,12 @@
           "nationality": "France",
           "rating": {
             "global": 15,
-            "tir": 9,
+            "tir": 10,
             "creation": 87,
             "rebond": 17,
             "defense": 75,
             "minutes_2026": 36,
-            "fiabilite": 0.13
+            "fiabilite": 0.84
           },
           "data": {
             "lnb": {
@@ -1324,7 +1324,7 @@
             "rebond": 81,
             "defense": 70,
             "minutes_2026": 24,
-            "fiabilite": 0.09
+            "fiabilite": 0.87
           },
           "data": {
             "lnb": {
@@ -1357,7 +1357,7 @@
             "rebond": 47,
             "defense": 29,
             "minutes_2026": 48,
-            "fiabilite": 0.16
+            "fiabilite": 0.78
           },
           "data": {
             "lnb": {
@@ -1391,7 +1391,7 @@
             "rebond": 94,
             "defense": 28,
             "minutes_2026": 53,
-            "fiabilite": 0.17
+            "fiabilite": 0.84
           },
           "data": {
             "lnb": {
@@ -1424,7 +1424,7 @@
             "rebond": 38,
             "defense": 37,
             "minutes_2026": 55,
-            "fiabilite": 0.18
+            "fiabilite": 0.86
           },
           "data": {
             "lnb": {
@@ -1456,7 +1456,7 @@
             "rebond": 49,
             "defense": 97,
             "minutes_2026": 67,
-            "fiabilite": 0.21
+            "fiabilite": 0.84
           },
           "data": {
             "lnb": {
@@ -1487,7 +1487,7 @@
             "rebond": 100,
             "defense": 3,
             "minutes_2026": 38,
-            "fiabilite": 0.13
+            "fiabilite": 0.81
           },
           "data": {
             "lnb": {
@@ -1519,7 +1519,7 @@
             "rebond": 49,
             "defense": 33,
             "minutes_2026": 51,
-            "fiabilite": 0.17
+            "fiabilite": 0.83
           },
           "data": {
             "lnb": {
@@ -1553,7 +1553,7 @@
             "rebond": 12,
             "defense": 24,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.69
           },
           "data": {
             "lnb": {
@@ -1587,7 +1587,7 @@
             "rebond": 19,
             "defense": 42,
             "minutes_2026": 46,
-            "fiabilite": 0.16
+            "fiabilite": 0.82
           },
           "data": {
             "lnb": {
@@ -1620,7 +1620,7 @@
             "rebond": 9,
             "defense": 14,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.68
           },
           "data": {
             "lnb": {
@@ -1654,7 +1654,7 @@
             "rebond": 57,
             "defense": 26,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.82
           },
           "data": {
             "lnb": {
@@ -1710,7 +1710,7 @@
             "rebond": 56,
             "defense": 76,
             "minutes_2026": 57,
-            "fiabilite": 0.18
+            "fiabilite": 0.77
           },
           "data": {
             "lnb": {
@@ -1748,7 +1748,7 @@
             "rebond": 97,
             "defense": 90,
             "minutes_2026": 41,
-            "fiabilite": 0.14
+            "fiabilite": 0.75
           },
           "data": {
             "lnb": {
@@ -1779,7 +1779,7 @@
             "rebond": 94,
             "defense": 15,
             "minutes_2026": 25,
-            "fiabilite": 0.09
+            "fiabilite": 0.79
           },
           "data": {
             "lnb": {
@@ -1810,7 +1810,7 @@
             "rebond": 60,
             "defense": 18,
             "minutes_2026": 37,
-            "fiabilite": 0.13
+            "fiabilite": 0.86
           },
           "data": {
             "lnb": {
@@ -1838,12 +1838,12 @@
           "nationality": "France",
           "rating": {
             "global": 59,
-            "tir": 63,
+            "tir": 64,
             "creation": 24,
             "rebond": 70,
             "defense": 29,
             "minutes_2026": 54,
-            "fiabilite": 0.18
+            "fiabilite": 0.85
           },
           "data": {
             "lnb": {
@@ -1876,7 +1876,7 @@
             "rebond": 69,
             "defense": 22,
             "minutes_2026": 37,
-            "fiabilite": 0.13
+            "fiabilite": 0.86
           },
           "data": {
             "lnb": {
@@ -1908,7 +1908,7 @@
             "rebond": 65,
             "defense": 8,
             "minutes_2026": 67,
-            "fiabilite": 0.21
+            "fiabilite": 0.88
           },
           "data": {
             "lnb": {
@@ -1940,7 +1940,7 @@
             "rebond": 16,
             "defense": 78,
             "minutes_2026": 21,
-            "fiabilite": 0.08
+            "fiabilite": 0.83
           },
           "data": {
             "lnb": {
@@ -1972,7 +1972,7 @@
             "rebond": 42,
             "defense": 4,
             "minutes_2026": 74,
-            "fiabilite": 0.23
+            "fiabilite": 0.83
           },
           "data": {
             "lnb": {
@@ -2003,7 +2003,7 @@
             "rebond": 5,
             "defense": 44,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.66
           },
           "data": {
             "lnb": {},
@@ -2035,7 +2035,7 @@
             "rebond": 42,
             "defense": 86,
             "minutes_2026": 17,
-            "fiabilite": 0.06
+            "fiabilite": 0.79
           },
           "data": {
             "lnb": {
@@ -2050,7 +2050,7 @@
             "eff": 883,
             "cur": 17
           },
-          "gs40": 12.79
+          "gs40": 12.78
         },
         {
           "id": 10867,
@@ -2068,7 +2068,7 @@
             "rebond": 28,
             "defense": 62,
             "minutes_2026": 52,
-            "fiabilite": 0.17
+            "fiabilite": 0.7
           },
           "data": {
             "lnb": {
@@ -2100,7 +2100,7 @@
             "rebond": 59,
             "defense": 22,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.54
           },
           "data": {
             "lnb": {},
@@ -2139,7 +2139,7 @@
             "rebond": 98,
             "defense": 14,
             "minutes_2026": 60,
-            "fiabilite": 0.19
+            "fiabilite": 0.86
           },
           "data": {
             "lnb": {
@@ -2154,7 +2154,7 @@
             "eff": 1228,
             "cur": 60
           },
-          "gs40": 15.74
+          "gs40": 15.72
         },
         {
           "id": 5277,
@@ -2172,7 +2172,7 @@
             "rebond": 57,
             "defense": 81,
             "minutes_2026": 37,
-            "fiabilite": 0.13
+            "fiabilite": 0.87
           },
           "data": {
             "lnb": {
@@ -2205,7 +2205,7 @@
             "rebond": 74,
             "defense": 89,
             "minutes_2026": 27,
-            "fiabilite": 0.1
+            "fiabilite": 0.75
           },
           "data": {
             "lnb": {
@@ -2236,7 +2236,7 @@
             "rebond": 81,
             "defense": 0,
             "minutes_2026": 53,
-            "fiabilite": 0.18
+            "fiabilite": 0.91
           },
           "data": {
             "lnb": {
@@ -2263,13 +2263,13 @@
           "height_cm": 195,
           "nationality": "France",
           "rating": {
-            "global": 42,
+            "global": 41,
             "tir": 44,
             "creation": 76,
             "rebond": 48,
             "defense": 95,
             "minutes_2026": 42,
-            "fiabilite": 0.14
+            "fiabilite": 0.85
           },
           "data": {
             "lnb": {
@@ -2302,7 +2302,7 @@
             "rebond": 92,
             "defense": 56,
             "minutes_2026": 20,
-            "fiabilite": 0.07
+            "fiabilite": 0.71
           },
           "data": {
             "lnb": {
@@ -2336,7 +2336,7 @@
             "rebond": 15,
             "defense": 49,
             "minutes_2026": 50,
-            "fiabilite": 0.17
+            "fiabilite": 0.78
           },
           "data": {
             "lnb": {
@@ -2369,7 +2369,7 @@
             "rebond": 45,
             "defense": 77,
             "minutes_2026": 49,
-            "fiabilite": 0.16
+            "fiabilite": 0.72
           },
           "data": {
             "lnb": {
@@ -2402,7 +2402,7 @@
             "rebond": 18,
             "defense": 94,
             "minutes_2026": 35,
-            "fiabilite": 0.12
+            "fiabilite": 0.84
           },
           "data": {
             "lnb": {
@@ -2434,7 +2434,7 @@
             "rebond": 68,
             "defense": 16,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.57
           },
           "data": {
             "lnb": {},
@@ -2466,7 +2466,7 @@
             "rebond": 58,
             "defense": 87,
             "minutes_2026": 27,
-            "fiabilite": 0.1
+            "fiabilite": 0.67
           },
           "data": {
             "lnb": {
@@ -2508,7 +2508,7 @@
             "rebond": 52,
             "defense": 9,
             "minutes_2026": 1,
-            "fiabilite": 0.0
+            "fiabilite": 0.64
           },
           "data": {
             "lnb": {
@@ -2543,7 +2543,7 @@
             "rebond": 91,
             "defense": 30,
             "minutes_2026": 37,
-            "fiabilite": 0.13
+            "fiabilite": 0.72
           },
           "data": {
             "lnb": {
@@ -2577,7 +2577,7 @@
             "rebond": 26,
             "defense": 32,
             "minutes_2026": 49,
-            "fiabilite": 0.16
+            "fiabilite": 0.82
           },
           "data": {
             "lnb": {
@@ -2608,7 +2608,7 @@
             "rebond": 54,
             "defense": 86,
             "minutes_2026": 46,
-            "fiabilite": 0.16
+            "fiabilite": 0.76
           },
           "data": {
             "lnb": {
@@ -2639,7 +2639,7 @@
             "rebond": 11,
             "defense": 25,
             "minutes_2026": 1,
-            "fiabilite": 0.01
+            "fiabilite": 0.69
           },
           "data": {
             "lnb": {
@@ -2676,7 +2676,7 @@
             "rebond": 29,
             "defense": 56,
             "minutes_2026": 33,
-            "fiabilite": 0.12
+            "fiabilite": 0.8
           },
           "data": {
             "lnb": {
@@ -2711,7 +2711,7 @@
             "rebond": 14,
             "defense": 81,
             "minutes_2026": 26,
-            "fiabilite": 0.09
+            "fiabilite": 0.75
           },
           "data": {
             "lnb": {
@@ -2746,7 +2746,7 @@
             "rebond": 50,
             "defense": 12,
             "minutes_2026": 27,
-            "fiabilite": 0.1
+            "fiabilite": 0.83
           },
           "data": {
             "lnb": {
@@ -2778,7 +2778,7 @@
             "rebond": 11,
             "defense": 38,
             "minutes_2026": 62,
-            "fiabilite": 0.2
+            "fiabilite": 0.76
           },
           "data": {
             "lnb": {
@@ -2812,7 +2812,7 @@
             "rebond": 76,
             "defense": 31,
             "minutes_2026": 38,
-            "fiabilite": 0.13
+            "fiabilite": 0.85
           },
           "data": {
             "lnb": {
@@ -2844,7 +2844,7 @@
             "rebond": 93,
             "defense": 39,
             "minutes_2026": 38,
-            "fiabilite": 0.13
+            "fiabilite": 0.78
           },
           "data": {
             "lnb": {
@@ -2879,7 +2879,7 @@
             "rebond": 95,
             "defense": 37,
             "minutes_2026": 42,
-            "fiabilite": 0.14
+            "fiabilite": 0.78
           },
           "data": {
             "lnb": {
@@ -2914,12 +2914,12 @@
           "nationality": "France",
           "rating": {
             "global": 30,
-            "tir": 43,
+            "tir": 44,
             "creation": 29,
             "rebond": 54,
             "defense": 47,
             "minutes_2026": 29,
-            "fiabilite": 0.11
+            "fiabilite": 0.65
           },
           "data": {
             "lnb": {
@@ -2953,7 +2953,7 @@
             "rebond": 72,
             "defense": 49,
             "minutes_2026": 58,
-            "fiabilite": 0.19
+            "fiabilite": 0.74
           },
           "data": {
             "lnb": {
@@ -2985,7 +2985,7 @@
             "rebond": 48,
             "defense": 31,
             "minutes_2026": 49,
-            "fiabilite": 0.16
+            "fiabilite": 0.88
           },
           "data": {
             "lnb": {
@@ -3018,7 +3018,7 @@
             "rebond": 60,
             "defense": 46,
             "minutes_2026": 37,
-            "fiabilite": 0.13
+            "fiabilite": 0.76
           },
           "data": {
             "lnb": {
@@ -3052,7 +3052,7 @@
             "rebond": 6,
             "defense": 35,
             "minutes_2026": 42,
-            "fiabilite": 0.14
+            "fiabilite": 0.83
           },
           "data": {
             "lnb": {
@@ -3086,7 +3086,7 @@
             "rebond": 6,
             "defense": 17,
             "minutes_2026": 52,
-            "fiabilite": 0.17
+            "fiabilite": 0.83
           },
           "data": {
             "lnb": {
@@ -3121,7 +3121,7 @@
             "rebond": 33,
             "defense": 0,
             "minutes_2026": 23,
-            "fiabilite": 0.08
+            "fiabilite": 0.81
           },
           "data": {
             "lnb": {
@@ -3154,7 +3154,7 @@
             "rebond": 28,
             "defense": 60,
             "minutes_2026": 15,
-            "fiabilite": 0.06
+            "fiabilite": 0.58
           },
           "data": {
             "lnb": {
@@ -3182,13 +3182,13 @@
           "height_cm": 188,
           "nationality": "Nigeria",
           "rating": {
-            "global": 86,
+            "global": 87,
             "tir": 91,
             "creation": 77,
             "rebond": 20,
             "defense": 84,
             "minutes_2026": 47,
-            "fiabilite": 0.16
+            "fiabilite": 0.78
           },
           "data": {
             "lnb": {
@@ -3220,7 +3220,7 @@
             "rebond": 91,
             "defense": 55,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.67
           },
           "data": {
             "lnb": {},
@@ -3277,7 +3277,7 @@
             "rebond": 66,
             "defense": 14,
             "minutes_2026": 31,
-            "fiabilite": 0.11
+            "fiabilite": 0.9
           },
           "data": {
             "lnb": {
@@ -3317,7 +3317,7 @@
             "rebond": 99,
             "defense": 91,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.8
           },
           "data": {
             "lnb": {
@@ -3343,13 +3343,13 @@
           "height_cm": 172,
           "nationality": "France",
           "rating": {
-            "global": 51,
+            "global": 52,
             "tir": 9,
             "creation": 99,
             "rebond": 37,
             "defense": 86,
             "minutes_2026": 51,
-            "fiabilite": 0.17
+            "fiabilite": 0.66
           },
           "data": {
             "lnb": {
@@ -3381,7 +3381,7 @@
             "rebond": 78,
             "defense": 4,
             "minutes_2026": 54,
-            "fiabilite": 0.18
+            "fiabilite": 0.83
           },
           "data": {
             "lnb": {
@@ -3437,7 +3437,7 @@
             "rebond": 7,
             "defense": 45,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.71
           },
           "data": {
             "lnb": {},
@@ -3470,7 +3470,7 @@
             "rebond": 13,
             "defense": 2,
             "minutes_2026": 20,
-            "fiabilite": 0.07
+            "fiabilite": 0.69
           },
           "data": {
             "lnb": {
@@ -3505,7 +3505,7 @@
             "rebond": 30,
             "defense": 35,
             "minutes_2026": 53,
-            "fiabilite": 0.18
+            "fiabilite": 0.8
           },
           "data": {
             "lnb": {
@@ -3536,7 +3536,7 @@
             "rebond": 86,
             "defense": 23,
             "minutes_2026": 64,
-            "fiabilite": 0.2
+            "fiabilite": 0.88
           },
           "data": {
             "lnb": {
@@ -3590,7 +3590,7 @@
             "rebond": 7,
             "defense": 66,
             "minutes_2026": 63,
-            "fiabilite": 0.2
+            "fiabilite": 0.77
           },
           "data": {
             "lnb": {
@@ -3623,7 +3623,7 @@
             "rebond": 27,
             "defense": 74,
             "minutes_2026": 49,
-            "fiabilite": 0.16
+            "fiabilite": 0.86
           },
           "data": {
             "lnb": {
@@ -3655,7 +3655,7 @@
             "rebond": 47,
             "defense": 88,
             "minutes_2026": 45,
-            "fiabilite": 0.15
+            "fiabilite": 0.86
           },
           "data": {
             "lnb": {
@@ -3688,7 +3688,7 @@
             "rebond": 89,
             "defense": 85,
             "minutes_2026": 1,
-            "fiabilite": 0.0
+            "fiabilite": 0.77
           },
           "data": {
             "lnb": {
@@ -3755,7 +3755,7 @@
             "rebond": 64,
             "defense": 19,
             "minutes_2026": 27,
-            "fiabilite": 0.1
+            "fiabilite": 0.86
           },
           "data": {
             "lnb": {
@@ -3788,7 +3788,7 @@
             "rebond": 95,
             "defense": 37,
             "minutes_2026": 33,
-            "fiabilite": 0.12
+            "fiabilite": 0.78
           },
           "data": {
             "lnb": {
@@ -3817,12 +3817,12 @@
           "nationality": "France",
           "rating": {
             "global": 72,
-            "tir": 44,
+            "tir": 43,
             "creation": 100,
-            "rebond": 36,
+            "rebond": 34,
             "defense": 36,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.84
           },
           "data": {
             "lnb": {
@@ -3836,7 +3836,7 @@
             "eff": 1330,
             "cur": 0
           },
-          "gs40": 13.89
+          "gs40": 13.79
         },
         {
           "id": 4410,
@@ -3851,10 +3851,10 @@
             "global": 34,
             "tir": 46,
             "creation": 29,
-            "rebond": 35,
+            "rebond": 36,
             "defense": 77,
             "minutes_2026": 38,
-            "fiabilite": 0.13
+            "fiabilite": 0.86
           },
           "data": {
             "lnb": {
@@ -3887,7 +3887,7 @@
             "rebond": 5,
             "defense": 62,
             "minutes_2026": 59,
-            "fiabilite": 0.19
+            "fiabilite": 0.81
           },
           "data": {
             "lnb": {
@@ -3918,7 +3918,7 @@
             "rebond": 67,
             "defense": 40,
             "minutes_2026": 47,
-            "fiabilite": 0.16
+            "fiabilite": 0.76
           },
           "data": {
             "lnb": {
@@ -3974,7 +3974,7 @@
             "rebond": 76,
             "defense": 55,
             "minutes_2026": 53,
-            "fiabilite": 0.17
+            "fiabilite": 0.9
           },
           "data": {
             "lnb": {
@@ -4006,7 +4006,7 @@
             "rebond": 1,
             "defense": 28,
             "minutes_2026": 22,
-            "fiabilite": 0.08
+            "fiabilite": 0.75
           },
           "data": {
             "lnb": {
@@ -4040,7 +4040,7 @@
             "rebond": 97,
             "defense": 61,
             "minutes_2026": 46,
-            "fiabilite": 0.16
+            "fiabilite": 0.83
           },
           "data": {
             "lnb": {
@@ -4073,7 +4073,7 @@
             "rebond": 29,
             "defense": 42,
             "minutes_2026": 38,
-            "fiabilite": 0.13
+            "fiabilite": 0.75
           },
           "data": {
             "lnb": {
@@ -4137,7 +4137,7 @@
             "rebond": 77,
             "defense": 97,
             "minutes_2026": 41,
-            "fiabilite": 0.14
+            "fiabilite": 0.88
           },
           "data": {
             "lnb": {
@@ -4164,13 +4164,13 @@
           "height_cm": 200,
           "nationality": "France",
           "rating": {
-            "global": 31,
+            "global": 30,
             "tir": 40,
-            "creation": 67,
+            "creation": 66,
             "rebond": 55,
             "defense": 23,
             "minutes_2026": 38,
-            "fiabilite": 0.13
+            "fiabilite": 0.83
           },
           "data": {
             "lnb": {
@@ -4185,7 +4185,7 @@
             "eff": 1012,
             "cur": 38
           },
-          "gs40": 11.23
+          "gs40": 11.22
         },
         {
           "id": 5107,
@@ -4203,7 +4203,7 @@
             "rebond": 98,
             "defense": 19,
             "minutes_2026": 33,
-            "fiabilite": 0.12
+            "fiabilite": 0.77
           },
           "data": {
             "lnb": {
@@ -4236,7 +4236,7 @@
             "rebond": 44,
             "defense": 73,
             "minutes_2026": 60,
-            "fiabilite": 0.19
+            "fiabilite": 0.8
           },
           "data": {
             "lnb": {
@@ -4270,7 +4270,7 @@
             "rebond": 46,
             "defense": 45,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.7
           },
           "data": {
             "lnb": {},
@@ -4303,7 +4303,7 @@
             "rebond": 70,
             "defense": 93,
             "minutes_2026": 59,
-            "fiabilite": 0.19
+            "fiabilite": 0.81
           },
           "data": {
             "lnb": {
@@ -4335,7 +4335,7 @@
             "rebond": 85,
             "defense": 51,
             "minutes_2026": 15,
-            "fiabilite": 0.06
+            "fiabilite": 0.7
           },
           "data": {
             "lnb": {
@@ -4368,7 +4368,7 @@
             "rebond": 63,
             "defense": 52,
             "minutes_2026": 60,
-            "fiabilite": 0.19
+            "fiabilite": 0.77
           },
           "data": {
             "lnb": {
@@ -4398,11 +4398,11 @@
           "rating": {
             "global": 83,
             "tir": 96,
-            "creation": 66,
+            "creation": 67,
             "rebond": 19,
             "defense": 33,
             "minutes_2026": 17,
-            "fiabilite": 0.07
+            "fiabilite": 0.54
           },
           "data": {
             "lnb": {
@@ -4436,7 +4436,7 @@
             "rebond": 35,
             "defense": 59,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.74
           },
           "data": {
             "lnb": {
@@ -4471,7 +4471,7 @@
             "rebond": 22,
             "defense": 57,
             "minutes_2026": 24,
-            "fiabilite": 0.09
+            "fiabilite": 0.75
           },
           "data": {
             "lnb": {
@@ -4506,7 +4506,7 @@
             "rebond": 3,
             "defense": 32,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.75
           },
           "data": {
             "lnb": {},
@@ -4533,11 +4533,11 @@
           "rating": {
             "global": 65,
             "tir": 75,
-            "creation": 78,
+            "creation": 79,
             "rebond": 40,
             "defense": 64,
             "minutes_2026": 48,
-            "fiabilite": 0.16
+            "fiabilite": 0.81
           },
           "data": {
             "lnb": {
@@ -4568,7 +4568,7 @@
             "rebond": 23,
             "defense": 54,
             "minutes_2026": 5,
-            "fiabilite": 0.02
+            "fiabilite": 0.64
           },
           "data": {
             "lnb": {
@@ -4611,7 +4611,7 @@
             "rebond": 79,
             "defense": 66,
             "minutes_2026": 53,
-            "fiabilite": 0.18
+            "fiabilite": 0.76
           },
           "data": {
             "lnb": {
@@ -4643,7 +4643,7 @@
             "rebond": 0,
             "defense": 74,
             "minutes_2026": 43,
-            "fiabilite": 0.15
+            "fiabilite": 0.83
           },
           "data": {
             "lnb": {
@@ -4677,7 +4677,7 @@
             "rebond": 60,
             "defense": 26,
             "minutes_2026": 29,
-            "fiabilite": 0.11
+            "fiabilite": 0.86
           },
           "data": {
             "lnb": {
@@ -4708,9 +4708,9 @@
             "tir": 43,
             "creation": 2,
             "rebond": 83,
-            "defense": 72,
+            "defense": 73,
             "minutes_2026": 26,
-            "fiabilite": 0.09
+            "fiabilite": 0.79
           },
           "data": {
             "lnb": {
@@ -4746,7 +4746,7 @@
             "rebond": 74,
             "defense": 63,
             "minutes_2026": 42,
-            "fiabilite": 0.14
+            "fiabilite": 0.64
           },
           "data": {
             "lnb": {
@@ -4777,7 +4777,7 @@
             "rebond": 9,
             "defense": 83,
             "minutes_2026": 58,
-            "fiabilite": 0.19
+            "fiabilite": 0.75
           },
           "data": {
             "lnb": {
@@ -4811,7 +4811,7 @@
             "rebond": 2,
             "defense": 7,
             "minutes_2026": 34,
-            "fiabilite": 0.12
+            "fiabilite": 0.75
           },
           "data": {
             "lnb": {
@@ -4842,10 +4842,10 @@
             "global": 84,
             "tir": 81,
             "creation": 8,
-            "rebond": 86,
+            "rebond": 87,
             "defense": 75,
             "minutes_2026": 35,
-            "fiabilite": 0.12
+            "fiabilite": 0.74
           },
           "data": {
             "lnb": {
@@ -4878,7 +4878,7 @@
             "rebond": 23,
             "defense": 71,
             "minutes_2026": 48,
-            "fiabilite": 0.16
+            "fiabilite": 0.81
           },
           "data": {
             "lnb": {
@@ -4911,7 +4911,7 @@
             "rebond": 34,
             "defense": 53,
             "minutes_2026": 32,
-            "fiabilite": 0.11
+            "fiabilite": 0.82
           },
           "data": {
             "lnb": {
@@ -4952,7 +4952,7 @@
             "rebond": 1,
             "defense": 2,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.79
           },
           "data": {
             "lnb": {},
@@ -4977,13 +4977,13 @@
           "height_cm": 195,
           "nationality": "France",
           "rating": {
-            "global": 96,
+            "global": 95,
             "tir": 97,
             "creation": 60,
             "rebond": 64,
-            "defense": 58,
+            "defense": 57,
             "minutes_2026": 45,
-            "fiabilite": 0.15
+            "fiabilite": 0.55
           },
           "data": {
             "lnb": {
@@ -4999,7 +4999,7 @@
             "eff": 224,
             "cur": 45
           },
-          "gs40": 16.85
+          "gs40": 16.79
         },
         {
           "id": 3067,
@@ -5017,7 +5017,7 @@
             "rebond": 6,
             "defense": 21,
             "minutes_2026": 60,
-            "fiabilite": 0.19
+            "fiabilite": 0.73
           },
           "data": {
             "lnb": {
@@ -5050,7 +5050,7 @@
             "rebond": 46,
             "defense": 11,
             "minutes_2026": 10,
-            "fiabilite": 0.04
+            "fiabilite": 0.64
           },
           "data": {
             "lnb": {
@@ -5084,7 +5084,7 @@
             "rebond": 18,
             "defense": 46,
             "minutes_2026": 19,
-            "fiabilite": 0.07
+            "fiabilite": 0.79
           },
           "data": {
             "lnb": {
@@ -5112,12 +5112,12 @@
           "nationality": "France",
           "rating": {
             "global": 4,
-            "tir": 10,
+            "tir": 9,
             "creation": 17,
             "rebond": 39,
             "defense": 66,
             "minutes_2026": 57,
-            "fiabilite": 0.19
+            "fiabilite": 0.88
           },
           "data": {
             "lnb": {
@@ -5132,7 +5132,7 @@
             "eff": 1424,
             "cur": 57
           },
-          "gs40": 8.38
+          "gs40": 8.32
         },
         {
           "id": 5337,
@@ -5150,7 +5150,7 @@
             "rebond": 31,
             "defense": 27,
             "minutes_2026": 46,
-            "fiabilite": 0.16
+            "fiabilite": 0.8
           },
           "data": {
             "lnb": {
@@ -5177,13 +5177,13 @@
           "height_cm": 197,
           "nationality": "France",
           "rating": {
-            "global": 30,
+            "global": 31,
             "tir": 13,
             "creation": 98,
             "rebond": 31,
             "defense": 90,
             "minutes_2026": 53,
-            "fiabilite": 0.18
+            "fiabilite": 0.64
           },
           "data": {
             "lnb": {
@@ -5209,13 +5209,13 @@
           "height_cm": 204,
           "nationality": "United States of America",
           "rating": {
-            "global": 87,
-            "tir": 78,
+            "global": 86,
+            "tir": 77,
             "creation": 7,
-            "rebond": 87,
+            "rebond": 86,
             "defense": 68,
             "minutes_2026": 56,
-            "fiabilite": 0.18
+            "fiabilite": 0.81
           },
           "data": {
             "lnb": {
@@ -5229,7 +5229,7 @@
             "eff": 850,
             "cur": 56
           },
-          "gs40": 15.19
+          "gs40": 15.11
         },
         {
           "id": 54,
@@ -5247,7 +5247,7 @@
             "rebond": 55,
             "defense": 65,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.69
           },
           "data": {
             "lnb": {},
@@ -5279,7 +5279,7 @@
             "rebond": 16,
             "defense": 11,
             "minutes_2026": 30,
-            "fiabilite": 0.11
+            "fiabilite": 0.75
           },
           "data": {
             "lnb": {
@@ -5312,7 +5312,7 @@
             "rebond": 82,
             "defense": 54,
             "minutes_2026": 24,
-            "fiabilite": 0.09
+            "fiabilite": 0.73
           },
           "data": {
             "lnb": {
@@ -5374,7 +5374,7 @@
             "rebond": 21,
             "defense": 26,
             "minutes_2026": 54,
-            "fiabilite": 0.18
+            "fiabilite": 0.91
           },
           "data": {
             "lnb": {
@@ -5407,7 +5407,7 @@
             "rebond": 92,
             "defense": 93,
             "minutes_2026": 26,
-            "fiabilite": 0.09
+            "fiabilite": 0.72
           },
           "data": {
             "lnb": {
@@ -5436,9 +5436,9 @@
             "tir": 67,
             "creation": 72,
             "rebond": 43,
-            "defense": 73,
+            "defense": 74,
             "minutes_2026": 42,
-            "fiabilite": 0.14
+            "fiabilite": 0.88
           },
           "data": {
             "lnb": {
@@ -5470,7 +5470,7 @@
             "rebond": 17,
             "defense": 1,
             "minutes_2026": 43,
-            "fiabilite": 0.15
+            "fiabilite": 0.87
           },
           "data": {
             "lnb": {
@@ -5503,7 +5503,7 @@
             "rebond": 97,
             "defense": 95,
             "minutes_2026": 22,
-            "fiabilite": 0.08
+            "fiabilite": 0.59
           },
           "data": {
             "lnb": {
@@ -5534,7 +5534,7 @@
             "rebond": 32,
             "defense": 38,
             "minutes_2026": 53,
-            "fiabilite": 0.17
+            "fiabilite": 0.9
           },
           "data": {
             "lnb": {
@@ -5567,7 +5567,7 @@
             "rebond": 73,
             "defense": 3,
             "minutes_2026": 45,
-            "fiabilite": 0.15
+            "fiabilite": 0.89
           },
           "data": {
             "lnb": {
@@ -5600,7 +5600,7 @@
             "rebond": 43,
             "defense": 6,
             "minutes_2026": 27,
-            "fiabilite": 0.1
+            "fiabilite": 0.79
           },
           "data": {
             "lnb": {
@@ -5636,7 +5636,7 @@
             "rebond": 79,
             "defense": 99,
             "minutes_2026": 44,
-            "fiabilite": 0.15
+            "fiabilite": 0.8
           },
           "data": {
             "lnb": {
@@ -5667,7 +5667,7 @@
             "rebond": 24,
             "defense": 48,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.65
           },
           "data": {
             "lnb": {},
@@ -5700,7 +5700,7 @@
             "rebond": 53,
             "defense": 20,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.58
           },
           "data": {
             "lnb": {},
@@ -5733,7 +5733,7 @@
             "rebond": 71,
             "defense": 7,
             "minutes_2026": 44,
-            "fiabilite": 0.15
+            "fiabilite": 0.81
           },
           "data": {
             "lnb": {
@@ -5772,7 +5772,7 @@
             "rebond": 37,
             "defense": 17,
             "minutes_2026": 29,
-            "fiabilite": 0.1
+            "fiabilite": 0.86
           },
           "data": {
             "lnb": {
@@ -5805,7 +5805,7 @@
             "rebond": 50,
             "defense": 1,
             "minutes_2026": 24,
-            "fiabilite": 0.09
+            "fiabilite": 0.87
           },
           "data": {
             "lnb": {
@@ -5837,7 +5837,7 @@
             "rebond": 99,
             "defense": 92,
             "minutes_2026": 25,
-            "fiabilite": 0.09
+            "fiabilite": 0.82
           },
           "data": {
             "lnb": {
@@ -5852,7 +5852,7 @@
             "eff": 1013,
             "cur": 25
           },
-          "gs40": 20.75
+          "gs40": 20.73
         },
         {
           "id": 4052,
@@ -5870,7 +5870,7 @@
             "rebond": 54,
             "defense": 96,
             "minutes_2026": 23,
-            "fiabilite": 0.08
+            "fiabilite": 0.86
           },
           "data": {
             "lnb": {
@@ -5903,7 +5903,7 @@
             "rebond": 63,
             "defense": 100,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.69
           },
           "data": {
             "lnb": {
@@ -5933,7 +5933,7 @@
             "rebond": 89,
             "defense": 94,
             "minutes_2026": 20,
-            "fiabilite": 0.08
+            "fiabilite": 0.87
           },
           "data": {
             "lnb": {
@@ -5966,7 +5966,7 @@
             "rebond": 68,
             "defense": 92,
             "minutes_2026": 21,
-            "fiabilite": 0.08
+            "fiabilite": 0.87
           },
           "data": {
             "lnb": {
@@ -5999,7 +5999,7 @@
             "rebond": 20,
             "defense": 52,
             "minutes_2026": 26,
-            "fiabilite": 0.09
+            "fiabilite": 0.87
           },
           "data": {
             "lnb": {
@@ -6025,13 +6025,13 @@
           "height_cm": 192,
           "nationality": "France",
           "rating": {
-            "global": 53,
-            "tir": 11,
+            "global": 50,
+            "tir": 10,
             "creation": 97,
-            "rebond": 66,
+            "rebond": 65,
             "defense": 91,
             "minutes_2026": 24,
-            "fiabilite": 0.09
+            "fiabilite": 0.81
           },
           "data": {
             "lnb": {
@@ -6046,7 +6046,7 @@
             "eff": 960,
             "cur": 24
           },
-          "gs40": 12.36
+          "gs40": 12.29
         },
         {
           "id": 10917,
@@ -6064,7 +6064,7 @@
             "rebond": 30,
             "defense": 79,
             "minutes_2026": 6,
-            "fiabilite": 0.02
+            "fiabilite": 0.74
           },
           "data": {
             "lnb": {
@@ -6098,7 +6098,7 @@
             "rebond": 25,
             "defense": 51,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.63
           },
           "data": {
             "lnb": {
@@ -6157,7 +6157,7 @@
             "rebond": 20,
             "defense": 18,
             "minutes_2026": 27,
-            "fiabilite": 0.1
+            "fiabilite": 0.89
           },
           "data": {
             "lnb": {
@@ -6197,7 +6197,7 @@
             "rebond": 71,
             "defense": 5,
             "minutes_2026": 31,
-            "fiabilite": 0.11
+            "fiabilite": 0.76
           },
           "data": {
             "lnb": {
@@ -6230,7 +6230,7 @@
             "rebond": 2,
             "defense": 9,
             "minutes_2026": 13,
-            "fiabilite": 0.05
+            "fiabilite": 0.78
           },
           "data": {
             "lnb": {
@@ -6265,7 +6265,7 @@
             "rebond": 31,
             "defense": 13,
             "minutes_2026": 30,
-            "fiabilite": 0.11
+            "fiabilite": 0.87
           },
           "data": {
             "lnb": {
@@ -6298,7 +6298,7 @@
             "rebond": 22,
             "defense": 58,
             "minutes_2026": 22,
-            "fiabilite": 0.08
+            "fiabilite": 0.68
           },
           "data": {
             "lnb": {
@@ -6331,7 +6331,7 @@
             "rebond": 69,
             "defense": 50,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.55
           },
           "data": {
             "lnb": {
@@ -6364,7 +6364,7 @@
             "rebond": 57,
             "defense": 53,
             "minutes_2026": 28,
-            "fiabilite": 0.1
+            "fiabilite": 0.86
           },
           "data": {
             "lnb": {
@@ -6399,7 +6399,7 @@
             "rebond": 74,
             "defense": 84,
             "minutes_2026": 19,
-            "fiabilite": 0.07
+            "fiabilite": 0.89
           },
           "data": {
             "lnb": {
@@ -6432,7 +6432,7 @@
             "rebond": 63,
             "defense": 40,
             "minutes_2026": 9,
-            "fiabilite": 0.04
+            "fiabilite": 0.7
           },
           "data": {
             "lnb": {
@@ -6465,7 +6465,7 @@
             "rebond": 12,
             "defense": 41,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.74
           },
           "data": {
             "lnb": {},
@@ -6496,7 +6496,7 @@
             "rebond": 61,
             "defense": 77,
             "minutes_2026": 27,
-            "fiabilite": 0.1
+            "fiabilite": 0.89
           },
           "data": {
             "lnb": {
@@ -6529,7 +6529,7 @@
             "rebond": 88,
             "defense": 83,
             "minutes_2026": 21,
-            "fiabilite": 0.08
+            "fiabilite": 0.78
           },
           "data": {
             "lnb": {
@@ -6608,7 +6608,7 @@
             "rebond": 41,
             "defense": 10,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.71
           },
           "data": {
             "lnb": {
@@ -6650,7 +6650,7 @@
             "rebond": 75,
             "defense": 23,
             "minutes_2026": 41,
-            "fiabilite": 0.14
+            "fiabilite": 0.81
           },
           "data": {
             "lnb": {
@@ -6681,7 +6681,7 @@
             "rebond": 52,
             "defense": 69,
             "minutes_2026": 59,
-            "fiabilite": 0.19
+            "fiabilite": 0.89
           },
           "data": {
             "lnb": {
@@ -6708,13 +6708,13 @@
           "height_cm": 201,
           "nationality": "France",
           "rating": {
-            "global": 52,
+            "global": 53,
             "tir": 67,
             "creation": 14,
             "rebond": 69,
             "defense": 54,
             "minutes_2026": 33,
-            "fiabilite": 0.12
+            "fiabilite": 0.67
           },
           "data": {
             "lnb": {
@@ -6746,7 +6746,7 @@
             "rebond": 26,
             "defense": 8,
             "minutes_2026": 38,
-            "fiabilite": 0.13
+            "fiabilite": 0.81
           },
           "data": {
             "lnb": {
@@ -6778,10 +6778,10 @@
             "global": 40,
             "tir": 49,
             "creation": 45,
-            "rebond": 34,
+            "rebond": 35,
             "defense": 72,
             "minutes_2026": 25,
-            "fiabilite": 0.09
+            "fiabilite": 0.73
           },
           "data": {
             "lnb": {
@@ -6816,7 +6816,7 @@
             "rebond": 90,
             "defense": 88,
             "minutes_2026": 42,
-            "fiabilite": 0.14
+            "fiabilite": 0.82
           },
           "data": {
             "lnb": {
@@ -6842,13 +6842,13 @@
           "height_cm": null,
           "nationality": "France",
           "rating": {
-            "global": 17,
+            "global": 18,
             "tir": 31,
             "creation": 70,
             "rebond": 21,
             "defense": 41,
             "minutes_2026": 7,
-            "fiabilite": 0.03
+            "fiabilite": 0.6
           },
           "data": {
             "lnb": {
@@ -6882,7 +6882,7 @@
             "rebond": 72,
             "defense": 43,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.58
           },
           "data": {
             "lnb": {
@@ -6912,7 +6912,7 @@
             "rebond": 29,
             "defense": 48,
             "minutes_2026": 62,
-            "fiabilite": 0.2
+            "fiabilite": 0.73
           },
           "data": {
             "lnb": {
@@ -6945,7 +6945,7 @@
             "rebond": 8,
             "defense": 82,
             "minutes_2026": 60,
-            "fiabilite": 0.19
+            "fiabilite": 0.78
           },
           "data": {
             "lnb": {
@@ -6978,7 +6978,7 @@
             "rebond": 62,
             "defense": 89,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.86
           },
           "data": {
             "lnb": {
@@ -7003,13 +7003,13 @@
           "height_cm": 200,
           "nationality": "Cameroon",
           "rating": {
-            "global": 50,
+            "global": 51,
             "tir": 57,
             "creation": 13,
             "rebond": 80,
             "defense": 78,
             "minutes_2026": 33,
-            "fiabilite": 0.12
+            "fiabilite": 0.63
           },
           "data": {
             "lnb": {
@@ -7097,7 +7097,7 @@
             "rebond": 86,
             "defense": 46,
             "minutes_2026": 25,
-            "fiabilite": 0.09
+            "fiabilite": 0.88
           },
           "data": {
             "lnb": {
@@ -7130,7 +7130,7 @@
             "rebond": 80,
             "defense": 71,
             "minutes_2026": 19,
-            "fiabilite": 0.07
+            "fiabilite": 0.74
           },
           "data": {
             "lnb": {
@@ -7164,7 +7164,7 @@
             "rebond": 45,
             "defense": 80,
             "minutes_2026": 27,
-            "fiabilite": 0.1
+            "fiabilite": 0.74
           },
           "data": {
             "lnb": {
@@ -7197,7 +7197,7 @@
             "rebond": 82,
             "defense": 91,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.62
           },
           "data": {
             "lnb": {},
@@ -7228,7 +7228,7 @@
             "rebond": 4,
             "defense": 47,
             "minutes_2026": 32,
-            "fiabilite": 0.11
+            "fiabilite": 0.8
           },
           "data": {
             "lnb": {
@@ -7253,13 +7253,13 @@
           "height_cm": null,
           "nationality": "Belgium",
           "rating": {
-            "global": 41,
+            "global": 42,
             "tir": 60,
             "creation": 47,
             "rebond": 10,
             "defense": 34,
             "minutes_2026": 30,
-            "fiabilite": 0.11
+            "fiabilite": 0.8
           },
           "data": {
             "lnb": {
@@ -7293,7 +7293,7 @@
             "rebond": 23,
             "defense": 57,
             "minutes_2026": 30,
-            "fiabilite": 0.11
+            "fiabilite": 0.77
           },
           "data": {
             "lnb": {
@@ -7323,11 +7323,11 @@
           "rating": {
             "global": 77,
             "tir": 74,
-            "creation": 79,
+            "creation": 78,
             "rebond": 36,
             "defense": 97,
             "minutes_2026": 14,
-            "fiabilite": 0.05
+            "fiabilite": 0.76
           },
           "data": {
             "lnb": {
@@ -7346,7 +7346,7 @@
             "eff": 731,
             "cur": 14
           },
-          "gs40": 14.29
+          "gs40": 14.28
         },
         {
           "id": 10960,
@@ -7364,7 +7364,7 @@
             "rebond": 0,
             "defense": 25,
             "minutes_2026": 15,
-            "fiabilite": 0.06
+            "fiabilite": 0.82
           },
           "data": {
             "lnb": {
@@ -7398,7 +7398,7 @@
             "rebond": 27,
             "defense": 34,
             "minutes_2026": 15,
-            "fiabilite": 0.06
+            "fiabilite": 0.74
           },
           "data": {
             "lnb": {
@@ -7429,7 +7429,7 @@
             "rebond": 85,
             "defense": 10,
             "minutes_2026": 19,
-            "fiabilite": 0.07
+            "fiabilite": 0.84
           },
           "data": {
             "lnb": {
@@ -7469,7 +7469,7 @@
             "rebond": 38,
             "defense": 79,
             "minutes_2026": 19,
-            "fiabilite": 0.07
+            "fiabilite": 0.84
           },
           "data": {
             "lnb": {
@@ -7496,13 +7496,13 @@
           "height_cm": 193,
           "nationality": "France",
           "rating": {
-            "global": 18,
-            "tir": 64,
+            "global": 17,
+            "tir": 63,
             "creation": 46,
             "rebond": 9,
             "defense": 34,
             "minutes_2026": 53,
-            "fiabilite": 0.17
+            "fiabilite": 0.83
           },
           "data": {
             "lnb": {
@@ -7517,7 +7517,7 @@
             "eff": 935,
             "cur": 53
           },
-          "gs40": 10.03
+          "gs40": 9.98
         },
         {
           "id": 2570,
@@ -7535,7 +7535,7 @@
             "rebond": 10,
             "defense": 40,
             "minutes_2026": 27,
-            "fiabilite": 0.1
+            "fiabilite": 0.83
           },
           "data": {
             "lnb": {
@@ -7567,7 +7567,7 @@
             "rebond": 96,
             "defense": 36,
             "minutes_2026": 33,
-            "fiabilite": 0.12
+            "fiabilite": 0.86
           },
           "data": {
             "lnb": {
@@ -7582,7 +7582,7 @@
             "eff": 1365,
             "cur": 33
           },
-          "gs40": 14.92
+          "gs40": 14.91
         },
         {
           "id": 10481,
@@ -7600,7 +7600,7 @@
             "rebond": 88,
             "defense": 98,
             "minutes_2026": 41,
-            "fiabilite": 0.14
+            "fiabilite": 0.82
           },
           "data": {
             "lnb": {
@@ -7631,7 +7631,7 @@
             "rebond": 3,
             "defense": 13,
             "minutes_2026": 65,
-            "fiabilite": 0.21
+            "fiabilite": 0.9
           },
           "data": {
             "lnb": {
@@ -7664,7 +7664,7 @@
             "rebond": 67,
             "defense": 12,
             "minutes_2026": 51,
-            "fiabilite": 0.17
+            "fiabilite": 0.89
           },
           "data": {
             "lnb": {
@@ -7695,9 +7695,9 @@
             "tir": 34,
             "creation": 70,
             "rebond": 37,
-            "defense": 57,
+            "defense": 58,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.71
           },
           "data": {
             "lnb": {
@@ -7731,7 +7731,7 @@
             "rebond": 58,
             "defense": 31,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.72
           },
           "data": {
             "lnb": {},
@@ -7763,7 +7763,7 @@
             "rebond": 96,
             "defense": 80,
             "minutes_2026": 9,
-            "fiabilite": 0.03
+            "fiabilite": 0.56
           },
           "data": {
             "lnb": {
@@ -7798,7 +7798,7 @@
             "rebond": 41,
             "defense": 16,
             "minutes_2026": 0,
-            "fiabilite": 0.0
+            "fiabilite": 0.54
           },
           "data": {
             "lnb": {},
@@ -7829,7 +7829,7 @@
             "rebond": 84,
             "defense": 82,
             "minutes_2026": 52,
-            "fiabilite": 0.17
+            "fiabilite": 0.87
           },
           "data": {
             "lnb": {
@@ -7861,7 +7861,7 @@
             "rebond": 11,
             "defense": 24,
             "minutes_2026": 54,
-            "fiabilite": 0.18
+            "fiabilite": 0.78
           },
           "data": {
             "lnb": {
@@ -7893,9 +7893,9 @@
             "tir": 97,
             "creation": 4,
             "rebond": 90,
-            "defense": 74,
+            "defense": 72,
             "minutes_2026": 46,
-            "fiabilite": 0.16
+            "fiabilite": 0.8
           },
           "data": {
             "lnb": {
@@ -7909,7 +7909,7 @@
             "eff": 796,
             "cur": 46
           },
-          "gs40": 17.66
+          "gs40": 17.6
         }
       ]
     },
@@ -7931,10 +7931,10 @@
             "global": 23,
             "tir": 17,
             "creation": 13,
-            "rebond": 65,
+            "rebond": 66,
             "defense": 9,
             "minutes_2026": 32,
-            "fiabilite": 0.11
+            "fiabilite": 0.79
           },
           "data": {
             "lnb": {
@@ -7970,7 +7970,7 @@
             "rebond": 59,
             "defense": 6,
             "minutes_2026": 8,
-            "fiabilite": 0.03
+            "fiabilite": 0.79
           },
           "data": {
             "lnb": {
@@ -8005,7 +8005,7 @@
             "rebond": 40,
             "defense": 50,
             "minutes_2026": 47,
-            "fiabilite": 0.16
+            "fiabilite": 0.6
           },
           "data": {
             "lnb": {
@@ -8041,7 +8041,7 @@
             "rebond": 77,
             "defense": 83,
             "minutes_2026": 50,
-            "fiabilite": 0.17
+            "fiabilite": 0.73
           },
           "data": {
             "lnb": {
@@ -8074,7 +8074,7 @@
             "rebond": 26,
             "defense": 51,
             "minutes_2026": 52,
-            "fiabilite": 0.17
+            "fiabilite": 0.8
           },
           "data": {
             "lnb": {
@@ -8107,7 +8107,7 @@
             "rebond": 34,
             "defense": 63,
             "minutes_2026": 13,
-            "fiabilite": 0.05
+            "fiabilite": 0.71
           },
           "data": {
             "lnb": {
@@ -8139,7 +8139,7 @@
             "rebond": 15,
             "defense": 5,
             "minutes_2026": 8,
-            "fiabilite": 0.03
+            "fiabilite": 0.59
           },
           "data": {
             "lnb": {
@@ -8172,7 +8172,7 @@
             "rebond": 51,
             "defense": 76,
             "minutes_2026": 49,
-            "fiabilite": 0.16
+            "fiabilite": 0.79
           },
           "data": {
             "lnb": {
@@ -8206,7 +8206,7 @@
             "rebond": 61,
             "defense": 6,
             "minutes_2026": 55,
-            "fiabilite": 0.18
+            "fiabilite": 0.83
           },
           "data": {
             "lnb": {
@@ -8238,7 +8238,7 @@
             "rebond": 13,
             "defense": 3,
             "minutes_2026": 69,
-            "fiabilite": 0.22
+            "fiabilite": 0.84
           },
           "data": {
             "lnb": {
@@ -8255,7 +8255,7 @@
             "eff": 979,
             "cur": 69
           },
-          "gs40": 12.32
+          "gs40": 12.31
         },
         {
           "id": 11007,
@@ -8267,13 +8267,13 @@
           "height_cm": null,
           "nationality": "Guinea",
           "rating": {
-            "global": 95,
+            "global": 96,
             "tir": 25,
             "creation": 51,
             "rebond": 100,
             "defense": 100,
             "minutes_2026": 41,
-            "fiabilite": 0.14
+            "fiabilite": 0.76
           },
           "data": {
             "lnb": {
