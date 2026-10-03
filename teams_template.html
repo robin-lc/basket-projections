@@ -50,6 +50,9 @@
            border-radius: 6px; padding: 6px 8px; }
   .bar { display: inline-block; height: 6px; background: var(--blue); border-radius: 0 3px 3px 0; vertical-align: middle; }
   .empty { padding: 24px; color: var(--text-2); }
+  .hist { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 16px; }
+  .hist input[type=range] { flex: 1 1 240px; max-width: 480px; }
+  .hist button { font: inherit; padding: 4px 10px; }
   .badge { font-size: 12px; padding: 1px 8px; border-radius: 10px; white-space: nowrap; }
   .badge.ok { background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good-text); font-weight: 600; }
   .badge.part { background: var(--surface-2); color: var(--text-2); }
@@ -60,6 +63,12 @@
   <nav><a href="index.html">Joueurs</a><a href="equipes.html" aria-current="page">Équipes</a><a href="donnees.html">Données</a></nav>
   <h1>Équipes d'Élite 2 : projection de la saison</h1>
   <p class="sub" id="sub"></p>
+  <div class="hist">
+    <button id="prev" aria-label="Journée précédente">◀</button>
+    <input type="range" id="journee" min="0" value="0" step="1" aria-label="Journée de championnat">
+    <button id="next" aria-label="Journée suivante">▶</button>
+    <b id="jlabel"></b>
+  </div>
   <div class="tiles" id="tiles"></div>
 
   <div class="grid2">
@@ -67,7 +76,7 @@
       <h2>Tableau</h2>
       <p class="note">Force = écart au Game Score par match moyen de la ligue (points de GS).</p>
       <div class="card"><table>
-        <thead><tr><th class="num">#</th><th>Équipe</th><th class="num">V – D</th><th>Force</th>
+        <thead><tr><th class="num">#</th><th>Équipe</th><th class="num" title="Bilan réel à cette journée">Réel</th><th class="num" title="Bilan attendu en fin de saison">V – D proj.</th><th>Force</th>
           <th class="num" id="h1"></th><th class="num" id="h9"></th><th class="num" id="hr"></th><th>Données</th></tr></thead>
         <tbody id="rows"></tbody>
       </table></div>
@@ -141,27 +150,38 @@ if (!D) {
   throw new Error("no data");
 }
 
-const Z = D.zones, N = D.teams.length;
-let selected = D.teams[0].id;
+const Z = D.zones, N = D.teams.length, H = D.history;
+let selected = D.teams[0].id, J = H.length - 1;
+let T = D.teams;  // teams as of journée J (static fields + that journée's snapshot), best expected wins first
+function view() {
+  T = D.teams.map(t => ({ ...t, ...H[J].teams[t.id] })).sort((a, b) => b.wins - a.wins);
+}
 
 // ---------- header ----------
 const cal = D.calibration;
-$("sub").textContent = `${D.competition} ${D.season} · ${N} équipes · ${D.games} matchs chacune · projection avant saison`;
 $("h1").textContent = Z.promotion === 1 ? "1er" : `Top ${Z.promotion}`;
 $("h9").textContent = `Top ${Z.playoffs}`;
 $("hr").textContent = `${Z.relegation} derniers`;
-const fav = [...D.teams].sort((a, b) => b.p_promotion - a.p_promotion)[0];
-const tiles = [
-  ["Favori", fav.name, `${pct(fav.p_promotion)} de finir 1er`],
-  ["Victoires attendues du favori", fav.wins.toFixed(1).replace(".", ","), `sur ${D.games} matchs`],
-  ["Avantage du terrain", pct(cal.home_win), "de victoires à domicile (saisons passées)"],
-  ["Données complètes", `${D.teams.filter(t => t.complete).length} / ${N} équipes`, "toute la rotation est notée (✓)"],
-  ["Fiabilité du modèle", `R² = ${cal.r2.toFixed(2).replace(".", ",")}`, `force → % de victoires, ${cal.team_seasons} saisons d'équipes`],
-];
-for (const [k, v, d] of tiles) {
-  const t = h("div", null, "tile");
-  t.append(h("div", k, "k"), h("div", v, "v"), h("div", d, "d"));
-  $("tiles").append(t);
+function header() {
+  const snap = H[J], full = N / 2;
+  $("jlabel").textContent = J === 0 ? "J0 · avant le début de la saison"
+    : `J${J} · ${snap.matches - H[J - 1].matches < full ? `${snap.matches - H[J - 1].matches}/${full} matchs joués` : "terminée"}`;
+  $("sub").textContent = `${D.competition} ${D.season} · ${N} équipes · ${D.games} matchs chacune · ` +
+    (J === 0 ? "projection avant saison" : `projection après la journée ${J} (résultats réels + matchs restants simulés)`);
+  $("tiles").replaceChildren();
+  const fav = [...T].sort((a, b) => b.p_promotion - a.p_promotion)[0];
+  const tiles = [
+    ["Favori", fav.name, `${pct(fav.p_promotion)} de finir 1er`],
+    ["Victoires attendues du favori", fav.wins.toFixed(1).replace(".", ","), `sur ${D.games} matchs`],
+    ["Avantage du terrain", pct(cal.home_win), "de victoires à domicile (saisons passées)"],
+    ["Données complètes", `${T.filter(t => t.complete).length} / ${N} équipes`, "toute la rotation est notée (✓)"],
+    ["Fiabilité du modèle", `R² = ${cal.r2.toFixed(2).replace(".", ",")}`, `force → % de victoires, ${cal.team_seasons} saisons d'équipes`],
+  ];
+  for (const [k, v, d] of tiles) {
+    const t = h("div", null, "tile");
+    t.append(h("div", k, "k"), h("div", v, "v"), h("div", d, "d"));
+    $("tiles").append(t);
+  }
 }
 $("method").textContent =
   `Force d'une équipe = Game Score par match attendu : les joueurs notés sont classés par GS/40 projeté (voir SPECS.md) ` +
@@ -184,8 +204,8 @@ function dataCell(t) {
 
 // ---------- table ----------
 function table() {
-  const maxAbs = Math.max(...D.teams.map(t => Math.abs(t.power_rel)));
-  $("rows").replaceChildren(...D.teams.map((t, i) => {
+  const maxAbs = Math.max(...T.map(t => Math.abs(t.power_rel)));
+  $("rows").replaceChildren(...T.map((t, i) => {
     const tr = document.createElement("tr");
     if (t.id === selected) tr.className = "sel";
     tr.addEventListener("click", () => select(t.id));
@@ -196,7 +216,9 @@ function table() {
     const f = h("span", ` ${t.power_rel > 0 ? "+" : ""}${t.power_rel.toFixed(1).replace(".", ",")}`, "muted");
     force.firstChild.style.display = "inline-block"; force.firstChild.style.verticalAlign = "middle";
     force.append(f);
-    tr.append(h("td", i + 1, "num"), h("td", t.name), h("td", `${Math.round(t.wins)} – ${Math.round(t.losses)}`, "num"), force,
+    tr.append(h("td", i + 1, "num"), h("td", t.name),
+      t.real_wins + t.real_losses ? h("td", `${t.real_wins} – ${t.real_losses}`, "num") : h("td", "—", "num muted"),
+      h("td", `${Math.round(t.wins)} – ${Math.round(t.losses)}`, "num"), force,
       h("td", pct(t.p_promotion), "num"), h("td", pct(t.p_playoffs), "num"), h("td", pct(t.p_relegation), "num"),
       dataCell(t));
     return tr;
@@ -208,7 +230,7 @@ function scatter() {
   const svg = $("scatter"); svg.replaceChildren();
   const W = Math.max(300, svg.parentElement.clientWidth - 24), H = Math.min(W, 420), m = { l: 36, r: 12, t: 12, b: 34 };
   svg.setAttribute("width", W); svg.setAttribute("height", H);
-  const pts = D.teams.filter(t => t.profile.attaque != null && t.profile.defense_reb != null);
+  const pts = T.filter(t => t.profile.attaque != null && t.profile.defense_reb != null);
   if (!pts.length) { el("text", { x: 8, y: 20 }, svg, "Pas encore de notes."); return; }
   const xs = pts.map(t => t.profile.attaque), ys = pts.map(t => t.profile.defense_reb);
   const lo = Math.min(...xs, ...ys, 50) - 5, hi = Math.max(...xs, ...ys, 50) + 5;
@@ -238,7 +260,7 @@ function scatter() {
 
 // ---------- team sheet ----------
 function sheet() {
-  const t = D.teams.find(t => t.id === selected), rank = D.teams.indexOf(t) + 1;
+  const t = T.find(t => t.id === selected), rank = T.indexOf(t) + 1;
   $("team").value = t.id;
   const tt = [
     ["Rang projeté", `${rank}${rank > 1 ? "e" : "er"}`, `${Math.round(t.wins)} V – ${Math.round(t.losses)} D attendues`],
@@ -283,7 +305,13 @@ function sheet() {
 }
 
 function select(id) { selected = id; render(); }
-function render() { table(); scatter(); sheet(); }
+function render() { view(); header(); table(); scatter(); sheet(); }
+
+function go(j) { J = Math.max(0, Math.min(H.length - 1, j)); $("journee").value = J; render(); }
+$("journee").max = H.length - 1; $("journee").value = J;
+$("journee").addEventListener("input", e => go(+e.target.value));
+$("prev").addEventListener("click", () => go(J - 1));
+$("next").addEventListener("click", () => go(J + 1));
 
 for (const t of [...D.teams].sort((a, b) => a.name.localeCompare(b.name))) $("team").add(new Option(t.name, t.id));
 $("team").addEventListener("input", e => select(+e.target.value));

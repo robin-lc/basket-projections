@@ -15,7 +15,7 @@ import sys
 from collections import Counter, defaultdict
 
 import build_page
-from rating import SEASON, game_score, totals
+from rating import SEASON, game_score, played_matches, prepare, rate_players, totals
 
 ROTATION = [33, 31, 29, 27, 25, 20, 15, 10, 6, 4]  # minutes by rank in the team, sums to 200 = 5 × 40
 SIMS = 10_000
@@ -69,17 +69,19 @@ def calibrate(lnb):
     return {"k": 4 * b, "h": math.log(home / (1 - home)), "home_win": home, "r2": r2, "team_seasons": len(xs)}
 
 
-def simulate(powers, k, h, sims=SIMS, seed=2026):
-    """Double round robin. -> {team: [P(rank 1), ..., P(rank n)]}, {team: expected wins}."""
+def simulate(powers, k, h, sims=SIMS, seed=2026, played=(), base=None):
+    """Double round robin. -> {team: [P(rank 1), ..., P(rank n)]}, {team: expected wins}.
+    `played` = (home, away) games already played, `base` = wins they gave: only the other games are simulated."""
     rng = random.Random(seed)
     teams = list(powers)
     n = len(teams)
+    done = set(played)
     p_home = {(a, b): 1 / (1 + math.exp(-(k * (powers[a] - powers[b]) + h)))
-              for a in teams for b in teams if a != b}
+              for a in teams for b in teams if a != b and (a, b) not in done}
     ranks = {t: [0] * n for t in teams}
     wins_total = Counter()
     for _ in range(sims):
-        wins = Counter()
+        wins = Counter(base or {})
         for (a, b), p in p_home.items():
             wins[a if rng.random() < p else b] += 1
         order = sorted(teams, key=lambda t: (-wins[t], rng.random()))  # ponytail: random tiebreak, not LNB rules
@@ -89,6 +91,42 @@ def simulate(powers, k, h, sims=SIMS, seed=2026):
     return {t: [c / sims for c in r] for t, r in ranks.items()}, {t: wins_total[t] / sims for t in teams}
 
 
+def build_teams(roster, info):
+    """Team strength from the players' ratings `info` (rating.rate_players). Only rated players count: an unrated
+    player's GS40 is a position-mean estimate, too uncertain for the power."""
+    teams = []
+    for t in roster["teams"]:
+        ps = [(p, info[str(p["id"])]) for p in t["players"]]
+        rated = sorted((x for x in ps if x[1]["rating"]), key=lambda x: -x[1]["gs40"])
+        unrated = [x for x in ps if not x[1]["rating"]]
+        rotation = [{
+            "name": f"{p['first_name']} {p['last_name']}", "position": p["position"],
+            "gs40": i["gs40"], "minutes": m, "rating": i["rating"],
+        } for (p, i), m in zip(rated, ROTATION + [0] * len(rated))]
+        rotation += [{"name": f"{p['first_name']} {p['last_name']}", "position": p["position"],
+                      "gs40": None, "minutes": 0, "rating": None} for p, _ in unrated]
+        mins = sum(p["minutes"] for p in rotation)  # < 200 when fewer than 10 players are rated
+        power = sum(p["minutes"] * p["gs40"] for p in rotation if p["minutes"]) / (mins or 1) * 5  # 5 = 200 min / 40
+        # data gap = unrated players who would be in the rotation, ranked by their estimated GS40 (diagnostic only)
+        top10 = sorted((i for _, i in ps), key=lambda i: -i["gs40"])[:len(ROTATION)]
+        rated = [p for p in rotation if p["minutes"]]
+        avg = lambda *keys: (round(sum(p["minutes"] * sum(p["rating"][k] for k in keys) / len(keys) for p in rated) / mins)
+                             if mins else None)
+        unrated_rotation = sum(1 for i in top10 if not i["rating"])
+        teams.append({
+            "id": t["id"], "power": power, "players": rotation,
+            "unrated_rotation": unrated_rotation, "rotation_size": len(top10),
+            "complete": unrated_rotation == 0,  # every player of the rotation has a rating
+            "profile": {"global": avg("global"), "tir": avg("tir"), "creation": avg("creation"),
+                        "rebond": avg("rebond"), "defense": avg("defense"),
+                        "attaque": avg("tir", "creation"), "defense_reb": avg("rebond", "defense")},
+        })
+    mean = sum(t["power"] for t in teams) / len(teams)
+    for t in teams:
+        t.update({"power_rel": round(t["power"] - mean, 2), "power": round(t["power"], 2)})
+    return teams
+
+
 def main():
     lnb = json.load(open("lnb_stats.json", encoding="utf-8"))
     roster = json.load(open("elite2_2026.json", encoding="utf-8"))
@@ -96,56 +134,49 @@ def main():
     print(f"calibration: k={cal['k']:.3f}, home win {cal['home_win']:.1%}, R²={cal['r2']:.2f} "
           f"on {cal['team_seasons']} team-seasons")
 
-    teams = []
-    for t in roster["teams"]:
-        # Only rated players count: an unrated player's GS40 is a position-mean estimate, too uncertain for the power.
-        rated = sorted((p for p in t["players"] if p["rating"]), key=lambda p: -p["gs40"])
-        unrated = [p for p in t["players"] if not p["rating"]]
-        rotation = [{
-            "name": f"{p['first_name']} {p['last_name']}", "position": p["position"],
-            "gs40": p["gs40"], "minutes": m, "rating": p["rating"],
-        } for p, m in zip(rated, ROTATION + [0] * len(rated))]
-        rotation += [{"name": f"{p['first_name']} {p['last_name']}", "position": p["position"],
-                      "gs40": None, "minutes": 0, "rating": None} for p in unrated]
-        mins = sum(p["minutes"] for p in rotation)  # < 200 when fewer than 10 players are rated
-        power = sum(p["minutes"] * p["gs40"] for p in rotation if p["minutes"]) / (mins or 1) * 5  # 5 = 200 min / 40
-        # data gap = unrated players who would be in the rotation, ranked by their estimated GS40 (diagnostic only)
-        top10 = sorted((p for p in t["players"] if p.get("gs40") is not None), key=lambda p: -p["gs40"])[:len(ROTATION)]
-        rated = [p for p in rotation if p["minutes"]]
-        avg = lambda *keys: (round(sum(p["minutes"] * sum(p["rating"][k] for k in keys) / len(keys) for p in rated) / mins)
-                             if mins else None)
-        teams.append({
-            "id": t["id"], "name": t["name"], "code": t["code"], "power": power, "players": rotation,
-            "unrated_rotation": sum(1 for p in top10 if not p["rating"]),
-            "rotation_size": len(top10),
-            "profile": {"global": avg("global"), "tir": avg("tir"), "creation": avg("creation"),
-                        "rebond": avg("rebond"), "defense": avg("defense"),
-                        "attaque": avg("tir", "creation"), "defense_reb": avg("rebond", "defense")},
-        })
+    ctx = prepare(lnb)
+    games = 2 * (len(roster["teams"]) - 1)
+    comp = max(int(c) for c, v in lnb["competitions"].items() if v["abbrev"] == "PROB" and v["year"] == SEASON)
+    matches = played_matches(comp, lnb)
+    # History: one snapshot per journée, J0 = before the season. Real results up to journée j are kept, the rest is
+    # simulated, and players are re-rated with the games played up to then (rating.rate_players).
+    history = []
+    for j in range(max([m[0] for m in matches], default=0) + 1):
+        done = [m for m in matches if m[0] <= j]
+        # ponytail: a match postponed to a later date than journée j's last match leaks into j's ratings, tiny effect
+        cutoff = max((m[4] for m in done), default="")
+        teams = build_teams(roster, rate_players(ctx, roster, cutoff))
+        real = Counter()
+        for _, home, away, home_won, _ in done:
+            real[home if home_won else away] += 1
+        played = [(home, away) for _, home, away, _, _ in done]
+        ranks, wins = simulate({t["id"]: t["power"] for t in teams}, cal["k"], cal["h"], played=played, base=real)
+        for t in teams:
+            r = ranks[t["id"]]
+            t.update({
+                "real_wins": real[t["id"]], "real_losses": sum(t["id"] in (m[1], m[2]) for m in done) - real[t["id"]],
+                "wins": round(wins[t["id"]], 1), "losses": round(games - wins[t["id"]], 1),
+                "p_promotion": round(sum(r[:PROMOTION]), 4), "p_playoffs": round(sum(r[:PLAYOFFS]), 4),
+                "p_relegation": round(sum(r[-RELEGATION:]), 4),
+            })
+        history.append({"journee": j, "matches": len(done), "teams": {t["id"]: t for t in teams}})
+        print(f"journée {j}: {len(done)} matchs joués", flush=True)
 
-    mean = sum(t["power"] for t in teams) / len(teams)
-    ranks, wins = simulate({t["id"]: t["power"] for t in teams}, cal["k"], cal["h"])
-    games = 2 * (len(teams) - 1)
-    for t in teams:
-        r = ranks[t["id"]]
-        t.update({
-            "power_rel": round(t["power"] - mean, 2), "power": round(t["power"], 2),
-            "wins": round(wins[t["id"]], 1), "losses": round(games - wins[t["id"]], 1),
-            "rank_probs": [round(x, 4) for x in r],
-            "p_promotion": round(sum(r[:PROMOTION]), 4), "p_playoffs": round(sum(r[:PLAYOFFS]), 4),
-            "p_relegation": round(sum(r[-RELEGATION:]), 4),
-            "complete": t["unrated_rotation"] == 0,  # every player of the rotation has a rating
-        })
-    teams.sort(key=lambda t: -t["wins"])
-
+    last = history[-1]["teams"]
+    for h in history:
+        for t in h["teams"].values():
+            del t["id"]
+    teams = sorted(({"id": t["id"], "name": t["name"], "code": t["code"]} for t in roster["teams"]),
+                   key=lambda t: -last[t["id"]]["wins"])
     out = {"season": roster["season"], "competition": roster["competition"], "games": games, "sims": SIMS,
            "zones": {"promotion": PROMOTION, "playoffs": PLAYOFFS, "relegation": RELEGATION},
-           "calibration": cal, "teams": teams}
+           "calibration": cal, "teams": teams, "history": history}
     with open("teams_2026.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
     for i, t in enumerate(teams, 1):
-        print(f"{i:2} {t['name']:<36} {t['wins']:4.1f}-{t['losses']:4.1f}  power {t['power_rel']:+.2f}  "
-              f"1er {t['p_promotion']:5.1%}  top{PLAYOFFS} {t['p_playoffs']:5.1%}  releg {t['p_relegation']:5.1%}")
+        h = last[t["id"]]
+        print(f"{i:2} {t['name']:<36} {h['wins']:4.1f}-{h['losses']:4.1f}  power {h['power_rel']:+.2f}  "
+              f"1er {h['p_promotion']:5.1%}  top{PLAYOFFS} {h['p_playoffs']:5.1%}  releg {h['p_relegation']:5.1%}")
     build_page.main()
 
 
@@ -155,6 +186,8 @@ def selftest():
     assert abs(wins["A"] + wins["B"] - 2) < 1e-9          # 2 games per season
     ranks, _ = simulate({"A": 0, "B": 0}, k=1, h=0, sims=4000)
     assert 0.45 < ranks["A"][0] < 0.55                     # equal teams ~ coin flip
+    ranks, wins = simulate({"A": 0, "B": 0}, k=1, h=0, sims=100, played=[("A", "B"), ("B", "A")], base={"A": 2})
+    assert ranks["A"][0] == 1 and wins["A"] == 2           # played games are kept, not re-simulated
     print("selftest ok")
 
 
