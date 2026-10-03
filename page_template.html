@@ -40,34 +40,14 @@
   .bar { flex: 1; height: 6px; background: var(--bar-track); border-radius: 3px; overflow: hidden; }
   .bar i { display: block; height: 100%; background: var(--bar); border-radius: 0 3px 3px 0; }
   .global .bar { height: 8px; }
-  details { border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); padding: 8px 12px; margin-bottom: 12px; }
-  summary { cursor: pointer; font-weight: 600; }
-  details ul { margin: 8px 0 0; padding-left: 20px; color: var(--text-2); }
-  details li { margin-bottom: 4px; }
-  details p { margin: 8px 0 0; color: var(--text-2); }
   .empty { padding: 24px; text-align: center; color: var(--text-2); }
 </style>
 </head>
 <body>
 <main>
-  <nav><a href="equipes.html">Équipes</a><a href="index.html" aria-current="page">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html">Absents</a></nav>
+  <nav><a href="equipes.html">Équipes</a><a href="index.html" aria-current="page">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html">Absents</a><a href="methode.html">Méthode</a></nav>
   <h1>Notes des joueurs d'Élite 2</h1>
   <p class="sub" id="sub"></p>
-  <details>
-    <summary>Comment sont calculées les notes ?</summary>
-    <p>Chaque note va de 0 à 100 et se lit <b>par rapport à l'Élite 2</b> : 100 = meilleur joueur de la ligue, 50 = joueur médian. C'est un classement (percentile), pas un score absolu.</p>
-    <ul>
-      <li><b>Stats de base</b> : tout est ramené à <b>40 minutes</b>, puis on calcule le <b>Game Score</b> (points, rebonds, passes, interceptions et contres en positif ; tirs et lancers ratés, fautes et balles perdues en négatif).</li>
-      <li><b>Globale</b> = classement au Game Score par 40 min.</li>
-      <li><b>Tir</b> = points par 40 min × efficacité (TS%) relative à la moyenne de la ligue.</li>
-      <li><b>Création</b> = passes − ½ balle perdue, par 40 min.</li>
-      <li><b>Rebond</b> = 0,7 × rebonds offensifs + 0,3 × rebonds défensifs, par 40 min.</li>
-      <li><b>Défense</b> = interceptions + 0,7 × contres, par 40 min (les stats de base mesurent mal la défense).</li>
-      <li><b>Historique</b> : les 3 saisons précédentes comptent, avec un poids 3 / 2 / 1 (la plus récente pèse le plus). Les stats d'une autre ligue sont converties au niveau Élite 2 (ex. Betclic Élite × 1,30). Bonus de 5 % par année d'écart sous 25 ans, malus de 5 % au-delà de 31 ans.</li>
-      <li><b>Saison en cours</b> : les stats 2026/27 sont mélangées avec l'historique (ou la moyenne du poste) à raison de <b>250 minutes</b> de référence. La <b>fiabilité</b> = part des données propres au joueur (historique + saison) dans ses stats finales, le reste venant de la moyenne du poste.</li>
-      <li><b>Joueur non noté (—)</b> : moins de 250 minutes au total (historique + saison). Il n'entre pas dans le classement.</li>
-    </ul>
-  </details>
   <div class="filters">
     <input type="search" id="q" placeholder="Rechercher un joueur…" aria-label="Rechercher un joueur">
     <select id="team" aria-label="Équipe"><option value="">Toutes les équipes</option></select>

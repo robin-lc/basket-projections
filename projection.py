@@ -17,6 +17,7 @@ import sys
 from collections import Counter, defaultdict
 
 import build_page
+import rating
 from rating import SEASON, game_score, played_matches, prepare, rate_players, totals
 
 ROTATION = [33, 31, 29, 27, 25, 20, 15, 10, 6, 4]  # minutes by rank in the team, sums to 200 = 5 × 40
@@ -150,6 +151,22 @@ def build_teams(roster, info, day="9999"):
     return teams
 
 
+def method(ctx, matches):
+    """Parameters and coefficients actually used, shown on the Méthode page."""
+    return {
+        "K": rating.K, "weights": {str(y): w for y, w in rating.PAST.items()}, "season": SEASON,
+        "age": {"young": rating.AGE_YOUNG, "old": rating.AGE_OLD, "up": rating.AGE_UP, "down": rating.AGE_DOWN},
+        "calib": {"min": rating.CALIB_MIN, "pairs": rating.CALIB_PAIRS},
+        "lnb_coefs": [{"name": rating.LNB_LEAGUES[a], "coef": round(c, 2), "calibrated": ok}
+                      for a, (c, ok) in ctx["coefs"].items()],
+        "leagues": [{k: l.get(k) for k in ("name", "country", "level", "coef")}
+                    for l in rating.LEAGUES["leagues"] if l["coef"] is not None],
+        "unknown_fallback": rating.LEAGUES["unknown_code_fallback"],
+        "pos_gs40": {p: round(game_score(s), 1) for p, s in sorted(ctx["pos40"].items()) if p != "?"},
+        "rotation": ROTATION, "matches_played": len(matches),
+    }
+
+
 def main():
     lnb = json.load(open("lnb_stats.json", encoding="utf-8"))
     roster = json.load(open("elite2_2026.json", encoding="utf-8"))
@@ -203,7 +220,7 @@ def main():
                    key=lambda t: -last[t["id"]]["wins"])
     out = {"season": roster["season"], "competition": roster["competition"], "games": games, "sims": SIMS,
            "zones": {"promotion": PROMOTION, "playoffs": PLAYOFFS, "playin": PLAYIN, "relegation": RELEGATION},
-           "calibration": cal, "teams": teams, "history": history,
+           "calibration": cal, "teams": teams, "history": history, "method": method(ctx, matches),
            "absents": [a | {"team": t["name"], "position": p["position"]}
                        for a in absents() if a["name"].casefold() in players
                        for p, t in [players[a["name"].casefold()]]]}

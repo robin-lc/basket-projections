@@ -13362,6 +13362,519 @@
       }
     }
   ],
+  "method": {
+    "K": 250,
+    "weights": {
+      "2025": 3,
+      "2024": 2,
+      "2023": 1
+    },
+    "season": 2026,
+    "age": {
+      "young": 25,
+      "old": 31,
+      "up": 1.05,
+      "down": 0.95
+    },
+    "calib": {
+      "min": 300,
+      "pairs": 15
+    },
+    "lnb_coefs": [
+      {
+        "name": "France Élite 2",
+        "coef": 1.0,
+        "calibrated": true
+      },
+      {
+        "name": "France Betclic Elite",
+        "coef": 1.22,
+        "calibrated": true
+      },
+      {
+        "name": "France Espoirs Betclic Elite",
+        "coef": 0.65,
+        "calibrated": false
+      },
+      {
+        "name": "France Espoirs Élite 2",
+        "coef": 0.55,
+        "calibrated": false
+      }
+    ],
+    "leagues": [
+      {
+        "name": "NBA",
+        "country": "USA",
+        "level": 1,
+        "coef": 2.4
+      },
+      {
+        "name": "Espagne Liga Endesa",
+        "country": "Espagne",
+        "level": 1,
+        "coef": 1.65
+      },
+      {
+        "name": "Turquie BSL",
+        "country": "Turquie",
+        "level": 1,
+        "coef": 1.5
+      },
+      {
+        "name": "Italie Lega A1",
+        "country": "Italie",
+        "level": 1,
+        "coef": 1.5
+      },
+      {
+        "name": "Israël Loto League",
+        "country": "Israël",
+        "level": 1,
+        "coef": 1.45
+      },
+      {
+        "name": "Grèce Heba A1",
+        "country": "Grèce",
+        "level": 1,
+        "coef": 1.45
+      },
+      {
+        "name": "Ligue Adriatique ABA",
+        "country": "Balkans",
+        "level": 1,
+        "coef": 1.45
+      },
+      {
+        "name": "Allemagne BBL",
+        "country": "Allemagne",
+        "level": 1,
+        "coef": 1.45
+      },
+      {
+        "name": "VTB United League",
+        "country": "Russie",
+        "level": 1,
+        "coef": 1.45
+      },
+      {
+        "name": "Lituanie LKL",
+        "country": "Lituanie",
+        "level": 1,
+        "coef": 1.35
+      },
+      {
+        "name": "Australie NBL",
+        "country": "Australie",
+        "level": 1,
+        "coef": 1.35
+      },
+      {
+        "name": "G-League",
+        "country": "USA",
+        "level": 2,
+        "coef": 1.35
+      },
+      {
+        "name": "France Betclic Elite",
+        "country": "France",
+        "level": 1,
+        "coef": 1.3
+      },
+      {
+        "name": "Japon JBL Pro",
+        "country": "Japon",
+        "level": 1,
+        "coef": 1.25
+      },
+      {
+        "name": "Pologne PKL",
+        "country": "Pologne",
+        "level": 1,
+        "coef": 1.2
+      },
+      {
+        "name": "Belgique Ethias League",
+        "country": "Belgique",
+        "level": 1,
+        "coef": 1.1
+      },
+      {
+        "name": "Porto Rico BSN",
+        "country": "Porto Rico",
+        "level": 1,
+        "coef": 1.1
+      },
+      {
+        "name": "Chine CBA",
+        "country": "Chine",
+        "level": 1,
+        "coef": 1.05
+      },
+      {
+        "name": "Lettonie Estonian Basketball",
+        "country": "Lettonie/Estonie",
+        "level": 1,
+        "coef": 1.05
+      },
+      {
+        "name": "Serbie A League",
+        "country": "Serbie",
+        "level": 1,
+        "coef": 1.05
+      },
+      {
+        "name": "Espagne LEB Gold",
+        "country": "Espagne",
+        "level": 2,
+        "coef": 1.05
+      },
+      {
+        "name": "République Tchèque - Mattoni NBL",
+        "country": "Tchéquie",
+        "level": 1,
+        "coef": 1.0
+      },
+      {
+        "name": "Argentine Liga A",
+        "country": "Argentine",
+        "level": 1,
+        "coef": 1.0
+      },
+      {
+        "name": "Argentine - Super 20",
+        "country": "Argentine",
+        "level": 1,
+        "coef": 1.0
+      },
+      {
+        "name": "Croatie - Liga",
+        "country": "Croatie",
+        "level": 1,
+        "coef": 1.0
+      },
+      {
+        "name": "Slovenie Telemach League",
+        "country": "Slovénie",
+        "level": 1,
+        "coef": 1.0
+      },
+      {
+        "name": "France Élite 2",
+        "country": "France",
+        "level": 2,
+        "coef": 1.0
+      },
+      {
+        "name": "Allemagne Pro A",
+        "country": "Allemagne",
+        "level": 2,
+        "coef": 0.95
+      },
+      {
+        "name": "Italie Lega A2 EST",
+        "country": "Italie",
+        "level": 2,
+        "coef": 0.95
+      },
+      {
+        "name": "Italie Lega A2 OVEST",
+        "country": "Italie",
+        "level": 2,
+        "coef": 0.95
+      },
+      {
+        "name": "Turquie TBL",
+        "country": "Turquie",
+        "level": 2,
+        "coef": 0.95
+      },
+      {
+        "name": "Hongrie A League",
+        "country": "Hongrie",
+        "level": 1,
+        "coef": 0.95
+      },
+      {
+        "name": "Japon B2 LEAGUE",
+        "country": "Japon",
+        "level": 2,
+        "coef": 0.9
+      },
+      {
+        "name": "Pays-Bas - Eredivisie",
+        "country": "Pays-Bas",
+        "level": 1,
+        "coef": 0.9
+      },
+      {
+        "name": "Roumanie Division A",
+        "country": "Roumanie",
+        "level": 1,
+        "coef": 0.9
+      },
+      {
+        "name": "Portugal Liga Profissional",
+        "country": "Portugal",
+        "level": 1,
+        "coef": 0.9
+      },
+      {
+        "name": "Georgie Superleague",
+        "country": "Géorgie",
+        "level": 1,
+        "coef": 0.9
+      },
+      {
+        "name": "Finlande Korisliiga",
+        "country": "Finlande",
+        "level": 1,
+        "coef": 0.9
+      },
+      {
+        "name": "NCAA",
+        "country": "USA",
+        "level": "universitaire",
+        "coef": 0.9
+      },
+      {
+        "name": "Monténégro Prva Liga",
+        "country": "Monténégro",
+        "level": 1,
+        "coef": 0.9
+      },
+      {
+        "name": "British Basketball",
+        "country": "Royaume-Uni",
+        "level": 1,
+        "coef": 0.85
+      },
+      {
+        "name": "Bosnie Division 1",
+        "country": "Bosnie",
+        "level": 1,
+        "coef": 0.85
+      },
+      {
+        "name": "Suède Basketligan",
+        "country": "Suède",
+        "level": 1,
+        "coef": 0.85
+      },
+      {
+        "name": "Autriche - Bundesliga",
+        "country": "Autriche",
+        "level": 1,
+        "coef": 0.85
+      },
+      {
+        "name": "Suisse LNA",
+        "country": "Suisse",
+        "level": 1,
+        "coef": 0.85
+      },
+      {
+        "name": "Bulgarie NBL",
+        "country": "Bulgarie",
+        "level": 1,
+        "coef": 0.85
+      },
+      {
+        "name": "Canada CEBL",
+        "country": "Canada",
+        "level": 1,
+        "coef": 0.85
+      },
+      {
+        "name": "Venezuela SPB",
+        "country": "Venezuela",
+        "level": 1,
+        "coef": 0.85
+      },
+      {
+        "name": "Ukraine Superleague",
+        "country": "Ukraine",
+        "level": 1,
+        "coef": 0.8
+      },
+      {
+        "name": "Danemark Ligaen",
+        "country": "Danemark",
+        "level": 1,
+        "coef": 0.8
+      },
+      {
+        "name": "Espagne LEB Silver",
+        "country": "Espagne",
+        "level": 3,
+        "coef": 0.8
+      },
+      {
+        "name": "Kosovo Superleague",
+        "country": "Kosovo",
+        "level": 1,
+        "coef": 0.8
+      },
+      {
+        "name": "France NM1",
+        "country": "France",
+        "level": 3,
+        "coef": 0.75
+      },
+      {
+        "name": "Grèce Heba A2",
+        "country": "Grèce",
+        "level": 2,
+        "coef": 0.75
+      },
+      {
+        "name": "Lituanie NKL",
+        "country": "Lituanie",
+        "level": 2,
+        "coef": 0.75
+      },
+      {
+        "name": "Pologne 1 Liga",
+        "country": "Pologne",
+        "level": 2,
+        "coef": 0.75
+      },
+      {
+        "name": "Biélorussie Premier League",
+        "country": "Biélorussie",
+        "level": 1,
+        "coef": 0.75
+      },
+      {
+        "name": "Slovaquie - Extraliga",
+        "country": "Slovaquie",
+        "level": 1,
+        "coef": 0.75
+      },
+      {
+        "name": "Islande Express League",
+        "country": "Islande",
+        "level": 1,
+        "coef": 0.75
+      },
+      {
+        "name": "Canada NBL",
+        "country": "Canada",
+        "level": 1,
+        "coef": 0.75
+      },
+      {
+        "name": "Norvège BLNO",
+        "country": "Norvège",
+        "level": 1,
+        "coef": 0.7
+      },
+      {
+        "name": "Italie Serie A Girone A",
+        "country": "Italie",
+        "level": 3,
+        "coef": 0.7
+      },
+      {
+        "name": "Australie NBL1",
+        "country": "Australie",
+        "level": 2,
+        "coef": 0.7
+      },
+      {
+        "name": "France Espoirs Betclic Elite",
+        "country": "France",
+        "level": "jeunes",
+        "coef": 0.65
+      },
+      {
+        "name": "Finlande 1ère Division A",
+        "country": "Finlande",
+        "level": 2,
+        "coef": 0.6
+      },
+      {
+        "name": "Slovenie 2 SKL",
+        "country": "Slovénie",
+        "level": 2,
+        "coef": 0.6
+      },
+      {
+        "name": "France Espoirs Élite 2",
+        "country": "France",
+        "level": "jeunes",
+        "coef": 0.55
+      },
+      {
+        "name": "Suisse LNB",
+        "country": "Suisse",
+        "level": 2,
+        "coef": 0.55
+      },
+      {
+        "name": "Bulgarie Division A",
+        "country": "Bulgarie",
+        "level": 2,
+        "coef": 0.55
+      },
+      {
+        "name": "Italie Serie B Girone A",
+        "country": "Italie",
+        "level": 4,
+        "coef": 0.55
+      },
+      {
+        "name": "Finlande 1ère Division B",
+        "country": "Finlande",
+        "level": 3,
+        "coef": 0.45
+      },
+      {
+        "name": "Ligue Adriatique ABA junior",
+        "country": "Balkans",
+        "level": "jeunes",
+        "coef": 0.45
+      },
+      {
+        "name": "Italie Serie C Girone A",
+        "country": "Italie",
+        "level": 5,
+        "coef": 0.4
+      },
+      {
+        "name": "Italie Serie D Girone A",
+        "country": "Italie",
+        "level": 6,
+        "coef": 0.3
+      }
+    ],
+    "unknown_fallback": {
+      "1": 0.85,
+      "2": 0.6,
+      "3": 0.45,
+      "other": 0.5
+    },
+    "pos_gs40": {
+      "1": 13.1,
+      "2": 12.2,
+      "3": 12.4,
+      "4": 13.2,
+      "5": 14.0
+    },
+    "rotation": [
+      33,
+      31,
+      29,
+      27,
+      25,
+      20,
+      15,
+      10,
+      6,
+      4
+    ],
+    "matches_played": 18
+  },
   "absents": [
     {
       "name": "Sofiane Briki",

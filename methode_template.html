@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthode Élite 2</title>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #fcfcfb; --surface-2: #f3f2ef; --border: #e2e1dc;
+    --text: #0b0b0b; --text-2: #52514e; --muted: #8a8984; --bar: #2a78d6;
+    --good: #0ca30c; --good-text: #087a08;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--text); font: 15px/1.6 system-ui, sans-serif; }
+  main { max-width: 1600px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; line-height: 1.3; }
+  h2 { font-size: 18px; margin: 40px 0 8px; padding-top: 8px; border-top: 1px solid var(--border); line-height: 1.3; }
+  h3 { font-size: 15px; margin: 20px 0 4px; }
+  nav { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; font-size: 14px; }
+  nav a { color: var(--text-2); text-decoration: none; padding-bottom: 2px; }
+  nav a[aria-current] { color: var(--text); font-weight: 600; border-bottom: 2px solid var(--bar); }
+  .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .toc { position: static !important; } }
+  .toc { position: sticky; top: 16px; font-size: 14px; }
+  .toc ol { margin: 0; padding-left: 20px; }
+  .toc a { color: var(--text-2); text-decoration: none; }
+  .toc a:hover { color: var(--bar); }
+  article { max-width: 860px; }
+  .sub { color: var(--text-2); margin: 0 0 16px; }
+  p, li { color: var(--text); }
+  .note { color: var(--text-2); font-size: 14px; }
+  pre { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px;
+        overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+  code { font-size: 13.5px; }
+  table { border-collapse: collapse; margin: 8px 0 12px; font-size: 14px; }
+  th, td { padding: 5px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--surface-2); color: var(--text-2); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { font-size: 12px; padding: 1px 8px; border-radius: 10px; background: var(--surface-2); color: var(--text-2); white-space: nowrap; }
+  .badge.ok { background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good-text); font-weight: 600; }
+  details { margin: 8px 0; }
+  summary { cursor: pointer; color: var(--bar); }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; font-size: 14px; }
+  .flow span { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; }
+  .flow i { color: var(--muted); font-style: normal; }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="equipes.html">Équipes</a><a href="index.html">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html">Absents</a><a href="methode.html" aria-current="page">Méthode</a></nav>
+  <h1>Méthode de calcul</h1>
+  <p class="sub" id="sub"></p>
+  <div class="layout">
+    <aside class="toc"><ol id="toc"></ol></aside>
+    <article id="doc"></article>
+  </div>
+</main>
+<!-- build_page.py replaces the placeholder below with teams_2026.json -->
+<script>window.DATA = /*DATA*/null;</script>
+<script>
+const D = window.DATA;
+const M = D?.method;
+const nf = (x, d = 2) => Number(x).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pc = (x, d = 1) => `${nf(x * 100, d)} %`;
+const yy = y => `${y}/${String(+y + 1).slice(2)}`;
+
+if (!M) {
+  document.querySelector("main").innerHTML = '<p class="sub">Pas de données : ouvre methode.html généré par build_page.py, pas le modèle.</p>';
+  throw new Error("no data");
+}
+const cal = D.calibration, K = M.K, A = M.age;
+const years = Object.keys(M.weights).sort().reverse();       // N-1, N-2, N-3
+const wTxt = years.map(y => M.weights[y]).join(" / ");
+const ptsPerPower = cal.k / 4;                                // win% per power point
+const proa = M.lnb_coefs.find(c => c.name.includes("Betclic") && !c.name.includes("Espoirs"));
+const POS = { 1: "Meneur", 2: "Arrière", 3: "Ailier", 4: "Ailier fort", 5: "Pivot" };
+
+const S = [];  // [id, title, html]
+S.push(["vue", "Vue d'ensemble", `
+<p>Le site répond à deux questions : <b>quel est le niveau de chaque joueur d'Élite 2</b> cette saison, et <b>où chaque équipe
+va-t-elle finir</b>. Tout part des statistiques individuelles, match par match.</p>
+<div class="flow"><span>Stats des 3 saisons passées + saison en cours</span><i>→</i><span>conversion au niveau Élite 2</span><i>→</i>
+<span>stats par 40 min estimées</span><i>→</i><span>notes des joueurs</span><i>→</i><span>force des équipes</span><i>→</i>
+<span>simulation de la saison</span></div>
+<p>Deux principes guident les calculs :</p>
+<ul>
+  <li><b>Tout est relatif à l'Élite 2.</b> Une note de 100 désigne le meilleur joueur de la ligue, pas du monde.</li>
+  <li><b>On se méfie des petits échantillons.</b> Un joueur qui a peu joué est rapproché de la moyenne de son poste,
+  d'autant plus qu'il a peu de minutes.</li>
+</ul>`]);
+
+S.push(["donnees", "Données utilisées", `
+<ul>
+  <li><b>Ligue nationale (LNB)</b> : chaque match de chaque joueur en Betclic Élite, Élite 2, Espoirs Élite et Espoirs Élite 2,
+  depuis la saison ${yy(years[years.length - 1])}, ainsi que les effectifs actuels d'Élite 2.</li>
+  <li><b>Autres championnats</b> (NM1, étranger, université américaine…) : totaux par saison relevés sur Proballers pour les
+  joueurs arrivés d'ailleurs. Les saisons aux minutes manifestement incomplètes (plus de 36 points par 40 minutes) sont écartées.</li>
+</ul>
+<p>Pour chaque saison et chaque championnat, on utilise : matchs, minutes, points, tirs réussis et tentés, lancers francs
+réussis et tentés, rebonds offensifs et défensifs, passes décisives, interceptions, contres, balles perdues et fautes.</p>
+<p>Toutes les stats sont ramenées <b>à 40 minutes</b> (la durée d'un match) : <code>stat40 = stat ÷ minutes × 40</code>.
+Cela permet de comparer un titulaire et un remplaçant.</p>`]);
+
+S.push(["gs", "Le Game Score", `
+<p>La mesure de référence est le <b>Game Score</b> (John Hollinger), qui résume en un nombre la production d'un joueur :</p>
+<pre>GS = PTS + 0,4 × tirs réussis − 0,7 × tirs tentés − 0,4 × lancers ratés
+     + 0,7 × rebonds off. + 0,3 × rebonds déf. + interceptions + 0,7 × passes
+     + 0,7 × contres − 0,4 × fautes − balles perdues</pre>
+<p>On l'utilise <b>par 40 minutes</b> (GS/40). À titre de repère, la moyenne d'Élite 2 la saison dernière, pondérée par les minutes :</p>
+<table><thead><tr><th>Poste</th><th class="num">GS/40 moyen</th></tr></thead><tbody>
+${Object.entries(M.pos_gs40).map(([p, g]) => `<tr><td>${p} – ${POS[p] || ""}</td><td class="num">${nf(g, 1)}</td></tr>`).join("")}
+</tbody></table>`]);
+
+S.push(["ligues", "Conversion des autres championnats", `
+<p>Marquer 15 points en Betclic Élite ne vaut pas 15 points en NM1. Les stats d'un autre championnat sont donc multipliées par
+un <b>coefficient</b> qui les ramène au niveau Élite 2 (Élite 2 = 1) :</p>
+<pre>stat40 en équivalent Élite 2 = stat40 dans sa ligue × coefficient</pre>
+<p>Le même coefficient s'applique à toutes les stats de volume : les pourcentages de réussite ne changent pas.</p>
+<h3>Coefficients calculés</h3>
+<p>Quand assez de joueurs ont fait le passage entre une ligue et l'Élite 2 d'une saison à l'autre (au moins ${M.calib.pairs}
+joueurs, avec ${M.calib.min} minutes ou plus dans chaque ligue), le coefficient est <b>mesuré</b> :</p>
+<pre>coef = Σ poids × GS/40 en Élite 2  ÷  Σ poids × GS/40 dans l'autre ligue
+poids = le plus petit des deux volumes de minutes</pre>
+<p>Les passages dans les deux sens comptent (montée et descente).</p>
+<table><thead><tr><th>Championnat LNB</th><th class="num">Coefficient</th><th>Origine</th></tr></thead><tbody>
+${M.lnb_coefs.map(c => `<tr><td>${c.name.replace("France ", "").replace("Elite", "Élite")}</td><td class="num">${nf(c.coef)}</td><td>${c.name === "France Élite 2" ? '<span class="badge">référence</span>'
+  : c.calibrated ? '<span class="badge ok">mesuré</span>' : '<span class="badge">estimé</span>'}</td></tr>`).join("")}
+</tbody></table>
+<p class="note">Biais connu : on change souvent de ligue après une saison atypique (on monte après une bonne saison, on descend après
+une mauvaise). Cela gonfle un peu le coefficient d'une ligue plus forte comme la Betclic Élite.</p>
+<h3>Coefficients estimés</h3>
+<p>Pour les autres championnats, le coefficient est une <b>estimation</b> tirée de classements publics des ligues
+(Eurohoops, German Basketball Analytics, coefficients FIBA). Comme on ne sait pas les convertir de façon fiable, ces minutes
+<b>comptent à moitié</b> pour le seuil de notation (voir plus bas). Un championnat absent de la liste reçoit un coefficient
+selon sa division : ${Object.entries(M.unknown_fallback).map(([k, v]) => `${k === "other" ? "autre" : `D${k}`} ${nf(v)}`).join(", ")}.</p>
+<details><summary>Voir les ${M.leagues.length} coefficients estimés</summary>
+<table><thead><tr><th>Championnat</th><th>Pays</th><th class="num">Niveau</th><th class="num">Coefficient</th></tr></thead><tbody>
+${[...M.leagues].sort((a, b) => b.coef - a.coef).map(l => `<tr><td>${l.name}</td><td>${l.country || ""}</td><td class="num">${l.level ?? ""}</td><td class="num">${nf(l.coef)}</td></tr>`).join("")}
+</tbody></table></details>`]);
+
+S.push(["age", "Effet de l'âge", `
+<p>Un jeune joueur progresse, un joueur âgé décline. Les saisons passées sont donc ajustées, pour chaque année qui les sépare
+de la saison en cours :</p>
+<ul>
+  <li><b>× ${nf(A.up)}</b> par année si le joueur avait moins de ${A.young} ans cette année-là ;</li>
+  <li><b>× ${nf(A.down)}</b> par année s'il avait plus de ${A.old} ans ;</li>
+  <li>pas d'ajustement entre les deux.</li>
+</ul>
+<p>Exemple : la saison ${yy(years[years.length - 1])} d'un joueur de 20 ans est multipliée par ${nf(A.up)}<sup>${years.length}</sup> ≈ ${nf(A.up ** years.length)}.</p>`]);
+
+S.push(["historique", "Historique pondéré", `
+<p>Les ${years.length} saisons précédentes comptent, la plus récente pesant le plus :</p>
+<table><thead><tr><th>Saison</th>${years.map(y => `<th class="num">${yy(y)}</th>`).join("")}</tr></thead>
+<tbody><tr><td>Poids</td>${years.map(y => `<td class="num">${M.weights[y]}</td>`).join("")}</tr></tbody></table>
+<p>Chaque saison est d'abord convertie (ligue et âge), puis on fait une moyenne pondérée par le poids <b>et</b> les minutes jouées :</p>
+<pre>historique40 = Σ (poids × minutes × stat40 convertie) ÷ Σ (poids × minutes)</pre>
+<p>On calcule aussi les <b>minutes retenues</b>, qui mesurent combien on peut faire confiance à cet historique :</p>
+<pre>minutes retenues = Σ (poids ÷ ${Math.max(...years.map(y => M.weights[y]))} × minutes × fiabilité de la ligue)</pre>
+<p>La fiabilité de la ligue vaut 1 pour l'Élite 2 et les ligues au coefficient mesuré, ½ pour les ligues au coefficient estimé
+(dont les Espoirs). Un joueur qui a changé de club ou de ligue en cours de saison a une ligne par ligue, chacune convertie.</p>`]);
+
+S.push(["lissage", "Lissage vers la moyenne du poste", `
+<p>Un joueur qui a peu joué peut avoir des stats extrêmes par hasard. On mélange donc ses stats avec la moyenne de son poste
+la saison dernière, en donnant à cette moyenne le poids de <b>K = ${K} minutes</b>. Ce mélange se fait en deux temps.</p>
+<h3>1. Référence avant la saison</h3>
+<pre>référence40 = (historique40 × minutes retenues + moyenne du poste40 × ${K}) ÷ (minutes retenues + ${K})</pre>
+<p>Un joueur sans aucun historique part de la moyenne de son poste.</p>
+<h3>2. Saison en cours</h3>
+<pre>stat40 finale = (stat40 ${yy(M.season)} × minutes ${yy(M.season)} + référence40 × ${K}) ÷ (minutes ${yy(M.season)} + ${K})</pre>
+<p>Au fil des matchs, la saison en cours prend le dessus : à ${K} minutes jouées, elle pèse autant que la référence.</p>
+<p class="note">Pourquoi ${K} minutes ? Un test sur la saison dernière (prédire la 2<sup>e</sup> moitié de saison à partir de la
+1<sup>re</sup> et des saisons précédentes) donne la plus petite erreur autour de cette valeur : écart moyen de 2,4 points de
+GS/40, contre 2,65 en ne regardant que la 1<sup>re</sup> moitié de saison.</p>`]);
+
+S.push(["notes", "Les notes", `
+<p>À partir des stats finales par 40 minutes, on calcule cinq scores :</p>
+<table><thead><tr><th>Note</th><th>Score</th></tr></thead><tbody>
+<tr><td><b>Globale</b></td><td>Game Score par 40 min</td></tr>
+<tr><td><b>Tir</b></td><td>points × efficacité au tir (TS% = points ÷ (2 × (tirs tentés + 0,44 × lancers tentés)))</td></tr>
+<tr><td><b>Création</b></td><td>passes − 0,5 × balles perdues</td></tr>
+<tr><td><b>Rebond</b></td><td>0,7 × rebonds offensifs + 0,3 × rebonds défensifs</td></tr>
+<tr><td><b>Défense</b></td><td>interceptions + 0,7 × contres</td></tr>
+</tbody></table>
+<p>Chaque score devient une note de 0 à 100 par <b>classement</b> parmi les joueurs notés de la ligue :
+<code>note = 100 × rang ÷ (nombre de joueurs − 1)</code>, les ex-aequo recevant la moyenne de leurs rangs.
+100 = meilleur de la ligue, 50 = joueur médian, 0 = le plus faible. Les notes sont donc réparties uniformément.</p>
+<p class="note">La note Défense est la plus fragile : les statistiques classiques mesurent mal la défense. Les notes Rebond et
+Défense ne sont pas corrigées par poste : les intérieurs y sont naturellement mieux classés.</p>
+<h3>Seuil de notation</h3>
+<p>Un joueur n'est <b>noté</b> que si <code>minutes retenues + minutes ${yy(M.season)} ≥ ${K}</code>. En dessous, sa note
+décrirait surtout un joueur moyen à son poste. Un nouvel arrivant sans historique est noté après environ ${K} minutes de jeu
+(une dizaine de matchs).</p>
+<h3>Fiabilité</h3>
+<p>La fiabilité indique la part des données propres au joueur (historique + saison) dans ses stats finales, le reste venant
+de la moyenne du poste :</p>
+<pre>fiabilité = 1 − ${K}² ÷ ((minutes ${yy(M.season)} + ${K}) × (minutes retenues + ${K}))</pre>`]);
+
+S.push(["force", "Force des équipes", `
+<p>La force d'une équipe est le <b>Game Score qu'elle devrait produire par match</b>. Ses joueurs reçoivent des minutes selon
+une rotation type de 10 joueurs (200 minutes = 5 joueurs × 40 minutes) :</p>
+<table><thead><tr><th>Rang</th>${M.rotation.map((_, i) => `<th class="num">${i + 1}</th>`).join("")}</tr></thead>
+<tbody><tr><td>Minutes</td>${M.rotation.map(m => `<td class="num">${m}</td>`).join("")}</tr></tbody></table>
+<pre>force = Σ (minutes × GS/40) ÷ 40</pre>
+<ul>
+  <li>Les joueurs <b>notés</b> sont classés par GS/40 et prennent les minutes en premier.</li>
+  <li>Les joueurs <b>non notés</b> ne complètent la rotation qu'ensuite, avec un GS/40 estimé (surtout la moyenne de leur poste).</li>
+  <li>Les joueurs <b>absents</b> (blessure longue, mise à l'écart : onglet Absents) ne reçoivent aucune minute pendant leur absence ;
+  les suivants remontent dans la rotation.</li>
+</ul>
+<p>Le tableau des équipes affiche la force <b>relative</b> : l'écart avec la moyenne des équipes de la ligue.</p>`]);
+
+S.push(["victoire", "Probabilité de victoire", `
+<p>Sur les ${cal.team_seasons} saisons d'équipe d'Élite 2 passées, on relie la force d'une équipe à son pourcentage de victoires :</p>
+<pre>% de victoires ≈ 50 % + b × (force − force moyenne)</pre>
+<p>On obtient <b>b = ${nf(ptsPerPower * 100, 1)} % de victoires par point de force</b> (R² = ${nf(cal.r2)}). Pour un match entre
+deux équipes A et B :</p>
+<pre>P(A gagne) = 1 ÷ (1 + e<sup>−(${nf(cal.k, 3)} × (force A − force B) ± ${nf(cal.h, 3)})</sup>)</pre>
+<p>Le terme ${nf(cal.h, 3)} est l'<b>avantage du terrain</b> (+ pour l'équipe qui reçoit) : l'équipe à domicile a gagné
+${pc(cal.home_win)} des matchs. Exemple : deux équipes de même force, l'équipe qui reçoit gagne ${pc(cal.home_win)} du temps ;
+avec 5 points de force d'avance, elle gagne ${pc(1 / (1 + Math.exp(-(cal.k * 5 + cal.h))))}.</p>
+<p class="note">R² = ${nf(cal.r2)} : la force explique environ ${Math.round(cal.r2 * 100)} % des écarts de victoires. Le Game Score
+mesure surtout l'attaque ; la défense collective, le banc et le coaching n'y sont pas.</p>`]);
+
+S.push(["simulation", "Simulation de la saison", `
+<p>La saison (matchs aller et retour) est simulée <b>${D.sims.toLocaleString("fr-FR")} fois</b>. À chaque simulation, chaque match
+restant est tiré au sort avec la probabilité ci-dessus ; les matchs <b>déjà joués</b> gardent leur vrai résultat. Les égalités au
+classement sont départagées au hasard.</p>
+<p>On compte, sur toutes les simulations, combien de fois chaque équipe finit à chaque place :</p>
+<table><thead><tr><th>Colonne</th><th>Signification</th></tr></thead><tbody>
+<tr><td>1er</td><td>probabilité de finir 1<sup>er</sup> (montée directe en Betclic Élite)</td></tr>
+<tr><td>Play-off</td><td>probabilité de finir dans le top ${D.zones.playoffs} (le 1<sup>er</sup> monte, les 2<sup>e</sup> à ${D.zones.playoffs}<sup>e</sup> vont en play-offs)</td></tr>
+<tr><td>Play-in</td><td>probabilité de finir dans le top ${D.zones.playin} (les ${D.zones.playoffs + 1}<sup>e</sup> à ${D.zones.playin}<sup>e</sup> jouent le play-in pour 2 places en play-offs)</td></tr>
+<tr><td>Relégation</td><td>probabilité de finir dans les ${D.zones.relegation} derniers</td></tr>
+</tbody></table>
+<h3>Historique par journée</h3>
+<p>Le curseur de la page Équipes rejoue la projection telle qu'elle était après chaque journée : les notes sont recalculées
+avec les seuls matchs joués à cette date, les absences en cours à cette date sont appliquées, et la suite de la saison est
+simulée à nouveau. ${M.matches_played} matchs ont été joués à ce jour.</p>`]);
+
+S.push(["limites", "Limites connues", `
+<ul>
+  <li><b>Défense</b> mal mesurée par les statistiques de base (pas de +/- ni de stats avancées).</li>
+  <li><b>Rythme de jeu</b> des équipes non corrigé : une équipe qui joue vite gonfle les stats de ses joueurs.</li>
+  <li><b>Coefficients estimés</b> pour la plupart des championnats étrangers et pour les Espoirs ; les coefficients mesurés
+  utilisent aussi les matchs de la saison en cours.</li>
+  <li><b>Rotation type</b> identique pour toutes les équipes, attribuée par GS/40 sans tenir compte des postes.</li>
+  <li><b>Absences</b> prises en compte seulement si elles sont saisies ; un absent avec une date de retour reste compté absent
+  pour tous les matchs restants. Pas de transferts en cours de saison.</li>
+  <li><b>Égalités</b> départagées au hasard, pas selon le règlement LNB.</li>
+</ul>`]);
+
+const $ = id => document.getElementById(id);
+$("sub").textContent = `${D.competition} ${D.season} · comment sont calculées les notes des joueurs et les projections des équipes`;
+$("toc").innerHTML = S.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("");
+$("doc").innerHTML = S.map(([id, t, html], i) => `<section id="${id}"><h2>${i + 1}. ${t}</h2>${html}</section>`).join("");
+</script>
+</body>
+</html>

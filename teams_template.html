@@ -60,7 +60,7 @@
 </head>
 <body>
 <main>
-  <nav><a href="equipes.html" aria-current="page">Équipes</a><a href="index.html">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html">Absents</a></nav>
+  <nav><a href="equipes.html" aria-current="page">Équipes</a><a href="index.html">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html">Absents</a><a href="methode.html">Méthode</a></nav>
   <h1>Équipes d'Élite 2 : projection de la saison</h1>
   <p class="sub" id="sub"></p>
   <div class="hist">
@@ -99,8 +99,6 @@
     <div class="card"><svg id="profile" role="img" aria-label="Profil de l'équipe"></svg></div>
   </div>
 
-  <h2>Méthode</h2>
-  <p class="note" id="method"></p>
 </main>
 <div id="tip" role="tooltip"></div>
 <!-- build_page.py replaces the placeholder below with teams_2026.json -->
@@ -184,15 +182,6 @@ function header() {
     $("tiles").append(t);
   }
 }
-$("method").textContent =
-  `Force d'une équipe = Game Score par match attendu : les joueurs notés sont classés par GS/40 projeté ` +
-  `(Game Score sur 40 minutes : saison en cours mélangée aux 3 saisons précédentes, converties au niveau Élite 2, et à la moyenne du poste) ` +
-  `et reçoivent des minutes selon une rotation type (33, 31, 29, 27, 25, 20, 15, 10, 6, 4). Les joueurs sans note ne ` +
-  `complètent la rotation qu'après eux, avec un GS/40 estimé (surtout la moyenne de leur poste). Sur les saisons d'Élite 2 passées, chaque point de force vaut ` +
-  `${(cal.k / 4 * 100).toFixed(1).replace(".", ",")} % de victoires ; la saison est simulée ${D.sims.toLocaleString("fr-FR")} fois ` +
-  `(aller-retour, avantage du terrain inclus). Limites : blessures et absences prises en compte seulement si elles sont saisies (onglet Absents), pas de transferts en cours de saison, ` +
-  `départage des égalités au hasard, 1er promu, 2e-6e en play-off, 7e-10e en play-in, 2 derniers relégués ; « Play-off » = top 6, « Play-in » = top 10.`;
-
 // ---------- data completeness ----------
 const rated = t => t.rotation_size - t.unrated_rotation;
 function dataCell(t) {
