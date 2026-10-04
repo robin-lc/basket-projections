@@ -1,0 +1,3044 @@
+{
+ "matches": [
+  {
+   "journee": 1,
+   "time": "2026-09-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1883,
+   "away": 1881,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 1,
+   "time": "2026-09-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1884,
+   "away": 1891,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 1,
+   "time": "2026-09-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1888,
+   "away": 1880,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 1,
+   "time": "2026-09-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1890,
+   "away": 1893,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 1,
+   "time": "2026-09-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1877,
+   "away": 1874,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 1,
+   "time": "2026-09-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1879,
+   "away": 1876,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 1,
+   "time": "2026-09-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1889,
+   "away": 1885,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 1,
+   "time": "2026-09-25T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1930,
+   "away": 1882,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 1,
+   "time": "2026-09-26T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1875,
+   "away": 1886,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 1,
+   "time": "2026-09-26T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1887,
+   "away": 1878,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 2,
+   "time": "2026-10-02T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1882,
+   "away": 1883,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 2,
+   "time": "2026-10-02T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1886,
+   "away": 1889,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 2,
+   "time": "2026-10-02T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1880,
+   "away": 1930,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 2,
+   "time": "2026-10-02T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1885,
+   "away": 1893,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 2,
+   "time": "2026-10-02T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1874,
+   "away": 1884,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 2,
+   "time": "2026-10-02T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1878,
+   "away": 1879,
+   "venue": "Reims Arena"
+  },
+  {
+   "journee": 2,
+   "time": "2026-10-02T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1891,
+   "away": 1877,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 2,
+   "time": "2026-10-02T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1881,
+   "away": 1875,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 2,
+   "time": "2026-10-03T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1876,
+   "away": 1888,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 2,
+   "time": "2026-10-03T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1887,
+   "away": 1890,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 3,
+   "time": "2026-10-09T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1885,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 3,
+   "time": "2026-10-09T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1874,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 3,
+   "time": "2026-10-09T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1882,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 3,
+   "time": "2026-10-09T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1891,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 3,
+   "time": "2026-10-09T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1930,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 3,
+   "time": "2026-10-09T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1886,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 3,
+   "time": "2026-10-09T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1876,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 3,
+   "time": "2026-10-09T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1887,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 3,
+   "time": "2026-10-09T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1880,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 3,
+   "time": "2026-10-10T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1881,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 4,
+   "time": "2026-10-16T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1874,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 4,
+   "time": "2026-10-16T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1890,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 4,
+   "time": "2026-10-16T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1878,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 4,
+   "time": "2026-10-16T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1887,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 4,
+   "time": "2026-10-16T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1889,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 4,
+   "time": "2026-10-16T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1880,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 4,
+   "time": "2026-10-16T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1875,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 4,
+   "time": "2026-10-16T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1881,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 4,
+   "time": "2026-10-16T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1877,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 4,
+   "time": "2026-10-17T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1883,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 5,
+   "time": "2026-10-20T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1889,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 5,
+   "time": "2026-10-20T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1886,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 5,
+   "time": "2026-10-20T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1884,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 5,
+   "time": "2026-10-20T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1885,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 5,
+   "time": "2026-10-20T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1876,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 5,
+   "time": "2026-10-20T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1893,
+   "venue": "Reims Arena"
+  },
+  {
+   "journee": 5,
+   "time": "2026-10-20T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1883,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 5,
+   "time": "2026-10-20T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1879,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 5,
+   "time": "2026-10-20T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1891,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 5,
+   "time": "2026-10-20T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1888,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 6,
+   "time": "2026-10-23T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1888,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 6,
+   "time": "2026-10-23T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1880,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 6,
+   "time": "2026-10-23T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1890,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 6,
+   "time": "2026-10-23T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1879,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 6,
+   "time": "2026-10-23T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1881,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 6,
+   "time": "2026-10-23T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1887,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 6,
+   "time": "2026-10-23T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1878,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 6,
+   "time": "2026-10-23T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1882,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 6,
+   "time": "2026-10-24T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1930,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 6,
+   "time": "2026-10-25T15:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1875,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 7,
+   "time": "2026-10-30T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1884,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 7,
+   "time": "2026-10-30T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1885,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 7,
+   "time": "2026-10-30T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1886,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 7,
+   "time": "2026-10-30T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1882,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 7,
+   "time": "2026-10-30T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1877,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 7,
+   "time": "2026-10-30T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1891,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 7,
+   "time": "2026-10-30T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1874,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 7,
+   "time": "2026-10-30T19:50:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1883,
+   "venue": "Arena Futuroscope"
+  },
+  {
+   "journee": 7,
+   "time": "2026-10-31T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1893,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 7,
+   "time": "2026-10-31T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1889,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 8,
+   "time": "2026-11-06T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1881,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 8,
+   "time": "2026-11-06T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1879,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 8,
+   "time": "2026-11-06T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1880,
+   "venue": "Reims Arena"
+  },
+  {
+   "journee": 8,
+   "time": "2026-11-06T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1874,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 8,
+   "time": "2026-11-06T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1887,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 8,
+   "time": "2026-11-06T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1893,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 8,
+   "time": "2026-11-06T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1875,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 8,
+   "time": "2026-11-06T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1930,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 8,
+   "time": "2026-11-06T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1890,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 8,
+   "time": "2026-11-07T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1876,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 9,
+   "time": "2026-11-13T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1877,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 9,
+   "time": "2026-11-13T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1887,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 9,
+   "time": "2026-11-13T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1875,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 9,
+   "time": "2026-11-13T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1885,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 9,
+   "time": "2026-11-13T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1886,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 9,
+   "time": "2026-11-13T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1888,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 9,
+   "time": "2026-11-13T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1876,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 9,
+   "time": "2026-11-13T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1882,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 9,
+   "time": "2026-11-13T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1878,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 9,
+   "time": "2026-11-13T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1889,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 10,
+   "time": "2026-11-17T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1881,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 10,
+   "time": "2026-11-17T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1885,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 10,
+   "time": "2026-11-17T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1879,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 10,
+   "time": "2026-11-17T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1886,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 10,
+   "time": "2026-11-17T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1874,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 10,
+   "time": "2026-11-17T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1889,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 10,
+   "time": "2026-11-17T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1883,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 10,
+   "time": "2026-11-17T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1930,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 10,
+   "time": "2026-11-17T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1884,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 10,
+   "time": "2026-11-17T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1891,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 11,
+   "time": "2026-11-20T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1883,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 11,
+   "time": "2026-11-20T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1893,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 11,
+   "time": "2026-11-20T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1876,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 11,
+   "time": "2026-11-20T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1891,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 11,
+   "time": "2026-11-20T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1888,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 11,
+   "time": "2026-11-20T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1880,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 11,
+   "time": "2026-11-20T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1879,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 11,
+   "time": "2026-11-20T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1878,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 11,
+   "time": "2026-11-21T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1882,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 11,
+   "time": "2026-11-22T17:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1890,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 12,
+   "time": "2026-11-03T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1888,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 12,
+   "time": "2026-12-03T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1877,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 12,
+   "time": "2026-12-04T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1882,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 12,
+   "time": "2026-12-04T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1875,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 12,
+   "time": "2026-12-04T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1887,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 12,
+   "time": "2026-12-04T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1884,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 12,
+   "time": "2026-12-04T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1889,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 12,
+   "time": "2026-12-04T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1874,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 12,
+   "time": "2026-12-04T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1881,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 12,
+   "time": "2026-12-05T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1930,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 13,
+   "time": "2026-12-08T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1884,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 13,
+   "time": "2026-12-08T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1886,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 13,
+   "time": "2026-12-08T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1880,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 13,
+   "time": "2026-12-08T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1893,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 13,
+   "time": "2026-12-08T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1879,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 13,
+   "time": "2026-12-08T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1881,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 13,
+   "time": "2026-12-08T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1890,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 13,
+   "time": "2026-12-08T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1878,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 13,
+   "time": "2026-12-08T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1885,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 13,
+   "time": "2026-12-08T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1883,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 14,
+   "time": "2026-12-11T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1876,
+   "venue": "Reims Arena"
+  },
+  {
+   "journee": 14,
+   "time": "2026-12-11T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1930,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 14,
+   "time": "2026-12-11T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1888,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 14,
+   "time": "2026-12-11T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1890,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 14,
+   "time": "2026-12-11T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1891,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 14,
+   "time": "2026-12-11T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1885,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 14,
+   "time": "2026-12-11T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1877,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 14,
+   "time": "2026-12-11T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1889,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 14,
+   "time": "2026-12-11T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1875,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 14,
+   "time": "2026-12-11T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1887,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 15,
+   "time": "2026-12-18T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1878,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 15,
+   "time": "2026-12-18T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1881,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 15,
+   "time": "2026-12-18T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1874,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 15,
+   "time": "2026-12-18T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1884,
+   "venue": "Arena Futuroscope"
+  },
+  {
+   "journee": 15,
+   "time": "2026-12-18T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1880,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 15,
+   "time": "2026-12-18T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1893,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 15,
+   "time": "2026-12-18T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1891,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 15,
+   "time": "2026-12-18T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1882,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 15,
+   "time": "2026-12-18T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1877,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 15,
+   "time": "2026-12-19T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1886,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 16,
+   "time": "2026-12-22T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1876,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 16,
+   "time": "2026-12-22T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1888,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 16,
+   "time": "2026-12-22T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1878,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 16,
+   "time": "2026-12-22T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1875,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 16,
+   "time": "2026-12-22T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1883,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 16,
+   "time": "2026-12-22T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1879,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 16,
+   "time": "2026-12-22T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1890,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 16,
+   "time": "2026-12-22T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1880,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 16,
+   "time": "2026-12-22T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1887,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 16,
+   "time": "2026-12-22T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1930,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 17,
+   "time": "2026-12-27T16:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1885,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 17,
+   "time": "2026-12-27T16:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1882,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 17,
+   "time": "2026-12-27T16:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1891,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 17,
+   "time": "2026-12-27T16:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1874,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 17,
+   "time": "2026-12-27T16:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1889,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 17,
+   "time": "2026-12-27T16:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1877,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 17,
+   "time": "2026-12-27T16:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1893,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 17,
+   "time": "2026-12-27T16:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1886,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 17,
+   "time": "2026-12-27T16:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1884,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 17,
+   "time": "2026-12-27T16:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1881,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-08T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1890,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-08T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1883,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-08T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1887,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-08T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1878,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-08T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1874,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-08T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1875,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-08T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1880,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-08T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1876,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-08T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1888,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-08T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1879,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 19,
+   "time": "2027-01-12T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1891,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 19,
+   "time": "2027-01-15T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1890,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 19,
+   "time": "2027-01-15T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1876,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 19,
+   "time": "2027-01-15T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1893,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 19,
+   "time": "2027-01-15T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1885,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 19,
+   "time": "2027-01-15T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1874,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 19,
+   "time": "2027-01-15T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1877,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 19,
+   "time": "2027-01-15T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1882,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 19,
+   "time": "2027-01-15T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1884,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 19,
+   "time": "2027-01-16T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1930,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 20,
+   "time": "2027-01-22T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1887,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 20,
+   "time": "2027-01-22T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1875,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 20,
+   "time": "2027-01-22T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1889,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 20,
+   "time": "2027-01-22T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1881,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 20,
+   "time": "2027-01-22T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1886,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 20,
+   "time": "2027-01-22T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1883,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 20,
+   "time": "2027-01-22T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1879,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 20,
+   "time": "2027-01-22T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1884,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 20,
+   "time": "2027-01-22T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1888,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 20,
+   "time": "2027-01-23T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1878,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 21,
+   "time": "2027-01-29T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1930,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 21,
+   "time": "2027-01-29T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1882,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 21,
+   "time": "2027-01-29T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1874,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 21,
+   "time": "2027-01-29T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1880,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 21,
+   "time": "2027-01-29T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1876,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 21,
+   "time": "2027-01-29T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1885,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 21,
+   "time": "2027-01-29T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1889,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 21,
+   "time": "2027-01-29T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1877,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 21,
+   "time": "2027-01-29T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1878,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 21,
+   "time": "2027-01-30T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1891,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 22,
+   "time": "2027-02-05T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1893,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 22,
+   "time": "2027-02-05T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1879,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 22,
+   "time": "2027-02-05T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1890,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 22,
+   "time": "2027-02-05T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1891,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 22,
+   "time": "2027-02-05T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1887,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 22,
+   "time": "2027-02-05T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1875,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 22,
+   "time": "2027-02-05T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1888,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 22,
+   "time": "2027-02-05T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1884,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 22,
+   "time": "2027-02-05T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1886,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 22,
+   "time": "2027-02-06T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1877,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 23,
+   "time": "2027-02-09T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1875,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 23,
+   "time": "2027-02-09T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1893,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 23,
+   "time": "2027-02-09T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1881,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 23,
+   "time": "2027-02-09T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1876,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 23,
+   "time": "2027-02-09T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1888,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 23,
+   "time": "2027-02-09T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1883,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 23,
+   "time": "2027-02-09T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1874,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 23,
+   "time": "2027-02-09T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1930,
+   "venue": "Reims Arena"
+  },
+  {
+   "journee": 23,
+   "time": "2027-02-09T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1885,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 23,
+   "time": "2027-02-09T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1882,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 24,
+   "time": "2027-02-12T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1930,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 24,
+   "time": "2027-02-12T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1878,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 24,
+   "time": "2027-02-12T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1882,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 24,
+   "time": "2027-02-12T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1891,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 24,
+   "time": "2027-02-12T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1883,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 24,
+   "time": "2027-02-12T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1889,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 24,
+   "time": "2027-02-12T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1890,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 24,
+   "time": "2027-02-12T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1879,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 24,
+   "time": "2027-02-13T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1880,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 24,
+   "time": "2027-02-13T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1884,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 25,
+   "time": "2027-03-05T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1887,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 25,
+   "time": "2027-03-05T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1885,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 25,
+   "time": "2027-03-05T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1881,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 25,
+   "time": "2027-03-05T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1877,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 25,
+   "time": "2027-03-05T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1886,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 25,
+   "time": "2027-03-05T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1888,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 25,
+   "time": "2027-03-05T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1893,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 25,
+   "time": "2027-03-05T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1890,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 25,
+   "time": "2027-03-05T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1875,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 25,
+   "time": "2027-03-05T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1876,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 26,
+   "time": "2027-03-12T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1880,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 26,
+   "time": "2027-03-12T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1877,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 26,
+   "time": "2027-03-12T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1879,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 26,
+   "time": "2027-03-12T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1891,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 26,
+   "time": "2027-03-12T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1889,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 26,
+   "time": "2027-03-12T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1882,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 26,
+   "time": "2027-03-12T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1874,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 26,
+   "time": "2027-03-12T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1930,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 26,
+   "time": "2027-03-12T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1878,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 26,
+   "time": "2027-03-12T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1883,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 27,
+   "time": "2027-03-16T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1885,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 27,
+   "time": "2027-03-16T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1893,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 27,
+   "time": "2027-03-16T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1878,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 27,
+   "time": "2027-03-16T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1888,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 27,
+   "time": "2027-03-16T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1875,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 27,
+   "time": "2027-03-16T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1886,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 27,
+   "time": "2027-03-16T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1887,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 27,
+   "time": "2027-03-16T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1884,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 27,
+   "time": "2027-03-16T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1881,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 27,
+   "time": "2027-03-16T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1890,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 28,
+   "time": "2027-03-19T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1885,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 28,
+   "time": "2027-03-19T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1879,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 28,
+   "time": "2027-03-19T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1876,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 28,
+   "time": "2027-03-19T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1884,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 28,
+   "time": "2027-03-19T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1877,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 28,
+   "time": "2027-03-19T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1881,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 28,
+   "time": "2027-03-19T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1883,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 28,
+   "time": "2027-03-19T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1889,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 28,
+   "time": "2027-03-19T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1874,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 28,
+   "time": "2027-03-20T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1880,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 29,
+   "time": "2027-03-26T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1878,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 29,
+   "time": "2027-03-26T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1891,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 29,
+   "time": "2027-03-26T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1930,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 29,
+   "time": "2027-03-26T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1888,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 29,
+   "time": "2027-03-26T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1889,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 29,
+   "time": "2027-03-26T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1882,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 29,
+   "time": "2027-03-26T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1893,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 29,
+   "time": "2027-03-26T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1875,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 29,
+   "time": "2027-03-27T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1890,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 29,
+   "time": "2027-03-27T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1886,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 30,
+   "time": "2027-03-30T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1875,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 30,
+   "time": "2027-03-30T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1877,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 30,
+   "time": "2027-03-30T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1874,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 30,
+   "time": "2027-03-30T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1886,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 30,
+   "time": "2027-03-30T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1888,
+   "venue": "Reims Arena"
+  },
+  {
+   "journee": 30,
+   "time": "2027-03-30T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1887,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 30,
+   "time": "2027-03-30T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1883,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 30,
+   "time": "2027-03-30T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1891,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 30,
+   "time": "2027-03-30T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1880,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 30,
+   "time": "2027-03-30T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1876,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 31,
+   "time": "2027-04-02T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1884,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 31,
+   "time": "2027-04-02T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1883,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 31,
+   "time": "2027-04-02T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1879,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 31,
+   "time": "2027-04-02T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1876,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 31,
+   "time": "2027-04-02T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1930,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 31,
+   "time": "2027-04-02T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1882,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 31,
+   "time": "2027-04-02T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1890,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 31,
+   "time": "2027-04-02T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1885,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 31,
+   "time": "2027-04-02T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1889,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 31,
+   "time": "2027-04-03T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1881,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 32,
+   "time": "2027-04-09T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1890,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 32,
+   "time": "2027-04-09T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1888,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 32,
+   "time": "2027-04-09T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1875,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 32,
+   "time": "2027-04-09T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1880,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 32,
+   "time": "2027-04-09T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1878,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 32,
+   "time": "2027-04-09T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1877,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 32,
+   "time": "2027-04-09T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1885,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 32,
+   "time": "2027-04-09T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1893,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 32,
+   "time": "2027-04-09T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1887,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 32,
+   "time": "2027-04-10T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1879,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 33,
+   "time": "2027-04-13T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1874,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 33,
+   "time": "2027-04-13T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1891,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 33,
+   "time": "2027-04-13T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1880,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 33,
+   "time": "2027-04-13T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1882,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 33,
+   "time": "2027-04-13T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1883,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 33,
+   "time": "2027-04-13T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1887,
+   "venue": "Reims Arena"
+  },
+  {
+   "journee": 33,
+   "time": "2027-04-13T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1881,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 33,
+   "time": "2027-04-13T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1930,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 33,
+   "time": "2027-04-13T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1886,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 33,
+   "time": "2027-04-13T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1884,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 34,
+   "time": "2027-04-16T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1876,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 34,
+   "time": "2027-04-16T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1877,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 34,
+   "time": "2027-04-16T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1889,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 34,
+   "time": "2027-04-16T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1878,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 34,
+   "time": "2027-04-16T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1875,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 34,
+   "time": "2027-04-16T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1890,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 34,
+   "time": "2027-04-16T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1879,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 34,
+   "time": "2027-04-16T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1893,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 34,
+   "time": "2027-04-16T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1884,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 34,
+   "time": "2027-04-17T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1885,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 35,
+   "time": "2027-04-23T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1883,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 35,
+   "time": "2027-04-23T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1881,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 35,
+   "time": "2027-04-23T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1891,
+   "venue": "Reims Arena"
+  },
+  {
+   "journee": 35,
+   "time": "2027-04-23T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1887,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 35,
+   "time": "2027-04-23T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1880,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 35,
+   "time": "2027-04-23T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1930,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 35,
+   "time": "2027-04-23T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1874,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 35,
+   "time": "2027-04-23T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1888,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 35,
+   "time": "2027-04-23T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1889,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 35,
+   "time": "2027-04-23T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1886,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 36,
+   "time": "2027-04-30T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1882,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 36,
+   "time": "2027-04-30T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1884,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 36,
+   "time": "2027-04-30T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1887,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 36,
+   "time": "2027-04-30T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1879,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 36,
+   "time": "2027-04-30T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1878,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 36,
+   "time": "2027-04-30T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1893,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 36,
+   "time": "2027-04-30T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1876,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 36,
+   "time": "2027-04-30T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1886,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 36,
+   "time": "2027-04-30T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1930,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 36,
+   "time": "2027-04-30T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1877,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 37,
+   "time": "2027-05-07T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1889,
+   "away": 1888,
+   "venue": "Kostum Park - A nous la vie"
+  },
+  {
+   "journee": 37,
+   "time": "2027-05-07T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1886,
+   "away": 1880,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 37,
+   "time": "2027-05-07T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1877,
+   "away": 1879,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 37,
+   "time": "2027-05-07T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1893,
+   "venue": "Espace 3000"
+  },
+  {
+   "journee": 37,
+   "time": "2027-05-07T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1890,
+   "venue": "Docks Océane"
+  },
+  {
+   "journee": 37,
+   "time": "2027-05-07T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1883,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 37,
+   "time": "2027-05-07T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1881,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 37,
+   "time": "2027-05-07T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1885,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 37,
+   "time": "2027-05-08T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1891,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 37,
+   "time": "2027-05-08T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1887,
+   "away": 1875,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 38,
+   "time": "2027-05-14T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1879,
+   "away": 1884,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 38,
+   "time": "2027-05-14T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1880,
+   "away": 1878,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 38,
+   "time": "2027-05-14T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1877,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 38,
+   "time": "2027-05-14T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1893,
+   "away": 1887,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 38,
+   "time": "2027-05-14T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1876,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 38,
+   "time": "2027-05-14T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1881,
+   "away": 1886,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 38,
+   "time": "2027-05-14T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1883,
+   "away": 1882,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 38,
+   "time": "2027-05-14T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1874,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 38,
+   "time": "2027-05-14T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1889,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 38,
+   "time": "2027-05-14T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1891,
+   "away": 1930,
+   "venue": "Arena Saint-Etienne Métropole"
+  }
+ ]
+}

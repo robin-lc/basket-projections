@@ -122,6 +122,198 @@
     {
       "journee": 0,
       "matches": 0,
+      "next": [
+        {
+          "home": 1883,
+          "away": 1881,
+          "time": "2026-09-25T18:00:00.000Z",
+          "p_home": 0.682,
+          "home_won": true,
+          "stakes": {
+            "1883": {
+              "zone": "playoffs",
+              "win": 0.538,
+              "loss": 0.409
+            },
+            "1881": {
+              "zone": "playin",
+              "win": 0.361,
+              "loss": 0.236
+            }
+          }
+        },
+        {
+          "home": 1884,
+          "away": 1891,
+          "time": "2026-09-25T18:00:00.000Z",
+          "p_home": 0.552,
+          "home_won": true,
+          "stakes": {
+            "1884": {
+              "zone": "playin",
+              "win": 0.471,
+              "loss": 0.345
+            },
+            "1891": {
+              "zone": "playin",
+              "win": 0.69,
+              "loss": 0.56
+            }
+          }
+        },
+        {
+          "home": 1888,
+          "away": 1880,
+          "time": "2026-09-25T18:00:00.000Z",
+          "p_home": 0.567,
+          "home_won": false,
+          "stakes": {
+            "1888": {
+              "zone": "relegation",
+              "win": 0.216,
+              "loss": 0.315
+            },
+            "1880": {
+              "zone": "playin",
+              "win": 0.337,
+              "loss": 0.231
+            }
+          }
+        },
+        {
+          "home": 1890,
+          "away": 1893,
+          "time": "2026-09-25T18:00:00.000Z",
+          "p_home": 0.592,
+          "home_won": false,
+          "stakes": {
+            "1890": {
+              "zone": "playin",
+              "win": 0.699,
+              "loss": 0.587
+            },
+            "1893": {
+              "zone": "playin",
+              "win": 0.736,
+              "loss": 0.598
+            }
+          }
+        },
+        {
+          "home": 1877,
+          "away": 1874,
+          "time": "2026-09-25T18:00:00.000Z",
+          "p_home": 0.66,
+          "home_won": true,
+          "stakes": {
+            "1877": {
+              "zone": "playin",
+              "win": 0.509,
+              "loss": 0.396
+            },
+            "1874": {
+              "zone": "relegation",
+              "win": 0.203,
+              "loss": 0.317
+            }
+          }
+        },
+        {
+          "home": 1879,
+          "away": 1876,
+          "time": "2026-09-25T18:00:00.000Z",
+          "p_home": 0.529,
+          "home_won": true,
+          "stakes": {
+            "1879": {
+              "zone": "playin",
+              "win": 0.645,
+              "loss": 0.529
+            },
+            "1876": {
+              "zone": "playoffs",
+              "win": 0.7,
+              "loss": 0.588
+            }
+          }
+        },
+        {
+          "home": 1889,
+          "away": 1885,
+          "time": "2026-09-25T18:00:00.000Z",
+          "p_home": 0.638,
+          "home_won": false,
+          "stakes": {
+            "1889": {
+              "zone": "playin",
+              "win": 0.453,
+              "loss": 0.33
+            },
+            "1885": {
+              "zone": "relegation",
+              "win": 0.184,
+              "loss": 0.281
+            }
+          }
+        },
+        {
+          "home": 1930,
+          "away": 1882,
+          "time": "2026-09-25T18:30:00.000Z",
+          "p_home": 0.507,
+          "home_won": false,
+          "stakes": {
+            "1930": {
+              "zone": "relegation",
+              "win": 0.185,
+              "loss": 0.29
+            },
+            "1882": {
+              "zone": "playoffs",
+              "win": 0.408,
+              "loss": 0.275
+            }
+          }
+        },
+        {
+          "home": 1875,
+          "away": 1886,
+          "time": "2026-09-26T17:00:00.000Z",
+          "p_home": 0.566,
+          "home_won": true,
+          "stakes": {
+            "1875": {
+              "zone": "playoffs",
+              "win": 0.477,
+              "loss": 0.336
+            },
+            "1886": {
+              "zone": "playoffs",
+              "win": 0.629,
+              "loss": 0.481
+            }
+          }
+        },
+        {
+          "home": 1887,
+          "away": 1878,
+          "time": "2026-09-26T18:00:00.000Z",
+          "p_home": 0.751,
+          "home_won": false,
+          "stakes": {
+            "1887": {
+              "zone": "promotion",
+              "win": 0.402,
+              "loss": 0.287
+            },
+            "1878": {
+              "zone": "playin",
+              "win": 0.371,
+              "loss": 0.269
+            }
+          }
+        }
+      ],
       "teams": {
         "1874": {
           "power": 59.07,
@@ -348,6 +540,9 @@
             "defense_reb": 55
           },
           "power_rel": -5.67,
+          "sos": 0.3,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 16.0,
@@ -590,6 +785,9 @@
             "defense_reb": 58
           },
           "power_rel": 2.3,
+          "sos": -0.12,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 20.3,
@@ -852,6 +1050,9 @@
             "defense_reb": 66
           },
           "power_rel": 5.78,
+          "sos": -0.3,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 22.1,
@@ -1122,6 +1323,9 @@
             "defense_reb": 58
           },
           "power_rel": -0.57,
+          "sos": 0.03,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 18.7,
@@ -1364,6 +1568,9 @@
             "defense_reb": 48
           },
           "power_rel": -3.2,
+          "sos": 0.17,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 17.3,
@@ -1588,6 +1795,9 @@
             "defense_reb": 59
           },
           "power_rel": 1.2,
+          "sos": -0.06,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 19.6,
@@ -1830,6 +2040,9 @@
             "defense_reb": 53
           },
           "power_rel": -3.43,
+          "sos": 0.18,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 17.2,
@@ -2064,6 +2277,9 @@
             "defense_reb": 43
           },
           "power_rel": -4.77,
+          "sos": 0.25,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 16.4,
@@ -2318,6 +2534,9 @@
             "defense_reb": 62
           },
           "power_rel": -3.53,
+          "sos": 0.19,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 17.1,
@@ -2544,6 +2763,9 @@
             "defense_reb": 48
           },
           "power_rel": 1.37,
+          "sos": -0.07,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 19.7,
@@ -2822,6 +3044,9 @@
             "defense_reb": 52
           },
           "power_rel": 3.4,
+          "sos": -0.18,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 20.9,
@@ -3028,6 +3253,9 @@
             "defense_reb": 52
           },
           "power_rel": -1.3,
+          "sos": 0.07,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 18.3,
@@ -3272,6 +3500,9 @@
             "defense_reb": 44
           },
           "power_rel": -4.81,
+          "sos": 0.25,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 16.4,
@@ -3514,6 +3745,9 @@
             "defense_reb": 52
           },
           "power_rel": 4.26,
+          "sos": -0.22,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 21.2,
@@ -3766,6 +4000,9 @@
             "defense_reb": 67
           },
           "power_rel": 9.8,
+          "sos": -0.52,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 24.2,
@@ -4028,6 +4265,9 @@
             "defense_reb": 50
           },
           "power_rel": -5.32,
+          "sos": 0.28,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 16.2,
@@ -4290,6 +4530,9 @@
             "defense_reb": 54
           },
           "power_rel": -1.42,
+          "sos": 0.07,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 18.2,
@@ -4514,6 +4757,9 @@
             "defense_reb": 63
           },
           "power_rel": 2.09,
+          "sos": -0.11,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 20.1,
@@ -4792,6 +5038,9 @@
             "defense_reb": 57
           },
           "power_rel": 1.68,
+          "sos": -0.09,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 19.9,
@@ -5016,6 +5265,9 @@
             "defense_reb": 56
           },
           "power_rel": 2.16,
+          "sos": -0.11,
+          "left": 38,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 20.2,
@@ -5030,6 +5282,198 @@
     {
       "journee": 1,
       "matches": 10,
+      "next": [
+        {
+          "home": 1882,
+          "away": 1883,
+          "time": "2026-10-02T18:00:00.000Z",
+          "p_home": 0.543,
+          "home_won": true,
+          "stakes": {
+            "1882": {
+              "zone": "playoffs",
+              "win": 0.486,
+              "loss": 0.361
+            },
+            "1883": {
+              "zone": "playoffs",
+              "win": 0.718,
+              "loss": 0.583
+            }
+          }
+        },
+        {
+          "home": 1886,
+          "away": 1889,
+          "time": "2026-10-02T18:00:00.000Z",
+          "p_home": 0.666,
+          "home_won": true,
+          "stakes": {
+            "1886": {
+              "zone": "playin",
+              "win": 0.64,
+              "loss": 0.509
+            },
+            "1889": {
+              "zone": "playin",
+              "win": 0.276,
+              "loss": 0.176
+            }
+          }
+        },
+        {
+          "home": 1880,
+          "away": 1930,
+          "time": "2026-10-02T18:00:00.000Z",
+          "p_home": 0.606,
+          "home_won": true,
+          "stakes": {
+            "1880": {
+              "zone": "playin",
+              "win": 0.359,
+              "loss": 0.245
+            },
+            "1930": {
+              "zone": "relegation",
+              "win": 0.256,
+              "loss": 0.351
+            }
+          }
+        },
+        {
+          "home": 1885,
+          "away": 1893,
+          "time": "2026-10-02T18:00:00.000Z",
+          "p_home": 0.508,
+          "home_won": true,
+          "stakes": {
+            "1885": {
+              "zone": "playin",
+              "win": 0.336,
+              "loss": 0.236
+            },
+            "1893": {
+              "zone": "playoffs",
+              "win": 0.536,
+              "loss": 0.394
+            }
+          }
+        },
+        {
+          "home": 1874,
+          "away": 1884,
+          "time": "2026-10-02T18:00:00.000Z",
+          "p_home": 0.571,
+          "home_won": true,
+          "stakes": {
+            "1874": {
+              "zone": "playin",
+              "win": 0.369,
+              "loss": 0.251
+            },
+            "1884": {
+              "zone": "playin",
+              "win": 0.6,
+              "loss": 0.463
+            }
+          }
+        },
+        {
+          "home": 1878,
+          "away": 1879,
+          "time": "2026-10-02T18:00:00.000Z",
+          "p_home": 0.532,
+          "home_won": false,
+          "stakes": {
+            "1878": {
+              "zone": "playin",
+              "win": 0.419,
+              "loss": 0.292
+            },
+            "1879": {
+              "zone": "playin",
+              "win": 0.686,
+              "loss": 0.568
+            }
+          }
+        },
+        {
+          "home": 1891,
+          "away": 1877,
+          "time": "2026-10-02T18:30:00.000Z",
+          "p_home": 0.617,
+          "home_won": false,
+          "stakes": {
+            "1891": {
+              "zone": "playin",
+              "win": 0.567,
+              "loss": 0.438
+            },
+            "1877": {
+              "zone": "playin",
+              "win": 0.577,
+              "loss": 0.452
+            }
+          }
+        },
+        {
+          "home": 1881,
+          "away": 1875,
+          "time": "2026-10-02T18:30:00.000Z",
+          "p_home": 0.532,
+          "home_won": true,
+          "stakes": {
+            "1881": {
+              "zone": "playin",
+              "win": 0.354,
+              "loss": 0.237
+            },
+            "1875": {
+              "zone": "playoffs",
+              "win": 0.518,
+              "loss": 0.383
+            }
+          }
+        },
+        {
+          "home": 1876,
+          "away": 1888,
+          "time": "2026-10-03T18:00:00.000Z",
+          "p_home": 0.718,
+          "home_won": true,
+          "stakes": {
+            "1876": {
+              "zone": "playoffs",
+              "win": 0.548,
+              "loss": 0.423
+            },
+            "1888": {
+              "zone": "relegation",
+              "win": 0.274,
+              "loss": 0.375
+            }
+          }
+        },
+        {
+          "home": 1887,
+          "away": 1890,
+          "time": "2026-10-03T18:00:00.000Z",
+          "p_home": 0.665,
+          "home_won": true,
+          "stakes": {
+            "1887": {
+              "zone": "playoffs",
+              "win": 0.774,
+              "loss": 0.643
+            },
+            "1890": {
+              "zone": "playoffs",
+              "win": 0.465,
+              "loss": 0.33
+            }
+          }
+        }
+      ],
       "teams": {
         "1874": {
           "power": 63.17,
@@ -5264,6 +5708,9 @@
             "defense_reb": 56
           },
           "power_rel": -1.98,
+          "sos": 0.13,
+          "left": 37,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 1,
           "wins": 17.6,
@@ -5506,6 +5953,9 @@
             "defense_reb": 61
           },
           "power_rel": 1.94,
+          "sos": -0.17,
+          "left": 37,
+          "left_home": 18,
           "real_wins": 1,
           "real_losses": 0,
           "wins": 20.5,
@@ -5768,6 +6218,9 @@
             "defense_reb": 63
           },
           "power_rel": 4.57,
+          "sos": -0.27,
+          "left": 37,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 1,
           "wins": 21.0,
@@ -6038,6 +6491,9 @@
             "defense_reb": 56
           },
           "power_rel": -0.7,
+          "sos": 0.09,
+          "left": 37,
+          "left_home": 18,
           "real_wins": 1,
           "real_losses": 0,
           "wins": 19.0,
@@ -6280,6 +6736,9 @@
             "defense_reb": 50
           },
           "power_rel": -3.4,
+          "sos": -0.04,
+          "left": 37,
+          "left_home": 19,
           "real_wins": 1,
           "real_losses": 0,
           "wins": 17.9,
@@ -6504,6 +6963,9 @@
             "defense_reb": 58
           },
           "power_rel": 0.98,
+          "sos": -0.18,
+          "left": 37,
+          "left_home": 18,
           "real_wins": 1,
           "real_losses": 0,
           "wins": 20.0,
@@ -6746,6 +7208,9 @@
             "defense_reb": 48
           },
           "power_rel": -3.85,
+          "sos": 0.35,
+          "left": 37,
+          "left_home": 19,
           "real_wins": 1,
           "real_losses": 0,
           "wins": 17.5,
@@ -6980,6 +7445,9 @@
             "defense_reb": 45
           },
           "power_rel": -4.88,
+          "sos": 0.23,
+          "left": 37,
+          "left_home": 18,
           "real_wins": 0,
           "real_losses": 1,
           "wins": 15.9,
@@ -7234,6 +7702,9 @@
             "defense_reb": 61
           },
           "power_rel": -2.47,
+          "sos": -0.0,
+          "left": 37,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 1,
           "wins": 17.4,
@@ -7460,6 +7931,9 @@
             "defense_reb": 52
           },
           "power_rel": 1.41,
+          "sos": 0.06,
+          "left": 37,
+          "left_home": 19,
           "real_wins": 1,
           "real_losses": 0,
           "wins": 20.3,
@@ -7738,6 +8212,9 @@
             "defense_reb": 53
           },
           "power_rel": 5.03,
+          "sos": -0.21,
+          "left": 37,
+          "left_home": 18,
           "real_wins": 1,
           "real_losses": 0,
           "wins": 22.0,
@@ -7944,6 +8421,9 @@
             "defense_reb": 53
           },
           "power_rel": -0.42,
+          "sos": -0.01,
+          "left": 37,
+          "left_home": 18,
           "real_wins": 1,
           "real_losses": 0,
           "wins": 19.2,
@@ -8188,6 +8668,9 @@
             "defense_reb": 48
           },
           "power_rel": -4.17,
+          "sos": 0.32,
+          "left": 37,
+          "left_home": 19,
           "real_wins": 1,
           "real_losses": 0,
           "wins": 17.4,
@@ -8430,6 +8913,9 @@
             "defense_reb": 53
           },
           "power_rel": 2.29,
+          "sos": -0.18,
+          "left": 37,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 1,
           "wins": 19.8,
@@ -8682,6 +9168,9 @@
             "defense_reb": 64
           },
           "power_rel": 8.43,
+          "sos": -0.36,
+          "left": 37,
+          "left_home": 18,
           "real_wins": 0,
           "real_losses": 1,
           "wins": 22.8,
@@ -8944,6 +9433,9 @@
             "defense_reb": 51
           },
           "power_rel": -5.4,
+          "sos": 0.4,
+          "left": 37,
+          "left_home": 18,
           "real_wins": 0,
           "real_losses": 1,
           "wins": 15.6,
@@ -9206,6 +9698,9 @@
             "defense_reb": 57
           },
           "power_rel": -3.34,
+          "sos": 0.29,
+          "left": 37,
+          "left_home": 18,
           "real_wins": 0,
           "real_losses": 1,
           "wins": 16.5,
@@ -9430,6 +9925,9 @@
             "defense_reb": 58
           },
           "power_rel": 2.92,
+          "sos": -0.21,
+          "left": 37,
+          "left_home": 18,
           "real_wins": 0,
           "real_losses": 1,
           "wins": 20.0,
@@ -9708,6 +10206,9 @@
             "defense_reb": 58
           },
           "power_rel": 1.09,
+          "sos": -0.05,
+          "left": 37,
+          "left_home": 19,
           "real_wins": 0,
           "real_losses": 1,
           "wins": 19.1,
@@ -9932,6 +10433,9 @@
             "defense_reb": 53
           },
           "power_rel": 1.94,
+          "sos": -0.18,
+          "left": 37,
+          "left_home": 19,
           "real_wins": 1,
           "real_losses": 0,
           "wins": 20.6,
@@ -9946,6 +10450,198 @@
     {
       "journee": 2,
       "matches": 20,
+      "next": [
+        {
+          "home": 1879,
+          "away": 1885,
+          "time": "2026-10-09T18:00:00.000Z",
+          "p_home": 0.618,
+          "home_won": null,
+          "stakes": {
+            "1879": {
+              "zone": "playin",
+              "win": 0.753,
+              "loss": 0.619
+            },
+            "1885": {
+              "zone": "playin",
+              "win": 0.644,
+              "loss": 0.523
+            }
+          }
+        },
+        {
+          "home": 1878,
+          "away": 1874,
+          "time": "2026-10-09T18:00:00.000Z",
+          "p_home": 0.527,
+          "home_won": null,
+          "stakes": {
+            "1878": {
+              "zone": "relegation",
+              "win": 0.19,
+              "loss": 0.285
+            },
+            "1874": {
+              "zone": "playin",
+              "win": 0.51,
+              "loss": 0.374
+            }
+          }
+        },
+        {
+          "home": 1877,
+          "away": 1882,
+          "time": "2026-10-09T18:00:00.000Z",
+          "p_home": 0.577,
+          "home_won": null,
+          "stakes": {
+            "1877": {
+              "zone": "playoffs",
+              "win": 0.491,
+              "loss": 0.363
+            },
+            "1882": {
+              "zone": "playoffs",
+              "win": 0.596,
+              "loss": 0.458
+            }
+          }
+        },
+        {
+          "home": 1883,
+          "away": 1891,
+          "time": "2026-10-09T18:00:00.000Z",
+          "p_home": 0.634,
+          "home_won": null,
+          "stakes": {
+            "1883": {
+              "zone": "playoffs",
+              "win": 0.607,
+              "loss": 0.482
+            },
+            "1891": {
+              "zone": "playin",
+              "win": 0.554,
+              "loss": 0.422
+            }
+          }
+        },
+        {
+          "home": 1884,
+          "away": 1930,
+          "time": "2026-10-09T18:00:00.000Z",
+          "p_home": 0.64,
+          "home_won": null,
+          "stakes": {
+            "1884": {
+              "zone": "playin",
+              "win": 0.41,
+              "loss": 0.293
+            },
+            "1930": {
+              "zone": "relegation",
+              "win": 0.299,
+              "loss": 0.419
+            }
+          }
+        },
+        {
+          "home": 1888,
+          "away": 1886,
+          "time": "2026-10-09T18:00:00.000Z",
+          "p_home": 0.509,
+          "home_won": null,
+          "stakes": {
+            "1888": {
+              "zone": "relegation",
+              "win": 0.257,
+              "loss": 0.388
+            },
+            "1886": {
+              "zone": "playin",
+              "win": 0.647,
+              "loss": 0.513
+            }
+          }
+        },
+        {
+          "home": 1890,
+          "away": 1876,
+          "time": "2026-10-09T18:00:00.000Z",
+          "p_home": 0.546,
+          "home_won": null,
+          "stakes": {
+            "1890": {
+              "zone": "playin",
+              "win": 0.542,
+              "loss": 0.421
+            },
+            "1876": {
+              "zone": "playoffs",
+              "win": 0.642,
+              "loss": 0.515
+            }
+          }
+        },
+        {
+          "home": 1875,
+          "away": 1887,
+          "time": "2026-10-09T18:30:00.000Z",
+          "p_home": 0.478,
+          "home_won": null,
+          "stakes": {
+            "1875": {
+              "zone": "playin",
+              "win": 0.592,
+              "loss": 0.449
+            },
+            "1887": {
+              "zone": "playoffs",
+              "win": 0.821,
+              "loss": 0.72
+            }
+          }
+        },
+        {
+          "home": 1893,
+          "away": 1880,
+          "time": "2026-10-09T18:30:00.000Z",
+          "p_home": 0.646,
+          "home_won": null,
+          "stakes": {
+            "1893": {
+              "zone": "playin",
+              "win": 0.679,
+              "loss": 0.552
+            },
+            "1880": {
+              "zone": "playin",
+              "win": 0.546,
+              "loss": 0.397
+            }
+          }
+        },
+        {
+          "home": 1889,
+          "away": 1881,
+          "time": "2026-10-10T18:00:00.000Z",
+          "p_home": 0.562,
+          "home_won": null,
+          "stakes": {
+            "1889": {
+              "zone": "relegation",
+              "win": 0.297,
+              "loss": 0.413
+            },
+            "1881": {
+              "zone": "playin",
+              "win": 0.388,
+              "loss": 0.264
+            }
+          }
+        }
+      ],
       "teams": {
         "1874": {
           "power": 65.18,
@@ -10180,6 +10876,56 @@
             "defense_reb": 58
           },
           "power_rel": -0.77,
+          "sos": 0.07,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 16,
+              "opp": 1875,
+              "home": true,
+              "p_win": 0.577,
+              "zone": "playin",
+              "win": 0.502,
+              "loss": 0.351
+            },
+            {
+              "journee": 30,
+              "opp": 1884,
+              "home": false,
+              "p_win": 0.423,
+              "zone": "playin",
+              "win": 0.525,
+              "loss": 0.376
+            },
+            {
+              "journee": 5,
+              "opp": 1885,
+              "home": true,
+              "p_win": 0.591,
+              "zone": "playin",
+              "win": 0.498,
+              "loss": 0.354
+            },
+            {
+              "journee": 31,
+              "opp": 1879,
+              "home": true,
+              "p_win": 0.564,
+              "zone": "playin",
+              "win": 0.5,
+              "loss": 0.359
+            },
+            {
+              "journee": 20,
+              "opp": 1881,
+              "home": true,
+              "p_win": 0.62,
+              "zone": "playin",
+              "win": 0.491,
+              "loss": 0.351
+            }
+          ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 18.6,
@@ -10422,6 +11168,56 @@
             "defense_reb": 61
           },
           "power_rel": 0.38,
+          "sos": 0.02,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 25,
+              "opp": 1891,
+              "home": false,
+              "p_win": 0.39,
+              "zone": "playin",
+              "win": 0.612,
+              "loss": 0.455
+            },
+            {
+              "journee": 36,
+              "opp": 1893,
+              "home": true,
+              "p_win": 0.576,
+              "zone": "playin",
+              "win": 0.582,
+              "loss": 0.428
+            },
+            {
+              "journee": 22,
+              "opp": 1878,
+              "home": false,
+              "p_win": 0.49,
+              "zone": "playin",
+              "win": 0.591,
+              "loss": 0.446
+            },
+            {
+              "journee": 11,
+              "opp": 1880,
+              "home": true,
+              "p_win": 0.63,
+              "zone": "playin",
+              "win": 0.57,
+              "loss": 0.426
+            },
+            {
+              "journee": 16,
+              "opp": 1874,
+              "home": false,
+              "p_win": 0.423,
+              "zone": "playin",
+              "win": 0.6,
+              "loss": 0.456
+            }
+          ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 19.2,
@@ -10684,6 +11480,56 @@
             "defense_reb": 62
           },
           "power_rel": 4.96,
+          "sos": -0.18,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 14,
+              "opp": 1878,
+              "home": false,
+              "p_win": 0.554,
+              "zone": "playoffs",
+              "win": 0.642,
+              "loss": 0.488
+            },
+            {
+              "journee": 16,
+              "opp": 1877,
+              "home": false,
+              "p_win": 0.463,
+              "zone": "playoffs",
+              "win": 0.654,
+              "loss": 0.501
+            },
+            {
+              "journee": 19,
+              "opp": 1880,
+              "home": false,
+              "p_win": 0.51,
+              "zone": "playoffs",
+              "win": 0.648,
+              "loss": 0.496
+            },
+            {
+              "journee": 18,
+              "opp": 1885,
+              "home": false,
+              "p_win": 0.485,
+              "zone": "playoffs",
+              "win": 0.649,
+              "loss": 0.5
+            },
+            {
+              "journee": 7,
+              "opp": 1893,
+              "home": true,
+              "p_win": 0.637,
+              "zone": "playoffs",
+              "win": 0.626,
+              "loss": 0.479
+            }
+          ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 21.5,
@@ -10954,6 +11800,56 @@
             "defense_reb": 56
           },
           "power_rel": 0.91,
+          "sos": -0.08,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 4,
+              "opp": 1893,
+              "home": false,
+              "p_win": 0.398,
+              "zone": "playoffs",
+              "win": 0.53,
+              "loss": 0.373
+            },
+            {
+              "journee": 11,
+              "opp": 1883,
+              "home": true,
+              "p_win": 0.539,
+              "zone": "playoffs",
+              "win": 0.507,
+              "loss": 0.353
+            },
+            {
+              "journee": 27,
+              "opp": 1893,
+              "home": true,
+              "p_win": 0.583,
+              "zone": "playoffs",
+              "win": 0.5,
+              "loss": 0.35
+            },
+            {
+              "journee": 21,
+              "opp": 1881,
+              "home": false,
+              "p_win": 0.459,
+              "zone": "playoffs",
+              "win": 0.516,
+              "loss": 0.369
+            },
+            {
+              "journee": 36,
+              "opp": 1885,
+              "home": false,
+              "p_win": 0.429,
+              "zone": "playoffs",
+              "win": 0.521,
+              "loss": 0.375
+            }
+          ],
           "real_wins": 2,
           "real_losses": 0,
           "wins": 20.5,
@@ -11196,6 +12092,56 @@
             "defense_reb": 48
           },
           "power_rel": -5.53,
+          "sos": 0.03,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 12,
+              "opp": 1889,
+              "home": true,
+              "p_win": 0.586,
+              "zone": "relegation",
+              "win": 0.184,
+              "loss": 0.306
+            },
+            {
+              "journee": 36,
+              "opp": 1889,
+              "home": false,
+              "p_win": 0.401,
+              "zone": "relegation",
+              "win": 0.163,
+              "loss": 0.283
+            },
+            {
+              "journee": 7,
+              "opp": 1885,
+              "home": true,
+              "p_win": 0.525,
+              "zone": "relegation",
+              "win": 0.18,
+              "loss": 0.293
+            },
+            {
+              "journee": 37,
+              "opp": 1881,
+              "home": true,
+              "p_win": 0.555,
+              "zone": "relegation",
+              "win": 0.184,
+              "loss": 0.297
+            },
+            {
+              "journee": 18,
+              "opp": 1882,
+              "home": false,
+              "p_win": 0.31,
+              "zone": "relegation",
+              "win": 0.158,
+              "loss": 0.27
+            }
+          ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 16.3,
@@ -11420,6 +12366,56 @@
             "defense_reb": 57
           },
           "power_rel": 1.29,
+          "sos": -0.06,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 17,
+              "opp": 1891,
+              "home": true,
+              "p_win": 0.588,
+              "zone": "playoffs",
+              "win": 0.523,
+              "loss": 0.362
+            },
+            {
+              "journee": 4,
+              "opp": 1874,
+              "home": true,
+              "p_win": 0.62,
+              "zone": "playoffs",
+              "win": 0.516,
+              "loss": 0.365
+            },
+            {
+              "journee": 31,
+              "opp": 1874,
+              "home": false,
+              "p_win": 0.436,
+              "zone": "playoffs",
+              "win": 0.539,
+              "loss": 0.392
+            },
+            {
+              "journee": 18,
+              "opp": 1893,
+              "home": false,
+              "p_win": 0.403,
+              "zone": "playoffs",
+              "win": 0.544,
+              "loss": 0.399
+            },
+            {
+              "journee": 37,
+              "opp": 1877,
+              "home": false,
+              "p_win": 0.413,
+              "zone": "playoffs",
+              "win": 0.542,
+              "loss": 0.397
+            }
+          ],
           "real_wins": 2,
           "real_losses": 0,
           "wins": 20.6,
@@ -11662,6 +12658,56 @@
             "defense_reb": 49
           },
           "power_rel": -2.41,
+          "sos": 0.41,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 8,
+              "opp": 1878,
+              "home": false,
+              "p_win": 0.451,
+              "zone": "playin",
+              "win": 0.532,
+              "loss": 0.382
+            },
+            {
+              "journee": 3,
+              "opp": 1893,
+              "home": false,
+              "p_win": 0.354,
+              "zone": "playin",
+              "win": 0.546,
+              "loss": 0.397
+            },
+            {
+              "journee": 6,
+              "opp": 1883,
+              "home": false,
+              "p_win": 0.315,
+              "zone": "playin",
+              "win": 0.55,
+              "loss": 0.402
+            },
+            {
+              "journee": 22,
+              "opp": 1893,
+              "home": true,
+              "p_win": 0.537,
+              "zone": "playin",
+              "win": 0.517,
+              "loss": 0.37
+            },
+            {
+              "journee": 36,
+              "opp": 1882,
+              "home": true,
+              "p_win": 0.531,
+              "zone": "playin",
+              "win": 0.518,
+              "loss": 0.372
+            }
+          ],
           "real_wins": 2,
           "real_losses": 0,
           "wins": 18.7,
@@ -11896,6 +12942,56 @@
             "defense_reb": 46
           },
           "power_rel": -5.51,
+          "sos": 0.32,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 6,
+              "opp": 1889,
+              "home": false,
+              "p_win": 0.401,
+              "zone": "relegation",
+              "win": 0.286,
+              "loss": 0.435
+            },
+            {
+              "journee": 31,
+              "opp": 1888,
+              "home": false,
+              "p_win": 0.395,
+              "zone": "relegation",
+              "win": 0.286,
+              "loss": 0.434
+            },
+            {
+              "journee": 20,
+              "opp": 1884,
+              "home": true,
+              "p_win": 0.543,
+              "zone": "relegation",
+              "win": 0.308,
+              "loss": 0.455
+            },
+            {
+              "journee": 34,
+              "opp": 1893,
+              "home": true,
+              "p_win": 0.494,
+              "zone": "relegation",
+              "win": 0.302,
+              "loss": 0.447
+            },
+            {
+              "journee": 5,
+              "opp": 1888,
+              "home": true,
+              "p_win": 0.58,
+              "zone": "relegation",
+              "win": 0.317,
+              "loss": 0.458
+            }
+          ],
           "real_wins": 0,
           "real_losses": 2,
           "wins": 15.2,
@@ -12150,6 +13246,56 @@
             "defense_reb": 60
           },
           "power_rel": -2.8,
+          "sos": 0.01,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 16,
+              "opp": 1890,
+              "home": true,
+              "p_win": 0.532,
+              "zone": "playin",
+              "win": 0.382,
+              "loss": 0.245
+            },
+            {
+              "journee": 6,
+              "opp": 1886,
+              "home": false,
+              "p_win": 0.352,
+              "zone": "playin",
+              "win": 0.403,
+              "loss": 0.271
+            },
+            {
+              "journee": 21,
+              "opp": 1877,
+              "home": true,
+              "p_win": 0.541,
+              "zone": "playin",
+              "win": 0.377,
+              "loss": 0.248
+            },
+            {
+              "journee": 18,
+              "opp": 1880,
+              "home": true,
+              "p_win": 0.587,
+              "zone": "playin",
+              "win": 0.37,
+              "loss": 0.242
+            },
+            {
+              "journee": 11,
+              "opp": 1878,
+              "home": true,
+              "p_win": 0.629,
+              "zone": "playin",
+              "win": 0.365,
+              "loss": 0.239
+            }
+          ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 17.7,
@@ -12376,6 +13522,56 @@
             "defense_reb": 51
           },
           "power_rel": 2.03,
+          "sos": -0.09,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 26,
+              "opp": 1887,
+              "home": false,
+              "p_win": 0.322,
+              "zone": "playoffs",
+              "win": 0.62,
+              "loss": 0.468
+            },
+            {
+              "journee": 10,
+              "opp": 1886,
+              "home": true,
+              "p_win": 0.601,
+              "zone": "playoffs",
+              "win": 0.575,
+              "loss": 0.425
+            },
+            {
+              "journee": 34,
+              "opp": 1876,
+              "home": true,
+              "p_win": 0.552,
+              "zone": "playoffs",
+              "win": 0.581,
+              "loss": 0.436
+            },
+            {
+              "journee": 35,
+              "opp": 1930,
+              "home": true,
+              "p_win": 0.69,
+              "zone": "playoffs",
+              "win": 0.561,
+              "loss": 0.419
+            },
+            {
+              "journee": 29,
+              "opp": 1874,
+              "home": false,
+              "p_win": 0.446,
+              "zone": "playoffs",
+              "win": 0.594,
+              "loss": 0.452
+            }
+          ],
           "real_wins": 2,
           "real_losses": 0,
           "wins": 21.0,
@@ -12654,6 +13850,56 @@
             "defense_reb": 55
           },
           "power_rel": 4.78,
+          "sos": -0.24,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 20,
+              "opp": 1885,
+              "home": false,
+              "p_win": 0.483,
+              "zone": "playoffs",
+              "win": 0.64,
+              "loss": 0.487
+            },
+            {
+              "journee": 8,
+              "opp": 1879,
+              "home": true,
+              "p_win": 0.639,
+              "zone": "playoffs",
+              "win": 0.614,
+              "loss": 0.466
+            },
+            {
+              "journee": 28,
+              "opp": 1891,
+              "home": false,
+              "p_win": 0.451,
+              "zone": "playoffs",
+              "win": 0.642,
+              "loss": 0.495
+            },
+            {
+              "journee": 9,
+              "opp": 1875,
+              "home": true,
+              "p_win": 0.651,
+              "zone": "playoffs",
+              "win": 0.612,
+              "loss": 0.467
+            },
+            {
+              "journee": 4,
+              "opp": 1876,
+              "home": false,
+              "p_win": 0.405,
+              "zone": "playoffs",
+              "win": 0.646,
+              "loss": 0.504
+            }
+          ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 21.4,
@@ -12860,6 +14106,56 @@
             "defense_reb": 56
           },
           "power_rel": -1.92,
+          "sos": 0.08,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 15,
+              "opp": 1888,
+              "home": false,
+              "p_win": 0.444,
+              "zone": "playin",
+              "win": 0.452,
+              "loss": 0.301
+            },
+            {
+              "journee": 33,
+              "opp": 1893,
+              "home": false,
+              "p_win": 0.361,
+              "zone": "playin",
+              "win": 0.46,
+              "loss": 0.318
+            },
+            {
+              "journee": 14,
+              "opp": 1877,
+              "home": true,
+              "p_win": 0.554,
+              "zone": "playin",
+              "win": 0.431,
+              "loss": 0.291
+            },
+            {
+              "journee": 17,
+              "opp": 1890,
+              "home": false,
+              "p_win": 0.361,
+              "zone": "playin",
+              "win": 0.457,
+              "loss": 0.318
+            },
+            {
+              "journee": 18,
+              "opp": 1883,
+              "home": true,
+              "p_win": 0.499,
+              "zone": "playin",
+              "win": 0.436,
+              "loss": 0.298
+            }
+          ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 18.1,
@@ -13112,6 +14408,56 @@
             "defense_reb": 50
           },
           "power_rel": -0.63,
+          "sos": 0.13,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 25,
+              "opp": 1880,
+              "home": false,
+              "p_win": 0.432,
+              "zone": "playin",
+              "win": 0.655,
+              "loss": 0.504
+            },
+            {
+              "journee": 9,
+              "opp": 1884,
+              "home": false,
+              "p_win": 0.425,
+              "zone": "playin",
+              "win": 0.655,
+              "loss": 0.506
+            },
+            {
+              "journee": 13,
+              "opp": 1891,
+              "home": false,
+              "p_win": 0.377,
+              "zone": "playin",
+              "win": 0.66,
+              "loss": 0.512
+            },
+            {
+              "journee": 26,
+              "opp": 1878,
+              "home": true,
+              "p_win": 0.657,
+              "zone": "playin",
+              "win": 0.617,
+              "loss": 0.475
+            },
+            {
+              "journee": 32,
+              "opp": 1881,
+              "home": false,
+              "p_win": 0.437,
+              "zone": "playin",
+              "win": 0.65,
+              "loss": 0.508
+            }
+          ],
           "real_wins": 2,
           "real_losses": 0,
           "wins": 19.6,
@@ -13354,6 +14700,56 @@
             "defense_reb": 56
           },
           "power_rel": 1.4,
+          "sos": 0.05,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 10,
+              "opp": 1882,
+              "home": false,
+              "p_win": 0.399,
+              "zone": "playin",
+              "win": 0.667,
+              "loss": 0.52
+            },
+            {
+              "journee": 34,
+              "opp": 1875,
+              "home": true,
+              "p_win": 0.606,
+              "zone": "playin",
+              "win": 0.635,
+              "loss": 0.488
+            },
+            {
+              "journee": 36,
+              "opp": 1891,
+              "home": false,
+              "p_win": 0.404,
+              "zone": "playin",
+              "win": 0.665,
+              "loss": 0.519
+            },
+            {
+              "journee": 28,
+              "opp": 1879,
+              "home": true,
+              "p_win": 0.594,
+              "zone": "playin",
+              "win": 0.637,
+              "loss": 0.492
+            },
+            {
+              "journee": 35,
+              "opp": 1893,
+              "home": false,
+              "p_win": 0.405,
+              "zone": "playin",
+              "win": 0.666,
+              "loss": 0.521
+            }
+          ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 19.6,
@@ -13606,6 +15002,56 @@
             "defense_reb": 65
           },
           "power_rel": 8.64,
+          "sos": -0.37,
+          "left": 36,
+          "left_home": 17,
+          "decisive": [
+            {
+              "journee": 15,
+              "opp": 1893,
+              "home": true,
+              "p_win": 0.683,
+              "zone": "promotion",
+              "win": 0.31,
+              "loss": 0.186
+            },
+            {
+              "journee": 17,
+              "opp": 1877,
+              "home": true,
+              "p_win": 0.692,
+              "zone": "promotion",
+              "win": 0.309,
+              "loss": 0.188
+            },
+            {
+              "journee": 20,
+              "opp": 1877,
+              "home": false,
+              "p_win": 0.515,
+              "zone": "promotion",
+              "win": 0.33,
+              "loss": 0.211
+            },
+            {
+              "journee": 5,
+              "opp": 1876,
+              "home": true,
+              "p_win": 0.641,
+              "zone": "promotion",
+              "win": 0.314,
+              "loss": 0.195
+            },
+            {
+              "journee": 37,
+              "opp": 1875,
+              "home": true,
+              "p_win": 0.698,
+              "zone": "playoffs",
+              "win": 0.809,
+              "loss": 0.691
+            }
+          ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 23.2,
@@ -13868,6 +15314,56 @@
             "defense_reb": 55
           },
           "power_rel": -4.6,
+          "sos": 0.18,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 23,
+              "opp": 1886,
+              "home": false,
+              "p_win": 0.329,
+              "zone": "relegation",
+              "win": 0.225,
+              "loss": 0.367
+            },
+            {
+              "journee": 5,
+              "opp": 1930,
+              "home": false,
+              "p_win": 0.42,
+              "zone": "relegation",
+              "win": 0.241,
+              "loss": 0.378
+            },
+            {
+              "journee": 37,
+              "opp": 1889,
+              "home": false,
+              "p_win": 0.414,
+              "zone": "relegation",
+              "win": 0.242,
+              "loss": 0.378
+            },
+            {
+              "journee": 17,
+              "opp": 1893,
+              "home": true,
+              "p_win": 0.506,
+              "zone": "relegation",
+              "win": 0.255,
+              "loss": 0.387
+            },
+            {
+              "journee": 31,
+              "opp": 1930,
+              "home": true,
+              "p_win": 0.605,
+              "zone": "relegation",
+              "win": 0.269,
+              "loss": 0.401
+            }
+          ],
           "real_wins": 0,
           "real_losses": 2,
           "wins": 15.7,
@@ -14130,6 +15626,56 @@
             "defense_reb": 58
           },
           "power_rel": -5.05,
+          "sos": 0.26,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 28,
+              "opp": 1930,
+              "home": false,
+              "p_win": 0.414,
+              "zone": "relegation",
+              "win": 0.265,
+              "loss": 0.405
+            },
+            {
+              "journee": 11,
+              "opp": 1882,
+              "home": true,
+              "p_win": 0.494,
+              "zone": "relegation",
+              "win": 0.281,
+              "loss": 0.414
+            },
+            {
+              "journee": 6,
+              "opp": 1930,
+              "home": true,
+              "p_win": 0.599,
+              "zone": "relegation",
+              "win": 0.296,
+              "loss": 0.425
+            },
+            {
+              "journee": 14,
+              "opp": 1874,
+              "home": false,
+              "p_win": 0.351,
+              "zone": "relegation",
+              "win": 0.264,
+              "loss": 0.393
+            },
+            {
+              "journee": 27,
+              "opp": 1884,
+              "home": true,
+              "p_win": 0.549,
+              "zone": "relegation",
+              "win": 0.291,
+              "loss": 0.419
+            }
+          ],
           "real_wins": 0,
           "real_losses": 2,
           "wins": 15.4,
@@ -14354,6 +15900,56 @@
             "defense_reb": 57
           },
           "power_rel": 1.57,
+          "sos": -0.37,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 33,
+              "opp": 1881,
+              "home": true,
+              "p_win": 0.65,
+              "zone": "playin",
+              "win": 0.54,
+              "loss": 0.384
+            },
+            {
+              "journee": 31,
+              "opp": 1875,
+              "home": false,
+              "p_win": 0.424,
+              "zone": "playin",
+              "win": 0.575,
+              "loss": 0.424
+            },
+            {
+              "journee": 25,
+              "opp": 1878,
+              "home": false,
+              "p_win": 0.506,
+              "zone": "playin",
+              "win": 0.56,
+              "loss": 0.414
+            },
+            {
+              "journee": 37,
+              "opp": 1884,
+              "home": false,
+              "p_win": 0.455,
+              "zone": "playin",
+              "win": 0.567,
+              "loss": 0.421
+            },
+            {
+              "journee": 20,
+              "opp": 1886,
+              "home": true,
+              "p_win": 0.595,
+              "zone": "playin",
+              "win": 0.545,
+              "loss": 0.402
+            }
+          ],
           "real_wins": 0,
           "real_losses": 2,
           "wins": 18.9,
@@ -14632,6 +16228,56 @@
             "defense_reb": 60
           },
           "power_rel": 1.65,
+          "sos": -0.06,
+          "left": 36,
+          "left_home": 18,
+          "decisive": [
+            {
+              "journee": 23,
+              "opp": 1882,
+              "home": true,
+              "p_win": 0.587,
+              "zone": "playin",
+              "win": 0.531,
+              "loss": 0.383
+            },
+            {
+              "journee": 14,
+              "opp": 1882,
+              "home": false,
+              "p_win": 0.402,
+              "zone": "playin",
+              "win": 0.557,
+              "loss": 0.41
+            },
+            {
+              "journee": 33,
+              "opp": 1877,
+              "home": false,
+              "p_win": 0.417,
+              "zone": "playin",
+              "win": 0.551,
+              "loss": 0.411
+            },
+            {
+              "journee": 37,
+              "opp": 1876,
+              "home": false,
+              "p_win": 0.363,
+              "zone": "playin",
+              "win": 0.56,
+              "loss": 0.42
+            },
+            {
+              "journee": 29,
+              "opp": 1880,
+              "home": false,
+              "p_win": 0.463,
+              "zone": "playin",
+              "win": 0.545,
+              "loss": 0.405
+            }
+          ],
           "real_wins": 0,
           "real_losses": 2,
           "wins": 18.8,
@@ -14856,6 +16502,56 @@
             "defense_reb": 53
           },
           "power_rel": 1.61,
+          "sos": -0.12,
+          "left": 36,
+          "left_home": 19,
+          "decisive": [
+            {
+              "journee": 4,
+              "opp": 1877,
+              "home": true,
+              "p_win": 0.602,
+              "zone": "playin",
+              "win": 0.696,
+              "loss": 0.547
+            },
+            {
+              "journee": 7,
+              "opp": 1876,
+              "home": false,
+              "p_win": 0.363,
+              "zone": "playoffs",
+              "win": 0.471,
+              "loss": 0.326
+            },
+            {
+              "journee": 13,
+              "opp": 1874,
+              "home": false,
+              "p_win": 0.44,
+              "zone": "playoffs",
+              "win": 0.457,
+              "loss": 0.316
+            },
+            {
+              "journee": 28,
+              "opp": 1874,
+              "home": true,
+              "p_win": 0.624,
+              "zone": "playin",
+              "win": 0.688,
+              "loss": 0.548
+            },
+            {
+              "journee": 31,
+              "opp": 1885,
+              "home": true,
+              "p_win": 0.623,
+              "zone": "playoffs",
+              "win": 0.43,
+              "loss": 0.293
+            }
+          ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 20.1,
