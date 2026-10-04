@@ -37,8 +37,8 @@ def totals(games):
         t["fga"] += v("two_t") + v("three_t")
         t["ftm"] += v("lr")
         t["fta"] += v("lt")
-        t["orb"] += v("ro")
-        t["drb"] += v("rd")
+        t["orb"] += v("rd")  # the LNB API swaps them: "ro" is the defensive count (ORB share 70% otherwise; lnb.fr box score agrees)
+        t["drb"] += v("ro")
         t["ast"] += v("pd")
         t["stl"] += v("in")
         t["blk"] += v("ct")
@@ -279,9 +279,9 @@ def selftest():
     g = {"gp": 1, "min": 40, "two_r": 5, "two_t": 10, "three_r": 2, "three_t": 4, "lr": 4, "lt": 5, "pts": 20,
          "ro": 2, "rd": 6, "pd": 5, "in": 2, "ct": 1, "bp": 3, "fte": 2}
     t = totals([g])
-    assert (t["fgm"], t["fga"], t["orb"], t["drb"]) == (7, 14, 2, 6)
-    # 20 + 2.8 - 9.8 - 0.4 + 1.4 + 1.8 + 2 + 3.5 + 0.7 - 0.8 - 3
-    assert abs(game_score(per40(t)) - 18.2) < 1e-9
+    assert (t["fgm"], t["fga"], t["orb"], t["drb"]) == (7, 14, 6, 2)  # API "ro"/"rd" are swapped
+    # 20 + 2.8 - 9.8 - 0.4 + 4.2 + 0.6 + 2 + 3.5 + 0.7 - 0.8 - 3
+    assert abs(game_score(per40(t)) - 19.8) < 1e-9
     assert age_factor("2004-01-01", 2023) == AGE_UP ** 3 and age_factor(None, 2023) == 1.0
     print("selftest ok")
 

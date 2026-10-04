@@ -3,7 +3,7 @@
 Competitions: Betclic ÉLITE, ÉLITE 2, Espoirs ÉLITE, Espoirs ÉLITE 2.
 Per player and competition: every game as returned by altrstats/getPersonSeasonAdvanced (logos stripped).
 Field names are the LNB ones: two_r/two_t (2 pts made/attempted), three_r/three_t, lr/lt (free throws),
-ro/rd/rt (off/def/total rebounds), pd (assists), in (steals), ct (blocks), cs (blocks received),
+ro/rd/rt (def/off/total rebounds: the API swaps ro and rd), pd (assists), in (steals), ct (blocks), cs (blocks received),
 bp (turnovers), fte (fouls committed), fpr (fouls drawn), five_d (starter), plus_minus, eval, min.
 """
 import json

@@ -17,7 +17,7 @@ Pour chaque joueur, par saison et par ligue :
 
 ### Données brutes
 
-- `lnb_stats.json` : **toutes** les données LNB telles que l'API les renvoie (seules les URL de logos sont retirées) : chaque match de chaque joueur, toutes les colonnes (tirs à 2 et 3 points, lancers, rebonds offensifs et défensifs, +/-, évaluation…), plus le parcours club par saison.
+- `lnb_stats.json` : **toutes** les données LNB telles que l'API les renvoie (seules les URL de logos sont retirées) : chaque match de chaque joueur, toutes les colonnes (tirs à 2 et 3 points, lancers, rebonds offensifs et défensifs, +/-, évaluation…), plus le parcours club par saison. **Attention : l'API inverse `ro` et `rd`** (`ro` = rebonds défensifs, `rd` = offensifs ; part de `ro` à ~70 % sinon, et le box score de lnb.fr confirme) ; `rating.py` les remet dans le bon sens.
 - Le tri (3 dernières saisons, colonnes utilisées) se fait **uniquement dans le calcul des notes**. Changer la règle de calcul ne demande donc pas de nouvelle récupération.
 
 ## 2. Stats de référence : Game Score sur 40 min
