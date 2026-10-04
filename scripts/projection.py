@@ -2,8 +2,8 @@
 
 Run after rating.py (needs the "gs40" and "rating" fields of elite2_2026.json) and fetch_lnb_stats.py.
 
-Team power = team Game Score per game = Σ projected minutes × GS40 / 40 over a 10-man rotation of RATED players only
-(unrated players are excluded, the rotation minutes are rescaled to 200).
+Team power = team Game Score per game = Σ projected minutes × GS40 / 40 over a 10-man rotation: rated players first
+(by GS40), unrated ones (GS40 ≈ position mean) fill the remaining slots; absent players get no minutes.
 Calibration on past Élite 2 seasons (from lnb_stats.json game logs):
   win% ≈ 0.5 + b × (power − season mean)   ->  game model P(A beats B) = logistic(4b × (pA − pB) ± h)
   h = home advantage, logit of the home win rate.
@@ -35,8 +35,7 @@ def zone_mask(rank, n):
 
 def team_records(comp_id, lnb):
     """Past season: team id -> (name, power, games, wins, home games, home wins)."""
-    games = defaultdict(lambda: defaultdict(list))  # team -> match time -> [(is_win, is_home)] from its players
-    gs = defaultdict(float)
+    games = defaultdict(lambda: defaultdict(list))  # team -> match time -> [(is_win, is_home, game score)] from its players
     names = {}
     for p in lnb["players"].values():
         for s in p["seasons"]:
@@ -44,16 +43,18 @@ def team_records(comp_id, lnb):
                 continue
             t = s["team"]
             names[t] = s["team_name"]
-            # ponytail: a traded player's games all count for his first team, noise we accept
-            gs[t] += game_score(totals(s["games"]))
             for g in s["games"]:
-                games[t][g["match_time_utc"]].append((g.get("is_win") == "yes", bool(g.get("is_home_game"))))
+                games[t][g["match_time_utc"]].append((g.get("is_win") == "yes", bool(g.get("is_home_game")),
+                                                      game_score(totals([g]))))
     out = {}
     for t, by_match in games.items():
-        # majority vote per match drops the games a traded player played for another team
-        results = [Counter(v).most_common(1)[0][0] for v in by_match.values()]
+        # a traded player's games are all filed under his first team: >= 3 logs per match drops the matches he played
+        # alone for his other team (same rule as rating.played_matches), majority vote the rest
+        kept = [v for v in by_match.values() if len(v) >= 3]
+        results = [Counter((w, h) for w, h, _ in v).most_common(1)[0][0] for v in kept]
         n = len(results)
-        out[t] = (names[t], gs[t] / n, n, sum(w for w, _ in results),
+        gs = sum(x for v in kept for *_, x in v)
+        out[t] = (names[t], gs / n, n, sum(w for w, _ in results),
                   sum(h for _, h in results), sum(w and h for w, h in results))
     return out
 
