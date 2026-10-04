@@ -82,10 +82,10 @@
   <div class="grid2">
     <div>
       <h2>Tableau</h2>
-      <p class="note">Force = écart au Game Score par match moyen de la ligue (points de GS).</p>
+      <p class="note">Force = écart au Game Score par match moyen de la ligue (points de GS). Calendrier = force moyenne des adversaires restants (+ = plus dur).</p>
       <div class="card"><table>
         <thead><tr><th class="num">#</th><th>Équipe</th><th title="Évolution du rang projeté depuis la journée précédente"></th><th class="num" data-key="real" title="Bilan réel à cette journée">Réel</th><th class="num" data-key="wins" title="Bilan attendu en fin de saison">V – D proj.</th><th data-key="power_rel">Force</th>
-          <th class="num" id="h1" data-key="p_promotion"></th><th class="num" id="h9" data-key="p_playoffs"></th><th class="num" id="hpi" data-key="p_playin"></th><th class="num" id="hr" data-key="p_relegation"></th><th>Données</th></tr></thead>
+          <th class="num" id="h1" data-key="p_promotion"></th><th class="num" id="h9" data-key="p_playoffs"></th><th class="num" id="hpi" data-key="p_playin"></th><th class="num" id="hr" data-key="p_relegation"></th><th class="num" data-key="sos" title="Force moyenne des adversaires restants : + = calendrier plus dur que la moyenne">Calendrier</th><th>Données</th></tr></thead>
         <tbody id="rows"></tbody>
       </table></div>
     </div>
@@ -95,6 +95,13 @@
       <div class="card"><svg id="scatter" role="img" aria-label="Attaque contre défense par équipe"></svg></div>
     </div>
   </div>
+
+  <h2 id="nexttitle">Prochaine journée</h2>
+  <p class="note">Probabilité de victoire de l'équipe à domicile, et enjeu : la zone du classement final dont la probabilité change le plus selon le résultat, pour l'équipe la plus concernée (si défaite → si victoire).</p>
+  <div class="card"><table>
+    <thead><tr><th>Date</th><th>Domicile</th><th class="num">Victoire dom.</th><th>Extérieur</th><th>Enjeu</th><th>Résultat</th></tr></thead>
+    <tbody id="fixtures"></tbody>
+  </table></div>
 
   <h2>Fiche équipe</h2>
   <p><select id="team" aria-label="Équipe"></select></p>
@@ -106,6 +113,12 @@
     </table></div>
     <div class="card"><svg id="profile" role="img" aria-label="Profil de l'équipe"></svg></div>
   </div>
+  <h2>Matchs décisifs</h2>
+  <p class="note" id="decnote"></p>
+  <div class="card"><table>
+    <thead><tr><th class="num">J</th><th>Adversaire</th><th class="num">Victoire</th><th>Enjeu</th><th class="num">si défaite</th><th class="num">si victoire</th></tr></thead>
+    <tbody id="decisive"></tbody>
+  </table></div>
 
 </main>
 <div id="tip" role="tooltip"></div>
@@ -201,6 +214,44 @@ function dataCell(t) {
   return td;
 }
 
+// ---------- schedule ----------
+const sign = (x, d = 1) => `${x > 0 ? "+" : ""}${x.toFixed(d).replace(".", ",")}`;
+const ZONE = { promotion: Z.promotion === 1 ? "1re place" : `top ${Z.promotion}`, playoffs: "play-off", playin: "play-in", relegation: "relégation" };
+const team = id => D.teams.find(t => t.id === +id);
+function sosCell(t) {
+  if (t.sos == null) return h("td", "—", "num muted");
+  const td = h("td", sign(t.sos), `num ${t.sos > 0.5 ? "down" : t.sos < -0.5 ? "up" : ""}`);
+  td.title = `${t.left} matchs restants, dont ${t.left_home} à domicile`;
+  return td;
+}
+const stakeText = s => `${ZONE[s.zone]} ${pct(s.loss)} → ${pct(s.win)}`;  // if it loses → if it wins
+function nextDay() {
+  const ms = H[J].next || [];
+  $("nexttitle").textContent = ms.length ? `Journée ${J + 1}${J < H.length - 1 ? " (jouée)" : " : pronostics"}` : "Prochaine journée";
+  if (!ms.length) { $("fixtures").replaceChildren(Object.assign(h("td", "Saison terminée.", "muted"), { colSpan: 6 })); return; }
+  $("fixtures").replaceChildren(...ms.map(m => {
+    const tr = document.createElement("tr"); tr.style.cursor = "default";
+    const st = Object.entries(m.stakes).filter(([, s]) => s).sort(([, a], [, b]) => Math.abs(b.win - b.loss) - Math.abs(a.win - a.loss));
+    const enjeu = h("td");
+    if (st.length) {
+      const [id, s] = st[0];
+      enjeu.textContent = `${team(id).code} · ${stakeText(s)}`;
+      enjeu.title = st.map(([id, s]) => `${team(id).name} · ${stakeText(s)}`).join("\n");
+    }
+    const p = h("td", null, "num"), b = h("span", null, "bar");
+    b.style.width = `${Math.round(60 * m.p_home)}px`;
+    p.append(b, ` ${pct(m.p_home)}`);
+    const fav = m.p_home >= 0.5;
+    const res = m.home_won == null ? h("td", "—", "muted")
+      : h("td", `${team(m.home_won ? m.home : m.away).name} ${m.home_won === fav ? "✓ favori" : "· surprise"}`, m.home_won === fav ? "up" : "down");
+    const date = new Date(m.time).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
+    const name = id => Object.assign(h("td", team(id).name, "clip"), { title: team(id).name });
+    tr.append(h("td", date), name(m.home), p, name(m.away), enjeu, res);
+    if (fav) tr.children[1].style.fontWeight = 600; else tr.children[3].style.fontWeight = 600;
+    return tr;
+  }));
+}
+
 // ---------- table ----------
 let sort = { key: "wins", dir: -1 };  // default: expected wins; column sort of the table only, T stays ranked by expected wins (# column, team sheet)
 const sortVal = (t, k) => k === "real" ? (t.real_wins + t.real_losses ? t.real_wins / (t.real_wins + t.real_losses) : -1) : t[k];
@@ -231,7 +282,7 @@ function table() {
       t.real_wins + t.real_losses ? h("td", `${t.real_wins} – ${t.real_losses}`, "num") : h("td", "—", "num muted"),
       h("td", `${Math.round(t.wins)} – ${Math.round(t.losses)}`, "num"), force,
       h("td", pct(t.p_promotion), "num"), h("td", pct(t.p_playoffs), "num"), h("td", pct(t.p_playin), "num"), h("td", pct(t.p_relegation), "num"),
-      dataCell(t));
+      sosCell(t), dataCell(t));
     return tr;
   }));
 }
@@ -286,6 +337,8 @@ function sheet() {
     ["Play-off", pct(t.p_playoffs), `de finir dans le top ${Z.playoffs}`],
     ["Play-in", pct(t.p_playin), `de finir dans le top ${Z.playin}`],
     ["Relégation", pct(t.p_relegation), `de probabilité (${Z.relegation} derniers)`],
+    ["Calendrier restant", t.sos == null ? "—" : sign(t.sos),
+     t.sos == null ? "saison terminée" : `${[...T].filter(o => o.sos != null).sort((a, b) => b.sos - a.sos).indexOf(t) + 1}e plus dur · ${t.left_home}/${t.left} à domicile`],
     ["Données", t.complete ? "✓ complètes" : `${rated(t)} / ${t.rotation_size}`,
      t.complete ? "toute la rotation est notée" : `joueurs de la rotation notés : ${t.unrated_rotation} sans note, estimé(s) à la moyenne du poste`],
   ];
@@ -305,6 +358,16 @@ function sheet() {
     tr.append(h("td", p.name), h("td", p.position || "—"), min,
       p.rating ? h("td", p.rating.global, "num") : h("td", "non noté", "num muted"),
       p.gs40 == null ? h("td", "—", "num muted") : h("td", p.gs40.toFixed(1).replace(".", ","), "num"));
+    return tr;
+  }));
+  // decisive games: computed for the latest snapshot only
+  const dec = D.history.at(-1).teams[t.id].decisive || [];
+  $("decnote").textContent = `${t.name} : les ${dec.length} matchs restants dont le résultat change le plus sa probabilité de finir dans une zone` +
+    (J < D.history.length - 1 ? ` (calcul à la journée ${D.history.length - 1}, la dernière).` : ".") + " Tôt dans la saison, ils pèsent tous à peu près autant.";
+  $("decisive").replaceChildren(...dec.map(d => {
+    const tr = document.createElement("tr"); tr.style.cursor = "default";
+    tr.append(h("td", d.journee, "num"), h("td", `${d.home ? "vs" : "à"} ${team(d.opp).name}`), h("td", pct(d.p_win), "num"),
+      h("td", d.zone ? ZONE[d.zone] : "—"), h("td", d.zone ? pct(d.loss) : "—", "num"), h("td", d.zone ? pct(d.win) : "—", "num"));
     return tr;
   }));
   // profile: 4 sub-scores, dashed tick = league median of the teams
@@ -336,7 +399,7 @@ for (const th of document.querySelectorAll("th[data-key]"))
   });
 
 function select(id) { selected = id; render(); }
-function render() { view(); header(); table(); scatter(); sheet(); }
+function render() { view(); header(); table(); scatter(); nextDay(); sheet(); }
 
 function go(j) { J = Math.max(0, Math.min(H.length - 1, j)); $("journee").value = J; render(); }
 $("journee").max = H.length - 1; $("journee").value = J;
