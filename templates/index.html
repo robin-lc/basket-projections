@@ -38,6 +38,8 @@
   th[data-key] { cursor: pointer; user-select: none; }
   th[aria-sort="ascending"]::after { content: " ▲"; }
   th[aria-sort="descending"]::after { content: " ▼"; }
+  td.ctr, th.ctr { text-align: center; }
+  #standings tr:last-child th:nth-child(n+3), #standings td:nth-child(n+3) { text-align: center; }
   td.clip { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   tbody tr:hover, tbody tr.sel { background: var(--surface-2); }
   tbody tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--orange); }
@@ -58,7 +60,18 @@
            border-radius: 6px; padding: 6px 8px; }
   .bar { display: inline-block; height: 6px; background: var(--blue); border-radius: 0 3px 3px 0; vertical-align: middle; }
   .empty { padding: 24px; color: var(--text-2); }
-  .hist { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 16px; }
+  .hist { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 -16px 8px; padding: 10px 16px;
+          position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--border); }
+  section { margin-top: 8px; }
+  h3 { font-size: 14px; margin: 20px 0 4px; }
+  th.grp { text-align: center; border-bottom: 2px solid var(--blue); }
+  tbody tr.zend td { border-bottom: 1px solid var(--muted); }
+  .sheethead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 32px 0 4px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .sheethead h2 { margin: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+  .sw.rot { background: color-mix(in oklab, var(--good) 14%, var(--surface)); border: 1px solid var(--good); }
+  .sw.flag { background: color-mix(in oklab, var(--orange) 16%, var(--surface)); border: 1px solid var(--orange); }
   .hist input[type=range] { flex: 1 1 240px; max-width: 480px; }
   .hist button { font: inherit; padding: 4px 10px; }
   .badge { font-size: 12px; padding: 1px 8px; border-radius: 10px; white-space: nowrap; }
@@ -70,7 +83,6 @@
 <main>
   <nav><a href="index.html" aria-current="page">Équipes</a><a href="joueurs.html">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html">Absents</a><a href="methode.html">Méthode</a></nav>
   <h1>Équipes d'Élite 2 : projection de la saison</h1>
-  <p class="sub" id="sub"></p>
   <div class="hist">
     <button id="prev" aria-label="Journée précédente">◀</button>
     <input type="range" id="journee" min="0" value="0" step="1" aria-label="Journée de championnat">
@@ -78,46 +90,57 @@
     <b id="jlabel"></b>
   </div>
 
-  <div class="grid2">
+  <section>
+    <h2>Classement projeté</h2>
+    <p class="note">Force = écart au Game Score par match moyen de la ligue (points de GS). Calendrier = force moyenne des adversaires restants (+ = plus dur).</p>
+    <div class="card"><table id="standings">
+      <thead><tr><th colspan="6"></th><th colspan="4" class="grp">Probabilités en fin de saison</th><th colspan="2"></th></tr>
+        <tr><th class="num">#</th><th>Équipe</th><th title="Évolution du rang projeté depuis la journée précédente"></th><th class="num" data-key="real" title="Bilan réel à cette journée">Réel</th><th class="num" data-key="wins" title="Bilan attendu en fin de saison">V – D proj.</th><th data-key="power_rel">Force</th>
+        <th class="num" id="h1" data-key="p_promotion"></th><th class="num" id="h9" data-key="p_playoffs"></th><th class="num" id="hpi" data-key="p_playin"></th><th class="num" id="hr" data-key="p_relegation"></th><th class="num" data-key="sos" title="Force moyenne des adversaires restants : + = calendrier plus dur que la moyenne">Calendrier</th><th class="ctr">Données</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+
+  <section class="grid2">
     <div>
-      <h2>Tableau</h2>
-      <p class="note">Force = écart au Game Score par match moyen de la ligue (points de GS). Calendrier = force moyenne des adversaires restants (+ = plus dur).</p>
+      <h2 id="nexttitle">Prochaine journée</h2>
+      <p class="note">Probabilité de victoire de l'équipe à domicile, et enjeu : la zone du classement final dont la probabilité change le plus selon le résultat, pour l'équipe la plus concernée (si défaite → si victoire).</p>
       <div class="card"><table>
-        <thead><tr><th class="num">#</th><th>Équipe</th><th title="Évolution du rang projeté depuis la journée précédente"></th><th class="num" data-key="real" title="Bilan réel à cette journée">Réel</th><th class="num" data-key="wins" title="Bilan attendu en fin de saison">V – D proj.</th><th data-key="power_rel">Force</th>
-          <th class="num" id="h1" data-key="p_promotion"></th><th class="num" id="h9" data-key="p_playoffs"></th><th class="num" id="hpi" data-key="p_playin"></th><th class="num" id="hr" data-key="p_relegation"></th><th class="num" data-key="sos" title="Force moyenne des adversaires restants : + = calendrier plus dur que la moyenne">Calendrier</th><th>Données</th></tr></thead>
-        <tbody id="rows"></tbody>
+        <thead><tr><th>Date</th><th>Domicile</th><th class="num">Victoire dom.</th><th>Extérieur</th><th>Enjeu</th><th>Résultat</th></tr></thead>
+        <tbody id="fixtures"></tbody>
       </table></div>
     </div>
     <div>
       <h2>Profil des effectifs</h2>
-      <p class="note">Notes moyennes des joueurs de la rotation, pondérées par les minutes. Les pointillés marquent la médiane des équipes de la ligue. Couleur = force projetée : bleu au-dessus de la moyenne, rouge en dessous, plus foncé quand l'écart est grand.</p>
+      <p class="note">Notes moyennes de la rotation, pondérées par les minutes ; pointillés = médiane des équipes. Couleur = force projetée : bleu au-dessus de la moyenne, rouge en dessous, plus foncé quand l'écart est grand.</p>
       <div class="card"><svg id="scatter" role="img" aria-label="Attaque contre défense par équipe"></svg></div>
     </div>
-  </div>
+  </section>
 
-  <h2 id="nexttitle">Prochaine journée</h2>
-  <p class="note">Probabilité de victoire de l'équipe à domicile, et enjeu : la zone du classement final dont la probabilité change le plus selon le résultat, pour l'équipe la plus concernée (si défaite → si victoire).</p>
-  <div class="card"><table>
-    <thead><tr><th>Date</th><th>Domicile</th><th class="num">Victoire dom.</th><th>Extérieur</th><th>Enjeu</th><th>Résultat</th></tr></thead>
-    <tbody id="fixtures"></tbody>
-  </table></div>
-
-  <h2>Fiche équipe</h2>
-  <p><select id="team" aria-label="Équipe"></select></p>
-  <div class="tiles" id="teamtiles"></div>
-  <div class="grid2">
-    <div class="card"><table>
-      <thead><tr><th>Joueur</th><th>Poste</th><th class="num">Min. projetées</th><th class="num">Note</th><th class="num">GS/40 projeté</th></tr></thead>
-      <tbody id="roster"></tbody>
-    </table></div>
-    <div class="card"><svg id="profile" role="img" aria-label="Profil de l'équipe"></svg></div>
-  </div>
-  <h2>Matchs décisifs</h2>
-  <p class="note" id="decnote"></p>
-  <div class="card"><table>
-    <thead><tr><th class="num">J</th><th>Adversaire</th><th class="num">Victoire</th><th>Enjeu</th><th class="num">si défaite</th><th class="num">si victoire</th></tr></thead>
-    <tbody id="decisive"></tbody>
-  </table></div>
+  <section id="fiche">
+    <div class="sheethead"><h2>Fiche équipe</h2><select id="team" aria-label="Équipe"></select></div>
+    <div class="tiles" id="teamtiles"></div>
+    <div class="grid2">
+      <div>
+        <h3>Effectif</h3>
+        <p class="note legend"><span><i class="sw rot"></i>rotation, joueur noté</span><span><i class="sw flag"></i>rotation, sans note</span></p>
+        <div class="card"><table>
+          <thead><tr><th>Joueur</th><th>Poste</th><th class="num">Min. projetées</th><th class="num">Note</th><th class="num">GS/40 projeté</th></tr></thead>
+          <tbody id="roster"></tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>Profil</h3>
+        <div class="card"><svg id="profile" role="img" aria-label="Profil de l'équipe"></svg></div>
+        <h3>Matchs décisifs</h3>
+        <p class="note" id="decnote"></p>
+        <div class="card"><table>
+          <thead><tr><th class="num">J</th><th>Adversaire</th><th class="num">Victoire</th><th>Enjeu</th><th class="num">si défaite</th><th class="num">si victoire</th></tr></thead>
+          <tbody id="decisive"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
 
 </main>
 <div id="tip" role="tooltip"></div>
@@ -184,13 +207,11 @@ function header() {
   const snap = H[J], full = N / 2;
   $("jlabel").textContent = J === 0 ? "J0 · avant le début de la saison"
     : `J${J} · ${snap.matches - H[J - 1].matches < full ? `${snap.matches - H[J - 1].matches}/${full} matchs joués` : "terminée"}`;
-  $("sub").textContent = `${D.competition} ${D.season} · ${N} équipes · ${D.games} matchs chacune · ` +
-    (J === 0 ? "projection avant saison" : `projection après la journée ${J} (résultats réels + matchs restants simulés)`);
 }
 // ---------- data completeness ----------
 const rated = t => t.rotation_size - t.unrated_rotation;
 function dataCell(t) {
-  const td = h("td");
+  const td = h("td", null, "ctr");
   const b = h("span", t.complete ? "✓ complètes" : `${rated(t)}/${t.rotation_size} notés`, t.complete ? "badge ok" : "badge part");
   b.title = t.complete ? "Tous les joueurs de la rotation ont une note"
                        : `${t.unrated_rotation} joueur(s) de la rotation sans note, estimé(s) à la moyenne du poste`;
@@ -245,15 +266,24 @@ function trendCell(t, prev) {
   const d = prev ? prev.get(t.id) - (T.indexOf(t) + 1) : 0;  // > 0: moved up
   return h("td", d ? `${d > 0 ? "▲" : "▼"} ${Math.abs(d)}` : "", `num ${d > 0 ? "up" : "down"}`);
 }
+// probability cell, background darker as p grows
+function heat(p, color = "--blue") {
+  const td = h("td", pct(p), "num");
+  td.style.background = `color-mix(in oklab, var(${color}) ${Math.round(45 * p)}%, transparent)`;
+  return td;
+}
 function table() {
   const prev = J > 0 ? rankAt(J - 1) : null;
   const maxAbs = Math.max(...T.map(t => Math.abs(t.power_rel)));
   for (const th of document.querySelectorAll("th[data-key]"))
     th.setAttribute("aria-sort", sort.key === th.dataset.key ? (sort.dir > 0 ? "ascending" : "descending") : "none");
+  // zone boundaries only make sense in projected-rank order
+  const zoneEnds = new Set(sort.key === "wins" && sort.dir < 0 ? [Z.promotion, Z.playoffs, Z.playin, N - Z.relegation] : []);
   const rows = [...T].sort((a, b) => sort.dir * (sortVal(a, sort.key) - sortVal(b, sort.key)));
   $("rows").replaceChildren(...rows.map(t => {
     const tr = document.createElement("tr");
     if (t.id === selected) tr.className = "sel";
+    if (zoneEnds.has(T.indexOf(t) + 1)) tr.classList.add("zend");
     tr.addEventListener("click", () => select(t.id));
     const w = Math.round(40 * Math.abs(t.power_rel) / maxAbs);
     const force = h("td");
@@ -265,7 +295,7 @@ function table() {
     tr.append(h("td", T.indexOf(t) + 1, "num"), Object.assign(h("td", t.name, "clip"), { title: t.name }), trendCell(t, prev),
       t.real_wins + t.real_losses ? h("td", `${t.real_wins} – ${t.real_losses}`, "num") : h("td", "—", "num muted"),
       h("td", `${Math.round(t.wins)} – ${Math.round(t.losses)}`, "num"), force,
-      h("td", pct(t.p_promotion), "num"), h("td", pct(t.p_playoffs), "num"), h("td", pct(t.p_playin), "num"), h("td", pct(t.p_relegation), "num"),
+      heat(t.p_promotion), heat(t.p_playoffs), heat(t.p_playin), heat(t.p_relegation, "--red"),
       sosCell(t), dataCell(t));
     return tr;
   }));
