@@ -1,4 +1,5 @@
-# Absents longue durée (blessure, mise à l'écart...), affichés dans l'onglet Absents et retirés de la rotation.
+# Absents jusqu'à la fin de saison (blessure, mise à l'écart...), affichés dans l'onglet Absents et retirés de la rotation.
+# Seulement les absences qui couvrent le reste de la saison : un retour prévu avant la fin n'est pas géré (voir projection.py).
 # Une ligne par joueur :  Prénom Nom | raison | début | fin | source
 #   - nom comme sur la page Joueurs ; dates AAAA-MM-JJ ; début vide = depuis le début de saison ; fin vide = inconnue
 #   - le joueur est retiré des journées où il est absent (début <= date < fin). Relancer projection.py après modification.
