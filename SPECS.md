@@ -41,8 +41,10 @@ Pour chaque saison passée `s` (N-1, N-2, N-3) :
 
 ```
 hist40      = Σ (poids × minutes × stat40_E2) / Σ (poids × minutes)
-minutes_eff = Σ (poids / 3 × minutes)
+minutes_eff = Σ (poids / 3 × minutes × fiabilité_ligue)
 ```
+
+`fiabilité_ligue` = 1 pour l'Élite 2 et les ligues au coefficient calibré, ½ sinon (coefficient provisoire : Espoirs, ligues Proballers).
 
 Plusieurs ligues dans la même saison → une ligne par ligue, chacune convertie.
 
@@ -71,7 +73,7 @@ Un joueur n'est **noté** que si `minutes_total = minutes_eff + minutes_2026 ≥
 
 Pourquoi `K` : c'est le point où les stats du joueur pèsent autant que la moyenne de son poste. En dessous, la note décrirait surtout un « joueur moyen au même poste », pas le joueur lui-même. 250 min ≈ 10 matchs à 25 min, ou une demi-saison de remplaçant.
 
-- Les minutes jouées dans une ligue au coefficient **non calibré** (« Autre ligue ») comptent **à moitié** dans `minutes_total` : on ne sait pas convertir ces stats de façon fiable.
+- Les minutes jouées dans une ligue au coefficient **non calibré** comptent **à moitié** dans `minutes_eff` (donc dans le seuil, le poids de l'historique et la fiabilité) : on ne sait pas convertir ces stats de façon fiable.
 - Joueur non noté → `"rating": null`. Il est exclu du calcul des rangs et le sera jusqu'à atteindre le seuil (un nouvel arrivant sans historique : vers la 10e journée).
 - Le même seuil vaut pour les 4 sous-notes.
 - Sous `GS_MIN` (100 min) le joueur n'a pas non plus de GS40 (`"gs40": null`) : il ne figure pas dans le « top 10 estimé » des pages et de `joueurs_sans_stats.txt`. Entre 100 et 250 min il a un GS40 projeté sans note. `"fill"` garde l'estimation (moyenne du poste ou presque) pour compléter une rotation dans `projection.py`. Un joueur sans note et à 0 minute en Élite 2 cette saison (`"inactive"`, probablement espoir) n'entre pas dans la rotation ni dans le « top 10 estimé » ; il reste listé à 0 minute.
