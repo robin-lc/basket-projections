@@ -1,6 +1,6 @@
 Joueurs d'Élite 2 2026/2027 sans note
 =====================================
-15 joueurs sur 251, dont 10 dans la rotation de leur équipe [rotation].
+15 joueurs sur 251, dont 5 dans la rotation de leur équipe [rotation].
 Seuil : 250 minutes retenues sur les 3 dernières saisons (poids 3/2/1 ; Espoirs et ligues hors LNB comptés à moitié) + saison en cours.
 Priorité : les joueurs [rotation] des groupes 1 et 2, leur page Proballers « Totaux » complète leur équipe.
 
@@ -8,10 +8,10 @@ Priorité : les joueurs [rotation] des groupes 1 et 2, leur page Proballers « T
 --------------------------------------------------------------------------------------
 
 Caen
-  - Adrien Roman-Charmois (France) [rotation]
+  - Adrien Roman-Charmois (France)
 
 Levallois
-  - Noah Philibert (France) [rotation]
+  - Noah Philibert (France)
 
 2. Quelques minutes LNB, pas de page Proballers (3 joueurs) → une page Proballers peut suffire
 ---------------------------------------------------------------------------------------
@@ -37,11 +37,11 @@ Gries-Souffel
   - Vasilije Bacovic (Montenegro) [rotation] — 125 min retenues sur 250 — HUN-1 24-25 : 376 min — dernier club : Nadim Souaid Academy (Liban) puis SC Derby Podgorica (Monténégro) (2025-26)
 
 Hyères-Toulon
-  - Raphaël Didelot (France) [rotation] [hors effectif officiel]
-  - Stellan Rajaofera (Sweden) [rotation] — 19 min retenues sur 250 — CRO-1 23-24 : 70 min, CRO-1 24-25 : 23 min — dernier club : KK Dubrava Zagreb (Croatie) (2023-26)
+  - Raphaël Didelot (France) [hors effectif officiel]
+  - Stellan Rajaofera (Sweden) — 19 min retenues sur 250 — CRO-1 23-24 : 70 min, CRO-1 24-25 : 23 min — dernier club : KK Dubrava Zagreb (Croatie) (2023-26)
 
 Orléans
-  - Sven Ngom (France) [rotation] — 122 min retenues sur 250 — FRA-3 25-26 : 245 min — dernier club : Pôle France (NM1) (2025-26)
+  - Sven Ngom (France) — 122 min retenues sur 250 — FRA-3 25-26 : 245 min — dernier club : Pôle France (NM1) (2025-26)
 
 Poitiers
   - Nya-Julien Doumbia (France) [rotation] — 207 min retenues sur 250 — Espoirs Élite 2 2025/2026 : 414 min
