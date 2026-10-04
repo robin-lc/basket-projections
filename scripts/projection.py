@@ -116,18 +116,21 @@ def absent_on(day):
 def build_teams(roster, info, day="9999"):
     """Team strength from the players' ratings `info` (rating.rate_players). Rated players take the rotation minutes
     first (by GS40); unrated players, whose GS40 is mostly their position mean, only fill the remaining slots.
-    Players absent on `day` play no minutes."""
+    Players absent on `day` play no minutes; unrated players without Élite 2 minutes this season ("inactive") neither."""
     teams = []
     out = absent_on(day)
     for t in roster["teams"]:
         ps = [(p, info[str(p["id"])]) for p in t["players"]]
         is_out = lambda p: f"{p['first_name']} {p['last_name']}".casefold() in out
-        order = sorted(ps, key=lambda x: (is_out(x[0]), not x[1]["rating"], -x[1]["fill"]))
+        # unrated with 0 Élite 2 minutes this season = probably just Espoirs: listed, but not part of the rotation
+        idle = lambda x: not x[1]["rating"] and not x[1]["data"]["cur"]
+        order = sorted(ps, key=lambda x: (is_out(x[0]) or idle(x), not x[1]["rating"], -x[1]["fill"]))
         rotation = [{
             "name": f"{p['first_name']} {p['last_name']}", "position": p["position"],
-            "gs40": i["gs40"], "fill": i["fill"], "minutes": 0 if is_out(p) else m, "rating": i["rating"], "absent": is_out(p),
+            "gs40": i["gs40"], "fill": i["fill"], "minutes": 0 if is_out(p) or idle((p, i)) else m, "rating": i["rating"], "absent": is_out(p),
+            "inactive": idle((p, i)),
         } for (p, i), m in zip(order, ROTATION + [0] * len(order))]
-        ps = [x for x in ps if not is_out(x[0])]
+        ps = [x for x in ps if not is_out(x[0]) and not idle(x)]
         mins = sum(p["minutes"] for p in rotation)  # < 200 only when the roster has fewer than 10 players
         power = sum(p["minutes"] * p["fill"] for p in rotation if p["minutes"]) / (mins or 1) * 5  # 5 = 200 min / 40
         # data gap = unrated players who would be in the rotation, ranked by their estimated GS40 (diagnostic only)
