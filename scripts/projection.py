@@ -122,16 +122,16 @@ def build_teams(roster, info, day="9999"):
     for t in roster["teams"]:
         ps = [(p, info[str(p["id"])]) for p in t["players"]]
         is_out = lambda p: f"{p['first_name']} {p['last_name']}".casefold() in out
-        order = sorted(ps, key=lambda x: (is_out(x[0]), not x[1]["rating"], -x[1]["gs40"]))
+        order = sorted(ps, key=lambda x: (is_out(x[0]), not x[1]["rating"], -x[1]["fill"]))
         rotation = [{
             "name": f"{p['first_name']} {p['last_name']}", "position": p["position"],
-            "gs40": i["gs40"], "minutes": 0 if is_out(p) else m, "rating": i["rating"], "absent": is_out(p),
+            "gs40": i["gs40"], "fill": i["fill"], "minutes": 0 if is_out(p) else m, "rating": i["rating"], "absent": is_out(p),
         } for (p, i), m in zip(order, ROTATION + [0] * len(order))]
         ps = [x for x in ps if not is_out(x[0])]
         mins = sum(p["minutes"] for p in rotation)  # < 200 only when the roster has fewer than 10 players
-        power = sum(p["minutes"] * p["gs40"] for p in rotation if p["minutes"]) / (mins or 1) * 5  # 5 = 200 min / 40
+        power = sum(p["minutes"] * p["fill"] for p in rotation if p["minutes"]) / (mins or 1) * 5  # 5 = 200 min / 40
         # data gap = unrated players who would be in the rotation, ranked by their estimated GS40 (diagnostic only)
-        top10 = sorted((i for _, i in ps), key=lambda i: -i["gs40"])[:len(ROTATION)]
+        top10 = sorted((i for _, i in ps if i["gs40"] is not None), key=lambda i: -i["gs40"])[:len(ROTATION)]
         rated = [p for p in rotation if p["minutes"] and p["rating"]]
         rated_mins = sum(p["minutes"] for p in rated)
         avg = lambda *keys: (round(sum(p["minutes"] * sum(p["rating"][k] for k in keys) / len(keys) for p in rated)

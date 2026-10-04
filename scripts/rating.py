@@ -12,6 +12,7 @@ import build_page
 SEASON = 2026                      # current season (2026/2027)
 PAST = {2025: 3, 2024: 2, 2023: 1}  # season -> weight
 K = 250                            # minutes, prior weight and rating threshold
+GS_MIN = 100                       # minutes below which no GS40 is shown (projection.py still fills with `fill`)
 AGE_YOUNG, AGE_OLD, AGE_UP, AGE_DOWN = 25, 31, 1.05, 0.95
 CALIB_MIN, CALIB_PAIRS = 300, 15
 # Provisional coefficients from leagues.json (SPECS §7), replaced by calibration when enough transfers exist
@@ -198,7 +199,7 @@ def prepare(lnb):
 
 
 def rate_players(ctx, roster, cutoff=None):
-    """-> {player id (str): {"rating", "gs40", "data"}} using the current-season games played up to `cutoff`
+    """-> {player id (str): {"rating", "gs40", "fill", "data"}} using the current-season games played up to `cutoff`
     (a match_time_utc string, "" = before the season, None = all games)."""
     comps, seasons, coefs, pb, pos40 = ctx["comps"], ctx["seasons"], ctx["coefs"], ctx["pb"], ctx["pos40"]
     rated, out = [], {}
@@ -234,8 +235,10 @@ def rate_players(ctx, roster, cutoff=None):
             out[pid] = {"rating": None,
                         "data": {k: {y: round(m) for y, m in v.items() if round(m)} for k, v in src.items()} | {
                             "page": pid in ctx["pb_pages"], "eff": round(min_eff), "cur": round(cur["min"])},
-                        # projected Game Score per 40 for everyone (unrated = mostly position mean), used by projection.py
-                        "gs40": round(game_score(final), 2)}
+                        # projected Game Score per 40 (unrated = mostly position mean); None under GS_MIN minutes,
+                        # `fill` always has it so projection.py can still complete a rotation
+                        "gs40": round(game_score(final), 2) if min_eff + cur["min"] >= GS_MIN else None,
+                        "fill": round(game_score(final), 2)}
             if min_eff + cur["min"] >= K:
                 rated.append((out[pid], sub_scores(final), cur["min"], min_eff))
 

@@ -19,8 +19,8 @@ def main():
     if os.path.exists("data/teams_2026.json"):
         proj = json.load(open("data/teams_2026.json", encoding="utf-8"))
         last = proj["history"][-1]["teams"]  # latest journée
-        # rotation = the 10 best estimated GS40 of the team, absents excluded (same as the "data gap" of the Équipes page)
-        top = lambda ps: sorted((p for p in ps if not p.get("absent")), key=lambda p: -p["gs40"])[:10]
+        # rotation = the 10 best estimated GS40 of the team, absents and players under GS_MIN minutes excluded (same as the "data gap" of the Équipes page)
+        top = lambda ps: sorted((p for p in ps if not p.get("absent") and p["gs40"] is not None), key=lambda p: -p["gs40"])[:10]
         rotation = {(t["name"], p["name"]) for t in proj["teams"] for p in top(last[str(t["id"])]["players"])}
 
     groups = defaultdict(list)

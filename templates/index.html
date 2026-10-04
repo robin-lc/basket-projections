@@ -287,7 +287,7 @@ function sheet() {
   }));
   const maxMin = Math.max(...t.players.map(p => p.minutes), 1);
   // same 10 as the badge (projection.py): best GS40 among the players who are not absent
-  const top = new Set(t.players.filter(p => !p.absent).sort((a, b) => b.gs40 - a.gs40).slice(0, t.rotation_size));
+  const top = new Set(t.players.filter(p => !p.absent && p.gs40 != null).sort((a, b) => b.gs40 - a.gs40).slice(0, t.rotation_size));
   $("roster").replaceChildren(...t.players.map(p => {
     const tr = document.createElement("tr"); tr.style.cursor = "default";
     const min = h("td", null, "num");
