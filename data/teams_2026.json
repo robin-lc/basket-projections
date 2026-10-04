@@ -12,6 +12,7 @@
   "calibration": {
     "k": 0.09756016044372394,
     "h": 0.3797326941416863,
+    "s": 7.745797362485618,
     "home_win": 0.5938086303939962,
     "r2": 0.5598684245131915,
     "team_seasons": 58
@@ -63,6 +64,11 @@
       "code": "ROU"
     },
     {
+      "id": 1885,
+      "name": "Levallois",
+      "code": "LEV"
+    },
+    {
       "id": 1891,
       "name": "Saint-Chamond-Andrezieux-Bouthéon",
       "code": "STC"
@@ -71,11 +77,6 @@
       "id": 1875,
       "name": "Antibes",
       "code": "ANT"
-    },
-    {
-      "id": 1885,
-      "name": "Levallois",
-      "code": "LEV"
     },
     {
       "id": 1874,
@@ -132,13 +133,13 @@
           "stakes": {
             "1883": {
               "zone": "playoffs",
-              "win": 0.627,
-              "loss": 0.501
+              "win": 0.618,
+              "loss": 0.493
             },
             "1881": {
               "zone": "playin",
-              "win": 0.221,
-              "loss": 0.132
+              "win": 0.227,
+              "loss": 0.131
             }
           }
         },
@@ -151,13 +152,13 @@
           "stakes": {
             "1884": {
               "zone": "playin",
-              "win": 0.419,
-              "loss": 0.304
+              "win": 0.431,
+              "loss": 0.29
             },
             "1891": {
               "zone": "playoffs",
-              "win": 0.447,
-              "loss": 0.319
+              "win": 0.449,
+              "loss": 0.316
             }
           }
         },
@@ -170,13 +171,13 @@
           "stakes": {
             "1888": {
               "zone": "relegation",
-              "win": 0.284,
-              "loss": 0.407
+              "win": 0.286,
+              "loss": 0.409
             },
             "1880": {
               "zone": "relegation",
-              "win": 0.115,
-              "loss": 0.202
+              "win": 0.124,
+              "loss": 0.212
             }
           }
         },
@@ -189,13 +190,13 @@
           "stakes": {
             "1890": {
               "zone": "playoffs",
-              "win": 0.477,
-              "loss": 0.365
+              "win": 0.49,
+              "loss": 0.351
             },
             "1893": {
               "zone": "playoffs",
-              "win": 0.517,
-              "loss": 0.385
+              "win": 0.519,
+              "loss": 0.383
             }
           }
         },
@@ -208,13 +209,13 @@
           "stakes": {
             "1877": {
               "zone": "playin",
-              "win": 0.489,
-              "loss": 0.364
+              "win": 0.493,
+              "loss": 0.38
             },
             "1874": {
               "zone": "relegation",
-              "win": 0.291,
-              "loss": 0.417
+              "win": 0.313,
+              "loss": 0.423
             }
           }
         },
@@ -227,13 +228,13 @@
           "stakes": {
             "1879": {
               "zone": "playoffs",
-              "win": 0.389,
-              "loss": 0.266
+              "win": 0.391,
+              "loss": 0.273
             },
             "1876": {
               "zone": "playoffs",
-              "win": 0.866,
-              "loss": 0.773
+              "win": 0.869,
+              "loss": 0.774
             }
           }
         },
@@ -246,13 +247,13 @@
           "stakes": {
             "1889": {
               "zone": "playin",
-              "win": 0.392,
-              "loss": 0.267
+              "win": 0.399,
+              "loss": 0.262
             },
             "1885": {
               "zone": "relegation",
-              "win": 0.229,
-              "loss": 0.33
+              "win": 0.233,
+              "loss": 0.322
             }
           }
         },
@@ -266,12 +267,12 @@
             "1930": {
               "zone": "relegation",
               "win": 0.225,
-              "loss": 0.331
+              "loss": 0.319
             },
             "1882": {
-              "zone": "playoffs",
-              "win": 0.402,
-              "loss": 0.274
+              "zone": "playin",
+              "win": 0.728,
+              "loss": 0.605
             }
           }
         },
@@ -284,13 +285,13 @@
           "stakes": {
             "1875": {
               "zone": "playoffs",
-              "win": 0.528,
-              "loss": 0.385
+              "win": 0.526,
+              "loss": 0.382
             },
             "1886": {
               "zone": "playoffs",
-              "win": 0.758,
-              "loss": 0.617
+              "win": 0.762,
+              "loss": 0.634
             }
           }
         },
@@ -303,13 +304,13 @@
           "stakes": {
             "1887": {
               "zone": "promotion",
-              "win": 0.636,
-              "loss": 0.529
+              "win": 0.643,
+              "loss": 0.518
             },
             "1878": {
               "zone": "playin",
-              "win": 0.261,
-              "loss": 0.162
+              "win": 0.247,
+              "loss": 0.167
             }
           }
         }
@@ -545,12 +546,12 @@
           "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
-          "wins": 14.0,
-          "losses": 24.0,
+          "wins": 13.9,
+          "losses": 24.1,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0081,
-          "p_playin": 0.0545,
-          "p_relegation": 0.3801
+          "p_playoffs": 0.0071,
+          "p_playin": 0.049,
+          "p_relegation": 0.391
         },
         "1875": {
           "power": 67.04,
@@ -792,10 +793,10 @@
           "real_losses": 0,
           "wins": 21.2,
           "losses": 16.8,
-          "p_promotion": 0.0264,
-          "p_playoffs": 0.4622,
-          "p_playin": 0.7791,
-          "p_relegation": 0.0049
+          "p_promotion": 0.0261,
+          "p_playoffs": 0.4615,
+          "p_playin": 0.775,
+          "p_relegation": 0.0047
         },
         "1876": {
           "power": 70.52,
@@ -1057,9 +1058,9 @@
           "real_losses": 0,
           "wins": 24.2,
           "losses": 13.8,
-          "p_promotion": 0.1468,
-          "p_playoffs": 0.8213,
-          "p_playin": 0.9611,
+          "p_promotion": 0.1454,
+          "p_playoffs": 0.8235,
+          "p_playin": 0.957,
           "p_relegation": 0.0002
         },
         "1877": {
@@ -1330,10 +1331,10 @@
           "real_losses": 0,
           "wins": 18.5,
           "losses": 19.5,
-          "p_promotion": 0.0038,
-          "p_playoffs": 0.1604,
-          "p_playin": 0.4522,
-          "p_relegation": 0.0405
+          "p_promotion": 0.0028,
+          "p_playoffs": 0.1627,
+          "p_playin": 0.4599,
+          "p_relegation": 0.0359
         },
         "1878": {
           "power": 61.54,
@@ -1575,10 +1576,10 @@
           "real_losses": 0,
           "wins": 16.1,
           "losses": 21.9,
-          "p_promotion": 0.0002,
-          "p_playoffs": 0.0396,
-          "p_playin": 0.1778,
-          "p_relegation": 0.1543
+          "p_promotion": 0.0006,
+          "p_playoffs": 0.0419,
+          "p_playin": 0.1799,
+          "p_relegation": 0.1546
         },
         "1879": {
           "power": 65.94,
@@ -1802,10 +1803,10 @@
           "real_losses": 0,
           "wins": 20.1,
           "losses": 17.9,
-          "p_promotion": 0.0112,
-          "p_playoffs": 0.3254,
-          "p_playin": 0.6584,
-          "p_relegation": 0.0129
+          "p_promotion": 0.0108,
+          "p_playoffs": 0.3299,
+          "p_playin": 0.6597,
+          "p_relegation": 0.012
         },
         "1880": {
           "power": 61.3,
@@ -2047,10 +2048,10 @@
           "real_losses": 0,
           "wins": 15.9,
           "losses": 22.1,
-          "p_promotion": 0.0001,
-          "p_playoffs": 0.0362,
-          "p_playin": 0.1587,
-          "p_relegation": 0.1627
+          "p_promotion": 0.0005,
+          "p_playoffs": 0.0332,
+          "p_playin": 0.1609,
+          "p_relegation": 0.1724
         },
         "1930": {
           "power": 59.97,
@@ -2284,10 +2285,10 @@
           "real_losses": 0,
           "wins": 14.7,
           "losses": 23.3,
-          "p_promotion": 0.0,
-          "p_playoffs": 0.014,
-          "p_playin": 0.0844,
-          "p_relegation": 0.2838
+          "p_promotion": 0.0001,
+          "p_playoffs": 0.0121,
+          "p_playin": 0.0813,
+          "p_relegation": 0.2776
         },
         "1881": {
           "power": 61.21,
@@ -2539,12 +2540,12 @@
           "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
-          "wins": 15.9,
-          "losses": 22.1,
-          "p_promotion": 0.0002,
-          "p_playoffs": 0.0352,
-          "p_playin": 0.1547,
-          "p_relegation": 0.1716
+          "wins": 15.8,
+          "losses": 22.2,
+          "p_promotion": 0.0003,
+          "p_playoffs": 0.0329,
+          "p_playin": 0.1559,
+          "p_relegation": 0.1717
         },
         "1882": {
           "power": 66.1,
@@ -2768,12 +2769,12 @@
           "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
-          "wins": 20.3,
-          "losses": 17.7,
-          "p_promotion": 0.0117,
-          "p_playoffs": 0.3456,
-          "p_playin": 0.6762,
-          "p_relegation": 0.0105
+          "wins": 20.2,
+          "losses": 17.8,
+          "p_promotion": 0.012,
+          "p_playoffs": 0.3386,
+          "p_playin": 0.6736,
+          "p_relegation": 0.0101
         },
         "1883": {
           "power": 68.14,
@@ -3051,10 +3052,10 @@
           "real_losses": 0,
           "wins": 22.1,
           "losses": 15.9,
-          "p_promotion": 0.0473,
-          "p_playoffs": 0.5951,
-          "p_playin": 0.8585,
-          "p_relegation": 0.0014
+          "p_promotion": 0.0474,
+          "p_playoffs": 0.5858,
+          "p_playin": 0.8536,
+          "p_relegation": 0.0026
         },
         "1884": {
           "power": 63.44,
@@ -3260,10 +3261,10 @@
           "real_losses": 0,
           "wins": 17.8,
           "losses": 20.2,
-          "p_promotion": 0.0018,
-          "p_playoffs": 0.1161,
-          "p_playin": 0.3642,
-          "p_relegation": 0.0573
+          "p_promotion": 0.0012,
+          "p_playoffs": 0.1181,
+          "p_playin": 0.3638,
+          "p_relegation": 0.0549
         },
         "1885": {
           "power": 59.92,
@@ -3508,9 +3509,9 @@
           "wins": 14.7,
           "losses": 23.3,
           "p_promotion": 0.0002,
-          "p_playoffs": 0.0159,
-          "p_playin": 0.0827,
-          "p_relegation": 0.2966
+          "p_playoffs": 0.0126,
+          "p_playin": 0.0857,
+          "p_relegation": 0.2929
         },
         "1886": {
           "power": 69.0,
@@ -3750,11 +3751,11 @@
           "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
-          "wins": 22.8,
-          "losses": 15.2,
-          "p_promotion": 0.0746,
-          "p_playoffs": 0.6818,
-          "p_playin": 0.9038,
+          "wins": 22.9,
+          "losses": 15.1,
+          "p_promotion": 0.0742,
+          "p_playoffs": 0.6913,
+          "p_playin": 0.9128,
           "p_relegation": 0.0008
         },
         "1887": {
@@ -4007,9 +4008,9 @@
           "real_losses": 0,
           "wins": 27.4,
           "losses": 10.6,
-          "p_promotion": 0.6187,
-          "p_playoffs": 0.9767,
-          "p_playin": 0.9976,
+          "p_promotion": 0.6224,
+          "p_playoffs": 0.9805,
+          "p_playin": 0.9983,
           "p_relegation": 0.0
         },
         "1888": {
@@ -4272,10 +4273,10 @@
           "real_losses": 0,
           "wins": 14.2,
           "losses": 23.8,
-          "p_promotion": 0.0,
-          "p_playoffs": 0.009,
-          "p_playin": 0.065,
-          "p_relegation": 0.3399
+          "p_promotion": 0.0001,
+          "p_playoffs": 0.0085,
+          "p_playin": 0.0585,
+          "p_relegation": 0.3417
         },
         "1889": {
           "power": 63.32,
@@ -4535,12 +4536,12 @@
           "left_home": 19,
           "real_wins": 0,
           "real_losses": 0,
-          "wins": 17.7,
-          "losses": 20.3,
-          "p_promotion": 0.0015,
-          "p_playoffs": 0.1076,
-          "p_playin": 0.3504,
-          "p_relegation": 0.0633
+          "wins": 17.8,
+          "losses": 20.2,
+          "p_promotion": 0.0007,
+          "p_playoffs": 0.1085,
+          "p_playin": 0.3538,
+          "p_relegation": 0.0581
         },
         "1890": {
           "power": 66.83,
@@ -4764,10 +4765,10 @@
           "real_losses": 0,
           "wins": 20.9,
           "losses": 17.1,
-          "p_promotion": 0.0211,
-          "p_playoffs": 0.4312,
-          "p_playin": 0.7536,
-          "p_relegation": 0.0061
+          "p_promotion": 0.0201,
+          "p_playoffs": 0.4328,
+          "p_playin": 0.7571,
+          "p_relegation": 0.0059
         },
         "1891": {
           "power": 66.41,
@@ -5045,10 +5046,10 @@
           "real_losses": 0,
           "wins": 20.5,
           "losses": 17.5,
-          "p_promotion": 0.0145,
-          "p_playoffs": 0.3799,
-          "p_playin": 0.7116,
-          "p_relegation": 0.0076
+          "p_promotion": 0.0141,
+          "p_playoffs": 0.3796,
+          "p_playin": 0.7115,
+          "p_relegation": 0.0068
         },
         "1893": {
           "power": 66.9,
@@ -5272,10 +5273,10 @@
           "real_losses": 0,
           "wins": 21.0,
           "losses": 17.0,
-          "p_promotion": 0.0199,
-          "p_playoffs": 0.4387,
-          "p_playin": 0.7555,
-          "p_relegation": 0.0055
+          "p_promotion": 0.021,
+          "p_playoffs": 0.4389,
+          "p_playin": 0.7527,
+          "p_relegation": 0.0061
         }
       }
     },
@@ -5292,13 +5293,13 @@
           "stakes": {
             "1882": {
               "zone": "playoffs",
-              "win": 0.483,
-              "loss": 0.365
+              "win": 0.476,
+              "loss": 0.333
             },
             "1883": {
               "zone": "playoffs",
-              "win": 0.843,
-              "loss": 0.745
+              "win": 0.852,
+              "loss": 0.749
             }
           }
         },
@@ -5310,14 +5311,14 @@
           "home_won": true,
           "stakes": {
             "1886": {
-              "zone": "playin",
-              "win": 0.75,
-              "loss": 0.634
+              "zone": "playoffs",
+              "win": 0.44,
+              "loss": 0.319
             },
             "1889": {
               "zone": "relegation",
-              "win": 0.184,
-              "loss": 0.276
+              "win": 0.178,
+              "loss": 0.261
             }
           }
         },
@@ -5330,13 +5331,13 @@
           "stakes": {
             "1880": {
               "zone": "relegation",
-              "win": 0.14,
-              "loss": 0.238
+              "win": 0.137,
+              "loss": 0.236
             },
             "1930": {
               "zone": "relegation",
-              "win": 0.321,
-              "loss": 0.439
+              "win": 0.314,
+              "loss": 0.449
             }
           }
         },
@@ -5349,13 +5350,13 @@
           "stakes": {
             "1885": {
               "zone": "relegation",
-              "win": 0.147,
-              "loss": 0.233
+              "win": 0.148,
+              "loss": 0.234
             },
             "1893": {
               "zone": "playoffs",
-              "win": 0.563,
-              "loss": 0.427
+              "win": 0.566,
+              "loss": 0.451
             }
           }
         },
@@ -5369,12 +5370,12 @@
             "1874": {
               "zone": "playin",
               "win": 0.282,
-              "loss": 0.176
+              "loss": 0.173
             },
             "1884": {
               "zone": "playin",
-              "win": 0.594,
-              "loss": 0.443
+              "win": 0.582,
+              "loss": 0.447
             }
           }
         },
@@ -5387,13 +5388,13 @@
           "stakes": {
             "1878": {
               "zone": "playin",
-              "win": 0.281,
-              "loss": 0.171
+              "win": 0.28,
+              "loss": 0.181
             },
             "1879": {
-              "zone": "playin",
-              "win": 0.735,
-              "loss": 0.62
+              "zone": "playoffs",
+              "win": 0.435,
+              "loss": 0.312
             }
           }
         },
@@ -5406,13 +5407,13 @@
           "stakes": {
             "1891": {
               "zone": "playin",
-              "win": 0.621,
-              "loss": 0.489
+              "win": 0.622,
+              "loss": 0.509
             },
             "1877": {
               "zone": "playin",
-              "win": 0.557,
-              "loss": 0.417
+              "win": 0.555,
+              "loss": 0.415
             }
           }
         },
@@ -5425,13 +5426,13 @@
           "stakes": {
             "1881": {
               "zone": "playin",
-              "win": 0.261,
+              "win": 0.241,
               "loss": 0.16
             },
             "1875": {
               "zone": "playoffs",
-              "win": 0.535,
-              "loss": 0.419
+              "win": 0.537,
+              "loss": 0.414
             }
           }
         },
@@ -5445,12 +5446,12 @@
             "1876": {
               "zone": "playoffs",
               "win": 0.695,
-              "loss": 0.593
+              "loss": 0.571
             },
             "1888": {
               "zone": "relegation",
               "win": 0.373,
-              "loss": 0.48
+              "loss": 0.509
             }
           }
         },
@@ -5463,13 +5464,13 @@
           "stakes": {
             "1887": {
               "zone": "promotion",
-              "win": 0.471,
-              "loss": 0.327
+              "win": 0.469,
+              "loss": 0.347
             },
             "1890": {
               "zone": "playoffs",
-              "win": 0.553,
-              "loss": 0.415
+              "win": 0.542,
+              "loss": 0.424
             }
           }
         }
@@ -5713,12 +5714,12 @@
           "left_home": 19,
           "real_wins": 0,
           "real_losses": 1,
-          "wins": 16.8,
-          "losses": 21.2,
-          "p_promotion": 0.002,
-          "p_playoffs": 0.0639,
-          "p_playin": 0.2346,
-          "p_relegation": 0.1169
+          "wins": 16.9,
+          "losses": 21.1,
+          "p_promotion": 0.0017,
+          "p_playoffs": 0.0662,
+          "p_playin": 0.2337,
+          "p_relegation": 0.1117
         },
         "1875": {
           "power": 67.09,
@@ -5960,10 +5961,10 @@
           "real_losses": 0,
           "wins": 21.2,
           "losses": 16.8,
-          "p_promotion": 0.046,
-          "p_playoffs": 0.4774,
-          "p_playin": 0.7689,
-          "p_relegation": 0.0052
+          "p_promotion": 0.0465,
+          "p_playoffs": 0.476,
+          "p_playin": 0.7684,
+          "p_relegation": 0.005
         },
         "1876": {
           "power": 69.72,
@@ -6225,10 +6226,10 @@
           "real_losses": 1,
           "wins": 22.6,
           "losses": 15.4,
-          "p_promotion": 0.0995,
-          "p_playoffs": 0.6738,
-          "p_playin": 0.8921,
-          "p_relegation": 0.001
+          "p_promotion": 0.1031,
+          "p_playoffs": 0.6694,
+          "p_playin": 0.894,
+          "p_relegation": 0.0015
         },
         "1877": {
           "power": 64.45,
@@ -6498,10 +6499,10 @@
           "real_losses": 0,
           "wins": 18.7,
           "losses": 19.3,
-          "p_promotion": 0.0075,
-          "p_playoffs": 0.187,
-          "p_playin": 0.468,
-          "p_relegation": 0.0376
+          "p_promotion": 0.0086,
+          "p_playoffs": 0.1864,
+          "p_playin": 0.4658,
+          "p_relegation": 0.0375
         },
         "1878": {
           "power": 61.75,
@@ -6741,12 +6742,12 @@
           "left_home": 19,
           "real_wins": 1,
           "real_losses": 0,
-          "wins": 16.7,
-          "losses": 21.3,
-          "p_promotion": 0.0016,
-          "p_playoffs": 0.0668,
-          "p_playin": 0.2244,
-          "p_relegation": 0.1302
+          "wins": 16.8,
+          "losses": 21.2,
+          "p_promotion": 0.0009,
+          "p_playoffs": 0.0663,
+          "p_playin": 0.2286,
+          "p_relegation": 0.127
         },
         "1879": {
           "power": 66.13,
@@ -6968,12 +6969,12 @@
           "left_home": 18,
           "real_wins": 1,
           "real_losses": 0,
-          "wins": 20.4,
-          "losses": 17.6,
-          "p_promotion": 0.0272,
-          "p_playoffs": 0.3731,
-          "p_playin": 0.6791,
-          "p_relegation": 0.0125
+          "wins": 20.5,
+          "losses": 17.5,
+          "p_promotion": 0.0262,
+          "p_playoffs": 0.3754,
+          "p_playin": 0.6924,
+          "p_relegation": 0.0112
         },
         "1880": {
           "power": 61.3,
@@ -7215,10 +7216,10 @@
           "real_losses": 0,
           "wins": 16.1,
           "losses": 21.9,
-          "p_promotion": 0.0001,
-          "p_playoffs": 0.0401,
-          "p_playin": 0.1668,
-          "p_relegation": 0.1768
+          "p_promotion": 0.0005,
+          "p_playoffs": 0.0373,
+          "p_playin": 0.1586,
+          "p_relegation": 0.1753
         },
         "1930": {
           "power": 60.27,
@@ -7452,10 +7453,10 @@
           "real_losses": 1,
           "wins": 14.1,
           "losses": 23.9,
-          "p_promotion": 0.0003,
-          "p_playoffs": 0.0094,
-          "p_playin": 0.0558,
-          "p_relegation": 0.3947
+          "p_promotion": 0.0,
+          "p_playoffs": 0.0075,
+          "p_playin": 0.0485,
+          "p_relegation": 0.3968
         },
         "1881": {
           "power": 62.68,
@@ -7707,12 +7708,12 @@
           "left_home": 19,
           "real_wins": 0,
           "real_losses": 1,
-          "wins": 16.6,
-          "losses": 21.4,
+          "wins": 16.5,
+          "losses": 21.5,
           "p_promotion": 0.0012,
-          "p_playoffs": 0.0537,
-          "p_playin": 0.2101,
-          "p_relegation": 0.1391
+          "p_playoffs": 0.0534,
+          "p_playin": 0.2002,
+          "p_relegation": 0.1398
         },
         "1882": {
           "power": 66.56,
@@ -7936,12 +7937,12 @@
           "left_home": 19,
           "real_wins": 1,
           "real_losses": 0,
-          "wins": 20.8,
-          "losses": 17.2,
-          "p_promotion": 0.0396,
-          "p_playoffs": 0.4254,
-          "p_playin": 0.7281,
-          "p_relegation": 0.0081
+          "wins": 20.7,
+          "losses": 17.3,
+          "p_promotion": 0.0344,
+          "p_playoffs": 0.4048,
+          "p_playin": 0.7149,
+          "p_relegation": 0.0085
         },
         "1883": {
           "power": 70.18,
@@ -8219,10 +8220,10 @@
           "real_losses": 0,
           "wins": 23.8,
           "losses": 14.2,
-          "p_promotion": 0.1939,
-          "p_playoffs": 0.793,
-          "p_playin": 0.9437,
-          "p_relegation": 0.0003
+          "p_promotion": 0.1946,
+          "p_playoffs": 0.8,
+          "p_playin": 0.9467,
+          "p_relegation": 0.0005
         },
         "1884": {
           "power": 64.73,
@@ -8426,12 +8427,12 @@
           "left_home": 18,
           "real_wins": 1,
           "real_losses": 0,
-          "wins": 19.1,
-          "losses": 18.9,
-          "p_promotion": 0.0109,
-          "p_playoffs": 0.2178,
-          "p_playin": 0.5095,
-          "p_relegation": 0.0327
+          "wins": 19.0,
+          "losses": 19.0,
+          "p_promotion": 0.0089,
+          "p_playoffs": 0.2183,
+          "p_playin": 0.5065,
+          "p_relegation": 0.0325
         },
         "1885": {
           "power": 60.98,
@@ -8675,10 +8676,10 @@
           "real_losses": 0,
           "wins": 15.8,
           "losses": 22.2,
-          "p_promotion": 0.0004,
-          "p_playoffs": 0.0351,
-          "p_playin": 0.1429,
-          "p_relegation": 0.1945
+          "p_promotion": 0.0007,
+          "p_playoffs": 0.0338,
+          "p_playin": 0.145,
+          "p_relegation": 0.1958
         },
         "1886": {
           "power": 67.44,
@@ -8920,10 +8921,10 @@
           "real_losses": 1,
           "wins": 20.7,
           "losses": 17.3,
-          "p_promotion": 0.0317,
-          "p_playoffs": 0.4006,
-          "p_playin": 0.7167,
-          "p_relegation": 0.0093
+          "p_promotion": 0.0322,
+          "p_playoffs": 0.4059,
+          "p_playin": 0.718,
+          "p_relegation": 0.0109
         },
         "1887": {
           "power": 73.58,
@@ -9173,12 +9174,12 @@
           "left_home": 18,
           "real_wins": 0,
           "real_losses": 1,
-          "wins": 25.6,
-          "losses": 12.4,
-          "p_promotion": 0.4303,
-          "p_playoffs": 0.9268,
-          "p_playin": 0.9882,
-          "p_relegation": 0.0003
+          "wins": 25.5,
+          "losses": 12.5,
+          "p_promotion": 0.4351,
+          "p_playoffs": 0.9303,
+          "p_playin": 0.9869,
+          "p_relegation": 0.0
         },
         "1888": {
           "power": 59.75,
@@ -9438,12 +9439,12 @@
           "left_home": 18,
           "real_wins": 0,
           "real_losses": 1,
-          "wins": 13.7,
-          "losses": 24.3,
-          "p_promotion": 0.0001,
-          "p_playoffs": 0.0061,
-          "p_playin": 0.0392,
-          "p_relegation": 0.4575
+          "wins": 13.6,
+          "losses": 24.4,
+          "p_promotion": 0.0,
+          "p_playoffs": 0.0048,
+          "p_playin": 0.0354,
+          "p_relegation": 0.4809
         },
         "1889": {
           "power": 61.81,
@@ -9703,12 +9704,12 @@
           "left_home": 18,
           "real_wins": 0,
           "real_losses": 1,
-          "wins": 15.3,
-          "losses": 22.7,
-          "p_promotion": 0.0003,
-          "p_playoffs": 0.0225,
-          "p_playin": 0.11,
-          "p_relegation": 0.2496
+          "wins": 15.4,
+          "losses": 22.6,
+          "p_promotion": 0.0002,
+          "p_playoffs": 0.0234,
+          "p_playin": 0.1157,
+          "p_relegation": 0.2377
         },
         "1890": {
           "power": 68.07,
@@ -9932,10 +9933,10 @@
           "real_losses": 1,
           "wins": 21.1,
           "losses": 16.9,
-          "p_promotion": 0.0423,
-          "p_playoffs": 0.4541,
-          "p_playin": 0.757,
-          "p_relegation": 0.0063
+          "p_promotion": 0.0386,
+          "p_playoffs": 0.4569,
+          "p_playin": 0.7632,
+          "p_relegation": 0.0048
         },
         "1891": {
           "power": 66.24,
@@ -10211,12 +10212,12 @@
           "left_home": 19,
           "real_wins": 0,
           "real_losses": 1,
-          "wins": 19.5,
-          "losses": 18.5,
-          "p_promotion": 0.0143,
-          "p_playoffs": 0.2712,
-          "p_playin": 0.5728,
-          "p_relegation": 0.0224
+          "wins": 19.6,
+          "losses": 18.4,
+          "p_promotion": 0.0154,
+          "p_playoffs": 0.2687,
+          "p_playin": 0.5809,
+          "p_relegation": 0.0175
         },
         "1893": {
           "power": 67.09,
@@ -10440,10 +10441,10 @@
           "real_losses": 0,
           "wins": 21.4,
           "losses": 16.6,
-          "p_promotion": 0.0508,
-          "p_playoffs": 0.5022,
-          "p_playin": 0.7921,
-          "p_relegation": 0.005
+          "p_promotion": 0.0512,
+          "p_playoffs": 0.5152,
+          "p_playin": 0.7966,
+          "p_relegation": 0.0051
         }
       }
     },
@@ -10460,12 +10461,12 @@
           "stakes": {
             "1879": {
               "zone": "playoffs",
-              "win": 0.509,
-              "loss": 0.378
+              "win": 0.518,
+              "loss": 0.377
             },
             "1885": {
               "zone": "playin",
-              "win": 0.612,
+              "win": 0.621,
               "loss": 0.484
             }
           }
@@ -10479,13 +10480,13 @@
           "stakes": {
             "1878": {
               "zone": "relegation",
-              "win": 0.256,
-              "loss": 0.36
+              "win": 0.267,
+              "loss": 0.366
             },
             "1874": {
               "zone": "playin",
               "win": 0.455,
-              "loss": 0.33
+              "loss": 0.317
             }
           }
         },
@@ -10498,13 +10499,13 @@
           "stakes": {
             "1877": {
               "zone": "playoffs",
-              "win": 0.486,
-              "loss": 0.343
+              "win": 0.478,
+              "loss": 0.338
             },
             "1882": {
               "zone": "playoffs",
-              "win": 0.644,
-              "loss": 0.492
+              "win": 0.618,
+              "loss": 0.482
             }
           }
         },
@@ -10517,13 +10518,13 @@
           "stakes": {
             "1883": {
               "zone": "playoffs",
-              "win": 0.765,
-              "loss": 0.654
+              "win": 0.762,
+              "loss": 0.645
             },
             "1891": {
               "zone": "playin",
-              "win": 0.628,
-              "loss": 0.505
+              "win": 0.62,
+              "loss": 0.497
             }
           }
         },
@@ -10536,13 +10537,13 @@
           "stakes": {
             "1884": {
               "zone": "playin",
-              "win": 0.309,
-              "loss": 0.219
+              "win": 0.318,
+              "loss": 0.213
             },
             "1930": {
               "zone": "relegation",
-              "win": 0.388,
-              "loss": 0.539
+              "win": 0.397,
+              "loss": 0.528
             }
           }
         },
@@ -10555,13 +10556,13 @@
           "stakes": {
             "1888": {
               "zone": "relegation",
-              "win": 0.311,
-              "loss": 0.439
+              "win": 0.317,
+              "loss": 0.426
             },
             "1886": {
-              "zone": "playoffs",
-              "win": 0.383,
-              "loss": 0.255
+              "zone": "playin",
+              "win": 0.699,
+              "loss": 0.56
             }
           }
         },
@@ -10574,13 +10575,13 @@
           "stakes": {
             "1890": {
               "zone": "playin",
-              "win": 0.623,
-              "loss": 0.509
+              "win": 0.636,
+              "loss": 0.512
             },
             "1876": {
               "zone": "playoffs",
-              "win": 0.787,
-              "loss": 0.687
+              "win": 0.796,
+              "loss": 0.679
             }
           }
         },
@@ -10593,13 +10594,13 @@
           "stakes": {
             "1875": {
               "zone": "playin",
-              "win": 0.609,
-              "loss": 0.478
+              "win": 0.597,
+              "loss": 0.486
             },
             "1887": {
               "zone": "promotion",
-              "win": 0.546,
-              "loss": 0.438
+              "win": 0.552,
+              "loss": 0.433
             }
           }
         },
@@ -10612,13 +10613,13 @@
           "stakes": {
             "1893": {
               "zone": "playoffs",
-              "win": 0.435,
-              "loss": 0.318
+              "win": 0.433,
+              "loss": 0.313
             },
             "1880": {
               "zone": "playin",
-              "win": 0.414,
-              "loss": 0.276
+              "win": 0.398,
+              "loss": 0.277
             }
           }
         },
@@ -10631,13 +10632,13 @@
           "stakes": {
             "1889": {
               "zone": "relegation",
-              "win": 0.367,
-              "loss": 0.493
+              "win": 0.371,
+              "loss": 0.491
             },
             "1881": {
               "zone": "playin",
-              "win": 0.263,
-              "loss": 0.166
+              "win": 0.253,
+              "loss": 0.172
             }
           }
         }
@@ -10881,59 +10882,59 @@
           "left_home": 18,
           "decisive": [
             {
-              "journee": 26,
-              "opp": 1875,
-              "home": false,
-              "p_win": 0.379,
-              "zone": "playin",
-              "win": 0.489,
-              "loss": 0.34
-            },
-            {
-              "journee": 20,
-              "opp": 1881,
-              "home": true,
-              "p_win": 0.641,
-              "zone": "playin",
-              "win": 0.447,
-              "loss": 0.302
-            },
-            {
               "journee": 16,
               "opp": 1875,
               "home": true,
               "p_win": 0.566,
               "zone": "playin",
-              "win": 0.457,
-              "loss": 0.314
+              "win": 0.459,
+              "loss": 0.3
             },
             {
-              "journee": 13,
-              "opp": 1893,
-              "home": true,
-              "p_win": 0.537,
-              "zone": "playin",
-              "win": 0.461,
-              "loss": 0.319
-            },
-            {
-              "journee": 7,
-              "opp": 1881,
+              "journee": 21,
+              "opp": 1886,
               "home": false,
-              "p_win": 0.455,
+              "p_win": 0.356,
               "zone": "playin",
-              "win": 0.472,
-              "loss": 0.33
+              "win": 0.487,
+              "loss": 0.338
+            },
+            {
+              "journee": 29,
+              "opp": 1882,
+              "home": true,
+              "p_win": 0.527,
+              "zone": "playin",
+              "win": 0.46,
+              "loss": 0.313
+            },
+            {
+              "journee": 15,
+              "opp": 1883,
+              "home": false,
+              "p_win": 0.285,
+              "zone": "playin",
+              "win": 0.494,
+              "loss": 0.348
+            },
+            {
+              "journee": 4,
+              "opp": 1879,
+              "home": false,
+              "p_win": 0.359,
+              "zone": "playin",
+              "win": 0.481,
+              "loss": 0.339
             }
           ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 18.3,
           "losses": 19.7,
-          "p_promotion": 0.0036,
-          "p_playoffs": 0.1452,
-          "p_playin": 0.3948,
-          "p_relegation": 0.0435
+          "p_promotion": 0.0051,
+          "p_playoffs": 0.1472,
+          "p_playin": 0.3893,
+          "p_relegation": 0.0424
         },
         "1875": {
           "power": 66.33,
@@ -11178,26 +11179,17 @@
               "home": true,
               "p_win": 0.581,
               "zone": "playin",
-              "win": 0.593,
-              "loss": 0.441
+              "win": 0.597,
+              "loss": 0.435
             },
             {
-              "journee": 11,
-              "opp": 1880,
-              "home": true,
-              "p_win": 0.657,
-              "zone": "playin",
-              "win": 0.581,
-              "loss": 0.429
-            },
-            {
-              "journee": 16,
-              "opp": 1874,
+              "journee": 29,
+              "opp": 1885,
               "home": false,
-              "p_win": 0.434,
+              "p_win": 0.43,
               "zone": "playin",
-              "win": 0.615,
-              "loss": 0.463
+              "win": 0.62,
+              "loss": 0.461
             },
             {
               "journee": 25,
@@ -11205,16 +11197,25 @@
               "home": false,
               "p_win": 0.377,
               "zone": "playin",
-              "win": 0.623,
-              "loss": 0.472
+              "win": 0.626,
+              "loss": 0.469
             },
             {
-              "journee": 36,
-              "opp": 1893,
+              "journee": 17,
+              "opp": 1885,
               "home": true,
-              "p_win": 0.565,
+              "p_win": 0.618,
               "zone": "playin",
-              "win": 0.592,
+              "win": 0.586,
+              "loss": 0.438
+            },
+            {
+              "journee": 31,
+              "opp": 1890,
+              "home": true,
+              "p_win": 0.566,
+              "zone": "playin",
+              "win": 0.593,
               "loss": 0.446
             }
           ],
@@ -11222,10 +11223,10 @@
           "real_losses": 1,
           "wins": 19.3,
           "losses": 18.7,
-          "p_promotion": 0.0115,
-          "p_playoffs": 0.2353,
-          "p_playin": 0.5288,
-          "p_relegation": 0.0204
+          "p_promotion": 0.0103,
+          "p_playoffs": 0.2388,
+          "p_playin": 0.5297,
+          "p_relegation": 0.0189
         },
         "1876": {
           "power": 70.91,
@@ -11485,59 +11486,59 @@
           "left_home": 18,
           "decisive": [
             {
+              "journee": 17,
+              "opp": 1882,
+              "home": true,
+              "p_win": 0.661,
+              "zone": "playoffs",
+              "win": 0.782,
+              "loss": 0.646
+            },
+            {
+              "journee": 29,
+              "opp": 1890,
+              "home": true,
+              "p_win": 0.671,
+              "zone": "playoffs",
+              "win": 0.779,
+              "loss": 0.649
+            },
+            {
+              "journee": 13,
+              "opp": 1884,
+              "home": true,
+              "p_win": 0.741,
+              "zone": "playoffs",
+              "win": 0.769,
+              "loss": 0.641
+            },
+            {
+              "journee": 26,
+              "opp": 1889,
+              "home": true,
+              "p_win": 0.795,
+              "zone": "playoffs",
+              "win": 0.762,
+              "loss": 0.634
+            },
+            {
               "journee": 18,
               "opp": 1885,
               "home": false,
               "p_win": 0.542,
               "zone": "playoffs",
-              "win": 0.794,
-              "loss": 0.667
-            },
-            {
-              "journee": 14,
-              "opp": 1878,
-              "home": false,
-              "p_win": 0.656,
-              "zone": "playoffs",
-              "win": 0.78,
-              "loss": 0.655
-            },
-            {
-              "journee": 9,
-              "opp": 1891,
-              "home": false,
-              "p_win": 0.486,
-              "zone": "playoffs",
-              "win": 0.8,
-              "loss": 0.677
-            },
-            {
-              "journee": 16,
-              "opp": 1877,
-              "home": false,
-              "p_win": 0.504,
-              "zone": "playoffs",
-              "win": 0.797,
-              "loss": 0.674
-            },
-            {
-              "journee": 23,
-              "opp": 1884,
-              "home": false,
-              "p_win": 0.572,
-              "zone": "playoffs",
-              "win": 0.789,
-              "loss": 0.666
+              "win": 0.795,
+              "loss": 0.668
             }
           ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 23.2,
           "losses": 14.8,
-          "p_promotion": 0.1364,
-          "p_playoffs": 0.7361,
-          "p_playin": 0.9171,
-          "p_relegation": 0.0004
+          "p_promotion": 0.135,
+          "p_playoffs": 0.7358,
+          "p_playin": 0.918,
+          "p_relegation": 0.0006
         },
         "1877": {
           "power": 66.86,
@@ -11805,59 +11806,59 @@
           "left_home": 18,
           "decisive": [
             {
+              "journee": 25,
+              "opp": 1883,
+              "home": false,
+              "p_win": 0.319,
+              "zone": "playoffs",
+              "win": 0.524,
+              "loss": 0.368
+            },
+            {
+              "journee": 16,
+              "opp": 1876,
+              "home": true,
+              "p_win": 0.496,
+              "zone": "playoffs",
+              "win": 0.496,
+              "loss": 0.344
+            },
+            {
               "journee": 11,
               "opp": 1883,
               "home": true,
               "p_win": 0.501,
               "zone": "playoffs",
-              "win": 0.505,
-              "loss": 0.345
+              "win": 0.492,
+              "loss": 0.342
             },
             {
-              "journee": 4,
-              "opp": 1893,
+              "journee": 9,
+              "opp": 1879,
               "home": false,
-              "p_win": 0.39,
+              "p_win": 0.397,
               "zone": "playoffs",
-              "win": 0.519,
-              "loss": 0.362
+              "win": 0.508,
+              "loss": 0.359
             },
             {
-              "journee": 28,
-              "opp": 1890,
-              "home": false,
-              "p_win": 0.391,
+              "journee": 37,
+              "opp": 1879,
+              "home": true,
+              "p_win": 0.585,
               "zone": "playoffs",
-              "win": 0.517,
-              "loss": 0.365
-            },
-            {
-              "journee": 22,
-              "opp": 1876,
-              "home": false,
-              "p_win": 0.315,
-              "zone": "playoffs",
-              "win": 0.528,
-              "loss": 0.377
-            },
-            {
-              "journee": 21,
-              "opp": 1881,
-              "home": false,
-              "p_win": 0.496,
-              "zone": "playoffs",
-              "win": 0.5,
-              "loss": 0.351
+              "win": 0.481,
+              "loss": 0.332
             }
           ],
           "real_wins": 2,
           "real_losses": 0,
           "wins": 20.8,
           "losses": 17.2,
-          "p_promotion": 0.0316,
-          "p_playoffs": 0.4249,
-          "p_playin": 0.7174,
-          "p_relegation": 0.0044
+          "p_promotion": 0.0346,
+          "p_playoffs": 0.4181,
+          "p_playin": 0.7257,
+          "p_relegation": 0.0068
         },
         "1878": {
           "power": 60.41,
@@ -12097,22 +12098,22 @@
           "left_home": 18,
           "decisive": [
             {
-              "journee": 30,
-              "opp": 1888,
-              "home": true,
-              "p_win": 0.572,
-              "zone": "relegation",
-              "win": 0.248,
-              "loss": 0.393
-            },
-            {
               "journee": 12,
               "opp": 1889,
               "home": true,
               "p_win": 0.582,
               "zone": "relegation",
-              "win": 0.252,
-              "loss": 0.391
+              "win": 0.259,
+              "loss": 0.403
+            },
+            {
+              "journee": 23,
+              "opp": 1930,
+              "home": true,
+              "p_win": 0.593,
+              "zone": "relegation",
+              "win": 0.263,
+              "loss": 0.398
             },
             {
               "journee": 9,
@@ -12120,8 +12121,8 @@
               "home": false,
               "p_win": 0.405,
               "zone": "relegation",
-              "win": 0.228,
-              "loss": 0.367
+              "win": 0.239,
+              "loss": 0.373
             },
             {
               "journee": 36,
@@ -12129,27 +12130,27 @@
               "home": false,
               "p_win": 0.395,
               "zone": "relegation",
-              "win": 0.227,
-              "loss": 0.365
+              "win": 0.239,
+              "loss": 0.373
             },
             {
-              "journee": 28,
-              "opp": 1884,
-              "home": true,
-              "p_win": 0.507,
+              "journee": 4,
+              "opp": 1888,
+              "home": false,
+              "p_win": 0.385,
               "zone": "relegation",
-              "win": 0.244,
-              "loss": 0.381
+              "win": 0.237,
+              "loss": 0.37
             }
           ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 14.5,
           "losses": 23.5,
-          "p_promotion": 0.0001,
-          "p_playoffs": 0.013,
-          "p_playin": 0.0648,
-          "p_relegation": 0.3102
+          "p_promotion": 0.0,
+          "p_playoffs": 0.0095,
+          "p_playin": 0.0579,
+          "p_relegation": 0.319
         },
         "1879": {
           "power": 67.24,
@@ -12371,31 +12372,13 @@
           "left_home": 18,
           "decisive": [
             {
-              "journee": 17,
-              "opp": 1891,
-              "home": true,
-              "p_win": 0.586,
-              "zone": "playoffs",
-              "win": 0.533,
-              "loss": 0.36
-            },
-            {
-              "journee": 4,
-              "opp": 1874,
-              "home": true,
-              "p_win": 0.641,
-              "zone": "playoffs",
-              "win": 0.522,
-              "loss": 0.359
-            },
-            {
-              "journee": 37,
-              "opp": 1877,
+              "journee": 22,
+              "opp": 1882,
               "home": false,
-              "p_win": 0.415,
+              "p_win": 0.389,
               "zone": "playoffs",
-              "win": 0.55,
-              "loss": 0.4
+              "win": 0.564,
+              "loss": 0.407
             },
             {
               "journee": 18,
@@ -12403,27 +12386,45 @@
               "home": false,
               "p_win": 0.399,
               "zone": "playoffs",
-              "win": 0.549,
-              "loss": 0.405
+              "win": 0.559,
+              "loss": 0.407
             },
             {
-              "journee": 31,
-              "opp": 1874,
-              "home": false,
-              "p_win": 0.455,
+              "journee": 23,
+              "opp": 1893,
+              "home": true,
+              "p_win": 0.586,
               "zone": "playoffs",
-              "win": 0.54,
-              "loss": 0.396
+              "win": 0.531,
+              "loss": 0.38
+            },
+            {
+              "journee": 12,
+              "opp": 1882,
+              "home": true,
+              "p_win": 0.576,
+              "zone": "playoffs",
+              "win": 0.53,
+              "loss": 0.38
+            },
+            {
+              "journee": 24,
+              "opp": 1885,
+              "home": false,
+              "p_win": 0.452,
+              "zone": "playoffs",
+              "win": 0.55,
+              "loss": 0.4
             }
           ],
           "real_wins": 2,
           "real_losses": 0,
           "wins": 21.1,
           "losses": 16.9,
-          "p_promotion": 0.0373,
-          "p_playoffs": 0.4615,
-          "p_playin": 0.7544,
-          "p_relegation": 0.005
+          "p_promotion": 0.0391,
+          "p_playoffs": 0.4675,
+          "p_playin": 0.7584,
+          "p_relegation": 0.0042
         },
         "1880": {
           "power": 63.54,
@@ -12663,31 +12664,22 @@
           "left_home": 18,
           "decisive": [
             {
-              "journee": 26,
-              "opp": 1884,
+              "journee": 16,
+              "opp": 1885,
               "home": false,
-              "p_win": 0.395,
+              "p_win": 0.365,
               "zone": "playin",
-              "win": 0.402,
-              "loss": 0.263
+              "win": 0.405,
+              "loss": 0.262
             },
             {
-              "journee": 3,
-              "opp": 1893,
-              "home": false,
-              "p_win": 0.316,
-              "zone": "playin",
-              "win": 0.414,
-              "loss": 0.276
-            },
-            {
-              "journee": 22,
-              "opp": 1893,
+              "journee": 36,
+              "opp": 1882,
               "home": true,
-              "p_win": 0.497,
+              "p_win": 0.487,
               "zone": "playin",
-              "win": 0.387,
-              "loss": 0.253
+              "win": 0.389,
+              "loss": 0.247
             },
             {
               "journee": 11,
@@ -12695,27 +12687,36 @@
               "home": false,
               "p_win": 0.343,
               "zone": "playin",
-              "win": 0.407,
-              "loss": 0.273
+              "win": 0.404,
+              "loss": 0.268
             },
             {
-              "journee": 13,
-              "opp": 1882,
+              "journee": 24,
+              "opp": 1876,
               "home": false,
-              "p_win": 0.307,
+              "p_win": 0.25,
               "zone": "playin",
-              "win": 0.411,
-              "loss": 0.278
+              "win": 0.416,
+              "loss": 0.282
+            },
+            {
+              "journee": 22,
+              "opp": 1893,
+              "home": true,
+              "p_win": 0.497,
+              "zone": "playin",
+              "win": 0.381,
+              "loss": 0.25
             }
           ],
           "real_wins": 2,
           "real_losses": 0,
           "wins": 17.7,
           "losses": 20.3,
-          "p_promotion": 0.0029,
-          "p_playoffs": 0.1088,
-          "p_playin": 0.3188,
-          "p_relegation": 0.0587
+          "p_promotion": 0.0015,
+          "p_playoffs": 0.1057,
+          "p_playin": 0.3154,
+          "p_relegation": 0.052
         },
         "1930": {
           "power": 60.44,
@@ -12947,22 +12948,40 @@
           "left_home": 18,
           "decisive": [
             {
+              "journee": 6,
+              "opp": 1889,
+              "home": false,
+              "p_win": 0.396,
+              "zone": "relegation",
+              "win": 0.38,
+              "loss": 0.556
+            },
+            {
+              "journee": 23,
+              "opp": 1878,
+              "home": false,
+              "p_win": 0.407,
+              "zone": "relegation",
+              "win": 0.384,
+              "loss": 0.557
+            },
+            {
               "journee": 31,
               "opp": 1888,
               "home": false,
               "p_win": 0.385,
               "zone": "relegation",
-              "win": 0.394,
-              "loss": 0.55
+              "win": 0.386,
+              "loss": 0.548
             },
             {
-              "journee": 9,
-              "opp": 1878,
-              "home": true,
-              "p_win": 0.595,
+              "journee": 26,
+              "opp": 1881,
+              "home": false,
+              "p_win": 0.345,
               "zone": "relegation",
-              "win": 0.426,
-              "loss": 0.582
+              "win": 0.381,
+              "loss": 0.54
             },
             {
               "journee": 5,
@@ -12970,36 +12989,18 @@
               "home": true,
               "p_win": 0.572,
               "zone": "relegation",
-              "win": 0.425,
-              "loss": 0.578
-            },
-            {
-              "journee": 3,
-              "opp": 1884,
-              "home": false,
-              "p_win": 0.325,
-              "zone": "relegation",
-              "win": 0.388,
-              "loss": 0.539
-            },
-            {
-              "journee": 6,
-              "opp": 1889,
-              "home": false,
-              "p_win": 0.396,
-              "zone": "relegation",
-              "win": 0.398,
-              "loss": 0.549
+              "win": 0.418,
+              "loss": 0.577
             }
           ],
           "real_wins": 0,
           "real_losses": 2,
-          "wins": 13.3,
-          "losses": 24.7,
-          "p_promotion": 0.0001,
-          "p_playoffs": 0.0046,
-          "p_playin": 0.0271,
-          "p_relegation": 0.49
+          "wins": 13.4,
+          "losses": 24.6,
+          "p_promotion": 0.0,
+          "p_playoffs": 0.0042,
+          "p_playin": 0.0268,
+          "p_relegation": 0.4854
         },
         "1881": {
           "power": 63.14,
@@ -13251,40 +13252,22 @@
           "left_home": 18,
           "decisive": [
             {
-              "journee": 16,
-              "opp": 1890,
-              "home": true,
-              "p_win": 0.488,
-              "zone": "playin",
-              "win": 0.268,
-              "loss": 0.154
-            },
-            {
-              "journee": 34,
-              "opp": 1879,
-              "home": true,
-              "p_win": 0.495,
-              "zone": "playin",
-              "win": 0.267,
-              "loss": 0.155
-            },
-            {
-              "journee": 15,
-              "opp": 1879,
+              "journee": 12,
+              "opp": 1893,
               "home": false,
-              "p_win": 0.314,
+              "p_win": 0.308,
               "zone": "playin",
-              "win": 0.286,
-              "loss": 0.176
+              "win": 0.295,
+              "loss": 0.173
             },
             {
-              "journee": 21,
-              "opp": 1877,
-              "home": true,
-              "p_win": 0.504,
+              "journee": 27,
+              "opp": 1891,
+              "home": false,
+              "p_win": 0.307,
               "zone": "playin",
-              "win": 0.264,
-              "loss": 0.156
+              "win": 0.288,
+              "loss": 0.174
             },
             {
               "journee": 6,
@@ -13292,18 +13275,36 @@
               "home": false,
               "p_win": 0.312,
               "zone": "playin",
+              "win": 0.287,
+              "loss": 0.174
+            },
+            {
+              "journee": 20,
+              "opp": 1874,
+              "home": false,
+              "p_win": 0.359,
+              "zone": "playin",
+              "win": 0.282,
+              "loss": 0.17
+            },
+            {
+              "journee": 33,
+              "opp": 1890,
+              "home": false,
+              "p_win": 0.309,
+              "zone": "playin",
               "win": 0.284,
-              "loss": 0.176
+              "loss": 0.175
             }
           ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 16.7,
           "losses": 21.3,
-          "p_promotion": 0.0012,
-          "p_playoffs": 0.0577,
-          "p_playin": 0.2106,
-          "p_relegation": 0.1091
+          "p_promotion": 0.001,
+          "p_playoffs": 0.0545,
+          "p_playin": 0.2093,
+          "p_relegation": 0.1151
         },
         "1882": {
           "power": 67.98,
@@ -13527,59 +13528,59 @@
           "left_home": 18,
           "decisive": [
             {
-              "journee": 3,
-              "opp": 1877,
+              "journee": 6,
+              "opp": 1893,
               "home": false,
-              "p_win": 0.433,
+              "p_win": 0.416,
               "zone": "playoffs",
-              "win": 0.644,
-              "loss": 0.492
+              "win": 0.634,
+              "loss": 0.472
             },
             {
-              "journee": 8,
-              "opp": 1874,
+              "journee": 17,
+              "opp": 1876,
+              "home": false,
+              "p_win": 0.339,
+              "zone": "playoffs",
+              "win": 0.643,
+              "loss": 0.486
+            },
+            {
+              "journee": 14,
+              "opp": 1891,
               "home": true,
-              "p_win": 0.658,
+              "p_win": 0.603,
               "zone": "playoffs",
-              "win": 0.608,
-              "loss": 0.458
+              "win": 0.601,
+              "loss": 0.448
             },
             {
-              "journee": 29,
-              "opp": 1874,
-              "home": false,
-              "p_win": 0.473,
-              "zone": "playoffs",
-              "win": 0.633,
-              "loss": 0.487
-            },
-            {
-              "journee": 26,
-              "opp": 1887,
-              "home": false,
-              "p_win": 0.264,
-              "zone": "playoffs",
-              "win": 0.665,
-              "loss": 0.52
-            },
-            {
-              "journee": 10,
-              "opp": 1886,
+              "journee": 5,
+              "opp": 1884,
               "home": true,
-              "p_win": 0.609,
+              "p_win": 0.682,
               "zone": "playoffs",
-              "win": 0.613,
-              "loss": 0.469
+              "win": 0.587,
+              "loss": 0.438
+            },
+            {
+              "journee": 38,
+              "opp": 1883,
+              "home": false,
+              "p_win": 0.343,
+              "zone": "playoffs",
+              "win": 0.636,
+              "loss": 0.488
             }
           ],
           "real_wins": 2,
           "real_losses": 0,
-          "wins": 21.8,
-          "losses": 16.2,
-          "p_promotion": 0.0592,
-          "p_playoffs": 0.5571,
-          "p_playin": 0.817,
-          "p_relegation": 0.0023
+          "wins": 21.7,
+          "losses": 16.3,
+          "p_promotion": 0.0612,
+          "p_playoffs": 0.5397,
+          "p_playin": 0.812,
+          "p_relegation": 0.0019
         },
         "1883": {
           "power": 70.73,
@@ -13855,40 +13856,31 @@
           "left_home": 18,
           "decisive": [
             {
+              "journee": 27,
+              "opp": 1886,
+              "home": true,
+              "p_win": 0.67,
+              "zone": "playoffs",
+              "win": 0.769,
+              "loss": 0.63
+            },
+            {
+              "journee": 25,
+              "opp": 1877,
+              "home": true,
+              "p_win": 0.681,
+              "zone": "playoffs",
+              "win": 0.765,
+              "loss": 0.634
+            },
+            {
               "journee": 9,
               "opp": 1875,
               "home": true,
               "p_win": 0.692,
               "zone": "playoffs",
-              "win": 0.768,
-              "loss": 0.637
-            },
-            {
-              "journee": 26,
-              "opp": 1893,
-              "home": false,
-              "p_win": 0.482,
-              "zone": "playoffs",
-              "win": 0.794,
-              "loss": 0.666
-            },
-            {
-              "journee": 20,
-              "opp": 1885,
-              "home": false,
-              "p_win": 0.537,
-              "zone": "playoffs",
-              "win": 0.786,
-              "loss": 0.659
-            },
-            {
-              "journee": 5,
-              "opp": 1890,
-              "home": false,
-              "p_win": 0.484,
-              "zone": "playoffs",
-              "win": 0.791,
-              "loss": 0.67
+              "win": 0.763,
+              "loss": 0.635
             },
             {
               "journee": 16,
@@ -13897,17 +13889,26 @@
               "p_win": 0.488,
               "zone": "playoffs",
               "win": 0.79,
-              "loss": 0.669
+              "loss": 0.662
+            },
+            {
+              "journee": 26,
+              "opp": 1893,
+              "home": false,
+              "p_win": 0.482,
+              "zone": "playoffs",
+              "win": 0.786,
+              "loss": 0.662
             }
           ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 23.1,
           "losses": 14.9,
-          "p_promotion": 0.1269,
-          "p_playoffs": 0.7278,
-          "p_playin": 0.9151,
-          "p_relegation": 0.0005
+          "p_promotion": 0.1216,
+          "p_playoffs": 0.7235,
+          "p_playin": 0.9156,
+          "p_relegation": 0.0006
         },
         "1884": {
           "power": 64.03,
@@ -14111,40 +14112,22 @@
           "left_home": 18,
           "decisive": [
             {
-              "journee": 15,
-              "opp": 1888,
+              "journee": 22,
+              "opp": 1885,
               "home": false,
-              "p_win": 0.471,
+              "p_win": 0.376,
               "zone": "playin",
-              "win": 0.354,
-              "loss": 0.213
+              "win": 0.377,
+              "loss": 0.227
             },
             {
-              "journee": 17,
-              "opp": 1890,
-              "home": false,
-              "p_win": 0.328,
-              "zone": "playin",
-              "win": 0.37,
-              "loss": 0.236
-            },
-            {
-              "journee": 33,
-              "opp": 1893,
-              "home": false,
-              "p_win": 0.326,
-              "zone": "playin",
-              "win": 0.37,
-              "loss": 0.237
-            },
-            {
-              "journee": 25,
-              "opp": 1886,
+              "journee": 18,
+              "opp": 1883,
               "home": true,
-              "p_win": 0.514,
+              "p_win": 0.432,
               "zone": "playin",
-              "win": 0.341,
-              "loss": 0.213
+              "win": 0.361,
+              "loss": 0.223
             },
             {
               "journee": 10,
@@ -14152,18 +14135,36 @@
               "home": false,
               "p_win": 0.353,
               "zone": "playin",
-              "win": 0.359,
-              "loss": 0.236
+              "win": 0.368,
+              "loss": 0.237
+            },
+            {
+              "journee": 32,
+              "opp": 1875,
+              "home": true,
+              "p_win": 0.539,
+              "zone": "playin",
+              "win": 0.344,
+              "loss": 0.215
+            },
+            {
+              "journee": 36,
+              "opp": 1883,
+              "home": false,
+              "p_win": 0.262,
+              "zone": "playin",
+              "win": 0.378,
+              "loss": 0.25
             }
           ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 17.4,
           "losses": 20.6,
-          "p_promotion": 0.0025,
-          "p_playoffs": 0.0844,
-          "p_playin": 0.2796,
-          "p_relegation": 0.0743
+          "p_promotion": 0.0027,
+          "p_playoffs": 0.0957,
+          "p_playin": 0.2838,
+          "p_relegation": 0.0724
         },
         "1885": {
           "power": 65.31,
@@ -14413,59 +14414,59 @@
           "left_home": 18,
           "decisive": [
             {
-              "journee": 9,
-              "opp": 1884,
+              "journee": 19,
+              "opp": 1886,
               "home": false,
-              "p_win": 0.437,
+              "p_win": 0.359,
               "zone": "playin",
-              "win": 0.617,
-              "loss": 0.464
-            },
-            {
-              "journee": 23,
-              "opp": 1890,
-              "home": false,
-              "p_win": 0.356,
-              "zone": "playin",
-              "win": 0.628,
+              "win": 0.629,
               "loss": 0.477
             },
             {
-              "journee": 22,
-              "opp": 1884,
+              "journee": 4,
+              "opp": 1881,
               "home": true,
-              "p_win": 0.624,
+              "p_win": 0.644,
               "zone": "playin",
               "win": 0.586,
               "loss": 0.436
             },
             {
-              "journee": 25,
-              "opp": 1880,
-              "home": false,
-              "p_win": 0.448,
+              "journee": 15,
+              "opp": 1882,
+              "home": true,
+              "p_win": 0.53,
               "zone": "playin",
-              "win": 0.614,
-              "loss": 0.464
+              "win": 0.604,
+              "loss": 0.454
             },
             {
-              "journee": 30,
+              "journee": 13,
               "opp": 1891,
-              "home": true,
-              "p_win": 0.539,
+              "home": false,
+              "p_win": 0.354,
               "zone": "playin",
-              "win": 0.598,
-              "loss": 0.45
+              "win": 0.628,
+              "loss": 0.481
+            },
+            {
+              "journee": 17,
+              "opp": 1875,
+              "home": false,
+              "p_win": 0.382,
+              "zone": "playin",
+              "win": 0.624,
+              "loss": 0.477
             }
           ],
           "real_wins": 2,
           "real_losses": 0,
-          "wins": 19.3,
-          "losses": 18.7,
-          "p_promotion": 0.0124,
-          "p_playoffs": 0.2414,
-          "p_playin": 0.53,
-          "p_relegation": 0.021
+          "wins": 19.4,
+          "losses": 18.6,
+          "p_promotion": 0.0111,
+          "p_playoffs": 0.2447,
+          "p_playin": 0.5331,
+          "p_relegation": 0.0214
         },
         "1886": {
           "power": 67.35,
@@ -14705,59 +14706,59 @@
           "left_home": 18,
           "decisive": [
             {
-              "journee": 10,
-              "opp": 1882,
-              "home": false,
-              "p_win": 0.391,
+              "journee": 31,
+              "opp": 1876,
+              "home": true,
+              "p_win": 0.508,
               "zone": "playoffs",
-              "win": 0.416,
-              "loss": 0.267
+              "win": 0.404,
+              "loss": 0.25
             },
             {
-              "journee": 7,
+              "journee": 11,
+              "opp": 1891,
+              "home": true,
+              "p_win": 0.588,
+              "zone": "playin",
+              "win": 0.697,
+              "loss": 0.546
+            },
+            {
+              "journee": 28,
               "opp": 1879,
+              "home": true,
+              "p_win": 0.596,
+              "zone": "playin",
+              "win": 0.694,
+              "loss": 0.548
+            },
+            {
+              "journee": 36,
+              "opp": 1891,
               "home": false,
-              "p_win": 0.409,
+              "p_win": 0.401,
               "zone": "playoffs",
-              "win": 0.41,
-              "loss": 0.266
+              "win": 0.415,
+              "loss": 0.27
             },
             {
-              "journee": 34,
-              "opp": 1875,
-              "home": true,
-              "p_win": 0.618,
-              "zone": "playin",
-              "win": 0.685,
-              "loss": 0.542
-            },
-            {
-              "journee": 23,
-              "opp": 1888,
-              "home": true,
-              "p_win": 0.724,
-              "zone": "playin",
-              "win": 0.67,
-              "loss": 0.528
-            },
-            {
-              "journee": 5,
-              "opp": 1880,
+              "journee": 20,
+              "opp": 1890,
               "home": false,
-              "p_win": 0.498,
+              "p_win": 0.402,
               "zone": "playin",
-              "win": 0.701,
-              "loss": 0.56
+              "win": 0.721,
+              "loss": 0.578
             }
           ],
           "real_wins": 1,
           "real_losses": 1,
           "wins": 20.1,
           "losses": 17.9,
-          "p_promotion": 0.0197,
-          "p_playoffs": 0.3247,
-          "p_playin": 0.6312,
-          "p_relegation": 0.012
+          "p_promotion": 0.021,
+          "p_playoffs": 0.3267,
+          "p_playin": 0.6357,
+          "p_relegation": 0.0116
         },
         "1887": {
           "power": 74.58,
@@ -15007,59 +15008,59 @@
           "left_home": 17,
           "decisive": [
             {
+              "journee": 35,
+              "opp": 1876,
+              "home": false,
+              "p_win": 0.495,
+              "zone": "promotion",
+              "win": 0.596,
+              "loss": 0.418
+            },
+            {
               "journee": 5,
               "opp": 1876,
               "home": true,
               "p_win": 0.677,
               "zone": "promotion",
-              "win": 0.56,
+              "win": 0.561,
               "loss": 0.386
             },
             {
-              "journee": 12,
+              "journee": 23,
               "opp": 1883,
-              "home": false,
-              "p_win": 0.499,
+              "home": true,
+              "p_win": 0.68,
               "zone": "promotion",
-              "win": 0.585,
+              "win": 0.558,
+              "loss": 0.39
+            },
+            {
+              "journee": 29,
+              "opp": 1886,
+              "home": true,
+              "p_win": 0.747,
+              "zone": "promotion",
+              "win": 0.542,
+              "loss": 0.394
+            },
+            {
+              "journee": 25,
+              "opp": 1879,
+              "home": false,
+              "p_win": 0.583,
+              "zone": "promotion",
+              "win": 0.565,
               "loss": 0.421
-            },
-            {
-              "journee": 17,
-              "opp": 1877,
-              "home": true,
-              "p_win": 0.756,
-              "zone": "promotion",
-              "win": 0.544,
-              "loss": 0.382
-            },
-            {
-              "journee": 4,
-              "opp": 1882,
-              "home": false,
-              "p_win": 0.566,
-              "zone": "promotion",
-              "win": 0.566,
-              "loss": 0.424
-            },
-            {
-              "journee": 15,
-              "opp": 1893,
-              "home": true,
-              "p_win": 0.744,
-              "zone": "promotion",
-              "win": 0.539,
-              "loss": 0.4
             }
           ],
           "real_wins": 1,
           "real_losses": 1,
-          "wins": 26.0,
-          "losses": 12.0,
-          "p_promotion": 0.5039,
-          "p_playoffs": 0.9475,
-          "p_playin": 0.9913,
-          "p_relegation": 0.0001
+          "wins": 25.9,
+          "losses": 12.1,
+          "p_promotion": 0.5048,
+          "p_playoffs": 0.9458,
+          "p_playin": 0.9905,
+          "p_relegation": 0.0
         },
         "1888": {
           "power": 61.34,
@@ -15319,22 +15320,13 @@
           "left_home": 18,
           "decisive": [
             {
-              "journee": 37,
-              "opp": 1889,
-              "home": false,
-              "p_win": 0.417,
-              "zone": "relegation",
-              "win": 0.288,
-              "loss": 0.448
-            },
-            {
-              "journee": 4,
-              "opp": 1878,
+              "journee": 31,
+              "opp": 1930,
               "home": true,
               "p_win": 0.615,
               "zone": "relegation",
-              "win": 0.319,
-              "loss": 0.479
+              "win": 0.311,
+              "loss": 0.482
             },
             {
               "journee": 5,
@@ -15342,36 +15334,45 @@
               "home": false,
               "p_win": 0.428,
               "zone": "relegation",
-              "win": 0.296,
+              "win": 0.283,
+              "loss": 0.446
+            },
+            {
+              "journee": 10,
+              "opp": 1889,
+              "home": true,
+              "p_win": 0.604,
+              "zone": "relegation",
+              "win": 0.314,
+              "loss": 0.474
+            },
+            {
+              "journee": 30,
+              "opp": 1878,
+              "home": false,
+              "p_win": 0.428,
+              "zone": "relegation",
+              "win": 0.288,
               "loss": 0.444
             },
             {
-              "journee": 31,
-              "opp": 1930,
+              "journee": 13,
+              "opp": 1881,
               "home": true,
-              "p_win": 0.615,
+              "p_win": 0.551,
               "zone": "relegation",
-              "win": 0.325,
-              "loss": 0.47
-            },
-            {
-              "journee": 23,
-              "opp": 1886,
-              "home": false,
-              "p_win": 0.276,
-              "zone": "relegation",
-              "win": 0.283,
-              "loss": 0.418
+              "win": 0.308,
+              "loss": 0.46
             }
           ],
           "real_wins": 0,
           "real_losses": 2,
           "wins": 14.1,
           "losses": 23.9,
-          "p_promotion": 0.0002,
-          "p_playoffs": 0.0082,
-          "p_playin": 0.0475,
-          "p_relegation": 0.3808
+          "p_promotion": 0.0001,
+          "p_playoffs": 0.0075,
+          "p_playin": 0.0489,
+          "p_relegation": 0.3766
         },
         "1889": {
           "power": 60.89,
@@ -15636,17 +15637,26 @@
               "home": true,
               "p_win": 0.604,
               "zone": "relegation",
-              "win": 0.366,
-              "loss": 0.517
+              "win": 0.357,
+              "loss": 0.532
             },
             {
-              "journee": 18,
-              "opp": 1875,
+              "journee": 36,
+              "opp": 1878,
               "home": true,
-              "p_win": 0.462,
+              "p_win": 0.605,
               "zone": "relegation",
-              "win": 0.348,
-              "loss": 0.49
+              "win": 0.364,
+              "loss": 0.52
+            },
+            {
+              "journee": 12,
+              "opp": 1878,
+              "home": false,
+              "p_win": 0.418,
+              "zone": "relegation",
+              "win": 0.336,
+              "loss": 0.492
             },
             {
               "journee": 37,
@@ -15654,17 +15664,8 @@
               "home": true,
               "p_win": 0.583,
               "zone": "relegation",
-              "win": 0.365,
-              "loss": 0.507
-            },
-            {
-              "journee": 28,
-              "opp": 1930,
-              "home": false,
-              "p_win": 0.417,
-              "zone": "relegation",
-              "win": 0.341,
-              "loss": 0.483
+              "win": 0.363,
+              "loss": 0.517
             },
             {
               "journee": 10,
@@ -15672,18 +15673,18 @@
               "home": false,
               "p_win": 0.396,
               "zone": "relegation",
-              "win": 0.34,
-              "loss": 0.481
+              "win": 0.337,
+              "loss": 0.485
             }
           ],
           "real_wins": 0,
           "real_losses": 2,
           "wins": 13.7,
           "losses": 24.3,
-          "p_promotion": 0.0,
-          "p_playoffs": 0.0058,
-          "p_playin": 0.0352,
-          "p_relegation": 0.4249
+          "p_promotion": 0.0001,
+          "p_playoffs": 0.0048,
+          "p_playin": 0.0332,
+          "p_relegation": 0.4269
         },
         "1890": {
           "power": 67.51,
@@ -15905,59 +15906,59 @@
           "left_home": 18,
           "decisive": [
             {
-              "journee": 33,
-              "opp": 1881,
-              "home": true,
-              "p_win": 0.691,
-              "zone": "playin",
-              "win": 0.615,
-              "loss": 0.457
-            },
-            {
-              "journee": 14,
-              "opp": 1880,
+              "journee": 4,
+              "opp": 1886,
               "home": false,
-              "p_win": 0.502,
+              "p_win": 0.41,
               "zone": "playin",
-              "win": 0.643,
-              "loss": 0.49
+              "win": 0.668,
+              "loss": 0.51
             },
             {
-              "journee": 31,
-              "opp": 1875,
-              "home": false,
-              "p_win": 0.434,
-              "zone": "playin",
-              "win": 0.652,
-              "loss": 0.504
-            },
-            {
-              "journee": 37,
+              "journee": 17,
               "opp": 1884,
-              "home": false,
-              "p_win": 0.49,
+              "home": true,
+              "p_win": 0.672,
               "zone": "playin",
-              "win": 0.643,
-              "loss": 0.495
+              "win": 0.626,
+              "loss": 0.475
             },
             {
-              "journee": 7,
-              "opp": 1882,
+              "journee": 9,
+              "opp": 1888,
               "home": true,
-              "p_win": 0.583,
+              "p_win": 0.727,
               "zone": "playin",
-              "win": 0.63,
-              "loss": 0.483
+              "win": 0.616,
+              "loss": 0.467
+            },
+            {
+              "journee": 16,
+              "opp": 1881,
+              "home": false,
+              "p_win": 0.512,
+              "zone": "playin",
+              "win": 0.647,
+              "loss": 0.502
+            },
+            {
+              "journee": 28,
+              "opp": 1877,
+              "home": true,
+              "p_win": 0.609,
+              "zone": "playin",
+              "win": 0.632,
+              "loss": 0.487
             }
           ],
           "real_wins": 0,
           "real_losses": 2,
           "wins": 19.6,
           "losses": 18.4,
-          "p_promotion": 0.0133,
-          "p_playoffs": 0.2703,
-          "p_playin": 0.5673,
-          "p_relegation": 0.0172
+          "p_promotion": 0.012,
+          "p_playoffs": 0.2798,
+          "p_playin": 0.5761,
+          "p_relegation": 0.0161
         },
         "1891": {
           "power": 67.59,
@@ -16233,31 +16234,13 @@
           "left_home": 18,
           "decisive": [
             {
-              "journee": 28,
-              "opp": 1883,
+              "journee": 31,
+              "opp": 1889,
               "home": true,
-              "p_win": 0.518,
+              "p_win": 0.738,
               "zone": "playin",
-              "win": 0.617,
-              "loss": 0.47
-            },
-            {
-              "journee": 33,
-              "opp": 1877,
-              "home": false,
-              "p_win": 0.423,
-              "zone": "playin",
-              "win": 0.629,
-              "loss": 0.484
-            },
-            {
-              "journee": 25,
-              "opp": 1875,
-              "home": true,
-              "p_win": 0.623,
-              "zone": "playin",
-              "win": 0.599,
-              "loss": 0.457
+              "win": 0.578,
+              "loss": 0.422
             },
             {
               "journee": 22,
@@ -16265,27 +16248,45 @@
               "home": false,
               "p_win": 0.464,
               "zone": "playin",
-              "win": 0.619,
-              "loss": 0.479
+              "win": 0.621,
+              "loss": 0.466
             },
             {
-              "journee": 4,
-              "opp": 1880,
-              "home": true,
-              "p_win": 0.685,
+              "journee": 10,
+              "opp": 1893,
+              "home": false,
+              "p_win": 0.407,
               "zone": "playin",
-              "win": 0.59,
-              "loss": 0.45
+              "win": 0.63,
+              "loss": 0.476
+            },
+            {
+              "journee": 25,
+              "opp": 1875,
+              "home": true,
+              "p_win": 0.623,
+              "zone": "playin",
+              "win": 0.597,
+              "loss": 0.443
+            },
+            {
+              "journee": 38,
+              "opp": 1930,
+              "home": true,
+              "p_win": 0.746,
+              "zone": "playin",
+              "win": 0.576,
+              "loss": 0.423
             }
           ],
           "real_wins": 0,
           "real_losses": 2,
           "wins": 19.4,
           "losses": 18.6,
-          "p_promotion": 0.0119,
-          "p_playoffs": 0.247,
-          "p_playin": 0.5458,
-          "p_relegation": 0.0187
+          "p_promotion": 0.0131,
+          "p_playoffs": 0.2553,
+          "p_playin": 0.5374,
+          "p_relegation": 0.0204
         },
         "1893": {
           "power": 67.56,
@@ -16507,22 +16508,31 @@
           "left_home": 19,
           "decisive": [
             {
-              "journee": 7,
-              "opp": 1876,
+              "journee": 23,
+              "opp": 1879,
               "home": false,
-              "p_win": 0.33,
+              "p_win": 0.414,
               "zone": "playoffs",
-              "win": 0.501,
-              "loss": 0.348
+              "win": 0.49,
+              "loss": 0.327
             },
             {
-              "journee": 4,
-              "opp": 1877,
+              "journee": 18,
+              "opp": 1879,
               "home": true,
-              "p_win": 0.61,
+              "p_win": 0.601,
               "zone": "playoffs",
-              "win": 0.456,
-              "loss": 0.312
+              "win": 0.454,
+              "loss": 0.307
+            },
+            {
+              "journee": 35,
+              "opp": 1886,
+              "home": true,
+              "p_win": 0.599,
+              "zone": "playoffs",
+              "win": 0.453,
+              "loss": 0.307
             },
             {
               "journee": 36,
@@ -16530,36 +16540,27 @@
               "home": false,
               "p_win": 0.435,
               "zone": "playoffs",
-              "win": 0.479,
-              "loss": 0.337
+              "win": 0.478,
+              "loss": 0.332
             },
             {
-              "journee": 26,
-              "opp": 1883,
-              "home": true,
-              "p_win": 0.518,
+              "journee": 7,
+              "opp": 1876,
+              "home": false,
+              "p_win": 0.33,
               "zone": "playoffs",
-              "win": 0.467,
-              "loss": 0.326
-            },
-            {
-              "journee": 31,
-              "opp": 1885,
-              "home": true,
-              "p_win": 0.645,
-              "zone": "playoffs",
-              "win": 0.448,
-              "loss": 0.308
+              "win": 0.491,
+              "loss": 0.348
             }
           ],
           "real_wins": 1,
           "real_losses": 1,
-          "wins": 20.7,
-          "losses": 17.3,
-          "p_promotion": 0.0253,
-          "p_playoffs": 0.3987,
-          "p_playin": 0.7062,
-          "p_relegation": 0.0065
+          "wins": 20.6,
+          "losses": 17.4,
+          "p_promotion": 0.0257,
+          "p_playoffs": 0.3952,
+          "p_playin": 0.7032,
+          "p_relegation": 0.0077
         }
       }
     }
