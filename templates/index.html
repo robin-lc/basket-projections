@@ -91,7 +91,7 @@
     </div>
     <div>
       <h2>Profil des effectifs</h2>
-      <p class="note">Notes moyennes des joueurs de la rotation, pondérées par les minutes. Les pointillés marquent la médiane des équipes de la ligue.</p>
+      <p class="note">Notes moyennes des joueurs de la rotation, pondérées par les minutes. Les pointillés marquent la médiane des équipes de la ligue. Couleur = force projetée : bleu au-dessus de la moyenne, rouge en dessous, plus foncé quand l'écart est grand.</p>
       <div class="card"><svg id="scatter" role="img" aria-label="Attaque contre défense par équipe"></svg></div>
     </div>
   </div>
@@ -251,7 +251,7 @@ function scatter() {
   const xs = pts.map(t => t.profile.attaque), ys = pts.map(t => t.profile.defense_reb);
   const lo = Math.min(...xs, ...ys, 50) - 5, hi = Math.max(...xs, ...ys, 50) + 5;
   const X = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r), Y = v => H - m.b - (v - lo) / (hi - lo) * (H - m.t - m.b);
-  const grid = css("--border");
+  const maxAbs = Math.max(...pts.map(t => Math.abs(t.power_rel))) || 1, grid = css("--border");
   for (let v = Math.ceil(lo / 10) * 10; v <= hi; v += 10) {
     el("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, stroke: grid }, svg);
     el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: grid }, svg);
@@ -267,10 +267,11 @@ function scatter() {
     const sel = t.id === selected, x = X(t.profile.attaque), y = Y(t.profile.defense_reb);
     const g = el("g", { style: "cursor:pointer" }, svg);
     el("circle", { cx: x, cy: y, r: 12, fill: "transparent" }, g);  // 24px hit area
-    el("circle", { cx: x, cy: y, r: sel ? 6 : 4.5, fill: sel ? css("--orange") : css("--blue"),
-      stroke: css("--surface"), "stroke-width": 2 }, g);
+    const strong = 0.35 + 0.65 * Math.abs(t.power_rel) / maxAbs;  // same colours as the Force column: blue above average, red below
+    el("circle", { cx: x, cy: y, r: sel ? 6 : 4.5, fill: sel ? css("--good") : css(t.power_rel >= 0 ? "--blue" : "--red"),  // selected team: green, apart from the blue/red force scale
+      "fill-opacity": sel ? 1 : strong, stroke: css("--surface"), "stroke-width": 2 }, g);
     el("text", { x: x + 8, y: y + 4, class: "lbl", "font-weight": sel ? 700 : 400 }, g, t.code);
-    hover(g, `Attaque ${t.profile.attaque} · Défense ${t.profile.defense_reb}`, t.name);
+    hover(g, `Attaque ${t.profile.attaque} · Défense ${t.profile.defense_reb} · Force ${t.power_rel > 0 ? "+" : ""}${t.power_rel.toFixed(1).replace(".", ",")}`, t.name);
     g.addEventListener("click", () => select(t.id));
   }
 }
