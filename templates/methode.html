@@ -221,7 +221,7 @@ une rotation type de 10 joueurs (200 minutes = 5 joueurs × 40 minutes) :</p>
 <p>Le tableau des équipes affiche la force <b>relative</b> : l'écart avec la moyenne des équipes de la ligue.</p>`]);
 
 S.push(["victoire", "Probabilité de victoire", `
-<p>Sur les ${cal.team_seasons} saisons d'équipe d'Élite 2 passées, on relie la force d'une équipe à son pourcentage de victoires :</p>
+<p>Sur les saisons d'Élite 2 passées (${cal.team_seasons} bilans au total : chaque équipe, chaque saison), on relie la force d'une équipe à son pourcentage de victoires :</p>
 <pre>% de victoires ≈ 50 % + b × (force − force moyenne)</pre>
 <p>On obtient <b>b = ${nf(ptsPerPower * 100, 1)} % de victoires par point de force</b> (R² = ${nf(cal.r2)}). Pour un match entre
 deux équipes A et B :</p>
