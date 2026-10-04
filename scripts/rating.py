@@ -151,7 +151,7 @@ def position(p):
 
 
 def played_matches(comp_id, lnb):
-    """Current season: [(journée, home id, away id, home won, time)], from the players' game logs.
+    """[(journée, home id, away id, home margin in points, time)] of a competition, from the players' game logs.
     Journée of a match = max over both teams of "n-th game of the season" (robust to postponed games)."""
     votes = Counter()
     for p in lnb["players"].values():
@@ -162,13 +162,13 @@ def played_matches(comp_id, lnb):
                 opp = g["away_team"]["external_id"]
                 home, away = (s["team"], opp) if g["is_home_game"] else (opp, s["team"])
                 hp, ap = map(int, g["score"].split(" - "))
-                votes[(g["match_time_utc"], home, away, hp > ap)] += 1
+                votes[(g["match_time_utc"], home, away, hp - ap)] += 1
     # ponytail: >= 3 logs per match drops the bogus pairs a traded player creates (he is filed under his first team)
     count, out = Counter(), []
-    for time, home, away, home_won in sorted(m for m, n in votes.items() if n >= 3):
+    for time, home, away, margin in sorted(m for m, n in votes.items() if n >= 3):
         count[home] += 1
         count[away] += 1
-        out.append((max(count[home], count[away]), home, away, home_won, time))
+        out.append((max(count[home], count[away]), home, away, margin, time))
     return out
 
 

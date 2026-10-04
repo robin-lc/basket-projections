@@ -7,6 +7,8 @@ Team power = team Game Score per game = Σ projected minutes × GS40 / 40 over a
 Calibration on past Élite 2 seasons (from lnb_stats.json game logs):
   win% ≈ 0.5 + b × (power − season mean)   ->  game model P(A beats B) = logistic(4b × (pA − pB) ± h)
   h = home advantage, logit of the home win rate.
+Simulated games also get a point margin, logistic around s × (k × Δpower + h), so that ties in the standings can be broken
+with the LNB rules (rank_tied).
 """
 import datetime
 import json
@@ -77,33 +79,79 @@ def calibrate(lnb):
     ss_res = sum((y - b * x) ** 2 for x, y in zip(xs, ys))
     r2 = 1 - ss_res / sum(y * y for y in ys)
     home = home_w / home_n
-    return {"k": 4 * b, "h": math.log(home / (1 - home)), "home_win": home, "r2": r2, "team_seasons": len(xs)}
+    k, h = 4 * b, math.log(home / (1 - home))
+    # margin scale: home margin ≈ s × logit(P(home win)) over the same past games (regression through 0)
+    xm = []
+    for cid, c in comps.items():
+        if c["abbrev"] == "PROB" and c["year"] < SEASON:
+            power = {t: r[1] for t, r in team_records(cid, lnb).items()}
+            xm += [(k * (power[a] - power[b]) + h, m) for _, a, b, m, _ in played_matches(cid, lnb) if a in power and b in power]
+    s = sum(x * m for x, m in xm) / sum(x * x for x, _ in xm)
+    return {"k": k, "h": h, "s": s, "home_win": home, "r2": r2, "team_seasons": len(xs)}
 
 
-def simulate(powers, k, h, sims=SIMS, seed=2026, played=(), base=None, track=()):
+def rank_tied(group, margin, rng, overall=None):
+    """LNB rules (règlement, art. 205.2) for teams with the same record. `margin` = {(home, away): home margin}.
+    Criteria in order: wins between them, point difference between them, overall point difference, draw. As soon as a
+    criterion splits the group, each subgroup still tied is ranked again from the first criterion."""
+    if len(group) < 2:
+        return list(group)
+    if overall is None:  # overall point difference, same for every subgroup
+        overall = Counter()
+        for (a, b), m in margin.items():
+            overall[a] += m
+            overall[b] -= m
+    wins, diff = Counter(), Counter()
+    for a in group:
+        for b in group:
+            m = margin.get((a, b))
+            if m is not None and a != b:
+                wins[a if m > 0 else b] += 1
+                diff[a] += m
+                diff[b] -= m
+    # ponytail: skips "points scored" (between them, then overall) after each point difference: margins only, rare
+    # ponytail: teams that have not all met yet (before the last journées) still go through the head-to-head criteria
+    for crit in (wins, diff, overall):
+        values = sorted({crit[t] for t in group}, reverse=True)
+        if len(values) > 1:
+            return [t for v in values for t in rank_tied([t for t in group if crit[t] == v], margin, rng, overall)]
+    return rng.sample(list(group), len(group))
+
+
+def simulate(powers, k, h, s, sims=SIMS, seed=2026, played=None, track=()):
     """Double round robin. -> {team: [P(rank 1), ..., P(rank n)]}, {team: expected wins}, stakes.
-    `played` = (home, away) games already played, `base` = wins they gave: only the other games are simulated.
+    `played` = {(home, away): home margin} of the games already played: only the other games are simulated.
     stakes = {(home, away): {team: {zone: (P(zone | team wins it), P(zone | team loses it))}}} for the `track`ed games."""
     rng = random.Random(seed)
     teams = list(powers)
     n = len(teams)
-    done = set(played)
-    p_home = {(a, b): 1 / (1 + math.exp(-(k * (powers[a] - powers[b]) + h)))
-              for a in teams for b in teams if a != b and (a, b) not in done}
-    track = [m for m in track if m in p_home]
+    played = played or {}
+    base = Counter(a if m > 0 else b for (a, b), m in played.items())
+    logit_home = {(a, b): k * (powers[a] - powers[b]) + h
+                  for a in teams for b in teams if a != b and (a, b) not in played}
+    track = [m for m in track if m in logit_home]
     tracked = set(track)
     ranks = {t: [0] * n for t in teams}
     wins_total = Counter()
     hits = defaultdict(Counter)  # (game, team, won it) -> zone mask -> sims
     for _ in range(sims):
-        wins = Counter(base or {})
+        wins = Counter(base)
+        margin = dict(played)
         winner = {}
-        for m, p in p_home.items():
-            w = m[0] if rng.random() < p else m[1]
+        for m, x in logit_home.items():
+            # margin ~ logistic(s·x, s): the home team wins with probability logistic(x), as in the game model
+            u = rng.random() or 0.5
+            margin[m] = s * (x - math.log(u / (1 - u)))
+            w = m[0] if margin[m] > 0 else m[1]
             wins[w] += 1
             if m in tracked:
                 winner[m] = w
-        order = sorted(teams, key=lambda t: (-wins[t], rng.random()))  # ponytail: random tiebreak, not LNB rules
+        order, overall = [], Counter()
+        for (a, b), mg in margin.items():
+            overall[a] += mg
+            overall[b] -= mg
+        for v in sorted(set(wins[t] for t in teams), reverse=True):
+            order += rank_tied([t for t in teams if wins[t] == v], margin, rng, overall)
         for i, t in enumerate(order):
             ranks[t][i] += 1
         wins_total.update(wins)
@@ -202,14 +250,14 @@ def main():
         if a["name"].casefold() not in players:
             print(f"data/absents.txt : « {a['name']} » introuvable dans l'effectif (orthographe de la page Joueurs)")
     cal = calibrate(lnb)
-    print(f"calibration: k={cal['k']:.3f}, home win {cal['home_win']:.1%}, R²={cal['r2']:.2f} "
+    print(f"calibration: k={cal['k']:.3f}, s={cal['s']:.2f} pts, home win {cal['home_win']:.1%}, R²={cal['r2']:.2f} "
           f"on {cal['team_seasons']} team-seasons")
 
     ctx = prepare(lnb)
     games = 2 * (len(roster["teams"]) - 1)
     comp = max(int(c) for c, v in lnb["competitions"].items() if v["abbrev"] == "PROB" and v["year"] == SEASON)
     matches = played_matches(comp, lnb)
-    results = {(home, away): home_won for _, home, away, home_won, _ in matches}
+    results = {(home, away): margin > 0 for _, home, away, margin, _ in matches}
     # schedule (fetch_calendar.py): next journée and remaining games
     schedule = json.load(open("data/calendar_2026.json", encoding="utf-8"))["matches"]
     # History: one snapshot per journée, J0 = before the season. Real results up to journée j are kept, the rest is
@@ -226,16 +274,16 @@ def main():
         # ponytail: an absent player stays out for every remaining game, even with a known return date
         teams = build_teams(roster, rate_players(ctx, roster, cutoff), max(day, today) if j == last_j else day)
         real = Counter()
-        for _, home, away, home_won, _ in done:
-            real[home if home_won else away] += 1
-        played = [(home, away) for _, home, away, _, _ in done]
+        for _, home, away, margin, _ in done:
+            real[home if margin > 0 else away] += 1
+        played = {(home, away): margin for _, home, away, margin, _ in done}
         powers = {t["id"]: t["power"] for t in teams}
         played_set = set(played)
         remaining = [m for m in schedule if (m["home"], m["away"]) not in played_set]
         upcoming = [m for m in schedule if m["journee"] == j + 1]
         # stakes of every remaining game for the latest snapshot (team sheet), of the next journée only before (too slow)
         track = [(m["home"], m["away"]) for m in (remaining if j == last_j else upcoming)]
-        ranks, wins, stakes = simulate(powers, cal["k"], cal["h"], played=played, base=real, track=track)
+        ranks, wins, stakes = simulate(powers, cal["k"], cal["h"], cal["s"], played=played, track=track)
         p_home = lambda m: 1 / (1 + math.exp(-(cal["k"] * (powers[m["home"]] - powers[m["away"]]) + cal["h"])))
         mean = sum(powers.values()) / len(powers)
 
@@ -292,15 +340,21 @@ def main():
 
 
 def selftest():
-    ranks, wins, _ = simulate({"A": 10, "B": 0}, k=1, h=0, sims=2000)
+    ranks, wins, _ = simulate({"A": 10, "B": 0}, k=1, h=0, s=6, sims=2000)
     assert ranks["A"][0] > 0.99 and abs(sum(ranks["A"]) - 1) < 1e-9
     assert abs(wins["A"] + wins["B"] - 2) < 1e-9          # 2 games per season
-    ranks, _, stakes = simulate({"A": 0, "B": 0}, k=1, h=0, sims=4000, track=[("A", "B")])
+    ranks, _, stakes = simulate({"A": 0, "B": 0}, k=1, h=0, s=6, sims=4000, track=[("A", "B")])
     assert 0.45 < ranks["A"][0] < 0.55                     # equal teams ~ coin flip
     win, loss = stakes[("A", "B")]["A"]["promotion"]
     assert 0.7 < win < 0.8 and 0.2 < loss < 0.3            # winning A-B: 1st unless B wins B-A, then a 1-1 coin flip
-    ranks, wins, _ = simulate({"A": 0, "B": 0}, k=1, h=0, sims=100, played=[("A", "B"), ("B", "A")], base={"A": 2})
+    ranks, wins, _ = simulate({"A": 0, "B": 0}, k=1, h=0, s=6, sims=100, played={("A", "B"): 5, ("B", "A"): -3})
     assert ranks["A"][0] == 1 and wins["A"] == 2           # played games are kept, not re-simulated
+    # LNB tiebreak: A, B, C 2-2 between them -> point difference between them: A +10-4-1+5 = 10, B -7, C -3
+    m = {("A", "B"): 10, ("B", "A"): 4, ("B", "C"): 2, ("C", "B"): 3, ("C", "A"): 1, ("A", "C"): 5}
+    assert rank_tied(["C", "B", "A"], m, random.Random(0)) == ["A", "C", "B"]
+    # A wins all 4, then the rule restarts on B, C: B-C point difference (C +19) decides, not the 3-team one (B -21, C -41)
+    m = {("A", "B"): 1, ("B", "A"): -1, ("A", "C"): 30, ("C", "A"): -30, ("B", "C"): 1, ("C", "B"): 20}
+    assert rank_tied(["B", "C", "A"], m, random.Random(0)) == ["A", "C", "B"]
     print("selftest ok")
 
 
