@@ -77,7 +77,6 @@
     <button id="next" aria-label="Journée suivante">▶</button>
     <b id="jlabel"></b>
   </div>
-  <div class="tiles" id="tiles"></div>
 
   <div class="grid2">
     <div>
@@ -177,7 +176,6 @@ function view() {
 }
 
 // ---------- header ----------
-const cal = D.calibration;
 $("h1").textContent = Z.promotion === 1 ? "1er" : `Top ${Z.promotion}`;
 $("h9").textContent = "Play-off";
 $("hpi").textContent = "Play-in";
@@ -188,20 +186,6 @@ function header() {
     : `J${J} · ${snap.matches - H[J - 1].matches < full ? `${snap.matches - H[J - 1].matches}/${full} matchs joués` : "terminée"}`;
   $("sub").textContent = `${D.competition} ${D.season} · ${N} équipes · ${D.games} matchs chacune · ` +
     (J === 0 ? "projection avant saison" : `projection après la journée ${J} (résultats réels + matchs restants simulés)`);
-  $("tiles").replaceChildren();
-  const fav = [...T].sort((a, b) => b.p_promotion - a.p_promotion)[0];
-  const tiles = [
-    ["Favori", fav.name, `${pct(fav.p_promotion)} de finir 1er`],
-    ["Victoires attendues du favori", fav.wins.toFixed(1).replace(".", ","), `sur ${D.games} matchs`],
-    ["Avantage du terrain", pct(cal.home_win), "de victoires à domicile (saisons passées)"],
-    ["Données complètes", `${T.filter(t => t.complete).length} / ${N} équipes`, "toute la rotation est notée (✓)"],
-    ["Fiabilité du modèle", `R² = ${cal.r2.toFixed(2).replace(".", ",")}`, `force → % de victoires, ${cal.team_seasons} saisons d'équipes`],
-  ];
-  for (const [k, v, d] of tiles) {
-    const t = h("div", null, "tile");
-    t.append(h("div", k, "k"), h("div", v, "v"), h("div", d, "d"));
-    $("tiles").append(t);
-  }
 }
 // ---------- data completeness ----------
 const rated = t => t.rotation_size - t.unrated_rotation;
