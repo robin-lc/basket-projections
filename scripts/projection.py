@@ -24,6 +24,13 @@ ROTATION = [33, 31, 29, 27, 25, 20, 15, 10, 6, 4]  # minutes by rank in the team
 SIMS = 10_000
 # Élite 2 2026/27: 1st promoted, 2-6 play-offs, 7-10 play-in, last 2 relegated. Probabilities are cumulative: top 6, top 10
 PROMOTION, PLAYOFFS, PLAYIN, RELEGATION = 1, 6, 10, 2
+ZONES = ["promotion", "playoffs", "playin", "relegation"]
+DECISIVE = 5  # most decisive remaining matches kept per team
+
+
+def zone_mask(rank, n):
+    """Bit i set = rank (0 = 1st) is in ZONES[i]."""
+    return (rank < PROMOTION) | (rank < PLAYOFFS) << 1 | (rank < PLAYIN) << 2 | (rank >= n - RELEGATION) << 3
 
 
 def team_records(comp_id, lnb):
@@ -72,26 +79,42 @@ def calibrate(lnb):
     return {"k": 4 * b, "h": math.log(home / (1 - home)), "home_win": home, "r2": r2, "team_seasons": len(xs)}
 
 
-def simulate(powers, k, h, sims=SIMS, seed=2026, played=(), base=None):
-    """Double round robin. -> {team: [P(rank 1), ..., P(rank n)]}, {team: expected wins}.
-    `played` = (home, away) games already played, `base` = wins they gave: only the other games are simulated."""
+def simulate(powers, k, h, sims=SIMS, seed=2026, played=(), base=None, track=()):
+    """Double round robin. -> {team: [P(rank 1), ..., P(rank n)]}, {team: expected wins}, stakes.
+    `played` = (home, away) games already played, `base` = wins they gave: only the other games are simulated.
+    stakes = {(home, away): {team: {zone: (P(zone | team wins it), P(zone | team loses it))}}} for the `track`ed games."""
     rng = random.Random(seed)
     teams = list(powers)
     n = len(teams)
     done = set(played)
     p_home = {(a, b): 1 / (1 + math.exp(-(k * (powers[a] - powers[b]) + h)))
               for a in teams for b in teams if a != b and (a, b) not in done}
+    track = [m for m in track if m in p_home]
+    tracked = set(track)
     ranks = {t: [0] * n for t in teams}
     wins_total = Counter()
+    hits = defaultdict(Counter)  # (game, team, won it) -> zone mask -> sims
     for _ in range(sims):
         wins = Counter(base or {})
-        for (a, b), p in p_home.items():
-            wins[a if rng.random() < p else b] += 1
+        winner = {}
+        for m, p in p_home.items():
+            w = m[0] if rng.random() < p else m[1]
+            wins[w] += 1
+            if m in tracked:
+                winner[m] = w
         order = sorted(teams, key=lambda t: (-wins[t], rng.random()))  # ponytail: random tiebreak, not LNB rules
         for i, t in enumerate(order):
             ranks[t][i] += 1
         wins_total.update(wins)
-    return {t: [c / sims for c in r] for t, r in ranks.items()}, {t: wins_total[t] / sims for t in teams}
+        if track:
+            mask = {t: zone_mask(i, n) for i, t in enumerate(order)}
+            for m, w in winner.items():
+                for t in m:
+                    hits[m, t, t == w][mask[t]] += 1
+    share = lambda c, i: sum(v for mk, v in c.items() if mk >> i & 1) / (sum(c.values()) or 1)
+    stakes = {m: {t: {z: (share(hits[m, t, True], i), share(hits[m, t, False], i)) for i, z in enumerate(ZONES)}
+                  for t in m} for m in track}
+    return {t: [c / sims for c in r] for t, r in ranks.items()}, {t: wins_total[t] / sims for t in teams}, stakes
 
 
 def absents():
@@ -185,6 +208,9 @@ def main():
     games = 2 * (len(roster["teams"]) - 1)
     comp = max(int(c) for c, v in lnb["competitions"].items() if v["abbrev"] == "PROB" and v["year"] == SEASON)
     matches = played_matches(comp, lnb)
+    results = {(home, away): home_won for _, home, away, home_won, _ in matches}
+    # schedule (fetch_calendar.py): next journée and remaining games
+    schedule = json.load(open("data/calendar_2026.json", encoding="utf-8"))["matches"]
     # History: one snapshot per journée, J0 = before the season. Real results up to journée j are kept, the rest is
     # simulated, and players are re-rated with the games played up to then (rating.rate_players).
     history = []
@@ -202,17 +228,45 @@ def main():
         for _, home, away, home_won, _ in done:
             real[home if home_won else away] += 1
         played = [(home, away) for _, home, away, _, _ in done]
-        ranks, wins = simulate({t["id"]: t["power"] for t in teams}, cal["k"], cal["h"], played=played, base=real)
+        powers = {t["id"]: t["power"] for t in teams}
+        played_set = set(played)
+        remaining = [m for m in schedule if (m["home"], m["away"]) not in played_set]
+        upcoming = [m for m in schedule if m["journee"] == j + 1]
+        # stakes of every remaining game for the latest snapshot (team sheet), of the next journée only before (too slow)
+        track = [(m["home"], m["away"]) for m in (remaining if j == last_j else upcoming)]
+        ranks, wins, stakes = simulate(powers, cal["k"], cal["h"], played=played, base=real, track=track)
+        p_home = lambda m: 1 / (1 + math.exp(-(cal["k"] * (powers[m["home"]] - powers[m["away"]]) + cal["h"])))
+        mean = sum(powers.values()) / len(powers)
+
+        def stake(m, team):
+            """The zone whose probability this game moves the most for `team`."""
+            z, (w, l) = max(stakes.get((m["home"], m["away"]), {}).get(team, {}).items(), key=lambda x: abs(x[1][0] - x[1][1]),
+                            default=(None, (0, 0)))
+            return {"zone": z, "win": round(w, 3), "loss": round(l, 3)} if z else None
+
+        nxt = [{"home": m["home"], "away": m["away"], "time": m["time"], "p_home": round(p_home(m), 3),
+                "home_won": results.get((m["home"], m["away"])) if j < last_j else None,
+                "stakes": {str(t): stake(m, t) for t in (m["home"], m["away"])}} for m in upcoming]
         for t in teams:
             r = ranks[t["id"]]
+            mine = [m for m in remaining if t["id"] in (m["home"], m["away"])]
+            opp = lambda m: m["away"] if m["home"] == t["id"] else m["home"]
+            decisive = sorted(({"journee": m["journee"], "opp": opp(m), "home": m["home"] == t["id"],
+                                "p_win": round(p_home(m) if m["home"] == t["id"] else 1 - p_home(m), 3),
+                                **(stake(m, t["id"]) or {})} for m in mine if j == last_j),
+                              key=lambda d: -abs(d.get("win", 0) - d.get("loss", 0)))[:DECISIVE]
             t.update({
+                # schedule difficulty: mean power of the remaining opponents, relative to the league mean
+                "sos": round(sum(powers[opp(m)] for m in mine) / len(mine) - mean, 2) if mine else None,
+                "left": len(mine), "left_home": sum(m["home"] == t["id"] for m in mine),
+                **({"decisive": decisive} if j == last_j else {}),
                 "real_wins": real[t["id"]], "real_losses": sum(t["id"] in (m[1], m[2]) for m in done) - real[t["id"]],
                 "wins": round(wins[t["id"]], 1), "losses": round(games - wins[t["id"]], 1),
                 "p_promotion": round(sum(r[:PROMOTION]), 4), "p_playoffs": round(sum(r[:PLAYOFFS]), 4),
                 "p_playin": round(sum(r[:PLAYIN]), 4),
                 "p_relegation": round(sum(r[-RELEGATION:]), 4),
             })
-        history.append({"journee": j, "matches": len(done), "teams": {t["id"]: t for t in teams}})
+        history.append({"journee": j, "matches": len(done), "next": nxt, "teams": {t["id"]: t for t in teams}})
         print(f"journée {j}: {len(done)} matchs joués", flush=True)
 
     last = history[-1]["teams"]
@@ -237,12 +291,14 @@ def main():
 
 
 def selftest():
-    ranks, wins = simulate({"A": 10, "B": 0}, k=1, h=0, sims=2000)
+    ranks, wins, _ = simulate({"A": 10, "B": 0}, k=1, h=0, sims=2000)
     assert ranks["A"][0] > 0.99 and abs(sum(ranks["A"]) - 1) < 1e-9
     assert abs(wins["A"] + wins["B"] - 2) < 1e-9          # 2 games per season
-    ranks, _ = simulate({"A": 0, "B": 0}, k=1, h=0, sims=4000)
+    ranks, _, stakes = simulate({"A": 0, "B": 0}, k=1, h=0, sims=4000, track=[("A", "B")])
     assert 0.45 < ranks["A"][0] < 0.55                     # equal teams ~ coin flip
-    ranks, wins = simulate({"A": 0, "B": 0}, k=1, h=0, sims=100, played=[("A", "B"), ("B", "A")], base={"A": 2})
+    win, loss = stakes[("A", "B")]["A"]["promotion"]
+    assert 0.7 < win < 0.8 and 0.2 < loss < 0.3            # winning A-B: 1st unless B wins B-A, then a 1-1 coin flip
+    ranks, wins, _ = simulate({"A": 0, "B": 0}, k=1, h=0, sims=100, played=[("A", "B"), ("B", "A")], base={"A": 2})
     assert ranks["A"][0] == 1 and wins["A"] == 2           # played games are kept, not re-simulated
     print("selftest ok")
 
