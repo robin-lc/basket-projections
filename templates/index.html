@@ -294,7 +294,7 @@ function table() {
     force.append(f);
     tr.append(h("td", T.indexOf(t) + 1, "num"), Object.assign(h("td", t.name, "clip"), { title: t.name }), trendCell(t, prev),
       t.real_wins + t.real_losses ? h("td", `${t.real_wins} – ${t.real_losses}`, "num") : h("td", "—", "num muted"),
-      h("td", `${Math.round(t.wins)} – ${Math.round(t.losses)}`, "num"), force,
+      h("td", `${Math.round(t.wins)} – ${D.games - Math.round(t.wins)}`, "num"), force,
       heat(t.p_promotion), heat(t.p_playoffs), heat(t.p_playin), heat(t.p_relegation, "--red"),
       sosCell(t), dataCell(t));
     return tr;
@@ -346,7 +346,7 @@ function sheet() {
   const t = T.find(t => t.id === selected), rank = T.indexOf(t) + 1;
   $("team").value = t.id;
   const tt = [
-    ["Rang projeté", `${rank}${rank > 1 ? "e" : "er"}`, `${Math.round(t.wins)} V – ${Math.round(t.losses)} D attendues`],
+    ["Rang projeté", `${rank}${rank > 1 ? "e" : "er"}`, `${Math.round(t.wins)} V – ${D.games - Math.round(t.wins)} D attendues`],
     [$("h1").textContent, pct(t.p_promotion), "de probabilité"],
     ["Play-off", pct(t.p_playoffs), `de finir dans le top ${Z.playoffs}`],
     ["Play-in", pct(t.p_playin), `de finir dans le top ${Z.playin}`],
