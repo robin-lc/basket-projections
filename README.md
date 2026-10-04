@@ -11,6 +11,7 @@ Notes des joueurs et projections des équipes d'Élite 2 (méthode : `SPECS.md`)
 ```sh
 python3 scripts/fetch_elite2.py        # effectifs
 python3 scripts/fetch_lnb_stats.py     # stats LNB match par match
+python3 scripts/fetch_calendar.py      # calendrier (prochaine journée, matchs restants)
 python3 scripts/parse_proballers.py    # après avoir ajouté des pages dans data/proballers/
 python3 scripts/rating.py              # notes
 python3 scripts/projection.py          # projections + site/
