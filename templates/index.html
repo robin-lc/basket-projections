@@ -91,7 +91,7 @@
     </div>
     <div>
       <h2>Profil des effectifs</h2>
-      <p class="note">Notes moyennes des joueurs de la rotation, pondérées par les minutes (50 = joueur médian d'Élite 2).</p>
+      <p class="note">Notes moyennes des joueurs de la rotation, pondérées par les minutes. Les pointillés marquent la médiane des équipes de la ligue.</p>
       <div class="card"><svg id="scatter" role="img" aria-label="Attaque contre défense par équipe"></svg></div>
     </div>
   </div>
@@ -237,6 +237,11 @@ function table() {
 }
 
 // ---------- scatter: attack vs defense ----------
+const leagueMedian = f => {
+  const v = T.map(f).filter(x => x != null).sort((a, b) => a - b), n = v.length;
+  return (v[(n - 1) >> 1] + v[n >> 1]) / 2;
+};
+
 function scatter() {
   const svg = $("scatter"); svg.replaceChildren();
   const W = Math.max(300, svg.parentElement.clientWidth - 24), H = Math.min(W, 420), m = { l: 36, r: 12, t: 12, b: 34 };
@@ -253,8 +258,9 @@ function scatter() {
     el("text", { x: X(v), y: H - m.b + 14, "text-anchor": "middle" }, svg, v);
     el("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }, svg, v);
   }
-  el("line", { x1: X(50), x2: X(50), y1: m.t, y2: H - m.b, stroke: css("--muted"), "stroke-dasharray": "3 3" }, svg);
-  el("line", { x1: m.l, x2: W - m.r, y1: Y(50), y2: Y(50), stroke: css("--muted"), "stroke-dasharray": "3 3" }, svg);
+  const mx = leagueMedian(t => t.profile.attaque), my = leagueMedian(t => t.profile.defense_reb);  // dashed cross = league median of the teams
+  el("line", { x1: X(mx), x2: X(mx), y1: m.t, y2: H - m.b, stroke: css("--muted"), "stroke-dasharray": "3 3" }, svg);
+  el("line", { x1: m.l, x2: W - m.r, y1: Y(my), y2: Y(my), stroke: css("--muted"), "stroke-dasharray": "3 3" }, svg);
   el("text", { x: W - m.r, y: H - 4, "text-anchor": "end" }, svg, "Attaque (tir + création) →");
   el("text", { x: 4, y: m.t - 2 }, svg, "↑ Défense (rebond + défense)");
   for (const t of [...pts].sort((a, b) => (a.id === selected) - (b.id === selected))) {
@@ -300,24 +306,25 @@ function sheet() {
       p.gs40 == null ? h("td", "—", "num muted") : h("td", p.gs40.toFixed(1).replace(".", ","), "num"));
     return tr;
   }));
-  // profile: 4 sub-scores vs league median (50)
+  // profile: 4 sub-scores, dashed tick = league median of the teams
   const svg = $("profile"); svg.replaceChildren();
-  const W = Math.max(280, svg.parentElement.clientWidth - 24), rowH = 34, left = 90, H = 4 * rowH + 30;
+  const W = Math.max(280, svg.parentElement.clientWidth - 24), rowH = 34, left = 90, H = 4 * rowH + 40;
   svg.setAttribute("width", W); svg.setAttribute("height", H);
   el("text", { x: 0, y: 12, class: "lbl", "font-weight": 600 }, svg, `Profil de ${t.name}`);
   const X = v => left + v / 100 * (W - left - 36);
   [["Tir", "tir"], ["Création", "creation"], ["Rebond", "rebond"], ["Défense", "defense"]].forEach(([label, k], i) => {
     const y = 28 + i * rowH, v = t.profile[k];
     el("text", { x: left - 8, y: y + 14, "text-anchor": "end" }, svg, label);
+    const avg = leagueMedian(t => t.profile[k]);
     el("rect", { x: X(0), y: y + 6, width: X(100) - X(0), height: 10, rx: 3, fill: css("--track") }, svg);
     if (v != null) {
       const r = el("rect", { x: X(0), y: y + 6, width: X(v) - X(0), height: 10, rx: 3, fill: css("--blue") }, svg);
       hover(r, v, `${label} · moyenne pondérée de la rotation`);
       el("text", { x: X(v) + 6, y: y + 15, class: "lbl" }, svg, v);
     } else el("text", { x: X(0) + 6, y: y + 15 }, svg, "pas de joueur noté");
+    el("line", { x1: X(avg), x2: X(avg), y1: y + 2, y2: y + 20, stroke: css("--text-2"), "stroke-width": 1.5, "stroke-dasharray": "3 2" }, svg);
   });
-  el("line", { x1: X(50), x2: X(50), y1: 24, y2: H - 4, stroke: css("--text-2"), "stroke-dasharray": "3 3" }, svg);
-  el("text", { x: X(50), y: H + 8, "text-anchor": "middle" }, svg, "médiane ligue");
+  el("text", { x: left, y: H - 2 }, svg, "pointillé = médiane des équipes");
 }
 
 for (const th of document.querySelectorAll("th[data-key]"))
