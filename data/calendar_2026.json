@@ -235,7 +235,7 @@
   {
    "journee": 3,
    "time": "2026-10-10T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1889,
    "away": 1881,
    "venue": "Kostum Park - A nous la vie"
