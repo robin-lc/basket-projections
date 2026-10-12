@@ -1,4 +1,4 @@
-"""Rate Élite 2 players (see SPECS.md) from lnb_stats.json, write a "rating" field into elite2_2026.json.
+"""Rate Élite 2 players (method: Méthode page, templates/methode.html) from lnb_stats.json, write a "rating" field into elite2_2026.json.
 
 Run after fetch_elite2.py and fetch_lnb_stats.py.  `python3 scripts/rating.py --selftest` checks the math offline.
 """
@@ -15,7 +15,7 @@ K = 250                            # minutes, prior weight and rating threshold
 GS_MIN = 100                       # minutes below which no GS40 is shown (projection.py still fills with `fill`)
 AGE_YOUNG, AGE_OLD, AGE_UP, AGE_DOWN = 25, 31, 1.05, 0.95
 CALIB_MIN, CALIB_PAIRS = 300, 15
-# Provisional coefficients from leagues.json (SPECS §7), replaced by calibration when enough transfers exist
+# Provisional coefficients from leagues.json, replaced by calibration when enough transfers exist
 LNB_LEAGUES = {  # LNB API codes (PROB = Élite 2, ex-Pro B) -> leagues.json names
                "PROB": "France Élite 2", "PROA": "France Betclic Elite",
                "ESPA": "France Espoirs Betclic Elite", "ESPB": "France Espoirs Élite 2"}
@@ -60,7 +60,7 @@ def sub_scores(s):
     shots = 2 * (s["fga"] + 0.44 * s["fta"])
     return {
         "global": game_score(s),
-        # ponytail: SPECS divides by the league TS%, a constant that doesn't change ranks, so it's skipped
+        # ponytail: no division by the league TS%, a constant that doesn't change ranks
         "tir": s["pts"] * (s["pts"] / shots if shots else 0),
         "creation": s["ast"] - 0.5 * s["tov"],
         "rebond": 0.7 * s["orb"] + 0.3 * s["drb"],

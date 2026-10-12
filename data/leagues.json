@@ -1,6 +1,6 @@
 {
   "reference": "France Élite 2 (ex-Pro B) = 1.00",
-  "usage": "stat40 convertie en équivalent Élite 2 = stat40 × coef (SPECS.md §7)",
+  "usage": "stat40 convertie en équivalent Élite 2 = stat40 × coef (page Méthode)",
   "source": "estimations (classements Eurohoops 2025-26, German Basketball Analytics 2025, coefficients FIBA BCL) ; à remplacer par des coefficients calculés dès qu'une ligue compte assez de transferts vers ou depuis l'Élite 2",
   "leagues": [
     {

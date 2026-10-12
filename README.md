@@ -1,6 +1,6 @@
 # Notes Élite 2
 
-Notes des joueurs et projections des équipes d'Élite 2 (méthode : `SPECS.md`).
+Notes des joueurs et projections des équipes d'Élite 2 (méthode : page Méthode, `templates/methode.html`, qui fait référence).
 
 - `scripts/` : le code, à lancer depuis la racine du repo
 - `data/` : données récupérées et calculées ; seuls `leagues.json`, `absents.txt` et `proballers/` (pages Proballers enregistrées à la main) se modifient à la main

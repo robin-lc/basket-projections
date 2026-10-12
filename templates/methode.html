@@ -104,7 +104,14 @@ S.push(["donnees", "Données utilisées", `
   <li><b>Ligue nationale (LNB)</b> : chaque match de chaque joueur en Betclic Élite, Élite 2, Espoirs Élite et Espoirs Élite 2,
   depuis la saison ${yy(years[years.length - 1])}, ainsi que les effectifs actuels d'Élite 2.</li>
   <li><b>Autres championnats</b> (NM1, étranger, université américaine…) : totaux par saison relevés sur Proballers pour les
-  joueurs arrivés d'ailleurs. Les saisons aux minutes manifestement incomplètes (plus de 36 points par 40 minutes) sont écartées.</li>
+  joueurs arrivés d'ailleurs. Seule la saison régulière compte, pas les play-offs ; un championnat déjà couvert par la LNB est pris chez la LNB. Les saisons aux minutes
+  manifestement incomplètes (plus de 36 points par 40 minutes, ou des points sans minutes) sont écartées.</li>
+</ul>
+<p>L'effectif d'une équipe est celui de la LNB, complété par les joueurs pas encore inscrits :</p>
+<ul>
+  <li>ceux dont le parcours LNB indique déjà ce club en Élite 2 cette saison (licence en attente…) ;</li>
+  <li>les recrues ajoutées à la main (pigiste médical, premier contrat en France…), avec leur <b>date d'arrivée</b> : elles
+  ne comptent pas pour les journées jouées avant.</li>
 </ul>
 <p>Pour chaque saison et chaque championnat, on utilise : matchs, minutes, points, tirs réussis et tentés, lancers francs
 réussis et tentés, rebonds offensifs et défensifs, passes décisives, interceptions, contres, balles perdues et fautes.</p>
@@ -137,7 +144,8 @@ ${M.lnb_coefs.map(c => `<tr><td>${c.name.replace("France ", "").replace("Elite",
   : c.calibrated ? '<span class="badge ok">mesuré</span>' : '<span class="badge">estimé</span>'}</td></tr>`).join("")}
 </tbody></table>
 <p class="note">Biais connu : on change souvent de ligue après une saison atypique (on monte après une bonne saison, on descend après
-une mauvaise). Cela gonfle un peu le coefficient d'une ligue plus forte comme la Betclic Élite.</p>
+une mauvaise). Cela gonfle un peu le coefficient d'une ligue plus forte comme la Betclic Élite, et baisse celui
+d'une ligue plus faible.</p>
 <h3>Coefficients estimés</h3>
 <p>Pour les autres championnats, le coefficient est une <b>estimation</b> tirée de classements publics des ligues
 (Eurohoops, German Basketball Analytics, coefficients FIBA). Comme on ne sait pas les convertir de façon fiable, ces minutes
@@ -156,6 +164,9 @@ de la saison en cours :</p>
   <li><b>× ${nf(A.down)}</b> par année s'il avait plus de ${A.old} ans ;</li>
   <li>pas d'ajustement entre les deux.</li>
 </ul>
+<p>L'âge est recalculé pour chaque année (année − année de naissance) : un joueur de 24 ans en
+${yy(years[years.length - 1])} reçoit × ${nf(A.up)} pour cette année-là, puis rien les années suivantes, à 25 et 26 ans.
+Sans date de naissance, pas d'ajustement.</p>
 <p>Exemple : la saison ${yy(years[years.length - 1])} d'un joueur de 20 ans est multipliée par ${nf(A.up)}<sup>${years.length}</sup> ≈ ${nf(A.up ** years.length)}.</p>`]);
 
 S.push(["historique", "Historique pondéré", `
@@ -174,7 +185,8 @@ S.push(["lissage", "Lissage vers la moyenne du poste", `
 la saison dernière, en donnant à cette moyenne le poids de <b>K = ${K} minutes</b>. Ce mélange se fait en deux temps.</p>
 <h3>1. Référence avant la saison</h3>
 <pre>référence40 = (historique40 × minutes retenues + moyenne du poste40 × ${K}) ÷ (minutes retenues + ${K})</pre>
-<p>Un joueur sans aucun historique part de la moyenne de son poste.</p>
+<p>Un joueur sans aucun historique part de la moyenne de son poste. Le poste est le premier chiffre du poste LNB
+(1 à 5) ; un joueur sans poste prend la moyenne de toute l'Élite 2.</p>
 <h3>2. Saison en cours</h3>
 <pre>stat40 finale = (stat40 ${yy(M.season)} × minutes ${yy(M.season)} + référence40 × ${K}) ÷ (minutes ${yy(M.season)} + ${K})</pre>
 <p>Au fil des matchs, la saison en cours prend le dessus : à ${K} minutes jouées, elle pèse autant que la référence.</p>
@@ -211,10 +223,13 @@ une rotation type de 10 joueurs (200 minutes = 5 joueurs × 40 minutes) :</p>
 <table><thead><tr><th>Rang</th>${M.rotation.map((_, i) => `<th class="num">${i + 1}</th>`).join("")}</tr></thead>
 <tbody><tr><td>Minutes</td>${M.rotation.map(m => `<td class="num">${m}</td>`).join("")}</tr></tbody></table>
 <pre>force = Σ (minutes × GS/40) ÷ 40</pre>
+<p>Avec moins de 10 joueurs disponibles, la moyenne des GS/40 (pondérée par les minutes distribuées) est ramenée à 200 minutes.</p>
 <ul>
   <li>Les joueurs <b>notés</b> sont classés par GS/40 et prennent les minutes en premier.</li>
-  <li>Les joueurs <b>non notés</b> ne complètent la rotation qu'ensuite, avec un GS/40 estimé (surtout la moyenne de leur poste, non affiché sous 100 minutes retenues).
-  Un joueur non noté qui n'a <b>aucune minute en Élite 2</b> cette saison (probablement un espoir) est exclu de la rotation : il reste listé, sans minutes.</li>
+  <li>Les joueurs <b>non notés</b> ne complètent la rotation qu'ensuite, avec un GS/40 estimé (surtout la moyenne de leur poste, non affiché sous
+  100 minutes, retenues + saison en cours).
+  Un joueur non noté qui n'a <b>aucune minute en Élite 2</b> cette saison (probablement un espoir) est exclu de la rotation : il reste listé, sans minutes.
+  Avant la 1<sup>re</sup> journée, aucun joueur non noté n'a encore joué : tous sont exclus de la rotation de la J0.</li>
   <li>Les joueurs <b>absents</b> (blessure longue, mise à l'écart : onglet Absents) ne reçoivent aucune minute pendant leur absence ;
   les suivants remontent dans la rotation.</li>
 </ul>
@@ -223,8 +238,10 @@ une rotation type de 10 joueurs (200 minutes = 5 joueurs × 40 minutes) :</p>
 S.push(["victoire", "Probabilité de victoire", `
 <p>Sur les saisons d'Élite 2 passées (${cal.team_seasons} bilans au total : chaque équipe, chaque saison), on relie la force d'une équipe à son pourcentage de victoires :</p>
 <pre>% de victoires ≈ 50 % + b × (force − force moyenne)</pre>
+<p>Ici, la force d'une équipe passée est le Game Score qu'elle a <b>réellement</b> produit par match cette saison-là (somme
+des Game Scores de ses joueurs), pas une projection. Seuls les bilans d'au moins 10 matchs comptent.</p>
 <p>On obtient <b>b = ${nf(ptsPerPower * 100, 1)} % de victoires par point de force</b> (R² = ${nf(cal.r2)}). Pour un match entre
-deux équipes A et B :</p>
+deux équipes A et B, une courbe logistique de même pente au centre (coefficient = 4 × b) :</p>
 <pre>P(A gagne) = 1 ÷ (1 + e<sup>−(${nf(cal.k, 3)} × (force A − force B) ± ${nf(cal.h, 3)})</sup>)</pre>
 <p>Le terme ${nf(cal.h, 3)} est l'<b>avantage du terrain</b> (+ pour l'équipe qui reçoit) : l'équipe à domicile a gagné
 ${pc(cal.home_win)} des matchs. Exemple : deux équipes de même force, l'équipe qui reçoit gagne ${pc(cal.home_win)} du temps ;
@@ -250,7 +267,22 @@ critère sépare une partie des équipes, on reprend depuis le début pour celle
 <h3>Historique par journée</h3>
 <p>Le curseur de la page Équipes rejoue la projection telle qu'elle était après chaque journée : les notes sont recalculées
 avec les seuls matchs joués à cette date, les absences en cours à cette date sont appliquées, et la suite de la saison est
-simulée à nouveau. ${M.matches_played} matchs ont été joués à ce jour.</p>`]);
+simulée à nouveau. ${M.matches_played} matchs ont été joués à ce jour.</p>
+<p>La date d'une journée est celle de son dernier match (la J0 : le jour du premier match joué ; la dernière journée :
+aujourd'hui). Toutes les journées utilisent l'effectif actuel (un joueur parti disparaît de tout l'historique, une recrue
+datée n'apparaît qu'après son arrivée) et les coefficients de ligue calculés avec toutes les données.</p>`]);
+
+S.push(["equipes", "Indicateurs de la page Équipes", `<table><thead><tr><th>Indicateur</th><th>Calcul</th></tr></thead><tbody>
+<tr><td>Calendrier</td><td>force moyenne des adversaires restants moins la force moyenne de la ligue (+ = calendrier plus dur)</td></tr>
+<tr><td>Pronostic</td><td>probabilité de victoire de l'équipe qui reçoit, pour chaque match de la journée suivante</td></tr>
+<tr><td>Enjeu</td><td>pour un match restant, la zone (1<sup>re</sup> place, play-off, play-in, relégation) dont la probabilité change le
+plus selon le résultat : probabilité si défaite → si victoire, mesurée dans les simulations</td></tr>
+<tr><td>Matchs décisifs</td><td>les ${M.decisive ?? 5} matchs restants d'une équipe au plus grand enjeu</td></tr>
+<tr><td>Profil</td><td>notes moyennes des joueurs <b>notés</b> de la rotation, pondérées par leurs minutes. Attaque = moyenne Tir et
+Création, Défense = moyenne Rebond et Défense ; les pointillés marquent la médiane des équipes</td></tr>
+<tr><td>Données (x/y notés)</td><td>parmi les ${M.rotation.length} meilleurs GS/40 estimés de l'équipe (absents, inactifs et joueurs sans GS/40
+exclus), combien ont une note</td></tr>
+</tbody></table>`]);
 
 S.push(["limites", "Limites connues", `
 <ul>
@@ -260,9 +292,12 @@ S.push(["limites", "Limites connues", `
   utilisent aussi les matchs de la saison en cours.</li>
   <li><b>Rotation type</b> identique pour toutes les équipes, attribuée par GS/40 sans tenir compte des postes.</li>
   <li><b>Absences</b> prises en compte seulement si elles sont saisies ; un absent avec une date de retour reste compté absent
-  pour tous les matchs restants. Pas de transferts en cours de saison.</li>
+  pour tous les matchs restants. Transferts en cours de saison : les arrivées hors effectif LNB sont saisies à la
+  main avec leur date ; les départs ne sont pas gérés (le joueur disparaît de tout l'historique).</li>
   <li><b>Égalités</b> : les critères « points marqués » du règlement LNB et le classement en dernier d'une équipe battue par forfait
-  ne sont pas appliqués.</li>
+  ne sont pas appliqués. Les critères du face-à-face s'appliquent même si les équipes à égalité ne se sont pas
+  encore toutes rencontrées.</li>
+  <li><b>Pistes non retenues pour l'instant</b> : +/- pour la défense, stats avancées (USG%, on/off), notes séparées par poste.</li>
 </ul>`]);
 
 const $ = id => document.getElementById(id);

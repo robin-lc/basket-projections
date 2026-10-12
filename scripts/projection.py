@@ -239,7 +239,7 @@ def method(ctx, matches):
                     for l in rating.LEAGUES["leagues"] if l["coef"] is not None],
         "unknown_fallback": rating.LEAGUES["unknown_code_fallback"],
         "pos_gs40": {p: round(game_score(s), 1) for p, s in sorted(ctx["pos40"].items()) if p != "?"},
-        "rotation": ROTATION, "matches_played": len(matches),
+        "rotation": ROTATION, "decisive": DECISIVE, "matches_played": len(matches),
     }
 
 
