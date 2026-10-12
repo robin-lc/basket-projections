@@ -188,11 +188,12 @@ def absent_on(day):
 def build_teams(roster, info, day="9999"):
     """Team strength from the players' ratings `info` (rating.rate_players). Rated players take the rotation minutes
     first (by GS40); unrated players, whose GS40 is mostly their position mean, only fill the remaining slots.
-    Players absent on `day` play no minutes; unrated players without Élite 2 minutes this season ("inactive") neither."""
+    Players absent on `day` play no minutes; unrated players without Élite 2 minutes this season ("inactive") neither.
+    Players who arrive after `day` ("since", SIGNED in fetch_elite2.py) are left out."""
     teams = []
     out = absent_on(day)
     for t in roster["teams"]:
-        ps = [(p, info[str(p["id"])]) for p in t["players"]]
+        ps = [(p, info[str(p["id"])]) for p in t["players"] if p.get("since", "") <= day]
         is_out = lambda p: f"{p['first_name']} {p['last_name']}".casefold() in out
         # unrated with 0 Élite 2 minutes this season = probably just Espoirs: listed, but not part of the rotation
         idle = lambda x: not x[1]["rating"] and not x[1]["data"]["cur"]

@@ -42,6 +42,28 @@ def norm(s):
     return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())
 
 
+SIGNED = [  # signings not on the LNB roster yet and without LNB career (first season in France): added by hand.
+    # Negative id until the LNB has one; once the player is on the official roster (same name), only "since" is kept.
+    # since = arrival date (AAAA-MM-JJ): left out of the journées played before it (projection.py)
+    {"id": -1, "first_name": "Evan", "last_name": "Gilyard", "team": "La Rochelle", "position": "1 - Meneur",
+     "since": "2026-10-07"},  # pigiste médical de Townsend
+]
+
+
+def signed_players(teams):
+    names = {norm(p["first_name"] + p["last_name"]): p for t in teams for p in t["players"]}
+    for s in SIGNED:
+        team = next(t for t in teams if norm(t["name"]).startswith(norm(s["team"])))
+        if p := names.get(norm(s["first_name"] + s["last_name"])):  # now on the official roster: keep only the arrival date
+            p["since"] = s["since"]
+            print(f"SIGNED : {s['first_name']} {s['last_name']} est dans l'effectif officiel (id LNB {p['id']})")
+            continue
+        team["players"].append({"id": s["id"], "first_name": s["first_name"], "last_name": s["last_name"], "number": None,
+                                "position": s["position"], "birth_date": None, "height_cm": None, "nationality": None,
+                                "off_roster": True, "since": s["since"]})
+        print(f"+ {s['first_name']} {s['last_name']} -> {team['name']} (SIGNED, hors effectif officiel)")
+
+
 def missing_players(teams):
     """Players whose LNB career says "2026-27 <team> (ELITE 2)" but who are not on the official roster yet
     (licence pending, injury...). Taken from lnb_stats.json (fetch_lnb_stats.py), when it exists."""
@@ -91,6 +113,7 @@ def main():
         })
 
     missing_players(teams)
+    signed_players(teams)
     with open("data/elite2_2026.json", "w", encoding="utf-8") as f:
         json.dump({"season": "2026/2027", "competition": "ÉLITE 2", "teams": teams}, f, ensure_ascii=False, indent=2)
     print(f"{len(teams)} teams, {sum(len(t['players']) for t in teams)} players")
