@@ -7,7 +7,7 @@
 <style>
   :root {
     color-scheme: light;
-    --surface: #fcfcfb; --surface-2: #f3f2ef; --border: #e2e1dc;
+    --nav-h: 48px; --surface: #fcfcfb; --surface-2: #f3f2ef; --border: #e2e1dc;
     --text: #0b0b0b; --text-2: #52514e; --muted: #8a8984; --bar: #2a78d6;
     --good: #0ca30c; --good-text: #087a08;
   }
@@ -17,12 +17,14 @@
   h1 { font-size: 22px; margin: 0 0 4px; line-height: 1.3; }
   h2 { font-size: 18px; margin: 40px 0 8px; padding-top: 8px; border-top: 1px solid var(--border); line-height: 1.3; }
   h3 { font-size: 15px; margin: 20px 0 4px; }
-  nav { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; font-size: 14px; }
+  nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 16px; height: var(--nav-h);
+        margin: -24px -16px 16px; padding: 0 16px; overflow-x: auto; white-space: nowrap; font-size: 14px;
+        background: var(--surface); border-bottom: 1px solid var(--border); }
   nav a { color: var(--text-2); text-decoration: none; padding-bottom: 2px; }
   nav a[aria-current] { color: var(--text); font-weight: 600; border-bottom: 2px solid var(--bar); }
   .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; align-items: start; }
   @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .toc { position: static !important; } }
-  .toc { position: sticky; top: 16px; font-size: 14px; }
+  .toc { position: sticky; top: calc(var(--nav-h) + 16px); font-size: 14px; }
   .toc ol { margin: 0; padding: 0; list-style: none; border-left: 2px solid var(--border); counter-reset: toc; }
   .toc li { counter-increment: toc; }
   .toc a { display: flex; gap: 8px; margin-left: -2px; padding: 5px 12px; border-left: 2px solid transparent;
@@ -33,7 +35,7 @@
   .toc a[aria-current] { color: var(--text); font-weight: 600; border-left-color: var(--bar);
                          background: color-mix(in oklab, var(--bar) 8%, var(--surface)); }
   .toc a[aria-current]::before { color: var(--bar); }
-  section { scroll-margin-top: 16px; }
+  section { scroll-margin-top: calc(var(--nav-h) + 16px); }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   article { max-width: 860px; }
   .sub { color: var(--text-2); margin: 0 0 16px; }

@@ -7,7 +7,7 @@
 <style>
   :root {
     color-scheme: light;
-    --surface: #fcfcfb; --surface-2: #f3f2ef; --border: #e2e1dc;
+    --nav-h: 48px; --surface: #fcfcfb; --surface-2: #f3f2ef; --border: #e2e1dc;
     --text: #0b0b0b; --text-2: #52514e; --muted: #8a8984;
     --blue: #2a78d6; --orange: #eb6834; --red: #e34948; --track: #e8e7e3;
     --good: #0ca30c; --good-text: #087a08;
@@ -15,7 +15,9 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--surface); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
   main { max-width: 1600px; margin: 0 auto; padding: 24px 16px 48px; }
-  nav { display: flex; gap: 16px; margin-bottom: 16px; }
+  nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 16px; height: var(--nav-h);
+        margin: -24px -16px 16px; padding: 0 16px; overflow-x: auto; white-space: nowrap; font-size: 14px;
+        background: var(--surface); border-bottom: 1px solid var(--border); }
   nav a { color: var(--text-2); text-decoration: none; padding-bottom: 2px; }
   nav a[aria-current] { color: var(--text); font-weight: 600; border-bottom: 2px solid var(--blue); }
   h1 { font-size: 22px; margin: 0 0 4px; }
@@ -61,7 +63,7 @@
   .bar { display: inline-block; height: 6px; background: var(--blue); border-radius: 0 3px 3px 0; vertical-align: middle; }
   .empty { padding: 24px; color: var(--text-2); }
   .hist { display: flex; align-items: center; gap: 12px; margin: 0 -16px 8px; padding: 10px 16px;
-          position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--border); }
+          position: sticky; top: var(--nav-h); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--border); }
   section { margin-top: 8px; }
   h3 { font-size: 14px; margin: 20px 0 4px; }
   th.grp { text-align: center; border-bottom: 2px solid var(--blue); }
