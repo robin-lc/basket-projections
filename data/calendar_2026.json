@@ -243,7 +243,7 @@
   {
    "journee": 4,
    "time": "2026-10-16T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1879,
    "away": 1874,
    "venue": "Complexe Sportif Jean Degros"
@@ -251,7 +251,7 @@
   {
    "journee": 4,
    "time": "2026-10-16T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1886,
    "away": 1890,
    "venue": "La Trocardière"
@@ -259,7 +259,7 @@
   {
    "journee": 4,
    "time": "2026-10-16T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1888,
    "away": 1878,
    "venue": "Salle Saint-Eloi"
@@ -267,7 +267,7 @@
   {
    "journee": 4,
    "time": "2026-10-16T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1882,
    "away": 1887,
    "venue": "Espace 3000"
@@ -275,7 +275,7 @@
   {
    "journee": 4,
    "time": "2026-10-16T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1884,
    "away": 1889,
    "venue": "Docks Océane"
@@ -283,7 +283,7 @@
   {
    "journee": 4,
    "time": "2026-10-16T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1876,
    "away": 1883,
    "venue": "Le Jeu de Paume"
@@ -291,7 +291,7 @@
   {
    "journee": 4,
    "time": "2026-10-16T18:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1891,
    "away": 1880,
    "venue": "Arena Saint-Etienne Métropole"
@@ -299,7 +299,7 @@
   {
    "journee": 4,
    "time": "2026-10-16T18:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1930,
    "away": 1875,
    "venue": "Halle des Sports Parsemain"
@@ -307,7 +307,7 @@
   {
    "journee": 4,
    "time": "2026-10-16T18:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1885,
    "away": 1881,
    "venue": "Palais des Sports Marcel Cerdan"
@@ -315,7 +315,7 @@
   {
    "journee": 4,
    "time": "2026-10-16T18:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1893,
    "away": 1877,
    "venue": "Palais des Sports Pierre Coulon"
@@ -323,7 +323,7 @@
   {
    "journee": 5,
    "time": "2026-10-20T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1877,
    "away": 1889,
    "venue": "Palais des Sports de Caen la mer"
@@ -331,7 +331,7 @@
   {
    "journee": 5,
    "time": "2026-10-20T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1880,
    "away": 1886,
    "venue": "Centre Omnisports - Salle Jean Fourré"
@@ -339,7 +339,7 @@
   {
    "journee": 5,
    "time": "2026-10-20T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1882,
    "away": 1884,
    "venue": "Espace 3000"
@@ -347,7 +347,7 @@
   {
    "journee": 5,
    "time": "2026-10-20T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1874,
    "away": 1885,
    "venue": "Halle Marlioz"
@@ -355,7 +355,7 @@
   {
    "journee": 5,
    "time": "2026-10-20T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1887,
    "away": 1876,
    "venue": "CO'Met"
@@ -363,7 +363,7 @@
   {
    "journee": 5,
    "time": "2026-10-20T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1878,
    "away": 1893,
    "venue": "Reims Arena"
@@ -371,7 +371,7 @@
   {
    "journee": 5,
    "time": "2026-10-20T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1890,
    "away": 1883,
    "venue": "Kindarena"
@@ -379,7 +379,7 @@
   {
    "journee": 5,
    "time": "2026-10-20T18:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1875,
    "away": 1879,
    "venue": "Azur Arena"
@@ -387,14 +387,14 @@
   {
    "journee": 5,
    "time": "2026-10-20T18:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1881,
    "away": 1891,
    "venue": "Espace Sport La Forêt"
   },
   {
    "journee": 5,
-   "time": "2026-10-20T18:30:00.000Z",
+   "time": "2026-10-21T18:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1930,
    "away": 1888,
@@ -1044,14 +1044,6 @@
    "journee": 14,
    "time": "2026-12-11T19:00:00.000Z",
    "status": "SCHEDULED",
-   "home": 1878,
-   "away": 1876,
-   "venue": "Reims Arena"
-  },
-  {
-   "journee": 14,
-   "time": "2026-12-11T19:00:00.000Z",
-   "status": "SCHEDULED",
    "home": 1886,
    "away": 1930,
    "venue": "La Trocardière"
@@ -1119,6 +1111,14 @@
    "home": 1881,
    "away": 1887,
    "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 14,
+   "time": "2026-12-15T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1878,
+   "away": 1876,
+   "venue": "Reims Arena"
   },
   {
    "journee": 15,
@@ -1282,7 +1282,7 @@
   },
   {
    "journee": 17,
-   "time": "2026-12-27T16:00:00.000Z",
+   "time": "2026-12-26T18:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1875,
    "away": 1885,
@@ -1396,14 +1396,6 @@
    "journee": 18,
    "time": "2027-01-08T19:00:00.000Z",
    "status": "SCHEDULED",
-   "home": 1930,
-   "away": 1874,
-   "venue": "Halle des Sports Parsemain"
-  },
-  {
-   "journee": 18,
-   "time": "2027-01-08T19:00:00.000Z",
-   "status": "SCHEDULED",
    "home": 1889,
    "away": 1875,
    "venue": "Kostum Park - A nous la vie"
@@ -1420,14 +1412,6 @@
    "journee": 18,
    "time": "2027-01-08T19:30:00.000Z",
    "status": "SCHEDULED",
-   "home": 1885,
-   "away": 1876,
-   "venue": "Palais des Sports Marcel Cerdan"
-  },
-  {
-   "journee": 18,
-   "time": "2027-01-08T19:30:00.000Z",
-   "status": "SCHEDULED",
    "home": 1891,
    "away": 1888,
    "venue": "Arena Saint-Etienne Métropole"
@@ -1439,6 +1423,22 @@
    "home": 1893,
    "away": 1879,
    "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-10T17:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1885,
+   "away": 1876,
+   "venue": "Palais des Sports Marcel Cerdan"
+  },
+  {
+   "journee": 18,
+   "time": "2027-04-30T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1874,
+   "venue": "Halle des Sports Parsemain"
   },
   {
    "journee": 19,
@@ -1500,17 +1500,17 @@
    "journee": 19,
    "time": "2027-01-15T19:30:00.000Z",
    "status": "SCHEDULED",
-   "home": 1875,
-   "away": 1882,
-   "venue": "Azur Arena"
-  },
-  {
-   "journee": 19,
-   "time": "2027-01-15T19:30:00.000Z",
-   "status": "SCHEDULED",
    "home": 1881,
    "away": 1884,
    "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 19,
+   "time": "2027-01-16T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1875,
+   "away": 1882,
+   "venue": "Azur Arena"
   },
   {
    "journee": 19,
@@ -1682,6 +1682,14 @@
   },
   {
    "journee": 22,
+   "time": "2027-02-03T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1891,
+   "venue": "Le Phare"
+  },
+  {
+   "journee": 22,
    "time": "2027-02-05T19:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1880,
@@ -1703,14 +1711,6 @@
    "home": 1883,
    "away": 1890,
    "venue": "Salle Gaston Neveur"
-  },
-  {
-   "journee": 22,
-   "time": "2027-02-05T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1874,
-   "away": 1891,
-   "venue": "Halle Marlioz"
   },
   {
    "journee": 22,
@@ -2182,7 +2182,7 @@
    "status": "SCHEDULED",
    "home": 1888,
    "away": 1876,
-   "venue": "Salle Saint-Eloi"
+   "venue": "Arena Futuroscope"
   },
   {
    "journee": 28,
@@ -2802,6 +2802,14 @@
   },
   {
    "journee": 36,
+   "time": "2027-01-08T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1930,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 36,
    "time": "2027-04-30T18:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1880,
@@ -2863,14 +2871,6 @@
    "home": 1891,
    "away": 1886,
    "venue": "Arena Saint-Etienne Métropole"
-  },
-  {
-   "journee": 36,
-   "time": "2027-04-30T18:30:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1874,
-   "away": 1930,
-   "venue": "Halle Marlioz"
   },
   {
    "journee": 36,

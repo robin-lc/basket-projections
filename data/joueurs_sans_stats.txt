@@ -1,6 +1,6 @@
 Joueurs d'Élite 2 2026/2027 sans note
 =====================================
-18 joueurs sur 258, dont 1 dans la rotation de leur équipe [rotation].
+19 joueurs sur 260, dont 2 dans la rotation de leur équipe [rotation].
 Seuil : 250 minutes retenues sur les 3 dernières saisons (poids 3/2/1 ; Espoirs et ligues hors LNB comptés à moitié) + saison en cours.
 Priorité : les joueurs [rotation] des groupes 1 et 2, leur page Proballers « Totaux » complète leur équipe.
 
@@ -13,7 +13,7 @@ Caen
 Levallois
   - Noah Philibert (France)
 
-2. Quelques minutes LNB, pas de page Proballers (6 joueurs) → une page Proballers peut suffire
+2. Quelques minutes LNB, pas de page Proballers (7 joueurs) → une page Proballers peut suffire
 ---------------------------------------------------------------------------------------
 
 Aix-Maurienne
@@ -21,6 +21,7 @@ Aix-Maurienne
 
 Fos-sur-Mer
   - David Kambi (France) [rotation] — 110 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 330 min — dernier club : C Chartres (NM1) (2025-26)
+  - Tao Halbwachs (France) — 124 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 371 min — dernier club : Fos Provence (NM3) (2025-26)
 
 Gries-Souffel
   - Jules Grotzinger (France) — 235 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 137 min, Élite 2 2025/2026 : 1 min, Espoirs Élite 2 2025/2026 : 378 min
@@ -39,7 +40,7 @@ Rouen
 
 Blois
   - Elyon Mosengo Masa (France) — 198 min retenues sur 250 — Espoirs Élite 2023/2024 : 17 min, Espoirs Élite 2 2024/2025 : 258 min, Espoirs Élite 2 2025/2026 : 218 min
-  - Quentin Le Carrer (France) — 229 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 290 min, Élite 2 2025/2026 : 3 min, Espoirs Élite 2 2025/2026 : 259 min — dernier club : Blois (Espoirs Élite 2) (2024-25)
+  - Quentin Le Carrer (France) [rotation] — 229 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 290 min, Élite 2 2025/2026 : 3 min, Espoirs Élite 2 2025/2026 : 259 min — dernier club : Blois (Espoirs Élite 2) (2024-25)
 
 Gries-Souffel
   - Dylan Kadima Ntoso (France) — 189 min retenues sur 250 — Espoirs Élite 2025/2026 : 378 min
