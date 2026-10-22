@@ -17,7 +17,7 @@
           "height_cm": 203,
           "nationality": "France",
           "rating": {
-            "global": 52,
+            "global": 53,
             "tir": 65,
             "creation": 38,
             "rebond": 59,
@@ -55,7 +55,7 @@
             "tir": 10,
             "creation": 89,
             "rebond": 14,
-            "defense": 67,
+            "defense": 68,
             "minutes_2026": 0,
             "fiabilite": 0.83
           },
@@ -84,7 +84,7 @@
           "height_cm": 207,
           "nationality": "Senegal",
           "rating": {
-            "global": 28,
+            "global": 29,
             "tir": 3,
             "creation": 57,
             "rebond": 90,
@@ -116,11 +116,11 @@
           "height_cm": null,
           "nationality": "France",
           "rating": {
-            "global": 42,
-            "tir": 34,
+            "global": 43,
+            "tir": 35,
             "creation": 34,
             "rebond": 74,
-            "defense": 65,
+            "defense": 66,
             "minutes_2026": 61,
             "fiabilite": 0.74
           },
@@ -181,10 +181,10 @@
           "height_cm": null,
           "nationality": "United States of America",
           "rating": {
-            "global": 79,
+            "global": 80,
             "tir": 83,
             "creation": 5,
-            "rebond": 83,
+            "rebond": 84,
             "defense": 33,
             "minutes_2026": 114,
             "fiabilite": 0.79
@@ -320,10 +320,10 @@
           "nationality": "France",
           "rating": {
             "global": 22,
-            "tir": 9,
+            "tir": 10,
             "creation": 63,
             "rebond": 66,
-            "defense": 52,
+            "defense": 53,
             "minutes_2026": 103,
             "fiabilite": 0.72
           },
@@ -390,11 +390,11 @@
           "height_cm": null,
           "nationality": "France",
           "rating": {
-            "global": 23,
+            "global": 24,
             "tir": 10,
             "creation": 91,
-            "rebond": 20,
-            "defense": 53,
+            "rebond": 21,
+            "defense": 54,
             "minutes_2026": 96,
             "fiabilite": 0.8
           },
@@ -425,11 +425,11 @@
           "height_cm": 198,
           "nationality": "France",
           "rating": {
-            "global": 26,
+            "global": 27,
             "tir": 15,
             "creation": 43,
             "rebond": 64,
-            "defense": 43,
+            "defense": 44,
             "minutes_2026": 2,
             "fiabilite": 0.61
           },
@@ -525,11 +525,11 @@
           "height_cm": 196,
           "nationality": "France",
           "rating": {
-            "global": 60,
-            "tir": 77,
+            "global": 61,
+            "tir": 78,
             "creation": 35,
             "rebond": 25,
-            "defense": 46,
+            "defense": 48,
             "minutes_2026": 99,
             "fiabilite": 0.91
           },
@@ -560,8 +560,8 @@
           "nationality": "Canada",
           "rating": {
             "global": 97,
-            "tir": 76,
-            "creation": 27,
+            "tir": 77,
+            "creation": 28,
             "rebond": 92,
             "defense": 95,
             "minutes_2026": 65,
@@ -593,9 +593,9 @@
           "height_cm": null,
           "nationality": "Benin",
           "rating": {
-            "global": 50,
+            "global": 51,
             "tir": 65,
-            "creation": 11,
+            "creation": 12,
             "rebond": 52,
             "defense": 37,
             "minutes_2026": 138,
@@ -628,9 +628,9 @@
           "height_cm": 187,
           "nationality": "France",
           "rating": {
-            "global": 0,
+            "global": 1,
             "tir": 7,
-            "creation": 79,
+            "creation": 80,
             "rebond": 2,
             "defense": 53,
             "minutes_2026": 56,
@@ -699,7 +699,7 @@
           "nationality": "France",
           "rating": {
             "global": 28,
-            "tir": 28,
+            "tir": 27,
             "creation": 44,
             "rebond": 80,
             "defense": 71,
@@ -732,8 +732,8 @@
           "height_cm": 209,
           "nationality": "France",
           "rating": {
-            "global": 52,
-            "tir": 30,
+            "global": 54,
+            "tir": 29,
             "creation": 28,
             "rebond": 77,
             "defense": 98,
@@ -770,7 +770,7 @@
             "tir": 74,
             "creation": 90,
             "rebond": 23,
-            "defense": 87,
+            "defense": 86,
             "minutes_2026": 163,
             "fiabilite": 0.79
           },
@@ -801,7 +801,7 @@
           "nationality": "France",
           "rating": {
             "global": 18,
-            "tir": 20,
+            "tir": 21,
             "creation": 49,
             "rebond": 39,
             "defense": 57,
@@ -1054,7 +1054,7 @@
           "nationality": "France",
           "rating": {
             "global": 34,
-            "tir": 15,
+            "tir": 16,
             "creation": 46,
             "rebond": 79,
             "defense": 83,
@@ -1148,7 +1148,7 @@
           "nationality": "France",
           "rating": {
             "global": 22,
-            "tir": 57,
+            "tir": 58,
             "creation": 19,
             "rebond": 35,
             "defense": 76,
@@ -1280,7 +1280,7 @@
           "nationality": "United States of America",
           "rating": {
             "global": 88,
-            "tir": 98,
+            "tir": 97,
             "creation": 70,
             "rebond": 3,
             "defense": 6,
@@ -1314,7 +1314,7 @@
           "nationality": "France",
           "rating": {
             "global": 30,
-            "tir": 52,
+            "tir": 53,
             "creation": 33,
             "rebond": 56,
             "defense": 44,
@@ -1390,10 +1390,10 @@
           "nationality": "France",
           "rating": {
             "global": 17,
-            "tir": 17,
+            "tir": 18,
             "creation": 83,
             "rebond": 4,
-            "defense": 76,
+            "defense": 75,
             "minutes_2026": 91,
             "fiabilite": 0.86
           },
@@ -1423,11 +1423,11 @@
           "height_cm": 206,
           "nationality": "Jamaica",
           "rating": {
-            "global": 54,
+            "global": 55,
             "tir": 60,
-            "creation": 14,
+            "creation": 15,
             "rebond": 84,
-            "defense": 58,
+            "defense": 59,
             "minutes_2026": 96,
             "fiabilite": 0.9
           },
@@ -1492,11 +1492,11 @@
           "height_cm": 209,
           "nationality": "France",
           "rating": {
-            "global": 27,
-            "tir": 51,
+            "global": 28,
+            "tir": 52,
             "creation": 18,
             "rebond": 76,
-            "defense": 40,
+            "defense": 41,
             "minutes_2026": 108,
             "fiabilite": 0.87
           },
@@ -1530,7 +1530,7 @@
             "tir": 48,
             "creation": 50,
             "rebond": 32,
-            "defense": 47,
+            "defense": 49,
             "minutes_2026": 100,
             "fiabilite": 0.88
           },
@@ -1659,7 +1659,7 @@
           "height_cm": 150,
           "nationality": "France",
           "rating": {
-            "global": 5,
+            "global": 6,
             "tir": 7,
             "creation": 65,
             "rebond": 18,
@@ -1696,10 +1696,10 @@
           "nationality": "United States of America",
           "rating": {
             "global": 42,
-            "tir": 41,
+            "tir": 40,
             "creation": 86,
             "rebond": 31,
-            "defense": 65,
+            "defense": 66,
             "minutes_2026": 117,
             "fiabilite": 0.85
           },
@@ -1729,9 +1729,9 @@
           "height_cm": 192,
           "nationality": "France",
           "rating": {
-            "global": 30,
-            "tir": 54,
-            "creation": 54,
+            "global": 31,
+            "tir": 55,
+            "creation": 55,
             "rebond": 7,
             "defense": 14,
             "minutes_2026": 0,
@@ -1764,8 +1764,8 @@
           "height_cm": 193,
           "nationality": "France",
           "rating": {
-            "global": 48,
-            "tir": 54,
+            "global": 49,
+            "tir": 55,
             "creation": 81,
             "rebond": 39,
             "defense": 26,
@@ -1827,7 +1827,7 @@
             "tir": 98,
             "creation": 92,
             "rebond": 40,
-            "defense": 66,
+            "defense": 67,
             "minutes_2026": 99,
             "fiabilite": 0.8
           },
@@ -1863,10 +1863,10 @@
           "nationality": "France",
           "rating": {
             "global": 69,
-            "tir": 53,
+            "tir": 54,
             "creation": 10,
             "rebond": 95,
-            "defense": 89,
+            "defense": 88,
             "minutes_2026": 112,
             "fiabilite": 0.8
           },
@@ -1895,7 +1895,7 @@
           "nationality": "France",
           "rating": {
             "global": 35,
-            "tir": 45,
+            "tir": 44,
             "creation": 2,
             "rebond": 86,
             "defense": 26,
@@ -1926,7 +1926,7 @@
           "height_cm": 201,
           "nationality": "France",
           "rating": {
-            "global": 24,
+            "global": 25,
             "tir": 38,
             "creation": 60,
             "rebond": 55,
@@ -1960,8 +1960,8 @@
           "height_cm": 200,
           "nationality": "France",
           "rating": {
-            "global": 39,
-            "tir": 39,
+            "global": 38,
+            "tir": 38,
             "creation": 48,
             "rebond": 67,
             "defense": 27,
@@ -1997,7 +1997,7 @@
             "global": 38,
             "tir": 48,
             "creation": 20,
-            "rebond": 78,
+            "rebond": 77,
             "defense": 18,
             "minutes_2026": 77,
             "fiabilite": 0.88
@@ -2028,8 +2028,8 @@
           "nationality": "Serbia",
           "rating": {
             "global": 87,
-            "tir": 58,
-            "creation": 81,
+            "tir": 59,
+            "creation": 80,
             "rebond": 73,
             "defense": 7,
             "minutes_2026": 150,
@@ -2061,7 +2061,7 @@
           "nationality": "France",
           "rating": {
             "global": 9,
-            "tir": 12,
+            "tir": 13,
             "creation": 72,
             "rebond": 9,
             "defense": 72,
@@ -2126,10 +2126,10 @@
           "nationality": "France",
           "rating": {
             "global": 23,
-            "tir": 42,
+            "tir": 41,
             "creation": 59,
             "rebond": 10,
-            "defense": 41,
+            "defense": 42,
             "minutes_2026": 0,
             "fiabilite": 0.66
           },
@@ -2158,7 +2158,7 @@
           "height_cm": 197,
           "nationality": "France",
           "rating": {
-            "global": 58,
+            "global": 59,
             "tir": 27,
             "creation": 99,
             "rebond": 26,
@@ -2195,7 +2195,7 @@
             "global": 79,
             "tir": 85,
             "creation": 51,
-            "rebond": 44,
+            "rebond": 45,
             "defense": 80,
             "minutes_2026": 118,
             "fiabilite": 0.75
@@ -2299,7 +2299,7 @@
           "height_cm": 189,
           "nationality": "France",
           "rating": {
-            "global": 55,
+            "global": 56,
             "tir": 46,
             "creation": 93,
             "rebond": 55,
@@ -2333,10 +2333,10 @@
           "height_cm": 199,
           "nationality": "France",
           "rating": {
-            "global": 67,
-            "tir": 53,
-            "creation": 22,
-            "rebond": 76,
+            "global": 68,
+            "tir": 54,
+            "creation": 23,
+            "rebond": 75,
             "defense": 92,
             "minutes_2026": 66,
             "fiabilite": 0.78
@@ -2365,11 +2365,11 @@
           "height_cm": 203,
           "nationality": "Grenada",
           "rating": {
-            "global": 44,
-            "tir": 57,
+            "global": 45,
+            "tir": 58,
             "creation": 12,
             "rebond": 75,
-            "defense": 2,
+            "defense": 1,
             "minutes_2026": 136,
             "fiabilite": 0.93
           },
@@ -2403,7 +2403,7 @@
             "tir": 35,
             "creation": 79,
             "rebond": 41,
-            "defense": 91,
+            "defense": 90,
             "minutes_2026": 102,
             "fiabilite": 0.87
           },
@@ -2434,7 +2434,7 @@
           "nationality": "France",
           "rating": {
             "global": 59,
-            "tir": 62,
+            "tir": 63,
             "creation": 11,
             "rebond": 91,
             "defense": 60,
@@ -2469,7 +2469,7 @@
           "nationality": "United States of America",
           "rating": {
             "global": 71,
-            "tir": 59,
+            "tir": 60,
             "creation": 93,
             "rebond": 24,
             "defense": 37,
@@ -2536,8 +2536,8 @@
           "height_cm": 193,
           "nationality": "France",
           "rating": {
-            "global": 53,
-            "tir": 41,
+            "global": 55,
+            "tir": 40,
             "creation": 82,
             "rebond": 10,
             "defense": 92,
@@ -2572,7 +2572,7 @@
             "global": 2,
             "tir": 2,
             "creation": 8,
-            "rebond": 75,
+            "rebond": 74,
             "defense": 13,
             "minutes_2026": 4,
             "fiabilite": 0.57
@@ -2608,7 +2608,7 @@
             "tir": 30,
             "creation": 40,
             "rebond": 57,
-            "defense": 90,
+            "defense": 89,
             "minutes_2026": 84,
             "fiabilite": 0.72
           },
@@ -2651,7 +2651,7 @@
             "tir": 2,
             "creation": 23,
             "rebond": 52,
-            "defense": 10,
+            "defense": 9,
             "minutes_2026": 1,
             "fiabilite": 0.64
           },
@@ -2684,10 +2684,10 @@
           "nationality": "France",
           "rating": {
             "global": 44,
-            "tir": 35,
+            "tir": 36,
             "creation": 4,
             "rebond": 96,
-            "defense": 45,
+            "defense": 47,
             "minutes_2026": 105,
             "fiabilite": 0.77
           },
@@ -2720,9 +2720,9 @@
           "rating": {
             "global": 41,
             "tir": 42,
-            "creation": 77,
+            "creation": 78,
             "rebond": 28,
-            "defense": 23,
+            "defense": 22,
             "minutes_2026": 139,
             "fiabilite": 0.86
           },
@@ -2750,7 +2750,7 @@
           "height_cm": 201,
           "nationality": "France",
           "rating": {
-            "global": 46,
+            "global": 47,
             "tir": 50,
             "creation": 45,
             "rebond": 57,
@@ -2820,11 +2820,11 @@
           "height_cm": 197,
           "nationality": "France",
           "rating": {
-            "global": 35,
+            "global": 34,
             "tir": 37,
             "creation": 89,
             "rebond": 29,
-            "defense": 51,
+            "defense": 52,
             "minutes_2026": 88,
             "fiabilite": 0.83
           },
@@ -2856,10 +2856,10 @@
           "height_cm": 197,
           "nationality": "France",
           "rating": {
-            "global": 55,
-            "tir": 55,
+            "global": 56,
+            "tir": 56,
             "creation": 76,
-            "rebond": 22,
+            "rebond": 23,
             "defense": 84,
             "minutes_2026": 35,
             "fiabilite": 0.76
@@ -2896,7 +2896,7 @@
             "tir": 80,
             "creation": 26,
             "rebond": 51,
-            "defense": 9,
+            "defense": 8,
             "minutes_2026": 101,
             "fiabilite": 0.86
           },
@@ -2925,11 +2925,11 @@
           "height_cm": null,
           "nationality": "United States of America",
           "rating": {
-            "global": 90,
+            "global": 89,
             "tir": 91,
             "creation": 97,
             "rebond": 17,
-            "defense": 35,
+            "defense": 36,
             "minutes_2026": 144,
             "fiabilite": 0.81
           },
@@ -2995,7 +2995,7 @@
           "rating": {
             "global": 48,
             "tir": 22,
-            "creation": 6,
+            "creation": 7,
             "rebond": 94,
             "defense": 38,
             "minutes_2026": 90,
@@ -3070,18 +3070,18 @@
           "height_cm": 199,
           "nationality": "France",
           "rating": {
-            "global": 32,
-            "tir": 38,
-            "creation": 28,
+            "global": 39,
+            "tir": 46,
+            "creation": 26,
             "rebond": 54,
-            "defense": 61,
-            "minutes_2026": 62,
-            "fiabilite": 0.69
+            "defense": 62,
+            "minutes_2026": 81,
+            "fiabilite": 0.71
           },
           "data": {
             "lnb": {
               "2024": 18,
-              "2026": 62
+              "2026": 81
             },
             "esp": {
               "2023": 765,
@@ -3090,10 +3090,10 @@
             "ext": {},
             "page": false,
             "eff": 395,
-            "cur": 62
+            "cur": 81
           },
-          "gs40": 10.3,
-          "fill": 10.3
+          "gs40": 10.7,
+          "fill": 10.7
         },
         {
           "id": 2569,
@@ -3105,28 +3105,28 @@
           "height_cm": 203,
           "nationality": "Congo",
           "rating": {
-            "global": 36,
-            "tir": 39,
-            "creation": 23,
+            "global": 35,
+            "tir": 43,
+            "creation": 20,
             "rebond": 72,
-            "defense": 36,
-            "minutes_2026": 110,
-            "fiabilite": 0.78
+            "defense": 29,
+            "minutes_2026": 133,
+            "fiabilite": 0.79
           },
           "data": {
             "lnb": {
               "2023": 464,
               "2024": 553,
-              "2026": 110
+              "2026": 133
             },
             "esp": {},
             "ext": {},
             "page": false,
             "eff": 523,
-            "cur": 110
+            "cur": 133
           },
-          "gs40": 10.56,
-          "fill": 10.56
+          "gs40": 10.5,
+          "fill": 10.5
         },
         {
           "id": 4099,
@@ -3138,29 +3138,29 @@
           "height_cm": 192,
           "nationality": "France",
           "rating": {
-            "global": 25,
-            "tir": 27,
-            "creation": 87,
+            "global": 21,
+            "tir": 15,
+            "creation": 88,
             "rebond": 34,
-            "defense": 20,
-            "minutes_2026": 109,
-            "fiabilite": 0.9
+            "defense": 24,
+            "minutes_2026": 140,
+            "fiabilite": 0.91
           },
           "data": {
             "lnb": {
               "2023": 895,
               "2024": 605,
               "2025": 748,
-              "2026": 109
+              "2026": 140
             },
             "esp": {},
             "ext": {},
             "page": false,
             "eff": 1449,
-            "cur": 109
+            "cur": 140
           },
-          "gs40": 9.94,
-          "fill": 9.94
+          "gs40": 9.61,
+          "fill": 9.61
         },
         {
           "id": 5231,
@@ -3172,17 +3172,17 @@
           "height_cm": 201,
           "nationality": "France",
           "rating": {
-            "global": 7,
-            "tir": 5,
-            "creation": 32,
-            "rebond": 73,
+            "global": 5,
+            "tir": 3,
+            "creation": 29,
+            "rebond": 72,
             "defense": 48,
-            "minutes_2026": 65,
+            "minutes_2026": 72,
             "fiabilite": 0.79
           },
           "data": {
             "lnb": {
-              "2026": 65
+              "2026": 72
             },
             "esp": {},
             "ext": {
@@ -3192,10 +3192,10 @@
             },
             "page": true,
             "eff": 674,
-            "cur": 65
+            "cur": 72
           },
-          "gs40": 8.09,
-          "fill": 8.09
+          "gs40": 7.66,
+          "fill": 7.66
         },
         {
           "id": 5793,
@@ -3207,17 +3207,17 @@
           "height_cm": 194,
           "nationality": "France",
           "rating": {
-            "global": 21,
-            "tir": 20,
+            "global": 15,
+            "tir": 17,
             "creation": 71,
             "rebond": 26,
-            "defense": 42,
-            "minutes_2026": 97,
-            "fiabilite": 0.85
+            "defense": 33,
+            "minutes_2026": 120,
+            "fiabilite": 0.86
           },
           "data": {
             "lnb": {
-              "2026": 97
+              "2026": 120
             },
             "esp": {},
             "ext": {
@@ -3227,10 +3227,10 @@
             },
             "page": true,
             "eff": 989,
-            "cur": 97
+            "cur": 120
           },
-          "gs40": 9.63,
-          "fill": 9.63
+          "gs40": 9.1,
+          "fill": 9.1
         },
         {
           "id": 4109,
@@ -3242,18 +3242,18 @@
           "height_cm": 193,
           "nationality": "United States of America",
           "rating": {
-            "global": 62,
-            "tir": 61,
-            "creation": 84,
-            "rebond": 23,
-            "defense": 30,
-            "minutes_2026": 118,
-            "fiabilite": 0.86
+            "global": 52,
+            "tir": 52,
+            "creation": 82,
+            "rebond": 19,
+            "defense": 38,
+            "minutes_2026": 146,
+            "fiabilite": 0.87
           },
           "data": {
             "lnb": {
               "2024": 248,
-              "2026": 118
+              "2026": 146
             },
             "esp": {},
             "ext": {
@@ -3263,10 +3263,10 @@
             },
             "page": true,
             "eff": 962,
-            "cur": 118
+            "cur": 146
           },
-          "gs40": 12.06,
-          "fill": 12.06
+          "gs40": 11.42,
+          "fill": 11.42
         },
         {
           "id": 1811,
@@ -3279,7 +3279,7 @@
           "nationality": "France",
           "rating": {
             "global": 26,
-            "tir": 56,
+            "tir": 58,
             "creation": 16,
             "rebond": 48,
             "defense": 0,
@@ -3312,18 +3312,18 @@
           "height_cm": 190,
           "nationality": "France",
           "rating": {
-            "global": 1,
+            "global": 0,
             "tir": 1,
-            "creation": 76,
+            "creation": 75,
             "rebond": 13,
-            "defense": 48,
-            "minutes_2026": 34,
-            "fiabilite": 0.61
+            "defense": 46,
+            "minutes_2026": 42,
+            "fiabilite": 0.62
           },
           "data": {
             "lnb": {
               "2024": 4,
-              "2026": 34
+              "2026": 42
             },
             "esp": {
               "2023": 475,
@@ -3332,10 +3332,10 @@
             "ext": {},
             "page": false,
             "eff": 309,
-            "cur": 34
+            "cur": 42
           },
-          "gs40": 6.41,
-          "fill": 6.41
+          "gs40": 6.12,
+          "fill": 6.12
         },
         {
           "id": 5865,
@@ -3347,28 +3347,28 @@
           "height_cm": 188,
           "nationality": "Nigeria",
           "rating": {
-            "global": 89,
-            "tir": 93,
-            "creation": 78,
-            "rebond": 16,
-            "defense": 84,
-            "minutes_2026": 77,
-            "fiabilite": 0.8
+            "global": 92,
+            "tir": 95,
+            "creation": 77,
+            "rebond": 20,
+            "defense": 90,
+            "minutes_2026": 106,
+            "fiabilite": 0.81
           },
           "data": {
             "lnb": {
               "2023": 920,
               "2024": 577,
-              "2026": 77
+              "2026": 106
             },
             "esp": {},
             "ext": {},
             "page": false,
             "eff": 691,
-            "cur": 77
+            "cur": 106
           },
-          "gs40": 15.21,
-          "fill": 15.21
+          "gs40": 15.87,
+          "fill": 15.87
         },
         {
           "id": 11155,
@@ -3380,17 +3380,17 @@
           "height_cm": null,
           "nationality": "France",
           "rating": {
-            "global": 84,
-            "tir": 64,
-            "creation": 7,
+            "global": 79,
+            "tir": 55,
+            "creation": 5,
             "rebond": 98,
-            "defense": 73,
-            "minutes_2026": 40,
-            "fiabilite": 0.71
+            "defense": 79,
+            "minutes_2026": 61,
+            "fiabilite": 0.73
           },
           "data": {
             "lnb": {
-              "2026": 40
+              "2026": 61
             },
             "esp": {},
             "ext": {
@@ -3400,10 +3400,10 @@
             },
             "page": true,
             "eff": 500,
-            "cur": 40
+            "cur": 61
           },
-          "gs40": 14.12,
-          "fill": 14.12
+          "gs40": 13.69,
+          "fill": 13.69
         },
         {
           "id": 10163,
@@ -3417,7 +3417,7 @@
           "rating": null,
           "data": {
             "lnb": {
-              "2026": 27
+              "2026": 38
             },
             "esp": {
               "2024": 330,
@@ -3426,10 +3426,10 @@
             "ext": {},
             "page": false,
             "eff": 110,
-            "cur": 27
+            "cur": 38
           },
-          "gs40": 10.46,
-          "fill": 10.46
+          "gs40": 10.18,
+          "fill": 10.18
         },
         {
           "id": 8931,
@@ -3443,7 +3443,7 @@
           "rating": {
             "global": 76,
             "tir": 84,
-            "creation": 31,
+            "creation": 32,
             "rebond": 56,
             "defense": 14,
             "minutes_2026": 31,
@@ -3476,11 +3476,11 @@
           "nationality": "France",
           "since": "2026-10-16",
           "rating": {
-            "global": 61,
-            "tir": 60,
+            "global": 62,
+            "tir": 61,
             "creation": 24,
             "rebond": 83,
-            "defense": 85,
+            "defense": 84,
             "minutes_2026": 6,
             "fiabilite": 0.79
           },
@@ -3541,7 +3541,7 @@
           "nationality": "Senegal",
           "rating": {
             "global": 64,
-            "tir": 19,
+            "tir": 20,
             "creation": 18,
             "rebond": 99,
             "defense": 88,
@@ -3575,7 +3575,7 @@
           "nationality": "France",
           "rating": {
             "global": 28,
-            "tir": 3,
+            "tir": 4,
             "creation": 98,
             "rebond": 45,
             "defense": 78,
@@ -3608,7 +3608,7 @@
           "nationality": "France",
           "rating": {
             "global": 17,
-            "tir": 42,
+            "tir": 41,
             "creation": 15,
             "rebond": 82,
             "defense": 16,
@@ -3740,7 +3740,7 @@
             "tir": 78,
             "creation": 67,
             "rebond": 20,
-            "defense": 49,
+            "defense": 50,
             "minutes_2026": 134,
             "fiabilite": 0.84
           },
@@ -3828,7 +3828,7 @@
             "tir": 77,
             "creation": 83,
             "rebond": 12,
-            "defense": 64,
+            "defense": 65,
             "minutes_2026": 142,
             "fiabilite": 0.81
           },
@@ -3858,9 +3858,9 @@
           "height_cm": 200,
           "nationality": "France",
           "rating": {
-            "global": 54,
-            "tir": 74,
-            "creation": 38,
+            "global": 55,
+            "tir": 73,
+            "creation": 37,
             "rebond": 30,
             "defense": 55,
             "minutes_2026": 136,
@@ -3927,7 +3927,7 @@
           "rating": {
             "global": 74,
             "tir": 45,
-            "creation": 8,
+            "creation": 9,
             "rebond": 93,
             "defense": 88,
             "minutes_2026": 20,
@@ -4029,10 +4029,10 @@
           "nationality": "France",
           "rating": {
             "global": 60,
-            "tir": 33,
+            "tir": 34,
             "creation": 16,
             "rebond": 96,
-            "defense": 60,
+            "defense": 61,
             "minutes_2026": 76,
             "fiabilite": 0.81
           },
@@ -4067,7 +4067,7 @@
             "tir": 45,
             "creation": 100,
             "rebond": 15,
-            "defense": 34,
+            "defense": 35,
             "minutes_2026": 17,
             "fiabilite": 0.85
           },
@@ -4163,8 +4163,8 @@
           "height_cm": 197,
           "nationality": "Jamaica",
           "rating": {
-            "global": 53,
-            "tir": 55,
+            "global": 54,
+            "tir": 56,
             "creation": 42,
             "rebond": 60,
             "defense": 35,
@@ -4289,11 +4289,11 @@
           "height_cm": null,
           "nationality": "Canada",
           "rating": {
-            "global": 97,
-            "tir": 82,
-            "creation": 30,
+            "global": 96,
+            "tir": 81,
+            "creation": 31,
             "rebond": 99,
-            "defense": 64,
+            "defense": 65,
             "minutes_2026": 124,
             "fiabilite": 0.86
           },
@@ -4323,7 +4323,7 @@
           "height_cm": 202,
           "nationality": "France",
           "rating": {
-            "global": 45,
+            "global": 46,
             "tir": 47,
             "creation": 85,
             "rebond": 42,
@@ -4390,7 +4390,7 @@
           "nationality": "Mali",
           "rating": {
             "global": 32,
-            "tir": 15,
+            "tir": 16,
             "creation": 18,
             "rebond": 68,
             "defense": 95,
@@ -4423,7 +4423,7 @@
           "height_cm": 200,
           "nationality": "France",
           "rating": {
-            "global": 33,
+            "global": 32,
             "tir": 38,
             "creation": 74,
             "rebond": 35,
@@ -4527,8 +4527,8 @@
           "nationality": "France",
           "rating": {
             "global": 18,
-            "tir": 14,
-            "creation": 37,
+            "tir": 15,
+            "creation": 36,
             "rebond": 53,
             "defense": 42,
             "minutes_2026": 0,
@@ -4560,7 +4560,7 @@
           "height_cm": 197,
           "nationality": "France",
           "rating": {
-            "global": 56,
+            "global": 57,
             "tir": 35,
             "creation": 62,
             "rebond": 61,
@@ -4597,7 +4597,7 @@
             "tir": 70,
             "creation": 34,
             "rebond": 90,
-            "defense": 50,
+            "defense": 51,
             "minutes_2026": 82,
             "fiabilite": 0.76
           },
@@ -4627,7 +4627,7 @@
           "height_cm": null,
           "nationality": "United States of America",
           "rating": {
-            "global": 98,
+            "global": 97,
             "tir": 95,
             "creation": 58,
             "rebond": 65,
@@ -4663,7 +4663,7 @@
           "nationality": "United States of America",
           "rating": {
             "global": 85,
-            "tir": 94,
+            "tir": 93,
             "creation": 66,
             "rebond": 27,
             "defense": 30,
@@ -4769,7 +4769,7 @@
           "height_cm": null,
           "nationality": "Jamaica",
           "rating": {
-            "global": 59,
+            "global": 60,
             "tir": 62,
             "creation": 87,
             "rebond": 7,
@@ -4803,7 +4803,7 @@
           "rating": {
             "global": 50,
             "tir": 70,
-            "creation": 78,
+            "creation": 79,
             "rebond": 20,
             "defense": 50,
             "minutes_2026": 98,
@@ -4913,8 +4913,8 @@
           "height_cm": 200,
           "nationality": "Côte d'Ivoire",
           "rating": {
-            "global": 37,
-            "tir": 16,
+            "global": 36,
+            "tir": 17,
             "creation": 47,
             "rebond": 86,
             "defense": 56,
@@ -4947,7 +4947,7 @@
           "nationality": "France",
           "rating": {
             "global": 58,
-            "tir": 46,
+            "tir": 45,
             "creation": 90,
             "rebond": 1,
             "defense": 80,
@@ -5016,7 +5016,7 @@
           "nationality": "France",
           "rating": {
             "global": 41,
-            "tir": 52,
+            "tir": 53,
             "creation": 0,
             "rebond": 85,
             "defense": 78,
@@ -5056,7 +5056,7 @@
             "tir": 22,
             "creation": 42,
             "rebond": 70,
-            "defense": 45,
+            "defense": 47,
             "minutes_2026": 94,
             "fiabilite": 0.7
           },
@@ -5085,10 +5085,10 @@
           "nationality": "Nigeria",
           "rating": {
             "global": 96,
-            "tir": 100,
+            "tir": 99,
             "creation": 65,
-            "rebond": 18,
-            "defense": 79,
+            "rebond": 17,
+            "defense": 78,
             "minutes_2026": 130,
             "fiabilite": 0.8
           },
@@ -5123,7 +5123,7 @@
             "tir": 87,
             "creation": 74,
             "rebond": 4,
-            "defense": 3,
+            "defense": 2,
             "minutes_2026": 85,
             "fiabilite": 0.79
           },
@@ -5154,11 +5154,11 @@
           "height_cm": null,
           "nationality": "United States of America",
           "rating": {
-            "global": 83,
+            "global": 84,
             "tir": 73,
             "creation": 8,
             "rebond": 97,
-            "defense": 63,
+            "defense": 64,
             "minutes_2026": 103,
             "fiabilite": 0.79
           },
@@ -5188,11 +5188,11 @@
           "height_cm": null,
           "nationality": "United States of America",
           "rating": {
-            "global": 80,
+            "global": 81,
             "tir": 71,
             "creation": 90,
             "rebond": 32,
-            "defense": 75,
+            "defense": 74,
             "minutes_2026": 94,
             "fiabilite": 0.84
           },
@@ -5224,9 +5224,9 @@
           "rating": {
             "global": 68,
             "tir": 47,
-            "creation": 67,
+            "creation": 68,
             "rebond": 62,
-            "defense": 68,
+            "defense": 69,
             "minutes_2026": 99,
             "fiabilite": 0.86
           },
@@ -5265,7 +5265,7 @@
           "nationality": "France",
           "rating": {
             "global": 5,
-            "tir": 4,
+            "tir": 5,
             "creation": 86,
             "rebond": 3,
             "defense": 2,
@@ -5300,9 +5300,9 @@
           "rating": {
             "global": 80,
             "tir": 88,
-            "creation": 55,
+            "creation": 56,
             "rebond": 50,
-            "defense": 63,
+            "defense": 64,
             "minutes_2026": 116,
             "fiabilite": 0.64
           },
@@ -5335,7 +5335,7 @@
           "rating": {
             "global": 95,
             "tir": 99,
-            "creation": 75,
+            "creation": 76,
             "rebond": 16,
             "defense": 15,
             "minutes_2026": 141,
@@ -5367,9 +5367,9 @@
           "height_cm": 200,
           "nationality": "France",
           "rating": {
-            "global": 34,
+            "global": 33,
             "tir": 68,
-            "creation": 20,
+            "creation": 21,
             "rebond": 55,
             "defense": 7,
             "minutes_2026": 32,
@@ -5504,7 +5504,7 @@
           "height_cm": 197,
           "nationality": "France",
           "rating": {
-            "global": 52,
+            "global": 53,
             "tir": 25,
             "creation": 98,
             "rebond": 24,
@@ -5539,7 +5539,7 @@
           "rating": {
             "global": 90,
             "tir": 84,
-            "creation": 5,
+            "creation": 6,
             "rebond": 93,
             "defense": 80,
             "minutes_2026": 118,
@@ -5609,7 +5609,7 @@
             "tir": 23,
             "creation": 59,
             "rebond": 30,
-            "defense": 24,
+            "defense": 23,
             "minutes_2026": 63,
             "fiabilite": 0.77
           },
@@ -5643,7 +5643,7 @@
             "tir": 75,
             "creation": 3,
             "rebond": 88,
-            "defense": 47,
+            "defense": 49,
             "minutes_2026": 81,
             "fiabilite": 0.78
           },
@@ -5738,7 +5738,7 @@
           "nationality": "France",
           "rating": {
             "global": 35,
-            "tir": 19,
+            "tir": 20,
             "creation": 9,
             "rebond": 89,
             "defense": 93,
@@ -5772,7 +5772,7 @@
             "global": 80,
             "tir": 76,
             "creation": 75,
-            "rebond": 45,
+            "rebond": 46,
             "defense": 71,
             "minutes_2026": 71,
             "fiabilite": 0.89
@@ -5803,7 +5803,7 @@
           "nationality": "France",
           "rating": {
             "global": 16,
-            "tir": 59,
+            "tir": 60,
             "creation": 62,
             "rebond": 28,
             "defense": 0,
@@ -5837,7 +5837,7 @@
           "nationality": "Belarus",
           "rating": {
             "global": 72,
-            "tir": 43,
+            "tir": 42,
             "creation": 21,
             "rebond": 95,
             "defense": 95,
@@ -5869,8 +5869,8 @@
           "nationality": "Jamaica",
           "rating": {
             "global": 91,
-            "tir": 95,
-            "creation": 85,
+            "tir": 94,
+            "creation": 84,
             "rebond": 27,
             "defense": 19,
             "minutes_2026": 139,
@@ -6006,9 +6006,9 @@
           "nationality": "France",
           "rating": {
             "global": 18,
-            "tir": 22,
+            "tir": 23,
             "creation": 68,
-            "rebond": 17,
+            "rebond": 16,
             "defense": 40,
             "minutes_2026": 10,
             "fiabilite": 0.66
@@ -6045,7 +6045,7 @@
             "tir": 6,
             "creation": 40,
             "rebond": 59,
-            "defense": 21,
+            "defense": 20,
             "minutes_2026": 0,
             "fiabilite": 0.58
           },
@@ -6115,7 +6115,7 @@
           "height_cm": 198,
           "nationality": "France",
           "rating": {
-            "global": 50,
+            "global": 51,
             "tir": 71,
             "creation": 30,
             "rebond": 22,
@@ -6152,7 +6152,7 @@
             "global": 65,
             "tir": 90,
             "creation": 35,
-            "rebond": 46,
+            "rebond": 47,
             "defense": 4,
             "minutes_2026": 110,
             "fiabilite": 0.9
@@ -6184,7 +6184,7 @@
           "rating": {
             "global": 100,
             "tir": 96,
-            "creation": 10,
+            "creation": 11,
             "rebond": 98,
             "defense": 98,
             "minutes_2026": 116,
@@ -6250,9 +6250,9 @@
           "height_cm": 194,
           "nationality": "Côte d'Ivoire",
           "rating": {
-            "global": 82,
+            "global": 83,
             "tir": 66,
-            "creation": 53,
+            "creation": 54,
             "rebond": 63,
             "defense": 100,
             "minutes_2026": 0,
@@ -6316,7 +6316,7 @@
           "nationality": "France",
           "rating": {
             "global": 40,
-            "tir": 10,
+            "tir": 11,
             "creation": 38,
             "rebond": 80,
             "defense": 91,
@@ -6353,7 +6353,7 @@
             "tir": 80,
             "creation": 64,
             "rebond": 12,
-            "defense": 59,
+            "defense": 60,
             "minutes_2026": 110,
             "fiabilite": 0.9
           },
@@ -6420,7 +6420,7 @@
             "tir": 0,
             "creation": 57,
             "rebond": 49,
-            "defense": 74,
+            "defense": 73,
             "minutes_2026": 19,
             "fiabilite": 0.75
           },
@@ -6452,10 +6452,10 @@
           "nationality": "France",
           "rating": {
             "global": 20,
-            "tir": 21,
+            "tir": 22,
             "creation": 61,
             "rebond": 35,
-            "defense": 45,
+            "defense": 46,
             "minutes_2026": 3,
             "fiabilite": 0.63
           },
@@ -6514,7 +6514,7 @@
           "nationality": "Cameroon",
           "rating": {
             "global": 45,
-            "tir": 75,
+            "tir": 74,
             "creation": 60,
             "rebond": 11,
             "defense": 19,
@@ -6580,17 +6580,17 @@
           "height_cm": null,
           "nationality": "United States of America",
           "rating": {
-            "global": 68,
-            "tir": 78,
-            "creation": 14,
-            "rebond": 77,
-            "defense": 1,
-            "minutes_2026": 103,
-            "fiabilite": 0.81
+            "global": 65,
+            "tir": 76,
+            "creation": 8,
+            "rebond": 78,
+            "defense": 4,
+            "minutes_2026": 122,
+            "fiabilite": 0.82
           },
           "data": {
             "lnb": {
-              "2026": 103
+              "2026": 122
             },
             "esp": {},
             "ext": {
@@ -6599,10 +6599,10 @@
             },
             "page": true,
             "eff": 661,
-            "cur": 103
+            "cur": 122
           },
-          "gs40": 12.63,
-          "fill": 12.63
+          "gs40": 12.44,
+          "fill": 12.44
         },
         {
           "id": 9189,
@@ -6614,18 +6614,18 @@
           "height_cm": 176,
           "nationality": "France",
           "rating": {
-            "global": 14,
-            "tir": 23,
-            "creation": 80,
+            "global": 23,
+            "tir": 32,
+            "creation": 85,
             "rebond": 0,
-            "defense": 8,
-            "minutes_2026": 62,
-            "fiabilite": 0.81
+            "defense": 10,
+            "minutes_2026": 79,
+            "fiabilite": 0.82
           },
           "data": {
             "lnb": {
               "2025": 23,
-              "2026": 62
+              "2026": 79
             },
             "esp": {
               "2023": 433,
@@ -6635,10 +6635,10 @@
             "ext": {},
             "page": false,
             "eff": 806,
-            "cur": 62
+            "cur": 79
           },
-          "gs40": 8.85,
-          "fill": 8.85
+          "gs40": 9.8,
+          "fill": 9.8
         },
         {
           "id": 3443,
@@ -6685,16 +6685,16 @@
           "nationality": "France",
           "rating": {
             "global": 14,
-            "tir": 13,
-            "creation": 80,
-            "rebond": 41,
-            "defense": 48,
-            "minutes_2026": 86,
-            "fiabilite": 0.74
+            "tir": 14,
+            "creation": 78,
+            "rebond": 44,
+            "defense": 42,
+            "minutes_2026": 106,
+            "fiabilite": 0.76
           },
           "data": {
             "lnb": {
-              "2026": 86
+              "2026": 106
             },
             "esp": {},
             "ext": {
@@ -6703,10 +6703,10 @@
             },
             "page": true,
             "eff": 474,
-            "cur": 86
+            "cur": 106
           },
-          "gs40": 8.93,
-          "fill": 8.93
+          "gs40": 8.85,
+          "fill": 8.85
         },
         {
           "id": 10513,
@@ -6718,11 +6718,11 @@
           "height_cm": null,
           "nationality": "France",
           "rating": {
-            "global": 6,
+            "global": 7,
             "tir": 2,
             "creation": 33,
             "rebond": 69,
-            "defense": 46,
+            "defense": 48,
             "minutes_2026": 0,
             "fiabilite": 0.55
           },
@@ -6752,20 +6752,20 @@
           "height_cm": 201,
           "nationality": "France",
           "rating": {
-            "global": 55,
-            "tir": 58,
-            "creation": 56,
-            "rebond": 47,
-            "defense": 54,
-            "minutes_2026": 111,
-            "fiabilite": 0.89
+            "global": 42,
+            "tir": 49,
+            "creation": 52,
+            "rebond": 43,
+            "defense": 45,
+            "minutes_2026": 142,
+            "fiabilite": 0.9
           },
           "data": {
             "lnb": {
               "2023": 472,
               "2024": 619,
               "2025": 803,
-              "2026": 111
+              "2026": 142
             },
             "esp": {
               "2023": 26
@@ -6773,10 +6773,10 @@
             "ext": {},
             "page": false,
             "eff": 1378,
-            "cur": 111
+            "cur": 142
           },
-          "gs40": 11.68,
-          "fill": 11.68
+          "gs40": 10.86,
+          "fill": 10.86
         },
         {
           "id": 6453,
@@ -6788,29 +6788,29 @@
           "height_cm": 203,
           "nationality": "Croatia",
           "rating": {
-            "global": 56,
-            "tir": 16,
+            "global": 50,
+            "tir": 9,
             "creation": 71,
             "rebond": 70,
-            "defense": 90,
-            "minutes_2026": 95,
-            "fiabilite": 0.91
+            "defense": 91,
+            "minutes_2026": 127,
+            "fiabilite": 0.92
           },
           "data": {
             "lnb": {
               "2023": 867,
               "2024": 1099,
               "2025": 749,
-              "2026": 95
+              "2026": 127
             },
             "esp": {},
             "ext": {},
             "page": false,
             "eff": 1771,
-            "cur": 95
+            "cur": 127
           },
-          "gs40": 11.75,
-          "fill": 11.75
+          "gs40": 11.3,
+          "fill": 11.3
         },
         {
           "id": 10815,
@@ -6822,17 +6822,17 @@
           "height_cm": 206,
           "nationality": "France",
           "rating": {
-            "global": 31,
-            "tir": 36,
-            "creation": 15,
-            "rebond": 72,
-            "defense": 49,
-            "minutes_2026": 44,
-            "fiabilite": 0.74
+            "global": 25,
+            "tir": 30,
+            "creation": 12,
+            "rebond": 76,
+            "defense": 45,
+            "minutes_2026": 58,
+            "fiabilite": 0.75
           },
           "data": {
             "lnb": {
-              "2026": 44
+              "2026": 58
             },
             "esp": {},
             "ext": {
@@ -6841,10 +6841,10 @@
             },
             "page": true,
             "eff": 562,
-            "cur": 44
+            "cur": 58
           },
-          "gs40": 10.15,
-          "fill": 10.15
+          "gs40": 9.88,
+          "fill": 9.88
         },
         {
           "id": 10897,
@@ -6856,17 +6856,17 @@
           "height_cm": null,
           "nationality": "United States of America",
           "rating": {
-            "global": 96,
-            "tir": 97,
-            "creation": 68,
+            "global": 98,
+            "tir": 100,
+            "creation": 67,
             "rebond": 25,
-            "defense": 70,
-            "minutes_2026": 71,
-            "fiabilite": 0.79
+            "defense": 58,
+            "minutes_2026": 102,
+            "fiabilite": 0.81
           },
           "data": {
             "lnb": {
-              "2026": 71
+              "2026": 102
             },
             "esp": {},
             "ext": {
@@ -6875,10 +6875,10 @@
             },
             "page": true,
             "eff": 697,
-            "cur": 71
+            "cur": 102
           },
-          "gs40": 16.69,
-          "fill": 16.69
+          "gs40": 17.08,
+          "fill": 17.08
         },
         {
           "id": 1875,
@@ -6890,29 +6890,29 @@
           "height_cm": 194,
           "nationality": "France",
           "rating": {
-            "global": 77,
-            "tir": 73,
+            "global": 84,
+            "tir": 82,
             "creation": 65,
-            "rebond": 42,
+            "rebond": 41,
             "defense": 75,
-            "minutes_2026": 99,
-            "fiabilite": 0.91
+            "minutes_2026": 121,
+            "fiabilite": 0.92
           },
           "data": {
             "lnb": {
               "2023": 836,
               "2024": 913,
               "2025": 960,
-              "2026": 99
+              "2026": 121
             },
             "esp": {},
             "ext": {},
             "page": false,
             "eff": 1847,
-            "cur": 99
+            "cur": 121
           },
-          "gs40": 13.5,
-          "fill": 13.5
+          "gs40": 14.1,
+          "fill": 14.1
         },
         {
           "id": 6478,
@@ -6924,28 +6924,28 @@
           "height_cm": 204,
           "nationality": "France",
           "rating": {
-            "global": 85,
-            "tir": 81,
-            "creation": 36,
-            "rebond": 84,
-            "defense": 69,
-            "minutes_2026": 78,
-            "fiabilite": 0.82
+            "global": 77,
+            "tir": 75,
+            "creation": 38,
+            "rebond": 83,
+            "defense": 63,
+            "minutes_2026": 92,
+            "fiabilite": 0.83
           },
           "data": {
             "lnb": {
               "2024": 377,
               "2025": 571,
-              "2026": 78
+              "2026": 92
             },
             "esp": {},
             "ext": {},
             "page": false,
             "eff": 823,
-            "cur": 78
+            "cur": 92
           },
-          "gs40": 14.18,
-          "fill": 14.18
+          "gs40": 13.5,
+          "fill": 13.5
         },
         {
           "id": 10653,
@@ -7051,7 +7051,7 @@
           "rating": {
             "global": 86,
             "tir": 89,
-            "creation": 9,
+            "creation": 10,
             "rebond": 85,
             "defense": 20,
             "minutes_2026": 111,
@@ -7081,7 +7081,7 @@
           "height_cm": 197,
           "nationality": "France",
           "rating": {
-            "global": 38,
+            "global": 37,
             "tir": 20,
             "creation": 72,
             "rebond": 37,
@@ -7117,9 +7117,9 @@
           "rating": {
             "global": 58,
             "tir": 69,
-            "creation": 21,
+            "creation": 22,
             "rebond": 71,
-            "defense": 39,
+            "defense": 40,
             "minutes_2026": 84,
             "fiabilite": 0.72
           },
@@ -7152,7 +7152,7 @@
             "tir": 21,
             "creation": 41,
             "rebond": 36,
-            "defense": 4,
+            "defense": 3,
             "minutes_2026": 86,
             "fiabilite": 0.83
           },
@@ -7220,11 +7220,11 @@
           "height_cm": 203,
           "nationality": "France",
           "rating": {
-            "global": 49,
-            "tir": 11,
+            "global": 50,
+            "tir": 12,
             "creation": 15,
             "rebond": 92,
-            "defense": 88,
+            "defense": 87,
             "minutes_2026": 92,
             "fiabilite": 0.85
           },
@@ -7257,7 +7257,7 @@
             "tir": 30,
             "creation": 70,
             "rebond": 10,
-            "defense": 38,
+            "defense": 39,
             "minutes_2026": 7,
             "fiabilite": 0.6
           },
@@ -7324,7 +7324,7 @@
             "tir": 75,
             "creation": 40,
             "rebond": 32,
-            "defense": 62,
+            "defense": 63,
             "minutes_2026": 139,
             "fiabilite": 0.79
           },
@@ -7358,7 +7358,7 @@
             "tir": 91,
             "creation": 92,
             "rebond": 12,
-            "defense": 69,
+            "defense": 70,
             "minutes_2026": 138,
             "fiabilite": 0.83
           },
@@ -7388,7 +7388,7 @@
           "height_cm": 186,
           "nationality": "France",
           "rating": {
-            "global": 43,
+            "global": 44,
             "tir": 9,
             "creation": 96,
             "rebond": 46,
@@ -7421,9 +7421,9 @@
           "height_cm": 200,
           "nationality": "Cameroon",
           "rating": {
-            "global": 51,
-            "tir": 58,
-            "creation": 12,
+            "global": 52,
+            "tir": 59,
+            "creation": 13,
             "rebond": 81,
             "defense": 79,
             "minutes_2026": 33,
@@ -7512,9 +7512,9 @@
           "height_cm": 198,
           "nationality": "Morocco",
           "rating": {
-            "global": 29,
+            "global": 30,
             "tir": 12,
-            "creation": 29,
+            "creation": 30,
             "rebond": 87,
             "defense": 58,
             "minutes_2026": 126,
@@ -7548,9 +7548,9 @@
           "rating": {
             "global": 85,
             "tir": 92,
-            "creation": 13,
+            "creation": 14,
             "rebond": 87,
-            "defense": 78,
+            "defense": 77,
             "minutes_2026": 71,
             "fiabilite": 0.78
           },
@@ -7585,7 +7585,7 @@
             "tir": 65,
             "creation": 43,
             "rebond": 60,
-            "defense": 44,
+            "defense": 45,
             "minutes_2026": 134,
             "fiabilite": 0.81
           },
@@ -7616,7 +7616,7 @@
           "nationality": "Congo, Democratic Republic of the",
           "rating": {
             "global": 57,
-            "tir": 55,
+            "tir": 57,
             "creation": 0,
             "rebond": 90,
             "defense": 90,
@@ -7679,7 +7679,7 @@
           "height_cm": null,
           "nationality": "Belgium",
           "rating": {
-            "global": 57,
+            "global": 58,
             "tir": 67,
             "creation": 37,
             "rebond": 19,
@@ -7749,10 +7749,10 @@
           "height_cm": 195,
           "nationality": "France",
           "rating": {
-            "global": 84,
+            "global": 85,
             "tir": 85,
             "creation": 69,
-            "rebond": 43,
+            "rebond": 42,
             "defense": 97,
             "minutes_2026": 96,
             "fiabilite": 0.82
@@ -7787,8 +7787,8 @@
           "height_cm": null,
           "nationality": "France",
           "rating": {
-            "global": 65,
-            "tir": 63,
+            "global": 66,
+            "tir": 64,
             "creation": 88,
             "rebond": 2,
             "defense": 40,
@@ -7916,7 +7916,7 @@
             "global": 43,
             "tir": 33,
             "creation": 73,
-            "rebond": 74,
+            "rebond": 73,
             "defense": 32,
             "minutes_2026": 13,
             "fiabilite": 0.76
@@ -7988,11 +7988,11 @@
           "height_cm": 193,
           "nationality": "France",
           "rating": {
-            "global": 15,
-            "tir": 56,
+            "global": 14,
+            "tir": 57,
             "creation": 52,
             "rebond": 8,
-            "defense": 22,
+            "defense": 21,
             "minutes_2026": 119,
             "fiabilite": 0.86
           },
@@ -8023,10 +8023,10 @@
           "nationality": "France",
           "rating": {
             "global": 4,
-            "tir": 18,
+            "tir": 19,
             "creation": 44,
             "rebond": 9,
-            "defense": 29,
+            "defense": 30,
             "minutes_2026": 77,
             "fiabilite": 0.86
           },
@@ -8055,8 +8055,8 @@
           "height_cm": 209,
           "nationality": "France",
           "rating": {
-            "global": 81,
-            "tir": 50,
+            "global": 82,
+            "tir": 51,
             "creation": 30,
             "rebond": 98,
             "defense": 55,
@@ -8091,7 +8091,7 @@
           "rating": {
             "global": 78,
             "tir": 32,
-            "creation": 82,
+            "creation": 81,
             "rebond": 82,
             "defense": 99,
             "minutes_2026": 108,
@@ -8123,7 +8123,7 @@
           "rating": {
             "global": 74,
             "tir": 85,
-            "creation": 88,
+            "creation": 87,
             "rebond": 1,
             "defense": 5,
             "minutes_2026": 148,
@@ -8155,8 +8155,8 @@
           "height_cm": 206,
           "nationality": "France",
           "rating": {
-            "global": 51,
-            "tir": 61,
+            "global": 52,
+            "tir": 62,
             "creation": 49,
             "rebond": 54,
             "defense": 24,
@@ -8190,7 +8190,7 @@
           "nationality": "France",
           "rating": {
             "global": 30,
-            "tir": 32,
+            "tir": 33,
             "creation": 69,
             "rebond": 36,
             "defense": 54,
@@ -8225,9 +8225,9 @@
           "height_cm": 202,
           "nationality": "France",
           "rating": {
-            "global": 25,
+            "global": 26,
             "tir": 34,
-            "creation": 26,
+            "creation": 27,
             "rebond": 50,
             "defense": 28,
             "minutes_2026": 0,
@@ -8259,10 +8259,10 @@
           "nationality": "France",
           "rating": {
             "global": 32,
-            "tir": 29,
+            "tir": 28,
             "creation": 3,
             "rebond": 92,
-            "defense": 77,
+            "defense": 76,
             "minutes_2026": 16,
             "fiabilite": 0.57
           },
@@ -8295,7 +8295,7 @@
           "nationality": "France",
           "rating": {
             "global": 9,
-            "tir": 17,
+            "tir": 18,
             "creation": 39,
             "rebond": 38,
             "defense": 17,
@@ -8327,10 +8327,10 @@
           "nationality": "Senegal",
           "rating": {
             "global": 70,
-            "tir": 49,
+            "tir": 50,
             "creation": 61,
             "rebond": 81,
-            "defense": 66,
+            "defense": 67,
             "minutes_2026": 106,
             "fiabilite": 0.89
           },
@@ -8359,11 +8359,11 @@
           "height_cm": null,
           "nationality": "United States of America",
           "rating": {
-            "global": 91,
-            "tir": 99,
+            "global": 90,
+            "tir": 98,
             "creation": 73,
-            "rebond": 21,
-            "defense": 33,
+            "rebond": 22,
+            "defense": 34,
             "minutes_2026": 128,
             "fiabilite": 0.82
           },
@@ -8394,11 +8394,11 @@
           "height_cm": 204,
           "nationality": "United Kingdom of Great Britain and Northern Ireland",
           "rating": {
-            "global": 92,
+            "global": 91,
             "tir": 92,
             "creation": 5,
             "rebond": 88,
-            "defense": 68,
+            "defense": 69,
             "minutes_2026": 109,
             "fiabilite": 0.83
           },
@@ -8436,7 +8436,7 @@
           "rating": {
             "global": 42,
             "tir": 44,
-            "creation": 13,
+            "creation": 14,
             "rebond": 79,
             "defense": 21,
             "minutes_2026": 89,
@@ -8472,8 +8472,8 @@
           "nationality": "France",
           "rating": {
             "global": 27,
-            "tir": 40,
-            "creation": 12,
+            "tir": 39,
+            "creation": 13,
             "rebond": 58,
             "defense": 3,
             "minutes_2026": 45,
@@ -8508,10 +8508,10 @@
           "nationality": "France",
           "rating": {
             "global": 78,
-            "tir": 43,
+            "tir": 42,
             "creation": 95,
             "rebond": 53,
-            "defense": 42,
+            "defense": 43,
             "minutes_2026": 109,
             "fiabilite": 0.67
           },
@@ -8544,11 +8544,11 @@
           "height_cm": null,
           "nationality": "United States of America",
           "rating": {
-            "global": 47,
-            "tir": 60,
+            "global": 48,
+            "tir": 61,
             "creation": 19,
             "rebond": 78,
-            "defense": 67,
+            "defense": 68,
             "minutes_2026": 115,
             "fiabilite": 0.78
           },
@@ -8613,7 +8613,7 @@
           "nationality": "France",
           "rating": {
             "global": 37,
-            "tir": 40,
+            "tir": 39,
             "creation": 91,
             "rebond": 29,
             "defense": 60,
@@ -8680,10 +8680,10 @@
           "nationality": "France",
           "rating": {
             "global": 13,
-            "tir": 44,
+            "tir": 43,
             "creation": 31,
             "rebond": 33,
-            "defense": 86,
+            "defense": 85,
             "minutes_2026": 110,
             "fiabilite": 0.83
           },
@@ -8747,7 +8747,7 @@
           "height_cm": 192,
           "nationality": "France",
           "rating": {
-            "global": 66,
+            "global": 67,
             "tir": 79,
             "creation": 80,
             "rebond": 5,
@@ -8784,8 +8784,8 @@
           "nationality": "Guinea",
           "rating": {
             "global": 93,
-            "tir": 18,
-            "creation": 52,
+            "tir": 19,
+            "creation": 53,
             "rebond": 100,
             "defense": 100,
             "minutes_2026": 88,
@@ -8821,7 +8821,7 @@
             "global": 20,
             "tir": 6,
             "creation": 92,
-            "rebond": 19,
+            "rebond": 18,
             "defense": 50,
             "minutes_2026": 29,
             "fiabilite": 0.8

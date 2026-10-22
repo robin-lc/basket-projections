@@ -395,7 +395,7 @@
   {
    "journee": 5,
    "time": "2026-10-21T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1930,
    "away": 1888,
    "venue": "Halle des Sports Parsemain"
