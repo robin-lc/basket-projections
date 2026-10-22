@@ -378,6 +378,16 @@
       ]
     },
     {
+      "name": "Ligue Adriatique ABA 2",
+      "country": "Balkans",
+      "level": 2,
+      "coef": 0.9,
+      "note": "2e division de la Ligue Adriatique",
+      "codes": [
+        "ABA-2"
+      ]
+    },
+    {
       "name": "British Basketball",
       "country": "Royaume-Uni",
       "level": 1,
@@ -449,6 +459,16 @@
       "coef": 0.85,
       "codes": [
         "VEN-1"
+      ]
+    },
+    {
+      "name": "Basketball Africa League",
+      "country": "Afrique",
+      "level": "continental",
+      "coef": 0.85,
+      "note": "compétition continentale des champions nationaux africains, saison courte",
+      "codes": [
+        "BAL"
       ]
     },
     {
@@ -557,6 +577,16 @@
       "coef": 0.75,
       "codes": [
         "CAN-1"
+      ]
+    },
+    {
+      "name": "Mexique CIBACOPA",
+      "country": "Mexique",
+      "level": 2,
+      "coef": 0.75,
+      "note": "ligue d'été de la côte Pacifique, code MEX-2 sur Proballers",
+      "codes": [
+        "MEX-2"
       ]
     },
     {
