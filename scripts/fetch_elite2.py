@@ -51,6 +51,8 @@ SIGNED = [  # signings not on the LNB roster yet and without LNB career (first s
      "since": "2026-10-14"},  # pigiste médical de Benitez
     {"id": 10027, "first_name": "Ilane", "last_name": "Fibleuil", "team": "Fos", "position": "2 - Arrière",
      "since": "2026-10-16"},  # recrue jusqu'à la fin de saison
+    {"id": 1773, "first_name": "Thimothé", "last_name": "Crusol", "team": "La Rochelle", "position": "1 - Meneur",
+     "since": "2026-10-22"},  # pigiste médical de Derradji
 ]
 
 
