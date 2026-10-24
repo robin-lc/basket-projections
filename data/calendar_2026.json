@@ -403,7 +403,7 @@
   {
    "journee": 6,
    "time": "2026-10-23T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1877,
    "away": 1888,
    "venue": "Palais des Sports de Caen la mer"
@@ -411,7 +411,7 @@
   {
    "journee": 6,
    "time": "2026-10-23T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1883,
    "away": 1880,
    "venue": "Salle Gaston Neveur"
@@ -419,7 +419,7 @@
   {
    "journee": 6,
    "time": "2026-10-23T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1874,
    "away": 1890,
    "venue": "Halle Marlioz"
@@ -427,7 +427,7 @@
   {
    "journee": 6,
    "time": "2026-10-23T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1886,
    "away": 1881,
    "venue": "La Trocardière"
@@ -435,7 +435,7 @@
   {
    "journee": 6,
    "time": "2026-10-23T18:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1885,
    "away": 1887,
    "venue": "Palais des Sports Marcel Cerdan"
@@ -443,7 +443,7 @@
   {
    "journee": 6,
    "time": "2026-10-23T18:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1891,
    "away": 1878,
    "venue": "Arena Saint-Etienne Métropole"
@@ -451,7 +451,7 @@
   {
    "journee": 6,
    "time": "2026-10-23T18:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1893,
    "away": 1882,
    "venue": "Palais des Sports Pierre Coulon"
@@ -990,7 +990,7 @@
    "status": "SCHEDULED",
    "home": 1874,
    "away": 1893,
-   "venue": "Halle Marlioz"
+   "venue": "Le Phare"
   },
   {
    "journee": 13,

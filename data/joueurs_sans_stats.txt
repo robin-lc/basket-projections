@@ -1,6 +1,6 @@
 Joueurs d'Élite 2 2026/2027 sans note
 =====================================
-19 joueurs sur 261, dont 2 dans la rotation de leur équipe [rotation].
+19 joueurs sur 261, dont 3 dans la rotation de leur équipe [rotation].
 Seuil : 250 minutes retenues sur les 3 dernières saisons (poids 3/2/1 ; Espoirs et ligues hors LNB comptés à moitié) + saison en cours.
 Priorité : les joueurs [rotation] des groupes 1 et 2, leur page Proballers « Totaux » complète leur équipe.
 
@@ -48,7 +48,7 @@ Gries-Souffel
 
 Hyères-Toulon
   - Raphaël Didelot (France) [hors effectif officiel]
-  - Stellan Rajaofera (Sweden) — 19 min retenues sur 250 — CRO-1 23-24 : 70 min, CRO-1 24-25 : 23 min — dernier club : KK Dubrava Zagreb (Croatie) (2023-26)
+  - Stellan Rajaofera (Sweden) [rotation] — 19 min retenues sur 250 — CRO-1 23-24 : 70 min, CRO-1 24-25 : 23 min — dernier club : KK Dubrava Zagreb (Croatie) (2023-26)
 
 Orléans
   - Sven Ngom (France) — 122 min retenues sur 250 — FRA-3 25-26 : 245 min — dernier club : Pôle France (NM1) (2025-26)
