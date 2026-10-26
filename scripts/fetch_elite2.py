@@ -45,8 +45,8 @@ def norm(s):
 SIGNED = [  # signings not on the LNB roster yet and without LNB career (first season in France): added by hand.
     # Negative id until the LNB has one; once the player is on the official roster (same name), only "since" is kept.
     # since = arrival date (AAAA-MM-JJ): left out of the journées played before it (projection.py)
-    {"id": -1, "first_name": "Evan", "last_name": "Gilyard", "team": "La Rochelle", "position": "1 - Meneur",
-     "since": "2026-10-07"},  # pigiste médical de Townsend
+    {"id": 11194, "first_name": "Evan", "last_name": "Gilyard", "team": "La Rochelle", "position": "1 - Meneur",
+     "since": "2026-10-07"},  # contrat jusqu'à la fin de saison (pas pigiste médical de Townsend)
     {"id": 4591, "first_name": "Théo", "last_name": "Léon", "team": "Vichy", "position": "1 - Meneur",
      "since": "2026-10-14"},  # pigiste médical de Benitez
     {"id": 10027, "first_name": "Ilane", "last_name": "Fibleuil", "team": "Fos", "position": "2 - Arrière",

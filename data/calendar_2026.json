@@ -459,7 +459,7 @@
   {
    "journee": 6,
    "time": "2026-10-24T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1884,
    "away": 1879,
    "venue": "Docks Océane"
@@ -467,7 +467,7 @@
   {
    "journee": 6,
    "time": "2026-10-24T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1889,
    "away": 1930,
    "venue": "Kostum Park - A nous la vie"
@@ -475,7 +475,7 @@
   {
    "journee": 6,
    "time": "2026-10-25T15:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1876,
    "away": 1875,
    "venue": "Le Jeu de Paume"
