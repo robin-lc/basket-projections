@@ -39,9 +39,10 @@
 <body>
 <main>
   <nav><a href="index.html">Équipes</a><a href="joueurs.html">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html" aria-current="page">Absents</a><a href="methode.html">Méthode</a></nav>
-  <h1>Absents jusqu'à la fin de saison</h1>
+  <h1>Absents</h1>
   <p class="sub">Blessures et mises à l'écart connues jusqu'à la fin de saison. Un joueur absent ne reçoit pas de minutes
-    dans la force de son équipe pour tous les matchs restants ; il garde sa note.</p>
+    dans la force de son équipe pour tous les matchs restants ; il garde sa note. Les absences terminées (joueur de retour)
+    restent listées en bas.</p>
   <div class="wrap">
     <table>
       <thead><tr><th>Joueur</th><th>Équipe</th><th>Poste</th><th>Raison</th><th>Début</th><th>Fin</th><th>Statut</th><th>Source</th></tr></thead>
@@ -56,7 +57,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const fr = d => d ? d.split("-").reverse().join("/") : "";
 const today = new Date().toISOString().slice(0, 10);
 const status = a => a.start && today < a.start ? ["À venir", ""] : a.end && today >= a.end ? ["Terminé", "off"] : ["En cours", "on"];
-const list = [...(window.DATA?.absents || [])].sort((x, y) => x.team.localeCompare(y.team) || x.name.localeCompare(y.name));
+const done = a => a.end && today >= a.end;
+const list = [...(window.DATA?.absents || [])].sort((x, y) => done(x) - done(y) || x.team.localeCompare(y.team) || x.name.localeCompare(y.name));
 document.getElementById("rows").innerHTML = list.length ? list.map(a => {
   const [s, cls] = status(a);
   let host = "";

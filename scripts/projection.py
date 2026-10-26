@@ -329,7 +329,7 @@ def main():
            "zones": {"promotion": PROMOTION, "playoffs": PLAYOFFS, "playin": PLAYIN, "relegation": RELEGATION},
            "calibration": cal, "teams": teams, "history": history, "method": method(ctx, matches),
            "absents": [a | {"team": t["name"], "position": p["position"]}
-                       for a in absents() if a["name"].casefold() in players and not (a["end"] and a["end"] <= today)
+                       for a in absents() if a["name"].casefold() in players
                        for p, t in [players[a["name"].casefold()]]]}
     with open("data/teams_2026.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
