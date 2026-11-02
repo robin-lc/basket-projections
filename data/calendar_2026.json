@@ -483,7 +483,7 @@
   {
    "journee": 7,
    "time": "2026-10-30T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1880,
    "away": 1884,
    "venue": "Centre Omnisports - Salle Jean Fourré"
@@ -491,7 +491,7 @@
   {
    "journee": 7,
    "time": "2026-10-30T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1878,
    "away": 1885,
    "venue": "Palais des Sports Pierre de Coubertin"
@@ -499,7 +499,7 @@
   {
    "journee": 7,
    "time": "2026-10-30T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1879,
    "away": 1886,
    "venue": "Complexe Sportif Jean Degros"
@@ -507,7 +507,7 @@
   {
    "journee": 7,
    "time": "2026-10-30T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1890,
    "away": 1882,
    "venue": "Kindarena"
@@ -515,7 +515,7 @@
   {
    "journee": 7,
    "time": "2026-10-30T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1875,
    "away": 1877,
    "venue": "Azur Arena"
@@ -523,7 +523,7 @@
   {
    "journee": 7,
    "time": "2026-10-30T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1930,
    "away": 1891,
    "venue": "Halle des Sports Parsemain"
@@ -531,7 +531,7 @@
   {
    "journee": 7,
    "time": "2026-10-30T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1881,
    "away": 1874,
    "venue": "Espace Sport La Forêt"
@@ -539,7 +539,7 @@
   {
    "journee": 7,
    "time": "2026-10-30T19:50:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1888,
    "away": 1883,
    "venue": "Arena Futuroscope"
@@ -547,7 +547,7 @@
   {
    "journee": 7,
    "time": "2026-10-31T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1876,
    "away": 1893,
    "venue": "Le Jeu de Paume"
@@ -555,7 +555,7 @@
   {
    "journee": 7,
    "time": "2026-10-31T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1887,
    "away": 1889,
    "venue": "CO'Met"
@@ -1418,7 +1418,7 @@
   },
   {
    "journee": 18,
-   "time": "2027-01-08T19:30:00.000Z",
+   "time": "2027-01-09T19:30:00.000Z",
    "status": "SCHEDULED",
    "home": 1893,
    "away": 1879,
@@ -1940,14 +1940,6 @@
    "journee": 25,
    "time": "2027-03-05T19:00:00.000Z",
    "status": "SCHEDULED",
-   "home": 1882,
-   "away": 1881,
-   "venue": "Espace 3000"
-  },
-  {
-   "journee": 25,
-   "time": "2027-03-05T19:00:00.000Z",
-   "status": "SCHEDULED",
    "home": 1883,
    "away": 1877,
    "venue": "Salle Gaston Neveur"
@@ -1999,6 +1991,14 @@
    "home": 1930,
    "away": 1876,
    "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 25,
+   "time": "2027-03-06T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1882,
+   "away": 1881,
+   "venue": "Espace 3000"
   },
   {
    "journee": 26,
@@ -2220,14 +2220,6 @@
    "journee": 28,
    "time": "2027-03-19T19:30:00.000Z",
    "status": "SCHEDULED",
-   "home": 1930,
-   "away": 1889,
-   "venue": "Halle des Sports Parsemain"
-  },
-  {
-   "journee": 28,
-   "time": "2027-03-19T19:30:00.000Z",
-   "status": "SCHEDULED",
    "home": 1893,
    "away": 1874,
    "venue": "Palais des Sports Pierre Coulon"
@@ -2239,6 +2231,14 @@
    "home": 1887,
    "away": 1880,
    "venue": "CO'Met"
+  },
+  {
+   "journee": 28,
+   "time": "2027-03-20T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1889,
+   "venue": "Halle des Sports Parsemain"
   },
   {
    "journee": 29,
@@ -2562,6 +2562,14 @@
   },
   {
    "journee": 33,
+   "time": "2027-02-16T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1881,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 33,
    "time": "2027-04-13T18:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1876,
@@ -2607,14 +2615,6 @@
    "home": 1878,
    "away": 1887,
    "venue": "Reims Arena"
-  },
-  {
-   "journee": 33,
-   "time": "2027-04-13T18:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1890,
-   "away": 1881,
-   "venue": "Kindarena"
   },
   {
    "journee": 33,
