@@ -261,17 +261,19 @@ def main():
     results = {(home, away): margin > 0 for _, home, away, margin, _ in matches}
     # schedule (fetch_calendar.py): next journée and remaining games
     schedule = json.load(open("data/calendar_2026.json", encoding="utf-8"))["matches"]
-    # journée of a played match = first journée of the calendar not over at its date, so a game brought forward
-    # (J12 played before J8) counts in the journée it was played in, not as an extra game for both teams
-    ends = sorted({j: max(m["time"] for m in schedule if m["journee"] == j) for j in {m["journee"] for m in schedule}}.items())
-    matches = [(next((j for j, end in ends if t[:16] <= end[:16]), jn), h, a, mg, t) for jn, h, a, mg, t in matches]
+    # official journée of the calendar (a game brought forward or postponed keeps its journée)
+    official = {(m["home"], m["away"]): m["journee"] for m in schedule}
+    matches = [(official.get((h, a), jn), h, a, mg, t) for jn, h, a, mg, t in matches]
+    per_j = Counter(m["journee"] for m in schedule)
+    played_j = Counter(m[0] for m in matches)
+    # last snapshot = last journée mostly played; games brought forward from later journées count in it only
+    last_j = max([j for j in played_j if played_j[j] * 2 >= per_j[j]], default=0)
     # History: one snapshot per journée, J0 = before the season. Real results up to journée j are kept, the rest is
     # simulated, and players are re-rated with the games played up to then (rating.rate_players).
     history = []
     today = datetime.date.today().isoformat()
-    last_j = max([m[0] for m in matches], default=0)
     for j in range(last_j + 1):
-        done = [m for m in matches if m[0] <= j]
+        done = [m for m in matches if m[0] <= j or j == last_j]
         # ponytail: a match postponed to a later date than journée j's last match leaks into j's ratings, tiny effect
         cutoff = max((m[4] for m in done), default="")
         # absences as of the snapshot: last match played (J0: first match of the season), the latest one is today
