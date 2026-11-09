@@ -18,6 +18,7 @@ MANUAL = {  # proballers id -> LNB person id, when the name matching fails or is
     "252912": "10899",  # Chris Mpaka Laza -> Chris Mpaka (Rouen)
     "244368": "9793",  # Elyon Mosengo -> Elyon Mosengo Masa (Blois)
     "201954": "10957",  # Igor Mintogo Ebang -> Igor Mintongo (Rouen)
+    "65148": "8786",  # Reggie Johnson -> Reginald Johnson (Caen)
 }
 
 

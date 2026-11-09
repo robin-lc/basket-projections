@@ -1,15 +1,14 @@
 Joueurs d'Élite 2 2026/2027 sans note
 =====================================
-23 joueurs sur 270, dont 5 dans la rotation de leur équipe [rotation].
+22 joueurs sur 270, dont 5 dans la rotation de leur équipe [rotation].
 Seuil : 250 minutes retenues sur les 3 dernières saisons (poids 3/2/1 ; Espoirs et ligues hors LNB comptés à moitié) + saison en cours.
 Priorité : les joueurs [rotation] des groupes 1 et 2, leur page Proballers « Totaux » complète leur équipe.
 
-1. Aucune donnée : ni minutes LNB, ni page Proballers (4 joueurs) → page Proballers à enregistrer
+1. Aucune donnée : ni minutes LNB, ni page Proballers (3 joueurs) → page Proballers à enregistrer
 --------------------------------------------------------------------------------------
 
 Caen
   - Adrien Roman-Charmois (France)
-  - Reginald Johnson (France) — dernier club : Syntainics MBC Weissenfels (Allemagne) puis Antibes (Élite 2) (2021-22)
 
 Le Havre
   - Yllian Sortambosc (France) — dernier club : STB Le Havre (NM3) (2025-26)
