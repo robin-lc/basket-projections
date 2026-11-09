@@ -261,6 +261,10 @@ def main():
     results = {(home, away): margin > 0 for _, home, away, margin, _ in matches}
     # schedule (fetch_calendar.py): next journée and remaining games
     schedule = json.load(open("data/calendar_2026.json", encoding="utf-8"))["matches"]
+    # journée of a played match = first journée of the calendar not over at its date, so a game brought forward
+    # (J12 played before J8) counts in the journée it was played in, not as an extra game for both teams
+    ends = sorted({j: max(m["time"] for m in schedule if m["journee"] == j) for j in {m["journee"] for m in schedule}}.items())
+    matches = [(next((j for j, end in ends if t[:16] <= end[:16]), jn), h, a, mg, t) for jn, h, a, mg, t in matches]
     # History: one snapshot per journée, J0 = before the season. Real results up to journée j are kept, the rest is
     # simulated, and players are re-rated with the games played up to then (rating.rate_players).
     history = []
