@@ -563,7 +563,7 @@
   {
    "journee": 8,
    "time": "2026-11-06T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1877,
    "away": 1881,
    "venue": "Palais des Sports de Caen la mer"
@@ -571,7 +571,7 @@
   {
    "journee": 8,
    "time": "2026-11-06T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1883,
    "away": 1879,
    "venue": "Salle Gaston Neveur"
@@ -579,7 +579,7 @@
   {
    "journee": 8,
    "time": "2026-11-06T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1878,
    "away": 1880,
    "venue": "Reims Arena"
@@ -587,7 +587,7 @@
   {
    "journee": 8,
    "time": "2026-11-06T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1882,
    "away": 1874,
    "venue": "Espace 3000"
@@ -595,7 +595,7 @@
   {
    "journee": 8,
    "time": "2026-11-06T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1884,
    "away": 1887,
    "venue": "Docks Océane"
@@ -603,7 +603,7 @@
   {
    "journee": 8,
    "time": "2026-11-06T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1886,
    "away": 1893,
    "venue": "La Trocardière"
@@ -611,7 +611,7 @@
   {
    "journee": 8,
    "time": "2026-11-06T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1888,
    "away": 1875,
    "venue": "Salle Saint-Eloi"
@@ -619,7 +619,7 @@
   {
    "journee": 8,
    "time": "2026-11-06T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1885,
    "away": 1930,
    "venue": "Palais des Sports Marcel Cerdan"
@@ -627,7 +627,7 @@
   {
    "journee": 8,
    "time": "2026-11-06T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1891,
    "away": 1890,
    "venue": "Arena Saint-Etienne Métropole"
@@ -635,7 +635,7 @@
   {
    "journee": 8,
    "time": "2026-11-07T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1889,
    "away": 1876,
    "venue": "Kostum Park - A nous la vie"
@@ -883,7 +883,7 @@
   {
    "journee": 12,
    "time": "2026-11-03T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1885,
    "away": 1888,
    "venue": "Palais des Sports Marcel Cerdan"
@@ -1164,6 +1164,14 @@
    "journee": 15,
    "time": "2026-12-18T19:00:00.000Z",
    "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1877,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 15,
+   "time": "2026-12-18T19:00:00.000Z",
+   "status": "SCHEDULED",
    "home": 1887,
    "away": 1893,
    "venue": "CO'Met"
@@ -1183,14 +1191,6 @@
    "home": 1885,
    "away": 1882,
    "venue": "Palais des Sports Marcel Cerdan"
-  },
-  {
-   "journee": 15,
-   "time": "2026-12-18T19:30:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1930,
-   "away": 1877,
-   "venue": "Halle des Sports Parsemain"
   },
   {
    "journee": 15,
@@ -1562,6 +1562,14 @@
   },
   {
    "journee": 20,
+   "time": "2027-01-22T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1884,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 20,
    "time": "2027-01-22T19:30:00.000Z",
    "status": "SCHEDULED",
    "home": 1885,
@@ -1575,14 +1583,6 @@
    "home": 1891,
    "away": 1879,
    "venue": "Arena Saint-Etienne Métropole"
-  },
-  {
-   "journee": 20,
-   "time": "2027-01-22T19:30:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1930,
-   "away": 1884,
-   "venue": "Halle des Sports Parsemain"
   },
   {
    "journee": 20,
@@ -2322,6 +2322,14 @@
   },
   {
    "journee": 30,
+   "time": "2027-03-23T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1890,
+   "away": 1887,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 30,
    "time": "2027-03-30T18:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1879,
@@ -2359,14 +2367,6 @@
    "home": 1878,
    "away": 1888,
    "venue": "Reims Arena"
-  },
-  {
-   "journee": 30,
-   "time": "2027-03-30T18:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1890,
-   "away": 1887,
-   "venue": "Kindarena"
   },
   {
    "journee": 30,
