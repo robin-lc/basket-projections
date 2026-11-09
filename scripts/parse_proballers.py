@@ -23,7 +23,8 @@ MANUAL = {  # proballers id -> LNB person id, when the name matching fails or is
 
 
 EN = {"Season": "Saison", "Team": "Equipe", "League": "Ligue", "GP": "MJ", "W-L": "V-D", "MIN": "Min", "Ast": "Pd",
-      "Or": "Ro", "Dr": "Rd", "Stl": "In", "To": "Bp", "Blk": "Ct", "Fo": "Fa", "Eff": "Eva"}  # English site headers
+      "Or": "Ro", "Dr": "Rd", "Stl": "In", "To": "Bp", "Blk": "Ct", "Fo": "Fa", "Eff": "Eva",
+      "Équipe": "Equipe"}  # English site headers, accented "Équipe" of newer French pages
 
 
 def text(cell):
