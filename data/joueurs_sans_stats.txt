@@ -1,16 +1,17 @@
 Joueurs d'Élite 2 2026/2027 sans note
 =====================================
-24 joueurs sur 276, dont 4 dans la rotation de leur équipe [rotation].
+25 joueurs sur 277, dont 6 dans la rotation de leur équipe [rotation].
 Seuil : 250 minutes retenues sur les 3 dernières saisons (poids 3/2/1 ; Espoirs et ligues hors LNB comptés à moitié) + saison en cours.
 Priorité : les joueurs [rotation] des groupes 1 et 2, leur page Proballers « Totaux » complète leur équipe.
 
-1. Aucune donnée : ni minutes LNB, ni page Proballers (5 joueurs) → page Proballers à enregistrer
+1. Aucune donnée : ni minutes LNB, ni page Proballers (6 joueurs) → page Proballers à enregistrer
 --------------------------------------------------------------------------------------
 
 Caen
   - Adrien Roman-Charmois (France)
 
 Le Havre
+  - Ebenezer Gianfranco Voitan (Benin) — dernier club : STB Le Havre (NM3) (2025-26)
   - Yllian Sortambosc (France) — dernier club : STB Le Havre (NM3) (2025-26)
 
 Levallois
@@ -24,9 +25,9 @@ Vichy
 ---------------------------------------------------------------------------------------
 
 Aix-Maurienne
-  - Aboubacar Konaté (France) — 108 min retenues sur 250 — Élite 2 2025/2026 : 8 min, Espoirs Élite 2 2025/2026 : 200 min
+  - Aboubacar Konaté (France) [rotation] — 108 min retenues sur 250 — Élite 2 2025/2026 : 8 min, Espoirs Élite 2 2025/2026 : 200 min
   - Ange Buzer (France) — 214 min retenues sur 250 — Espoirs Élite 2025/2026 : 429 min — dernier club : Besançon AC (NM1) (2023-25)
-  - Ilari Seppala (Finland) — 170 min retenues sur 250 — Élite 2 2023/2024 : 510 min — dernier club : Saint-Chamond (Élite 2) (2022-24)
+  - Ilari Seppala (Finland) [rotation] — 170 min retenues sur 250 — Élite 2 2023/2024 : 510 min — dernier club : Saint-Chamond (Élite 2) (2022-24)
 
 Fos-sur-Mer
   - David Kambi (France) [rotation] — 110 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 330 min — dernier club : C Chartres (NM1) (2025-26)
