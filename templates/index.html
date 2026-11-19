@@ -113,7 +113,7 @@
   <section class="grid2">
     <div>
       <h2 id="nexttitle">Prochaine journée</h2>
-      <p class="note">Probabilité de victoire de l'équipe à domicile, et enjeu : la zone du classement final dont la probabilité change le plus selon le résultat, pour l'équipe la plus concernée (si défaite → si victoire).</p>
+      <p class="note">Enjeu : l'équipe dont la saison dépend le plus de ce match, et ses chances de finir dans la zone concernée selon qu'elle gagne ou perde.</p>
       <div class="card"><table>
         <thead><tr><th>Date</th><th>Domicile</th><th class="num">Victoire dom.</th><th>Extérieur</th><th>Enjeu</th><th>Résultat</th></tr></thead>
         <tbody id="fixtures"></tbody>
@@ -238,7 +238,7 @@ function sosCell(t) {
   td.title = `${t.left} matchs restants, dont ${t.left_home} à domicile`;
   return td;
 }
-const stakeText = s => `${ZONE[s.zone]} ${pct(s.loss)} → ${pct(s.win)}`;  // if it loses → if it wins
+const stakeText = s => `${ZONE[s.zone]} : ${pct(s.win)} si victoire, ${pct(s.loss)} si défaite`;
 function nextDay() {
   const ms = H[J].next || [];
   $("nexttitle").textContent = ms.length ? `Journée ${J + 1}${J < H.length - 1 ? " (jouée)" : " : pronostics"}` : "Prochaine journée";
@@ -249,7 +249,8 @@ function nextDay() {
     const enjeu = h("td");
     if (st.length) {
       const [id, s] = st[0];
-      enjeu.textContent = `${team(id).code} · ${stakeText(s)}`;
+      enjeu.append(`${team(id).name} · ${ZONE[s.zone]}`, document.createElement("br"),
+        h("span", `${pct(s.win)} si victoire, ${pct(s.loss)} si défaite`, "muted"));
       enjeu.title = st.map(([id, s]) => `${team(id).name} · ${stakeText(s)}`).join("\n");
     }
     const p = h("td", null, "num"), b = h("span", null, "bar");
