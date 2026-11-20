@@ -1,27 +1,36 @@
-"""Build the HTML pages: each templates/ page with its JSON embedded -> site/ (open them directly, no server needed)."""
+"""Build the HTML pages: each templates/ page with its JSON embedded -> site/ (Élite 2) and site/elite1/ (Betclic Élite).
+Open them directly, no server needed. Alone, rebuilds every league that has data; from rating.py / projection.py, only theirs."""
 import json
 import os
 
-PAGES = {  # page -> data
-    "joueurs.html": "data/elite2_2026.json",
-    "index.html": "data/teams_2026.json",
-    "donnees.html": "data/elite2_2026.json",
-    "absents.html": "data/teams_2026.json",
-    "methode.html": "data/teams_2026.json",
+from league import LEAGUES
+
+PAGES = {  # page -> data file key in the league config
+    "joueurs.html": "roster",
+    "index.html": "teams",
+    "donnees.html": "roster",
+    "absents.html": "teams",
+    "methode.html": "teams",
 }
 
 
-def main():
-    for page, data_file in PAGES.items():
-        if not os.path.exists(data_file):
+def build(lg):
+    for page, key in PAGES.items():
+        if not os.path.exists(lg[key]):
             continue
-        with open(data_file, encoding="utf-8") as f:
+        with open(lg[key], encoding="utf-8") as f:
             data = json.dumps(json.load(f), ensure_ascii=False).replace("</", "<\\/")  # can't close the <script>
         with open(f"templates/{page}", encoding="utf-8") as f:
             html = f.read().replace("/*DATA*/null", data)
-        with open(f"site/{page}", "w", encoding="utf-8") as f:
+        os.makedirs(lg["site"], exist_ok=True)
+        with open(f"{lg['site']}/{page}", "w", encoding="utf-8") as f:
             f.write(html)
-        print(f"site/{page} written")
+        print(f"{lg['site']}/{page} written")
+
+
+def main(lg=None):
+    for x in [lg] if lg else LEAGUES.values():
+        build(x)
 
 
 if __name__ == "__main__":

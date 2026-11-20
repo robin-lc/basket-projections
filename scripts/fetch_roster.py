@@ -1,48 +1,12 @@
-"""Dump Élite 2 teams + rosters from the (undocumented) LNB API to elite2_2026.json."""
+"""Dump the teams + rosters of a league (--league e1|e2) from the LNB API to its roster file (elite2_2026.json...)."""
 import json
 import os
 import re
-import time
-import unicodedata
-import urllib.request
 
-API = "https://api-prod.lnb.fr/"
-COMPETITION = 318  # ÉLITE 2 2026/2027, from competition/getMainCompetition
+from league import L
+from lnb_api import get, norm
 
-
-_token = (0, "")
-
-
-def token():
-    """Anonymous bearer token of the lnb.fr website (valid 15 min), required by the API since 2026-10."""
-    global _token
-    if time.time() - _token[0] > 600:
-        req = urllib.request.Request("https://lnb.fr/api/token", headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            _token = (time.time(), json.load(r)["token"])
-    return _token[1]
-
-
-def get(path, body=None):
-    """GET, or POST with a JSON body. Retries network errors 3 times."""
-    headers = {"device_type": "web", "User-Agent": "Mozilla/5.0", "Content-Type": "application/json",
-               "Authorization": f"Bearer {token()}"}
-    data = json.dumps(body).encode() if body is not None else None
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(API + path, data, headers), timeout=30) as r:
-                return json.load(r)["data"]
-        except OSError:
-            if attempt == 2:
-                raise
-            time.sleep(10 * (attempt + 1))
-
-
-def norm(s):
-    return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())
-
-
-SIGNED = [  # signings not on the LNB roster yet and without LNB career (first season in France): added by hand.
+SIGNED = {"e2": [  # signings not on the LNB roster yet and without LNB career (first season in France): added by hand.
     # Negative id until the LNB has one; once the player is on the official roster (same name), only "since" is kept.
     # since = arrival date (AAAA-MM-JJ): left out of the journées played before it (projection.py)
     {"id": 11194, "first_name": "Evan", "last_name": "Gilyard", "team": "La Rochelle", "position": "1 - Meneur",
@@ -57,12 +21,12 @@ SIGNED = [  # signings not on the LNB roster yet and without LNB career (first s
      "since": "2026-11-09"},  # arrivé après la J8, pas encore dans l'effectif officiel
     {"id": 1046, "first_name": "Sofiane", "last_name": "Briki", "team": "Hyères", "position": "2 - Arrière",
      "since": "2026-11-20"},  # quitte Caen, signé le 19/11, encore dans l'effectif officiel de Caen
-]
+], "e1": []}
 
 
 def signed_players(teams):
     names = {norm(p["first_name"] + p["last_name"]): p for t in teams for p in t["players"]}
-    for s in SIGNED:
+    for s in SIGNED[L["key"]]:
         team = next(t for t in teams if norm(t["name"]).startswith(norm(s["team"])))
         if p := names.get(norm(s["first_name"] + s["last_name"])):  # now on the official roster: keep only the arrival date
             p["since"] = s["since"]
@@ -82,19 +46,18 @@ def signed_players(teams):
 
 
 def missing_players(teams):
-    """Players whose LNB career says "2026-27 <team> (ELITE 2)" but who are not on the official roster yet
+    """Players whose LNB career says "2026-27 <team> (ELITE 2)" (L["career_tag"]) but who are not on the official roster yet
     (licence pending, injury...). Taken from lnb_stats.json (fetch_lnb_stats.py), when it exists."""
     if not os.path.exists("data/lnb_stats.json"):
         return
     lnb = json.load(open("data/lnb_stats.json", encoding="utf-8"))
-    # LNB career says Élite 2 2026-27 but the web finds no such signing: Quinn, Boyer, I. Diallo
-    on_roster = {p["id"] for t in teams for p in t["players"]} | {10073, 8383, 9697}
+    on_roster = {p["id"] for t in teams for p in t["players"]} | L["career_skip"]
     by_name = {norm(t["name"]): t for t in teams}
     for pid, p in lnb["players"].items():
         if int(pid) in on_roster:
             continue
         for c in p.get("career") or []:
-            if not (c["year"].endswith("27") and "(ELITE 2)" in c["title"]):
+            if not (c["year"].endswith("27") and re.search(L["career_tag"], c["title"])):
                 continue
             club = norm(c["title"].split(" puis ")[-1].split(" (")[0])
             team = next((t for k, t in by_name.items() if k.startswith(club) or club.startswith(k)), None)
@@ -111,8 +74,8 @@ def missing_players(teams):
 
 def main():
     teams = []
-    for t in get(f"competition/getCompetitionTeams?competition_external_id={COMPETITION}"):
-        roster = get(f"teams/getRoster?team_external_id={t['external_id']}&competition_external_id={COMPETITION}")
+    for t in get(f"competition/getCompetitionTeams?competition_external_id={L['competition']}"):
+        roster = get(f"teams/getRoster?team_external_id={t['external_id']}&competition_external_id={L['competition']}")
         teams.append({
             "id": t["external_id"],
             "name": t["team_name"],
@@ -131,8 +94,8 @@ def main():
 
     missing_players(teams)
     signed_players(teams)
-    with open("data/elite2_2026.json", "w", encoding="utf-8") as f:
-        json.dump({"season": "2026/2027", "competition": "ÉLITE 2", "teams": teams}, f, ensure_ascii=False, indent=2)
+    with open(L["roster"], "w", encoding="utf-8") as f:
+        json.dump({"season": "2026/2027", "competition": L["competition_name"], "teams": teams}, f, ensure_ascii=False, indent=2)
     print(f"{len(teams)} teams, {sum(len(t['players']) for t in teams)} players")
 
 

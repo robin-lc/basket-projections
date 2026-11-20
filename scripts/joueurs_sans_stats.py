@@ -1,10 +1,11 @@
-"""List the unrated Élite 2 players -> joueurs_sans_stats.txt. Run after rating.py (and projection.py for rotations)."""
+"""List the unrated players of a league (--league e1|e2) -> its joueurs_sans_stats file. Run after rating.py (and projection.py for rotations)."""
 import json
 import os
 import re
 from collections import defaultdict
 
-from rating import K, LNB_LEAGUES, PAST, proballers_history
+from league import L
+from rating import K, PAST, proballers_history
 
 NAMES = {"PROA": "Betclic Élite", "PROB": "Élite 2", "ESPA": "Espoirs Élite", "ESPB": "Espoirs Élite 2"}
 
@@ -12,12 +13,13 @@ NAMES = {"PROA": "Betclic Élite", "PROB": "Élite 2", "ESPA": "Espoirs Élite",
 def main():
     lnb = json.load(open("data/lnb_stats.json", encoding="utf-8"))
     comps = {int(k): v for k, v in lnb["competitions"].items()}
-    roster = json.load(open("data/elite2_2026.json", encoding="utf-8"))
-    pb_pages = json.load(open("data/proballers_stats.json", encoding="utf-8"))["players"] if os.path.exists("data/proballers_stats.json") else {}
+    roster = json.load(open(L["roster"], encoding="utf-8"))
+    pb_pages = (json.load(open("data/proballers_stats.json", encoding="utf-8"))["players"]
+                if L["proballers"] and os.path.exists("data/proballers_stats.json") else {})
     pb = proballers_history()
     rotation = set()
-    if os.path.exists("data/teams_2026.json"):
-        proj = json.load(open("data/teams_2026.json", encoding="utf-8"))
+    if os.path.exists(L["teams"]):
+        proj = json.load(open(L["teams"], encoding="utf-8"))
         last = proj["history"][-1]["teams"]  # latest journée
         # rotation = the 10 best estimated GS40 of the team, absents and players under GS_MIN minutes excluded (same as the "data gap" of the Équipes page)
         top = lambda ps: sorted((p for p in ps if not p.get("absent") and not p.get("inactive") and p["gs40"] is not None), key=lambda p: -p["gs40"])[:10]
@@ -92,9 +94,9 @@ def main():
         "-----------------------------------------------------------------------------------------------------------",
         *block(groups["page"]),
     ]
-    with open("data/joueurs_sans_stats.txt", "w", encoding="utf-8") as f:
+    with open(L["sans_stats"], "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
-    print(f"data/joueurs_sans_stats.txt : {total} joueurs ({len(groups['none'])} sans données, {len(groups['few'])} avec peu de minutes, "
+    print(f"{L['sans_stats']} : {total} joueurs ({len(groups['none'])} sans données, {len(groups['few'])} avec peu de minutes, "
           f"{len(groups['page'])} avec page mais trop peu de minutes), {in_rot} dans une rotation")
 
 

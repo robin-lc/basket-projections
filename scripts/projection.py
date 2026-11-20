@@ -1,10 +1,10 @@
-"""Team strength + season simulation for Élite 2 2026/2027 -> teams_2026.json (+ index.html).
+"""Team strength + season simulation for a league (--league e1|e2) in 2026/2027 -> its teams file (teams_2026.json...).
 
-Run after rating.py (needs the "gs40" and "rating" fields of elite2_2026.json) and fetch_lnb_stats.py.
+Run after rating.py (needs the "gs40" and "rating" fields of the roster file) and fetch_lnb_stats.py.
 
 Team power = team Game Score per game = Σ projected minutes × GS40 / 40 over a 10-man rotation: rated players first
 (by GS40), unrated ones (GS40 ≈ position mean) fill the remaining slots; absent players get no minutes.
-Calibration on past Élite 2 seasons (from lnb_stats.json game logs):
+Calibration on the league's past seasons (from lnb_stats.json game logs):
   win% ≈ 0.5 + b × (power − season mean)   ->  game model P(A beats B) = logistic(4b × (pA − pB) ± h)
   h = home advantage, logit of the home win rate.
 Simulated games also get a point margin, logistic around s × (k × Δpower + h), so that ties in the standings can be broken
@@ -20,12 +20,13 @@ from collections import Counter, defaultdict
 
 import build_page
 import rating
-from rating import SEASON, game_score, played_matches, prepare, rate_players, totals
+from league import L
+from rating import REF, SEASON, game_score, played_matches, prepare, rate_players, totals
 
 ROTATION = [33, 31, 29, 27, 25, 20, 15, 10, 6, 4]  # minutes by rank in the team, sums to 200 = 5 × 40
 SIMS = 10_000
-# Élite 2 2026/27: 1st promoted, 2-6 play-offs, 7-10 play-in, last 2 relegated. Probabilities are cumulative: top 6, top 10
-PROMOTION, PLAYOFFS, PLAYIN, RELEGATION = 1, 6, 10, 2
+# zones of the league (league.py), probabilities are cumulative: top 6, top 10
+PROMOTION, PLAYOFFS, PLAYIN, RELEGATION = (L["zones"][z] for z in ("promotion", "playoffs", "playin", "relegation"))
 ZONES = ["promotion", "playoffs", "playin", "relegation"]
 DECISIVE = 5  # most decisive remaining matches kept per team
 
@@ -65,7 +66,7 @@ def calibrate(lnb):
     comps = {int(k): v for k, v in lnb["competitions"].items()}
     xs, ys, home_n, home_w = [], [], 0, 0
     for cid, c in comps.items():
-        if c["abbrev"] != "PROB" or c["year"] >= SEASON:
+        if c["abbrev"] != REF or c["year"] >= SEASON:
             continue
         rec = team_records(cid, lnb)
         mean = sum(r[1] for r in rec.values()) / len(rec)
@@ -83,7 +84,7 @@ def calibrate(lnb):
     # margin scale: home margin ≈ s × logit(P(home win)) over the same past games (regression through 0)
     xm = []
     for cid, c in comps.items():
-        if c["abbrev"] == "PROB" and c["year"] < SEASON:
+        if c["abbrev"] == REF and c["year"] < SEASON:
             power = {t: r[1] for t, r in team_records(cid, lnb).items()}
             xm += [(k * (power[a] - power[b]) + h, m) for _, a, b, m, _ in played_matches(cid, lnb) if a in power and b in power]
     s = sum(x * m for x, m in xm) / sum(x * x for x, _ in xm)
@@ -169,10 +170,10 @@ def simulate(powers, k, h, s, sims=SIMS, seed=2026, played=None, track=()):
 def absents():
     """Long absences (injury...) from absents.txt: "Prénom Nom | raison | début | fin | source" per line, dates AAAA-MM-JJ,
     empty start = since the start of the season, empty end = unknown. Lines starting with # are comments."""
-    if not os.path.exists("data/absents.txt"):
+    if not os.path.exists(L["absents"]):
         return []
     out = []
-    for line in open("data/absents.txt", encoding="utf-8"):
+    for line in open(L["absents"], encoding="utf-8"):
         if line.strip() and not line.lstrip().startswith("#"):
             name, reason, start, end, source = ([f.strip() for f in line.split("|")] + [""] * 4)[:5]
             out.append({"name": name, "reason": reason, "start": start, "end": end, "source": source})
@@ -189,7 +190,7 @@ def build_teams(roster, info, day="9999"):
     """Team strength from the players' ratings `info` (rating.rate_players). Rated players take the rotation minutes
     first (by GS40); unrated players, whose GS40 is mostly their position mean, only fill the remaining slots.
     Players absent on `day` play no minutes; unrated players without Élite 2 minutes this season ("inactive") neither.
-    Players who arrive after `day` ("since", SIGNED in fetch_elite2.py) are left out."""
+    Players who arrive after `day` ("since", SIGNED in fetch_roster.py) are left out."""
     teams = []
     out = absent_on(day)
     for t in roster["teams"]:
@@ -246,22 +247,22 @@ def method(ctx, matches):
 
 def main():
     lnb = json.load(open("data/lnb_stats.json", encoding="utf-8"))
-    roster = json.load(open("data/elite2_2026.json", encoding="utf-8"))
+    roster = json.load(open(L["roster"], encoding="utf-8"))
     players = {f"{p['first_name']} {p['last_name']}".casefold(): (p, t) for t in roster["teams"] for p in t["players"]}
     for a in absents():
         if a["name"].casefold() not in players:
-            print(f"data/absents.txt : « {a['name']} » introuvable dans l'effectif (orthographe de la page Joueurs)")
+            print(f"{L['absents']} : « {a['name']} » introuvable dans l'effectif (orthographe de la page Joueurs)")
     cal = calibrate(lnb)
     print(f"calibration: k={cal['k']:.3f}, s={cal['s']:.2f} pts, home win {cal['home_win']:.1%}, R²={cal['r2']:.2f} "
           f"on {cal['team_seasons']} team-seasons")
 
     ctx = prepare(lnb)
     games = 2 * (len(roster["teams"]) - 1)
-    comp = max(int(c) for c, v in lnb["competitions"].items() if v["abbrev"] == "PROB" and v["year"] == SEASON)
+    comp = max(int(c) for c, v in lnb["competitions"].items() if v["abbrev"] == REF and v["year"] == SEASON)
     matches = played_matches(comp, lnb)
     results = {(home, away): margin > 0 for _, home, away, margin, _ in matches}
     # schedule (fetch_calendar.py): next journée and remaining games
-    schedule = json.load(open("data/calendar_2026.json", encoding="utf-8"))["matches"]
+    schedule = json.load(open(L["calendar"], encoding="utf-8"))["matches"]
     # official journée of the calendar (a game brought forward or postponed keeps its journée)
     official = {(m["home"], m["away"]): m["journee"] for m in schedule}
     matches = [(official.get((h, a), jn), h, a, mg, t) for jn, h, a, mg, t in matches]
@@ -338,13 +339,13 @@ def main():
            "absents": [a | {"team": t["name"], "position": p["position"]}
                        for a in absents() if a["name"].casefold() in players
                        for p, t in [players[a["name"].casefold()]]]}
-    with open("data/teams_2026.json", "w", encoding="utf-8") as f:
+    with open(L["teams"], "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
     for i, t in enumerate(teams, 1):
         h = last[t["id"]]
         print(f"{i:2} {t['name']:<36} {h['wins']:4.1f}-{h['losses']:4.1f}  power {h['power_rel']:+.2f}  "
               f"1er {h['p_promotion']:5.1%}  PO {h['p_playoffs']:5.1%}  PI {h['p_playin']:5.1%}  releg {h['p_relegation']:5.1%}")
-    build_page.main()
+    build_page.main(L)
 
 
 def selftest():

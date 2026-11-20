@@ -1,6 +1,7 @@
-"""Rate Élite 2 players (method: Méthode page, templates/methode.html) from lnb_stats.json, write a "rating" field into elite2_2026.json.
+"""Rate the players of a league (--league e1|e2; method: Méthode page, templates/methode.html) from lnb_stats.json,
+write a "rating" field into its roster file (elite2_2026.json...).
 
-Run after fetch_elite2.py and fetch_lnb_stats.py.  `python3 scripts/rating.py --selftest` checks the math offline.
+Run after fetch_roster.py and fetch_lnb_stats.py.  `python3 scripts/rating.py --selftest` checks the math offline.
 """
 import json
 import os
@@ -8,6 +9,7 @@ import sys
 from collections import Counter, defaultdict
 
 import build_page
+from league import L
 
 SEASON = 2026                      # current season (2026/2027)
 PAST = {2025: 3, 2024: 2, 2023: 1}  # season -> weight
@@ -15,7 +17,8 @@ K = 250                            # minutes, prior weight and rating threshold
 GS_MIN = 100                       # minutes below which no GS40 is shown (projection.py still fills with `fill`)
 AGE_YOUNG, AGE_OLD, AGE_UP, AGE_DOWN = 25, 31, 1.05, 0.95
 CALIB_MIN, CALIB_PAIRS = 300, 15
-# Provisional coefficients from leagues.json, replaced by calibration when enough transfers exist
+REF = L["abbrev"]                  # the rated league, coefficient 1
+# Provisional coefficients from leagues.json (relative to Élite 2), replaced by calibration when enough transfers exist
 LNB_LEAGUES = {  # LNB API codes (PROB = Élite 2, ex-Pro B) -> leagues.json names
                "PROB": "France Élite 2", "PROA": "France Betclic Elite",
                "ESPA": "France Espoirs Betclic Elite", "ESPB": "France Espoirs Élite 2"}
@@ -80,8 +83,10 @@ def notes(values):
 
 
 def calibrate(seasons_by_player, comps):
-    """League -> (coef, calibrated?) from players moving between a league and Élite 2 in consecutive seasons."""
-    pairs = defaultdict(list)  # league -> [(gs40 in league, gs40 in E2, weight)]
+    """League -> (coef, calibrated?) from players moving between a league and the rated league (REF) in consecutive seasons.
+    A league with too few transfers keeps its leagues.json coefficient (relative to Élite 2), brought to the REF scale by the
+    Élite 2 coefficient: for Élite 1, ESPA = 0.60 (vs Élite 2) × measured coefficient of Élite 2 (vs Élite 1)."""
+    pairs = defaultdict(list)  # league -> [(gs40 in league, gs40 in REF, weight)]
     for seasons in seasons_by_player.values():
         by_year = defaultdict(dict)
         for cid, t in seasons.items():
@@ -89,21 +94,28 @@ def calibrate(seasons_by_player, comps):
                 by_year[comps[cid]["year"]][comps[cid]["abbrev"]] = (game_score(per40(t)), t["min"])
         for y, leagues in by_year.items():
             for a, (gs_a, min_a) in leagues.items():
-                if a == "PROB":
+                if a == REF:
                     continue
-                e2_next = by_year.get(y + 1, {}).get("PROB")   # league A then Élite 2
-                e2_prev = by_year.get(y - 1, {}).get("PROB")   # Élite 2 then league A
+                e2_next = by_year.get(y + 1, {}).get(REF)   # league A then REF
+                e2_prev = by_year.get(y - 1, {}).get(REF)   # REF then league A
                 for e2 in (e2_next, e2_prev):
                     if e2 is not None:
                         pairs[a].append((gs_a, e2[0], min(min_a, e2[1])))  # weight: the smaller sample of the two
-    coefs = {"PROB": (1.0, True)}
-    for league, prov in PROVISIONAL.items():
+    measured, n = {}, {}
+    for league in PROVISIONAL:
         p = pairs.get(league, [])
-        if league != "PROB":
-            den = sum(w * a for a, _, w in p)
-            ok = len(p) >= CALIB_PAIRS and den > 0
-            coefs[league] = (sum(w * e for _, e, w in p) / den, True) if ok else (prov, False)
-            print(f"coef {league}: {coefs[league][0]:.2f} ({len(p)} transfers{'' if ok else ', provisional'})")
+        den = sum(w * a for a, _, w in p)
+        n[league] = len(p)
+        if league != REF and len(p) >= CALIB_PAIRS and den > 0:
+            measured[league] = sum(w * e for _, e, w in p) / den
+    # Élite 2 on the REF scale (1 when REF is Élite 2)
+    scale = 1.0 if REF == "PROB" else measured.get("PROB", PROVISIONAL["PROB"] / PROVISIONAL[REF])
+    coefs = {REF: (1.0, True)}
+    for league, prov in PROVISIONAL.items():
+        if league != REF:
+            ok = league in measured
+            coefs[league] = (measured[league], True) if ok else (prov * scale, False)
+            print(f"coef {league}: {coefs[league][0]:.2f} ({n[league]} transfers{'' if ok else ', provisional'})")
     return coefs
 
 
@@ -123,7 +135,7 @@ def proballers_history():
 
     Leagues already in lnb_stats.json are skipped. Coefficients come from leagues.json, never calibrated.
     """
-    if not os.path.exists("data/proballers_stats.json"):
+    if not L["proballers"] or not os.path.exists("data/proballers_stats.json"):
         return {}
     by_code = {c: l for l in LEAGUES["leagues"] for c in l["codes"]}
     fallback = LEAGUES["unknown_code_fallback"]
@@ -178,19 +190,20 @@ def prepare(lnb):
     seasons = {pid: {s["competition"]: totals(s["games"]) for s in p["seasons"]} for pid, p in lnb["players"].items()}
     # ponytail: league coefficients are calibrated once on all data, not re-calibrated as of each journée
     coefs = calibrate(seasons, comps)
-    pb_pages = set(json.load(open("data/proballers_stats.json", encoding="utf-8"))["players"]) if os.path.exists("data/proballers_stats.json") else set()
+    pb_pages = (set(json.load(open("data/proballers_stats.json", encoding="utf-8"))["players"])
+                if L["proballers"] and os.path.exists("data/proballers_stats.json") else set())
 
-    # Position means: last season's Élite 2, minutes-weighted
+    # Position means: last season of the rated league, minutes-weighted
     pos_tot = defaultdict(lambda: defaultdict(float))
     for pid, p in lnb["players"].items():
         for s in p["seasons"]:
             c = comps[s["competition"]]
-            if c["abbrev"] == "PROB" and c["year"] == SEASON - 1:
+            if c["abbrev"] == REF and c["year"] == SEASON - 1:
                 t = seasons[pid][s["competition"]]
                 for k in STATS + ["min"]:
                     pos_tot[position(s["position"])][k] += t[k]
     cur_games = {pid: [g for s in p["seasons"] if comps[s["competition"]]["year"] == SEASON
-                       and comps[s["competition"]]["abbrev"] == "PROB" for g in s["games"]]
+                       and comps[s["competition"]]["abbrev"] == REF for g in s["games"]]
                  for pid, p in lnb["players"].items()}
     return {"comps": comps, "seasons": seasons, "coefs": coefs, "pb": proballers_history(), "pb_pages": pb_pages,
             "pos40": {pos: per40(t) for pos, t in pos_tot.items() if t["min"]},
@@ -255,14 +268,14 @@ def rate_players(ctx, roster, cutoff=None):
 
 def main():
     lnb = json.load(open("data/lnb_stats.json", encoding="utf-8"))
-    roster = json.load(open("data/elite2_2026.json", encoding="utf-8"))
+    roster = json.load(open(L["roster"], encoding="utf-8"))
     info = rate_players(prepare(lnb), roster)
     for team in roster["teams"]:
         for pl in team["players"]:
             pl.update(info[str(pl["id"])])
 
     roster["min_threshold"] = K  # read by the data page
-    with open("data/elite2_2026.json", "w", encoding="utf-8") as f:
+    with open(L["roster"], "w", encoding="utf-8") as f:
         json.dump(roster, f, ensure_ascii=False, indent=2)
     players = [p for t in roster["teams"] for p in t["players"]]
     print(f"{sum(1 for p in players if p['rating'])}/{len(players)} players rated")
@@ -270,7 +283,7 @@ def main():
         r = pl["rating"]
         print(f"{r['global']:3} {pl['first_name']} {pl['last_name']} "
               f"(tir {r['tir']}, créa {r['creation']}, reb {r['rebond']}, déf {r['defense']})")
-    build_page.main()
+    build_page.main(L)
 
 
 def selftest():
