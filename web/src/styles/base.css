@@ -1,0 +1,288 @@
+/* Design tokens and the elements shared by every page (tables, filters, tiles, badges). */
+:root {
+  color-scheme: light;
+  --nav-h: 48px;
+  --surface: #fcfcfb;
+  --surface-2: #f3f2ef;
+  --border: #e2e1dc;
+  --text: #0b0b0b;
+  --text-2: #52514e;
+  --muted: #8a8984;
+  --blue: #2a78d6;
+  --orange: #eb6834;
+  --red: #e34948;
+  --track: #e8e7e3;
+  --good: #0ca30c;
+  --good-text: #087a08;
+  --bad-text: #c23b3a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text);
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+}
+
+h1 {
+  font-size: 22px;
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: 16px;
+  margin: 32px 0 4px;
+}
+
+h3 {
+  font-size: 14px;
+  margin: 20px 0 4px;
+}
+
+a {
+  color: var(--blue);
+}
+
+.sub {
+  color: var(--text-2);
+  margin: 0 0 16px;
+}
+
+.note {
+  color: var(--text-2);
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.up {
+  color: var(--good-text);
+}
+
+.down {
+  color: var(--red);
+}
+
+.empty {
+  padding: 24px;
+  color: var(--text-2);
+  text-align: center;
+}
+
+/* ---------- form controls ---------- */
+input,
+select,
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.filters input[type="search"] {
+  min-width: 200px;
+  flex: 1 1 200px;
+  max-width: 320px;
+}
+
+.filters label {
+  color: var(--text-2);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* ---------- tables ---------- */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+td.num,
+th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+td.ctr,
+th.ctr {
+  text-align: center;
+}
+
+td.clip {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+tbody tr:hover {
+  background: var(--surface-2);
+}
+
+/* sortable headers hold a button so that sorting works with the keyboard */
+th .sort {
+  all: unset;
+  cursor: pointer;
+  user-select: none;
+}
+
+th .sort:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+th[aria-sort="ascending"] .sort::after {
+  content: " ▲";
+}
+
+th[aria-sort="descending"] .sort::after {
+  content: " ▼";
+}
+
+/* scrolling table with a sticky header */
+.wrap {
+  overflow: auto;
+  max-height: calc(100vh - 160px);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.wrap th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-2);
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.card th,
+.card td {
+  padding: 5px 8px;
+}
+
+.card th {
+  font-size: 12px;
+}
+
+/* ---------- tiles ---------- */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.tile {
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.tile .k,
+.tile .d {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.tile .v {
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- badges and bars ---------- */
+.badge {
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+.badge.ok {
+  background: color-mix(in oklab, var(--good) 14%, var(--surface));
+  color: var(--good-text);
+  font-weight: 600;
+}
+
+.badge.bad {
+  background: color-mix(in oklab, var(--orange) 16%, var(--surface));
+  color: var(--bad-text);
+  font-weight: 600;
+}
+
+.bar {
+  display: inline-block;
+  height: 6px;
+  background: var(--blue);
+  border-radius: 0 3px 3px 0;
+  vertical-align: middle;
+}
+
+/* bar of a 0-100 value next to its number */
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 92px;
+}
+
+.meter > :first-child {
+  width: 26px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter .track {
+  flex: 1;
+  height: 6px;
+  background: var(--track);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.meter .track i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  border-radius: 0 3px 3px 0;
+}

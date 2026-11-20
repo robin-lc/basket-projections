@@ -1,0 +1,178 @@
+import { useState } from "react";
+import { SortHeader } from "../../components/SortHeader";
+import type { League, TeamsFile } from "../../data/schema";
+import { pct, signed } from "../../lib/format";
+import { compareValues, nextSort } from "../../lib/sort";
+import type { SortState } from "../../lib/sort";
+import { DataBadge } from "./DataBadge";
+import { promotionHeader, ratedInRotation, realGames, realWinRate } from "./model";
+import type { TeamView } from "./model";
+import styles from "./TeamsPage.module.css";
+
+type Key = "real" | "wins" | "power_rel" | "p_promotion" | "p_playoffs" | "p_playin" | "p_relegation" | "sos";
+
+const sortValue = (t: TeamView, key: Key): number | null => (key === "real" ? realWinRate(t) : t[key]);
+
+interface Props {
+  file: TeamsFile;
+  league: League;
+  /** teams ranked by expected wins at the selected journée */
+  teams: readonly TeamView[];
+  /** projected ranks at the previous journée, for the trend arrows */
+  previousRanks: Map<number, number> | null;
+  selected: number;
+  onSelect: (id: number) => void;
+}
+
+/** Background darker as the probability grows. */
+const heat = (p: number, color: "--blue" | "--red") => ({
+  background: `color-mix(in oklab, var(${color}) ${Math.round(45 * p)}%, transparent)`,
+});
+
+function Trend({ delta }: { delta: number }) {
+  return (
+    <td className={`num ${delta > 0 ? "up" : "down"}`}>{delta ? `${delta > 0 ? "▲" : "▼"} ${Math.abs(delta)}` : ""}</td>
+  );
+}
+
+function PowerBar({ value, maxAbs }: { value: number; maxAbs: number }) {
+  const w = Math.round((40 * Math.abs(value)) / (maxAbs || 1));
+  return (
+    <td>
+      <svg width="84" height="12" className={styles.inline} aria-hidden="true">
+        <line x1="42" x2="42" y1="0" y2="12" style={{ stroke: "var(--muted)" }} />
+        <rect
+          x={value >= 0 ? 42 : 42 - w}
+          y="3"
+          width={w}
+          height="6"
+          rx="2"
+          style={{ fill: value >= 0 ? "var(--blue)" : "var(--red)" }}
+        />
+      </svg>
+      <span className="muted"> {signed(value)}</span>
+    </td>
+  );
+}
+
+export function Standings({ file, league, teams, previousRanks, selected, onSelect }: Props) {
+  const [sort, setSort] = useState<SortState<Key>>({ key: "wins", dir: -1 });
+  const { zones } = file;
+  const n = teams.length;
+  const rank = new Map(teams.map((t, i) => [t.id, i + 1]));
+  const maxAbs = Math.max(...teams.map((t) => Math.abs(t.power_rel)));
+  // zone boundaries only make sense in projected-rank order
+  const zoneEnds = new Set(
+    sort.key === "wins" && sort.dir < 0 ? [zones.promotion, zones.playoffs, zones.playin, n - zones.relegation] : [],
+  );
+  const rows = [...teams].sort((a, b) => compareValues(sortValue(a, sort.key), sortValue(b, sort.key), sort.dir));
+  const header = (key: Key, label: string, title?: string) => (
+    <SortHeader
+      sortKey={key}
+      sort={sort}
+      numeric
+      onSort={(k) => {
+        setSort(nextSort(sort, k, true));
+      }}
+      {...(title === undefined ? {} : { title })}
+    >
+      {label}
+    </SortHeader>
+  );
+
+  return (
+    <div className="card">
+      <table className={styles.standings}>
+        <thead>
+          <tr>
+            <th colSpan={6} />
+            <th colSpan={4} className={styles.group}>
+              Probabilités en fin de saison
+            </th>
+            <th colSpan={2} />
+          </tr>
+          <tr>
+            <th className="num">#</th>
+            <th>Équipe</th>
+            <th title="Évolution du rang projeté depuis la journée précédente" />
+            {header("real", "Réel", "Bilan réel à cette journée")}
+            {header("wins", "V – D proj.", "Bilan attendu en fin de saison")}
+            {header("power_rel", "Force")}
+            {header("p_promotion", promotionHeader(zones, league.labels))}
+            {header("p_playoffs", "Play-off")}
+            {header("p_playin", "Play-in")}
+            {header("p_relegation", league.labels.relegation)}
+            {header(
+              "sos",
+              "Calendrier",
+              "Force moyenne des adversaires restants : + = calendrier plus dur que la moyenne",
+            )}
+            <th className="ctr">Données</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((t) => {
+            const r = rank.get(t.id) ?? 0;
+            const classes = [t.id === selected && styles.selected, zoneEnds.has(r) && styles.zoneEnd].filter(Boolean);
+            const wins = Math.round(t.wins);
+            return (
+              <tr
+                key={t.id}
+                className={classes.join(" ") || undefined}
+                onClick={() => {
+                  onSelect(t.id);
+                }}
+              >
+                <td className="num">{r}</td>
+                <td className="clip" title={t.name}>
+                  {/* keyboard access to the row selection: the click bubbles to the row */}
+                  <button type="button" className={styles.teamLink}>
+                    {t.name}
+                  </button>
+                </td>
+                <Trend delta={previousRanks ? (previousRanks.get(t.id) ?? r) - r : 0} />
+                {realGames(t) ? (
+                  <td className="num">{`${t.real_wins} – ${t.real_losses}`}</td>
+                ) : (
+                  <td className="num muted">—</td>
+                )}
+                <td className="num">{`${wins} – ${file.games - wins}`}</td>
+                <PowerBar value={t.power_rel} maxAbs={maxAbs} />
+                <td className="num" style={heat(t.p_promotion, "--blue")}>
+                  {pct(t.p_promotion)}
+                </td>
+                <td className="num" style={heat(t.p_playoffs, "--blue")}>
+                  {pct(t.p_playoffs)}
+                </td>
+                <td className="num" style={heat(t.p_playin, "--blue")}>
+                  {pct(t.p_playin)}
+                </td>
+                <td className="num" style={heat(t.p_relegation, "--red")}>
+                  {pct(t.p_relegation)}
+                </td>
+                {t.sos === null ? (
+                  <td className="num muted">—</td>
+                ) : (
+                  <td
+                    className={`num ${t.sos > 0.5 ? "down" : t.sos < -0.5 ? "up" : ""}`}
+                    title={`${t.left} matchs restants, dont ${t.left_home} à domicile`}
+                  >
+                    {signed(t.sos)}
+                  </td>
+                )}
+                <td className="ctr">
+                  <DataBadge
+                    complete={t.complete}
+                    rated={ratedInRotation(t)}
+                    size={t.rotation_size}
+                    unrated={t.unrated_rotation}
+                  />
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}

@@ -1,0 +1,47 @@
+.main {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: var(--nav-h);
+  margin: -24px -16px 16px;
+  padding: 0 16px;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 1.4;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav a {
+  color: var(--text-2);
+  text-decoration: none;
+  padding-bottom: 2px;
+}
+
+.nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom: 2px solid var(--blue);
+}
+
+.leagues {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.leagues b {
+  color: var(--text);
+  font-weight: 600;
+}

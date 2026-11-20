@@ -1,0 +1,210 @@
+import { useMemo, useState } from "react";
+import { useLeagueData } from "../../app/useLeagueData";
+import { RatingMeter } from "../../components/RatingMeter";
+import { SortHeader } from "../../components/SortHeader";
+import type { Rating, RosterPlayer } from "../../data/schema";
+import { age } from "../../lib/format";
+import { compareValues, nextSort } from "../../lib/sort";
+import type { SortState, SortValue } from "../../lib/sort";
+import { uniqueSorted } from "../../lib/text";
+
+interface Player extends RosterPlayer {
+  team: string;
+  age: number | null;
+}
+
+type RatingKey = "global" | "tir" | "creation" | "rebond" | "defense";
+
+interface Column {
+  key: string;
+  label: string;
+  numeric: boolean;
+  get: (p: Player) => SortValue;
+  /** a 0-100 rating shown with its bar */
+  rating?: RatingKey;
+  format?: (v: number) => string;
+  clip?: boolean;
+}
+
+const fromRating = (key: keyof Omit<Rating, "provisoire">) => (p: Player) => p.rating?.[key] ?? null;
+const ratingColumn = (key: RatingKey, label: string): Column => ({
+  key,
+  label,
+  numeric: true,
+  get: fromRating(key),
+  rating: key,
+});
+
+const COLUMNS: readonly Column[] = [
+  { key: "number", label: "N°", numeric: true, get: (p) => (p.number ? Number(p.number) || null : null) },
+  {
+    key: "name",
+    label: "Joueur",
+    numeric: false,
+    get: (p) => `${p.last_name} ${p.first_name}${p.off_roster ? " *" : ""}`,
+  },
+  { key: "team", label: "Équipe", numeric: false, get: (p) => p.team, clip: true },
+  { key: "position", label: "Poste", numeric: false, get: (p) => p.position || null },
+  ratingColumn("global", "Globale"),
+  ratingColumn("tir", "Tir"),
+  ratingColumn("creation", "Création"),
+  ratingColumn("rebond", "Rebond"),
+  ratingColumn("defense", "Défense"),
+  { key: "age", label: "Âge", numeric: true, get: (p) => p.age },
+  { key: "height", label: "Taille", numeric: true, get: (p) => p.height_cm, format: (v) => `${v} cm` },
+  { key: "nat", label: "Nationalité", numeric: false, get: (p) => p.nationality || null, clip: true },
+  { key: "min", label: "Min. 2026", numeric: true, get: fromRating("minutes_2026") },
+  {
+    key: "fiab",
+    label: "Fiabilité",
+    numeric: true,
+    get: fromRating("fiabilite"),
+    format: (v) => `${Math.round(v * 100)} %`,
+  },
+];
+
+function Cell({ column, player }: { column: Column; player: Player }) {
+  const v = column.get(player);
+  if (v === null || v === "") return <td className={column.numeric ? "num muted" : "muted"}>—</td>;
+  if (column.rating && typeof v === "number") {
+    return (
+      <td>
+        <RatingMeter value={v} strong={column.rating === "global"} provisional={player.rating?.provisoire ?? false} />
+      </td>
+    );
+  }
+  const text = typeof v === "number" && column.format ? column.format(v) : String(v);
+  if (column.clip)
+    return (
+      <td className="clip" title={text}>
+        {text}
+      </td>
+    );
+  return <td className={column.numeric ? "num" : undefined}>{text}</td>;
+}
+
+/** Joueurs: every player of the league with his ratings, filters and column sorting. */
+export function PlayersPage() {
+  const { league, roster } = useLeagueData();
+  const [query, setQuery] = useState("");
+  const [team, setTeam] = useState("");
+  const [position, setPosition] = useState("");
+  const [ratedOnly, setRatedOnly] = useState(false);
+  const [sort, setSort] = useState<SortState<string>>({ key: "global", dir: -1 });
+
+  const players = useMemo(() => {
+    const today = new Date();
+    return roster.teams.flatMap((t) =>
+      t.players.map((p): Player => ({ ...p, team: t.name, age: age(p.birth_date, today) })),
+    );
+  }, [roster]);
+  const rated = players.filter((p) => p.rating).length;
+  const provisional = players.filter((p) => p.rating?.provisoire).length;
+
+  const column = COLUMNS.find((c) => c.key === sort.key) ?? COLUMNS[0];
+  const q = query.trim().toLowerCase();
+  const list = players
+    .filter(
+      (p) =>
+        (!q || `${p.first_name} ${p.last_name}`.toLowerCase().includes(q)) &&
+        (!team || p.team === team) &&
+        (!position || p.position === position) &&
+        (!ratedOnly || p.rating),
+    )
+    .sort((a, b) => (column ? compareValues(column.get(a), column.get(b), sort.dir) : 0));
+
+  return (
+    <>
+      <title>{`Joueurs ${league.name}`}</title>
+      <h1>{`Notes des joueurs ${league.de}`}</h1>
+      <p className="sub">{`${players.length} joueurs · ${rated} notés, dont ${provisional} provisoires`}</p>
+      <div className="filters">
+        <input
+          type="search"
+          placeholder="Rechercher un joueur…"
+          aria-label="Rechercher un joueur"
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+          }}
+        />
+        <select
+          aria-label="Équipe"
+          value={team}
+          onChange={(e) => {
+            setTeam(e.target.value);
+          }}
+        >
+          <option value="">Toutes les équipes</option>
+          {uniqueSorted(players.map((p) => p.team)).map((v) => (
+            <option key={v}>{v}</option>
+          ))}
+        </select>
+        <select
+          aria-label="Poste"
+          value={position}
+          onChange={(e) => {
+            setPosition(e.target.value);
+          }}
+        >
+          <option value="">Tous les postes</option>
+          {uniqueSorted(players.map((p) => p.position)).map((v) => (
+            <option key={v}>{v}</option>
+          ))}
+        </select>
+        <label>
+          <input
+            type="checkbox"
+            checked={ratedOnly}
+            onChange={(e) => {
+              setRatedOnly(e.target.checked);
+            }}
+          />{" "}
+          Joueurs notés uniquement
+        </label>
+      </div>
+      <p className="sub">
+        {`Notes en gris italique : provisoires (moins de ${roster.provisional_threshold} minutes retenues + saison), encore proches de la moyenne du poste.`}
+      </p>
+      <p className="sub">* pas encore dans l'effectif officiel LNB : ajouté d'après son parcours (saison 2026-27).</p>
+      <div className="wrap">
+        <table>
+          <thead>
+            <tr>
+              {COLUMNS.map((c) => (
+                <SortHeader
+                  key={c.key}
+                  sortKey={c.key}
+                  sort={sort}
+                  numeric={c.numeric}
+                  onSort={(k) => {
+                    setSort(nextSort(sort, k, c.numeric));
+                  }}
+                >
+                  {c.label}
+                </SortHeader>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {list.length ? (
+              list.map((p) => (
+                <tr key={p.id}>
+                  {COLUMNS.map((c) => (
+                    <Cell key={c.key} column={c} player={p} />
+                  ))}
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td className="empty" colSpan={COLUMNS.length}>
+                  Aucun joueur ne correspond aux filtres.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}

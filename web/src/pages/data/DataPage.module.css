@@ -1,0 +1,39 @@
+.wrap {
+  max-height: calc(100vh - 230px);
+}
+
+.team {
+  max-width: 120px;
+  white-space: nowrap;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 130px;
+}
+
+.progress > span {
+  width: 34px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress :global(.track) {
+  flex: 1;
+  height: 6px;
+  background: var(--track);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress :global(.track) i {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+}
+
+.progress :global(.track) i.full {
+  background: var(--good);
+}

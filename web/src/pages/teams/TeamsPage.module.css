@@ -1,0 +1,189 @@
+.grid2 {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .grid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+section {
+  margin-top: 8px;
+}
+
+/* ---------- journée picker ---------- */
+.journees {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 -16px 8px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.journees button {
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.journees button:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.journees button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.days {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  min-width: 0;
+  flex: 0 1 auto;
+  scrollbar-width: thin;
+}
+
+.days button {
+  flex-shrink: 0;
+  min-width: 34px;
+  padding: 4px 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.days button.partial {
+  border-style: dashed;
+}
+
+.days button[aria-current] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+.journeeLabel {
+  white-space: nowrap;
+}
+
+/* ---------- standings ---------- */
+.standings tbody tr {
+  cursor: pointer;
+}
+
+.standings tr:last-child th:nth-child(n + 3),
+.standings td:nth-child(n + 3) {
+  text-align: center;
+}
+
+.standings :global(td.clip) {
+  max-width: 170px;
+}
+
+.group {
+  text-align: center;
+  border-bottom: 2px solid var(--blue);
+}
+
+.selected {
+  background: var(--surface-2);
+}
+
+.selected td:first-child {
+  box-shadow: inset 3px 0 0 var(--orange);
+}
+
+.zoneEnd td {
+  border-bottom: 1px solid var(--muted);
+}
+
+.teamLink {
+  all: unset;
+  cursor: pointer;
+}
+
+.teamLink:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.inline {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.static {
+  cursor: default;
+}
+
+/* ---------- charts ---------- */
+.grid2 svg,
+section svg {
+  overflow: visible;
+}
+
+section svg text {
+  fill: var(--text-2);
+  font-size: 11px;
+}
+
+section svg :global(.lbl) {
+  fill: var(--text);
+}
+
+section svg [tabindex]:focus-visible {
+  outline: 2px solid var(--blue);
+}
+
+/* ---------- team sheet ---------- */
+.sheetHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  margin: 32px 0 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.sheetHead h2 {
+  margin: 0;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: -2px;
+}
+
+.rotation {
+  background: color-mix(in oklab, var(--good) 14%, var(--surface));
+}
+
+.unrated {
+  background: color-mix(in oklab, var(--orange) 16%, var(--surface));
+}
+
+.swatch.rotation {
+  border: 1px solid var(--good);
+}
+
+.swatch.unrated {
+  border: 1px solid var(--orange);
+}

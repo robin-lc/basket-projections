@@ -1,0 +1,12 @@
+.strong :global(.track) {
+  height: 8px;
+}
+
+.provisional > :first-child {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.provisional :global(.track) i {
+  opacity: 0.45;
+}

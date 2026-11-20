@@ -1,0 +1,30 @@
+.wrap {
+  max-height: none;
+}
+
+.table {
+  white-space: normal;
+}
+
+.table td {
+  vertical-align: top;
+}
+
+.table th {
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.on {
+  background: color-mix(in oklab, var(--orange) 16%, var(--surface));
+  color: var(--bad-text);
+  font-weight: 600;
+}
+
+.off {
+  background: color-mix(in oklab, var(--good) 14%, var(--surface));
+  color: var(--good-text);
+}
