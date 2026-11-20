@@ -33,9 +33,6 @@ const oldest = (years: number[]) => years[years.length - 1] ?? 0;
 /** "Betclic Élite", "Betclic Élite et Élite 2" */
 const names = (leagues: readonly LeagueTeams[]) => leagues.map((l) => l.league.name).join(" et ");
 
-const lnbOnly = (leagues: readonly LeagueTeams[]) => leagues.filter((l) => !l.league.proballers);
-const withProballers = (leagues: readonly LeagueTeams[]) => leagues.filter((l) => l.league.proballers);
-
 /** Marks a rule that applies to some leagues only. */
 function Only({ leagues }: { leagues: readonly LeagueTeams[] }) {
   return <span className="badge">{`${names(leagues)} uniquement`}</span>;
@@ -80,8 +77,6 @@ function PerLeague({ head, rows, leagues }: { head: string; rows: readonly Row[]
 }
 
 function Overview({ leagues }: Ctx) {
-  const lnb = lnbOnly(leagues);
-  const pb = withProballers(leagues);
   return (
     <>
       <p>
@@ -105,7 +100,7 @@ function Overview({ leagues }: Ctx) {
           </span>
         ))}
       </div>
-      <p>Deux principes guident les calculs :</p>
+      <p>Trois principes guident les calculs :</p>
       <ul>
         <li>
           <b>Tout est relatif à la ligue du joueur.</b> Une note de 100 désigne le meilleur joueur de sa ligue, pas du
@@ -115,51 +110,28 @@ function Overview({ leagues }: Ctx) {
           <b>On se méfie des petits échantillons.</b> Un joueur qui a peu joué est rapproché de la moyenne de son poste,
           d'autant plus qu'il a peu de minutes.
         </li>
-      </ul>
-      <p>Les sources diffèrent selon la ligue :</p>
-      <ul>
-        {lnb.length > 0 && (
-          <li>
-            <b>{names(lnb)} : sources LNB uniquement.</b> Aucune statistique hors LNB (étranger, NCAA, NM1) : un joueur
-            qui arrive d'ailleurs part de la moyenne de son poste, et sa saison en cours prend le relais au fil des
-            matchs.
-          </li>
-        )}
-        {pb.length > 0 && (
-          <li>
-            <b>{names(pb)} : LNB et Proballers</b>, pour les joueurs arrivés d'autres championnats.
-          </li>
-        )}
+        <li>
+          <b>Sources LNB uniquement.</b> Aucune statistique hors LNB (étranger, NCAA, NM1) : un joueur qui arrive
+          d'ailleurs part de la moyenne de son poste, et sa saison en cours prend le relais au fil des matchs.
+        </li>
       </ul>
     </>
   );
 }
 
-function Sources({ leagues, years }: Ctx) {
-  const lnb = lnbOnly(leagues);
-  const pb = withProballers(leagues);
+function Sources({ years }: Ctx) {
   return (
     <>
       <ul>
         <li>
           <b>Ligue nationale (LNB)</b> : chaque match de chaque joueur en Betclic Élite, Élite 2, Espoirs Élite et
           Espoirs Élite 2, depuis la saison {seasonLong(oldest(years))}, ainsi que les effectifs actuels de chaque
-          ligue. Les matchs de coupe d'Europe (EuroLeague, EuroCup, BCL…) ne sont pas dans les données LNB et ne
-          comptent pas.
+          ligue.
         </li>
-        {pb.length > 0 && (
-          <li>
-            <b>Autres championnats</b> (NM1, étranger, université américaine…) <Only leagues={pb} /> : totaux par saison
-            relevés sur Proballers pour les joueurs arrivés d'ailleurs. Seule la saison régulière compte, pas les
-            play-offs ; un championnat déjà couvert par la LNB est pris chez la LNB. Les saisons aux minutes
-            manifestement incomplètes (plus de 36 points par 40 minutes, ou des points sans minutes) sont écartées.
-          </li>
-        )}
-        {lnb.length > 0 && (
-          <li>
-            <b>Rien d'autre</b> pour la {names(lnb)} : ni Proballers, ni autre site.
-          </li>
-        )}
+        <li>
+          <b>Rien d'autre</b> : aucun autre site ni championnat. Les matchs de coupe d'Europe (EuroLeague, EuroCup,
+          BCL…) ne sont pas dans les données LNB et ne comptent pas.
+        </li>
       </ul>
       <p>L'effectif d'une équipe est celui de la LNB, complété par les joueurs pas encore inscrits :</p>
       <ul>
@@ -173,9 +145,9 @@ function Sources({ leagues, years }: Ctx) {
         </li>
       </ul>
       <p>
-        Pour chaque saison et chaque championnat, on utilise : matchs, minutes, points, tirs réussis et tentés, lancers
-        francs réussis et tentés, rebonds offensifs et défensifs, passes décisives, interceptions, contres, balles
-        perdues et fautes.
+        Pour chaque saison et chaque ligue, on utilise : matchs, minutes, points, tirs réussis et tentés, lancers francs
+        réussis et tentés, rebonds offensifs et défensifs, passes décisives, interceptions, contres, balles perdues et
+        fautes.
       </p>
       <p>
         Toutes les stats sont ramenées <b>à 40 minutes</b> (la durée d'un match) :{" "}
@@ -219,7 +191,6 @@ function GameScore({ leagues }: Ctx) {
 }
 
 function Leagues({ leagues, shared }: Ctx) {
-  const pb = withProballers(leagues);
   const allCoefs = leagues.flatMap((l) => l.teams.method.lnb_coefs);
   const abbrevs = [...new Set(allCoefs.map((c) => c.abbrev))];
   const coefOf = (l: LeagueTeams, abbrev: string) => l.teams.method.lnb_coefs.find((c) => c.abbrev === abbrev);
@@ -229,13 +200,11 @@ function Leagues({ leagues, shared }: Ctx) {
     const e2 = coefOf(l, "PROB");
     return l.teams.method.ref !== "PROB" && e2 ? [{ l, e2 }] : [];
   });
-  const fallback = pb[0]?.teams.method.unknown_fallback ?? null;
-  const pbLeagues = pb[0]?.teams.method.leagues ?? [];
   return (
     <>
       <p>
-        Marquer 15 points en Betclic Élite ne vaut pas 15 points en NM1. Les stats d'un autre championnat sont donc
-        multipliées par un <b>coefficient</b> qui les ramène au niveau de la ligue notée, qui vaut 1 :
+        Marquer 15 points en Élite 2 ou en Espoirs ne vaut pas 15 points en Betclic Élite. Les stats d'une autre ligue
+        LNB sont donc multipliées par un <b>coefficient</b> qui les ramène au niveau de la ligue notée, qui vaut 1 :
       </p>
       <pre>stat40 en équivalent de la ligue notée = stat40 dans sa ligue × coefficient</pre>
       <p>Le même coefficient s'applique à toutes les stats de volume : les pourcentages de réussite ne changent pas.</p>
@@ -298,47 +267,6 @@ poids = le plus petit des deux volumes de minutes`}
           .
         </p>
       ))}
-      {pb.length > 0 && (
-        <>
-          <h3>
-            Coefficients estimés <Only leagues={pb} />
-          </h3>
-          <p>
-            Pour les autres championnats, le coefficient est une <b>estimation</b> tirée de classements publics des
-            ligues (Eurohoops, German Basketball Analytics, coefficients FIBA). Comme on ne sait pas les convertir de
-            façon fiable, ces minutes <b>comptent à moitié</b> pour le seuil de notation.
-            {fallback &&
-              ` Un championnat absent de la liste reçoit un coefficient selon sa division : ${Object.entries(fallback)
-                .map(([k, v]) => `${k === "other" ? "autre" : `D${k}`} ${num(v)}`)
-                .join(", ")}.`}
-          </p>
-          <details>
-            <summary>{`Voir les ${pbLeagues.length} coefficients estimés`}</summary>
-            <table>
-              <thead>
-                <tr>
-                  <th>Championnat</th>
-                  <th>Pays</th>
-                  <th className="num">Niveau</th>
-                  <th className="num">Coefficient</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[...pbLeagues]
-                  .sort((a, b) => b.coef - a.coef)
-                  .map((lg) => (
-                    <tr key={`${lg.name}-${lg.country ?? ""}`}>
-                      <td>{lg.name}</td>
-                      <td>{lg.country ?? ""}</td>
-                      <td className="num">{lg.level ?? ""}</td>
-                      <td className="num">{num(lg.coef)}</td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </details>
-        </>
-      )}
     </>
   );
 }
@@ -775,9 +703,7 @@ function Indicators({ shared }: Ctx) {
   );
 }
 
-function Limits({ leagues }: Ctx) {
-  const lnb = lnbOnly(leagues);
-  const pb = withProballers(leagues);
+function Limits() {
   return (
     <ul>
       <li>
@@ -786,17 +712,14 @@ function Limits({ leagues }: Ctx) {
       <li>
         <b>Rythme de jeu</b> des équipes non corrigé : une équipe qui joue vite gonfle les stats de ses joueurs.
       </li>
-      {lnb.length > 0 && (
-        <li>
-          <b>Sources LNB uniquement</b> en {names(lnb)} : environ un tiers des minutes jouées le sont par des joueurs
-          sans passé LNB récent, estimés à la moyenne de leur poste jusqu'à ce que leur saison prenne le relais. Coupes
-          d'Europe ignorées (stats et fatigue).
-        </li>
-      )}
       <li>
-        <b>Coefficients estimés</b> pour les Espoirs
-        {pb.length > 0 && ` et, en ${names(pb)}, pour la plupart des championnats étrangers`} ; les coefficients mesurés
-        utilisent aussi les matchs de la saison en cours.
+        <b>Sources LNB uniquement</b> : environ un tiers des minutes jouées le sont par des joueurs sans passé LNB
+        récent, estimés à la moyenne de leur poste jusqu'à ce que leur saison prenne le relais. Coupes d'Europe ignorées
+        (stats et fatigue).
+      </li>
+      <li>
+        <b>Coefficients estimés</b> pour les Espoirs ; les coefficients mesurés utilisent aussi les matchs de la saison
+        en cours.
       </li>
       <li>
         <b>Rotation type</b> identique pour toutes les équipes, attribuée par GS/40 sans tenir compte des postes.
@@ -823,7 +746,7 @@ export const SECTIONS: readonly Section[] = [
   { id: "vue", title: "Vue d'ensemble", body: Overview },
   { id: "donnees", title: "Données utilisées", body: Sources },
   { id: "gs", title: "Le Game Score", body: GameScore },
-  { id: "ligues", title: "Conversion des autres championnats", body: Leagues },
+  { id: "ligues", title: "Conversion des autres ligues LNB", body: Leagues },
   { id: "age", title: "Effet de l'âge", body: AgeEffect },
   { id: "historique", title: "Historique pondéré", body: History },
   { id: "lissage", title: "Lissage vers la moyenne du poste", body: Shrinkage },

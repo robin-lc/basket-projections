@@ -11,7 +11,7 @@ import { uniqueSorted } from "../../lib/text";
 import styles from "./DataPage.module.css";
 
 const ROTATION = 10; // same as projection.py: 10 players share the minutes
-const YEARS = { lnb: [2026, 2025, 2024, 2023], ext: [2025, 2024, 2023] } as const;
+const YEARS = [2026, 2025, 2024, 2023] as const;
 const STATUSES = ["Noté", "Pas assez de minutes", "Aucune donnée"] as const;
 type Status = (typeof STATUSES)[number];
 
@@ -36,11 +36,10 @@ interface Column {
 
 function statusOf(p: RosterPlayer): Status {
   if (p.rating) return "Noté";
-  return total(p.data.lnb) + total(p.data.esp) + total(p.data.ext) ? "Pas assez de minutes" : "Aucune donnée";
+  return total(p.data.lnb) + total(p.data.esp) ? "Pas assez de minutes" : "Aucune donnée";
 }
 
-function columns(proballers: boolean, threshold: number): Column[] {
-  const sources = proballers ? (["lnb", "ext"] as const) : (["lnb"] as const);
+function columns(threshold: number): Column[] {
   return [
     {
       key: "name",
@@ -77,34 +76,23 @@ function columns(proballers: boolean, threshold: number): Column[] {
         </td>
       ),
     },
-    ...sources.flatMap((source) =>
-      YEARS[source].map((year): Column => ({
-        key: `${source}${year}`,
-        label: `${source === "lnb" ? "LNB" : "Autres"} ${seasonShort(year)}`,
-        numeric: true,
-        get: (p) => minutesOf(p.data[source], year) || null,
-        render: (p) => {
-          const pro = minutesOf(p.data[source], year);
-          const espoirs = source === "lnb" ? minutesOf(p.data.esp, year) : 0; // pro minutes, Espoirs apart
-          if (!pro && !espoirs) return <td className="num muted">—</td>;
-          return (
-            <td className="num">
-              {pro}
-              {espoirs ? <span className="muted">{` +${espoirs} esp.`}</span> : null}
-            </td>
-          );
-        },
-      })),
-    ),
-    {
-      key: "page",
-      label: "Source",
-      numeric: false,
-      get: (p) =>
-        [total(p.data.lnb) + total(p.data.esp) ? "LNB" : "", p.data.page ? "Proballers" : ""]
-          .filter(Boolean)
-          .join(" + ") || null,
-    },
+    ...YEARS.map((year): Column => ({
+      key: `lnb${year}`,
+      label: `LNB ${seasonShort(year)}`,
+      numeric: true,
+      get: (p) => minutesOf(p.data.lnb, year) || null,
+      render: (p) => {
+        const pro = minutesOf(p.data.lnb, year);
+        const espoirs = minutesOf(p.data.esp, year); // pro minutes, Espoirs apart
+        if (!pro && !espoirs) return <td className="num muted">—</td>;
+        return (
+          <td className="num">
+            {pro}
+            {espoirs ? <span className="muted">{` +${espoirs} esp.`}</span> : null}
+          </td>
+        );
+      },
+    })),
     {
       key: "kept",
       label: `Retenues / ${threshold}`,
@@ -146,7 +134,7 @@ export function DataPage() {
   const [rotationOnly, setRotationOnly] = useState(false);
   const [sort, setSort] = useState<SortState<string>>({ key: "kept", dir: 1 }); // least data first
 
-  const cols = useMemo(() => columns(league.proballers, threshold), [league.proballers, threshold]);
+  const cols = useMemo(() => columns(threshold), [threshold]);
   const players = useMemo(
     () =>
       roster.teams.flatMap((t) => {
@@ -235,10 +223,8 @@ export function DataPage() {
       </div>
       <p className="sub">
         Minutes brutes par saison (25-26 = saison 2025/2026). « LNB » : Betclic Élite et Élite 2, suivies en gris des
-        minutes Espoirs (+N esp.)
-        {league.proballers && " ; « Autres » : pages Proballers (NM1, NCAA, étranger…)"}. « Retenues » : minutes
-        pondérées vers le seuil de notation (3/2/1 selon la saison, ligues non calibrées et Espoirs à moitié) + minutes
-        2026. * pas encore dans l'effectif officiel LNB.
+        minutes Espoirs (+N esp.). « Retenues » : minutes pondérées vers le seuil de notation (3/2/1 selon la saison,
+        Espoirs à moitié) + minutes 2026. * pas encore dans l'effectif officiel LNB.
       </p>
       <div className={`wrap ${styles.wrap}`}>
         <table>

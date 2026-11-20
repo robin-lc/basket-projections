@@ -23,8 +23,6 @@ export const leagueSchema = z.object({
   name: z.string(),
   de: z.string(),
   le: z.string(),
-  /** stats of the other leagues come from Proballers pages (Élite 2), or LNB data only (Betclic Élite) */
-  proballers: z.boolean(),
   /** out of the rotation after this many team games without playing; null: absences entered by hand only */
   inactive_after: z.number().int().nullable(),
   labels: leagueLabelsSchema,
@@ -60,8 +58,6 @@ export const rosterPlayerSchema = z.object({
   data: z.object({
     lnb: minutesBySeason,
     esp: minutesBySeason,
-    ext: minutesBySeason,
-    page: z.boolean(),
     /** kept minutes of the past seasons (weighted) */
     eff: z.number().int(),
     /** minutes of the current season */
@@ -181,17 +177,6 @@ const methodSchema = z.object({
       estimate: z.number(),
     }),
   ),
-  /** Proballers leagues and their estimated coefficients (empty when the league uses LNB data only) */
-  leagues: z.array(
-    z.object({
-      name: z.string(),
-      country: z.string().nullable(),
-      /** division (1, 2...) or a kind of league ("universitaire", "jeunes"...) */
-      level: z.union([z.number().int(), z.string()]).nullable(),
-      coef: z.number(),
-    }),
-  ),
-  unknown_fallback: byKey(z.number()).nullable(),
   pos_gs40: byKey(z.number()),
   rotation: z.array(z.number().int()),
   decisive: z.number().int(),
