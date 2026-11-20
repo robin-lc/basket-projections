@@ -496,10 +496,16 @@ function Strength({ leagues, shared }: Ctx) {
           prennent les minutes en premier.
         </li>
         <li>
-          Les autres ne complètent la rotation qu'ensuite, avec un GS/40 estimé (surtout la moyenne de leur poste). Un
-          joueur non noté qui n'a <b>aucune minute dans sa ligue</b> cette saison (probablement un espoir) est exclu de
-          la rotation : il reste listé, sans minutes. Avant la 1<sup>re</sup> journée, aucun joueur non noté n'a encore
-          joué : tous sont exclus de la rotation de la J0.
+          Les autres ne complètent la rotation qu'ensuite, avec un GS/40 estimé (surtout la moyenne de leur poste). Une
+          fois que son équipe a joué, un joueur non noté qui n'a <b>aucune minute dans sa ligue</b> cette saison
+          (probablement un espoir) est exclu de la rotation : il reste listé, sans minutes.
+        </li>
+        <li>
+          <b>Avant le premier match d'une équipe</b> (la J0), personne n'a encore de minutes : ses joueurs non notés
+          restent dans la rotation, estimés à la moyenne de leur poste, et le badge « Données » de la page Équipes les
+          compte comme non notés. Ceux qui sortent des Espoirs (minutes Espoirs, pas de minutes pro la saison passée)
+          passent après les autres. Une équipe qui a beaucoup recruté hors LNB est donc projetée, à la J0, avec une
+          large part de joueurs « moyens » à leur poste.
         </li>
         {benching.map((l) => (
           <li key={l.league.key}>

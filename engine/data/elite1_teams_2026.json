@@ -113,13 +113,13 @@
           "stakes": {
             "1862": {
               "zone": "playoffs",
-              "win": 0.834,
-              "loss": 0.739
+              "win": 0.831,
+              "loss": 0.738
             },
             "1873": {
               "zone": "relegation",
-              "win": 0.203,
-              "loss": 0.298
+              "win": 0.215,
+              "loss": 0.317
             }
           }
         },
@@ -132,13 +132,13 @@
           "stakes": {
             "1858": {
               "zone": "playin",
-              "win": 0.295,
-              "loss": 0.175
+              "win": 0.288,
+              "loss": 0.172
             },
             "1872": {
               "zone": "playin",
-              "win": 0.556,
-              "loss": 0.407
+              "win": 0.55,
+              "loss": 0.4
             }
           }
         },
@@ -151,13 +151,13 @@
           "stakes": {
             "1860": {
               "zone": "playin",
-              "win": 0.726,
-              "loss": 0.602
+              "win": 0.721,
+              "loss": 0.597
             },
             "1865": {
               "zone": "playoffs",
-              "win": 0.529,
-              "loss": 0.366
+              "win": 0.522,
+              "loss": 0.361
             }
           }
         },
@@ -165,18 +165,18 @@
           "home": 1863,
           "away": 1864,
           "time": "2026-09-26T16:30:00.000Z",
-          "p_home": 0.391,
+          "p_home": 0.398,
           "home_won": false,
           "stakes": {
             "1863": {
               "zone": "relegation",
-              "win": 0.464,
-              "loss": 0.591
+              "win": 0.441,
+              "loss": 0.574
             },
             "1864": {
               "zone": "playin",
-              "win": 0.731,
-              "loss": 0.595
+              "win": 0.724,
+              "loss": 0.592
             }
           }
         },
@@ -184,18 +184,18 @@
           "home": 1892,
           "away": 1859,
           "time": "2026-09-26T16:30:00.000Z",
-          "p_home": 0.202,
+          "p_home": 0.209,
           "home_won": true,
           "stakes": {
             "1892": {
               "zone": "relegation",
-              "win": 0.781,
-              "loss": 0.862
+              "win": 0.762,
+              "loss": 0.85
             },
             "1859": {
               "zone": "playoffs",
-              "win": 0.835,
-              "loss": 0.742
+              "win": 0.834,
+              "loss": 0.739
             }
           }
         },
@@ -203,18 +203,18 @@
           "home": 1869,
           "away": 1871,
           "time": "2026-09-26T18:30:00.000Z",
-          "p_home": 0.721,
+          "p_home": 0.713,
           "home_won": true,
           "stakes": {
             "1869": {
               "zone": "playoffs",
-              "win": 0.706,
-              "loss": 0.577
+              "win": 0.694,
+              "loss": 0.566
             },
             "1871": {
               "zone": "playin",
-              "win": 0.585,
-              "loss": 0.444
+              "win": 0.613,
+              "loss": 0.468
             }
           }
         },
@@ -227,13 +227,13 @@
           "stakes": {
             "1868": {
               "zone": "playoffs",
-              "win": 0.692,
-              "loss": 0.569
+              "win": 0.687,
+              "loss": 0.565
             },
             "1870": {
               "zone": "promotion",
               "win": 0.887,
-              "loss": 0.806
+              "loss": 0.804
             }
           }
         },
@@ -241,18 +241,18 @@
           "home": 1861,
           "away": 1866,
           "time": "2026-09-27T17:00:00.000Z",
-          "p_home": 0.624,
+          "p_home": 0.631,
           "home_won": false,
           "stakes": {
             "1861": {
               "zone": "playoffs",
-              "win": 0.563,
-              "loss": 0.404
+              "win": 0.587,
+              "loss": 0.43
             },
             "1866": {
               "zone": "playoffs",
-              "win": 0.437,
-              "loss": 0.294
+              "win": 0.433,
+              "loss": 0.29
             }
           }
         }
@@ -469,7 +469,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -480,19 +480,8 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
-            },
-            {
-              "name": "Yanis Pierrot",
-              "position": "1 - Meneur",
-              "gs40": null,
-              "fill": 13.46,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
             },
             {
               "name": "Aaron Estrada",
@@ -502,7 +491,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -513,8 +502,19 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
+            },
+            {
+              "name": "Yanis Pierrot",
+              "position": "1 - Meneur",
+              "gs40": null,
+              "fill": 13.46,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": false,
+              "espoir": true
             }
           ],
           "unrated_rotation": 0,
@@ -529,18 +529,18 @@
             "attaque": 52,
             "defense_reb": 55
           },
-          "power_rel": -5.05,
+          "power_rel": -5.13,
           "sos": 0.34,
           "left": 30,
           "left_home": 15,
           "real_wins": 0,
           "real_losses": 0,
-          "wins": 11.8,
-          "losses": 18.2,
+          "wins": 11.7,
+          "losses": 18.3,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0382,
-          "p_playin": 0.2387,
-          "p_relegation": 0.1586
+          "p_playoffs": 0.0379,
+          "p_playin": 0.2341,
+          "p_relegation": 0.17
         },
         "1859": {
           "power": 69.78,
@@ -753,7 +753,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -764,19 +764,8 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
-            },
-            {
-              "name": "Oumar Ba",
-              "position": "5 - Pivot",
-              "gs40": null,
-              "fill": 14.49,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
             },
             {
               "name": "Tyson Walker",
@@ -786,7 +775,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -797,7 +786,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -808,8 +797,19 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
+            },
+            {
+              "name": "Oumar Ba",
+              "position": "5 - Pivot",
+              "gs40": null,
+              "fill": 14.49,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": false,
+              "espoir": true
             },
             {
               "name": "Julien Taponat",
@@ -819,7 +819,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": true
             }
           ],
@@ -835,7 +835,7 @@
             "attaque": 73,
             "defense_reb": 44
           },
-          "power_rel": 6.06,
+          "power_rel": 5.97,
           "sos": -0.4,
           "left": 30,
           "left_home": 15,
@@ -843,9 +843,9 @@
           "real_losses": 0,
           "wins": 18.8,
           "losses": 11.2,
-          "p_promotion": 0.0439,
-          "p_playoffs": 0.8158,
-          "p_playin": 0.9759,
+          "p_promotion": 0.0437,
+          "p_playoffs": 0.8143,
+          "p_playin": 0.9761,
           "p_relegation": 0.0004
         },
         "1860": {
@@ -1099,7 +1099,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -1110,7 +1110,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -1121,7 +1121,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -1132,7 +1132,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -1143,7 +1143,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             }
           ],
@@ -1159,21 +1159,21 @@
             "attaque": 64,
             "defense_reb": 53
           },
-          "power_rel": -0.48,
-          "sos": 0.03,
+          "power_rel": -0.57,
+          "sos": 0.04,
           "left": 30,
           "left_home": 15,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 14.7,
           "losses": 15.3,
-          "p_promotion": 0.0015,
-          "p_playoffs": 0.2497,
-          "p_playin": 0.6701,
-          "p_relegation": 0.0221
+          "p_promotion": 0.0016,
+          "p_playoffs": 0.2464,
+          "p_playin": 0.665,
+          "p_relegation": 0.0242
         },
         "1861": {
-          "power": 66.08,
+          "power": 66.39,
           "players": [
             {
               "name": "Noah Locke",
@@ -1340,10 +1340,10 @@
               "position": "5 - Pivot",
               "gs40": null,
               "fill": 14.49,
-              "minutes": 0,
+              "minutes": 6,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -1351,10 +1351,10 @@
               "position": "5 - Pivot",
               "gs40": null,
               "fill": 14.49,
-              "minutes": 0,
+              "minutes": 4,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -1365,7 +1365,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -1376,7 +1376,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -1387,7 +1387,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -1398,13 +1398,13 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": true
             }
           ],
-          "unrated_rotation": 0,
-          "rotation_size": 8,
-          "complete": true,
+          "unrated_rotation": 2,
+          "rotation_size": 10,
+          "complete": false,
           "profile": {
             "global": 72,
             "tir": 73,
@@ -1414,18 +1414,18 @@
             "attaque": 63,
             "defense_reb": 59
           },
-          "power_rel": 2.35,
-          "sos": -0.16,
+          "power_rel": 2.59,
+          "sos": -0.17,
           "left": 30,
           "left_home": 15,
           "real_wins": 0,
           "real_losses": 0,
-          "wins": 16.5,
-          "losses": 13.5,
-          "p_promotion": 0.0084,
-          "p_playoffs": 0.5036,
-          "p_playin": 0.8666,
-          "p_relegation": 0.0045
+          "wins": 16.7,
+          "losses": 13.3,
+          "p_promotion": 0.0097,
+          "p_playoffs": 0.5289,
+          "p_playin": 0.8795,
+          "p_relegation": 0.0039
         },
         "1862": {
           "power": 69.71,
@@ -1638,7 +1638,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -1649,7 +1649,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             }
           ],
@@ -1665,21 +1665,21 @@
             "attaque": 64,
             "defense_reb": 47
           },
-          "power_rel": 5.98,
-          "sos": -0.4,
+          "power_rel": 5.9,
+          "sos": -0.39,
           "left": 30,
           "left_home": 15,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 18.8,
           "losses": 11.2,
-          "p_promotion": 0.0433,
-          "p_playoffs": 0.8163,
-          "p_playin": 0.9767,
+          "p_promotion": 0.0434,
+          "p_playoffs": 0.8138,
+          "p_playin": 0.9744,
           "p_relegation": 0.0004
         },
         "1863": {
-          "power": 54.32,
+          "power": 54.68,
           "players": [
             {
               "name": "Neal Quinn",
@@ -1866,10 +1866,10 @@
               "position": "5 - Pivot",
               "gs40": null,
               "fill": 14.49,
-              "minutes": 0,
+              "minutes": 4,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -1880,7 +1880,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -1891,19 +1891,8 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
-            },
-            {
-              "name": "Moussa Boune",
-              "position": "2 - Arrière",
-              "gs40": null,
-              "fill": 12.5,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
             },
             {
               "name": "Aubrey Dawkins",
@@ -1913,7 +1902,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -1924,7 +1913,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -1935,13 +1924,24 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
+            },
+            {
+              "name": "Moussa Boune",
+              "position": "2 - Arrière",
+              "gs40": null,
+              "fill": 12.5,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": false,
+              "espoir": true
             }
           ],
-          "unrated_rotation": 0,
-          "rotation_size": 9,
-          "complete": true,
+          "unrated_rotation": 1,
+          "rotation_size": 10,
+          "complete": false,
           "profile": {
             "global": 43,
             "tir": 41,
@@ -1951,18 +1951,18 @@
             "attaque": 50,
             "defense_reb": 47
           },
-          "power_rel": -9.4,
-          "sos": 0.63,
+          "power_rel": -9.13,
+          "sos": 0.61,
           "left": 30,
           "left_home": 15,
           "real_wins": 0,
           "real_losses": 0,
-          "wins": 9.2,
-          "losses": 20.8,
+          "wins": 9.3,
+          "losses": 20.7,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0032,
-          "p_playin": 0.0466,
-          "p_relegation": 0.5407
+          "p_playoffs": 0.0041,
+          "p_playin": 0.0521,
+          "p_relegation": 0.5208
         },
         "1864": {
           "power": 63.32,
@@ -2215,7 +2215,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -2226,7 +2226,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -2237,7 +2237,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             }
           ],
@@ -2253,18 +2253,18 @@
             "attaque": 58,
             "defense_reb": 68
           },
-          "power_rel": -0.4,
+          "power_rel": -0.49,
           "sos": 0.03,
           "left": 30,
           "left_home": 15,
           "real_wins": 0,
           "real_losses": 0,
-          "wins": 14.8,
-          "losses": 15.2,
-          "p_promotion": 0.0012,
-          "p_playoffs": 0.2496,
-          "p_playin": 0.677,
-          "p_relegation": 0.0212
+          "wins": 14.7,
+          "losses": 15.3,
+          "p_promotion": 0.0011,
+          "p_playoffs": 0.2481,
+          "p_playin": 0.6709,
+          "p_relegation": 0.022
         },
         "1865": {
           "power": 65.44,
@@ -2517,7 +2517,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -2528,7 +2528,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -2539,7 +2539,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -2550,7 +2550,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": true
             }
           ],
@@ -2566,7 +2566,7 @@
             "attaque": 63,
             "defense_reb": 52
           },
-          "power_rel": 1.71,
+          "power_rel": 1.63,
           "sos": -0.11,
           "left": 30,
           "left_home": 15,
@@ -2574,10 +2574,10 @@
           "real_losses": 0,
           "wins": 16.1,
           "losses": 13.9,
-          "p_promotion": 0.0049,
-          "p_playoffs": 0.4394,
-          "p_playin": 0.8294,
-          "p_relegation": 0.0056
+          "p_promotion": 0.0052,
+          "p_playoffs": 0.4341,
+          "p_playin": 0.8261,
+          "p_relegation": 0.0061
         },
         "1866": {
           "power": 64.51,
@@ -2870,7 +2870,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -2881,7 +2881,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -2892,7 +2892,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -2903,7 +2903,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -2914,7 +2914,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -2925,7 +2925,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -2936,7 +2936,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -2947,7 +2947,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -2958,7 +2958,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -2969,7 +2969,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": true
             },
             {
@@ -2980,7 +2980,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             }
           ],
@@ -2996,7 +2996,7 @@
             "attaque": 55,
             "defense_reb": 60
           },
-          "power_rel": 0.79,
+          "power_rel": 0.7,
           "sos": -0.05,
           "left": 30,
           "left_home": 15,
@@ -3004,10 +3004,10 @@
           "real_losses": 0,
           "wins": 15.5,
           "losses": 14.5,
-          "p_promotion": 0.0037,
-          "p_playoffs": 0.3479,
-          "p_playin": 0.772,
-          "p_relegation": 0.0114
+          "p_promotion": 0.0036,
+          "p_playoffs": 0.3429,
+          "p_playin": 0.7653,
+          "p_relegation": 0.0122
         },
         "1868": {
           "power": 67.1,
@@ -3260,7 +3260,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -3271,7 +3271,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             }
           ],
@@ -3287,21 +3287,21 @@
             "attaque": 52,
             "defense_reb": 66
           },
-          "power_rel": 3.38,
-          "sos": -0.23,
+          "power_rel": 3.3,
+          "sos": -0.22,
           "left": 30,
           "left_home": 15,
           "real_wins": 0,
           "real_losses": 0,
           "wins": 17.2,
           "losses": 12.8,
-          "p_promotion": 0.0127,
-          "p_playoffs": 0.6079,
-          "p_playin": 0.9139,
-          "p_relegation": 0.0028
+          "p_promotion": 0.0129,
+          "p_playoffs": 0.6038,
+          "p_playin": 0.91,
+          "p_relegation": 0.003
         },
         "1869": {
-          "power": 67.8,
+          "power": 67.67,
           "players": [
             {
               "name": "Xavier Castaneda",
@@ -3484,36 +3484,14 @@
               "espoir": true
             },
             {
-              "name": "Jeremy Gohier",
-              "position": "5 - Pivot",
-              "gs40": null,
-              "fill": 14.49,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
-            },
-            {
-              "name": "Yanis Mbuy Kabuaya-Diondo",
-              "position": "2 - Arrière",
-              "gs40": null,
-              "fill": 12.5,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
-            },
-            {
               "name": "Devin McGlockton",
               "position": "4/5 - Ailier fort/Pivot",
               "gs40": null,
               "fill": 12.27,
-              "minutes": 0,
+              "minutes": 4,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -3524,8 +3502,30 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
+            },
+            {
+              "name": "Jeremy Gohier",
+              "position": "5 - Pivot",
+              "gs40": null,
+              "fill": 14.49,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": false,
+              "espoir": true
+            },
+            {
+              "name": "Yanis Mbuy Kabuaya-Diondo",
+              "position": "2 - Arrière",
+              "gs40": null,
+              "fill": 12.5,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": false,
+              "espoir": true
             },
             {
               "name": "Mehdi Chaouad",
@@ -3535,13 +3535,13 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": true
             }
           ],
-          "unrated_rotation": 0,
-          "rotation_size": 9,
-          "complete": true,
+          "unrated_rotation": 1,
+          "rotation_size": 10,
+          "complete": false,
           "profile": {
             "global": 74,
             "tir": 74,
@@ -3551,18 +3551,18 @@
             "attaque": 64,
             "defense_reb": 47
           },
-          "power_rel": 4.08,
-          "sos": -0.27,
+          "power_rel": 3.87,
+          "sos": -0.26,
           "left": 30,
           "left_home": 15,
           "real_wins": 0,
           "real_losses": 0,
-          "wins": 17.6,
-          "losses": 12.4,
-          "p_promotion": 0.0188,
-          "p_playoffs": 0.6703,
-          "p_playin": 0.9353,
-          "p_relegation": 0.0015
+          "wins": 17.5,
+          "losses": 12.5,
+          "p_promotion": 0.0174,
+          "p_playoffs": 0.6578,
+          "p_playin": 0.9319,
+          "p_relegation": 0.0016
         },
         "1870": {
           "power": 79.61,
@@ -3788,17 +3788,6 @@
               "espoir": true
             },
             {
-              "name": "Riguene Kuka Malema",
-              "position": "5 - Pivot",
-              "gs40": null,
-              "fill": 14.49,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
-            },
-            {
               "name": "Joao Maozinha",
               "position": "1 - Meneur",
               "gs40": null,
@@ -3806,7 +3795,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -3817,7 +3806,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -3828,7 +3817,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -3839,7 +3828,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -3850,7 +3839,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -3861,8 +3850,19 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
+            },
+            {
+              "name": "Riguene Kuka Malema",
+              "position": "5 - Pivot",
+              "gs40": null,
+              "fill": 14.49,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": false,
+              "espoir": true
             },
             {
               "name": "Myles Barry",
@@ -3872,7 +3872,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": true
             }
           ],
@@ -3888,21 +3888,21 @@
             "attaque": 71,
             "defense_reb": 75
           },
-          "power_rel": 15.88,
-          "sos": -1.06,
+          "power_rel": 15.8,
+          "sos": -1.05,
           "left": 30,
           "left_home": 15,
           "real_wins": 0,
           "real_losses": 0,
-          "wins": 24.2,
-          "losses": 5.8,
-          "p_promotion": 0.861,
+          "wins": 24.1,
+          "losses": 5.9,
+          "p_promotion": 0.8608,
           "p_playoffs": 0.9988,
           "p_playin": 1.0,
           "p_relegation": 0.0
         },
         "1871": {
-          "power": 61.29,
+          "power": 61.63,
           "players": [
             {
               "name": "Gregor Hrovat",
@@ -4049,10 +4049,10 @@
               "position": "1/2 - Meneur/Arrière",
               "gs40": null,
               "fill": 13.46,
-              "minutes": 0,
+              "minutes": 10,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4060,10 +4060,10 @@
               "position": "2/3 - Arrière/Ailier",
               "gs40": null,
               "fill": 12.5,
-              "minutes": 0,
+              "minutes": 6,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4071,10 +4071,10 @@
               "position": "4/5 - Ailier fort/Pivot",
               "gs40": null,
               "fill": 12.27,
-              "minutes": 0,
+              "minutes": 4,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4085,7 +4085,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4096,13 +4096,13 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             }
           ],
-          "unrated_rotation": 0,
-          "rotation_size": 7,
-          "complete": true,
+          "unrated_rotation": 3,
+          "rotation_size": 10,
+          "complete": false,
           "profile": {
             "global": 60,
             "tir": 60,
@@ -4112,18 +4112,18 @@
             "attaque": 60,
             "defense_reb": 48
           },
-          "power_rel": -2.44,
-          "sos": 0.16,
+          "power_rel": -2.18,
+          "sos": 0.15,
           "left": 30,
           "left_home": 15,
           "real_wins": 0,
           "real_losses": 0,
-          "wins": 13.5,
-          "losses": 16.5,
+          "wins": 13.6,
+          "losses": 16.4,
           "p_promotion": 0.0001,
-          "p_playoffs": 0.1199,
-          "p_playin": 0.4825,
-          "p_relegation": 0.0541
+          "p_playoffs": 0.1326,
+          "p_playin": 0.5095,
+          "p_relegation": 0.0503
         },
         "1872": {
           "power": 61.29,
@@ -4356,7 +4356,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4367,7 +4367,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4378,7 +4378,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4389,7 +4389,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             }
           ],
@@ -4405,21 +4405,21 @@
             "attaque": 53,
             "defense_reb": 53
           },
-          "power_rel": -2.44,
-          "sos": 0.16,
+          "power_rel": -2.52,
+          "sos": 0.17,
           "left": 30,
           "left_home": 15,
           "real_wins": 0,
           "real_losses": 0,
-          "wins": 13.5,
-          "losses": 16.5,
+          "wins": 13.4,
+          "losses": 16.6,
           "p_promotion": 0.0005,
-          "p_playoffs": 0.1251,
-          "p_playin": 0.477,
-          "p_relegation": 0.0504
+          "p_playoffs": 0.1223,
+          "p_playin": 0.4706,
+          "p_relegation": 0.0555
         },
         "1892": {
-          "power": 50.49,
+          "power": 50.93,
           "players": [
             {
               "name": "Ousman Krubally",
@@ -4606,10 +4606,10 @@
               "position": "5 - Pivot",
               "gs40": null,
               "fill": 14.49,
-              "minutes": 0,
+              "minutes": 4,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4620,7 +4620,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4631,7 +4631,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4642,7 +4642,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4653,13 +4653,13 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             }
           ],
-          "unrated_rotation": 0,
-          "rotation_size": 9,
-          "complete": true,
+          "unrated_rotation": 1,
+          "rotation_size": 10,
+          "complete": false,
           "profile": {
             "global": 35,
             "tir": 42,
@@ -4669,18 +4669,18 @@
             "attaque": 41,
             "defense_reb": 47
           },
-          "power_rel": -13.23,
-          "sos": 0.88,
+          "power_rel": -12.87,
+          "sos": 0.86,
           "left": 30,
           "left_home": 15,
           "real_wins": 0,
           "real_losses": 0,
-          "wins": 7.1,
-          "losses": 22.9,
+          "wins": 7.3,
+          "losses": 22.7,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0001,
-          "p_playin": 0.0063,
-          "p_relegation": 0.8457
+          "p_playoffs": 0.0002,
+          "p_playin": 0.0085,
+          "p_relegation": 0.8312
         },
         "1873": {
           "power": 56.94,
@@ -4893,7 +4893,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4904,7 +4904,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4915,7 +4915,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4926,7 +4926,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4937,7 +4937,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4948,7 +4948,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": false
             },
             {
@@ -4959,7 +4959,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": true
             },
             {
@@ -4970,7 +4970,7 @@
               "minutes": 0,
               "rating": null,
               "absent": false,
-              "inactive": true,
+              "inactive": false,
               "espoir": true
             }
           ],
@@ -4986,8 +4986,8 @@
             "attaque": 52,
             "defense_reb": 56
           },
-          "power_rel": -6.78,
-          "sos": 0.45,
+          "power_rel": -6.86,
+          "sos": 0.46,
           "left": 30,
           "left_home": 15,
           "real_wins": 0,
@@ -4995,9 +4995,9 @@
           "wins": 10.7,
           "losses": 19.3,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0142,
-          "p_playin": 0.132,
-          "p_relegation": 0.2806
+          "p_playoffs": 0.014,
+          "p_playin": 0.126,
+          "p_relegation": 0.2984
         }
       }
     },
@@ -5691,17 +5691,6 @@
               "espoir": false
             },
             {
-              "name": "Oumar Ba",
-              "position": "5 - Pivot",
-              "gs40": null,
-              "fill": 14.49,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
-            },
-            {
               "name": "Tyson Walker",
               "position": "1 - Meneur",
               "gs40": null,
@@ -5711,6 +5700,17 @@
               "absent": false,
               "inactive": true,
               "espoir": false
+            },
+            {
+              "name": "Oumar Ba",
+              "position": "5 - Pivot",
+              "gs40": null,
+              "fill": 14.49,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": true,
+              "espoir": true
             },
             {
               "name": "Julien Taponat",
@@ -8733,17 +8733,6 @@
               "espoir": false
             },
             {
-              "name": "Riguene Kuka Malema",
-              "position": "5 - Pivot",
-              "gs40": null,
-              "fill": 14.49,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
-            },
-            {
               "name": "Tyson Etienne",
               "position": "2/3 - Arrière/Ailier",
               "gs40": null,
@@ -8764,6 +8753,17 @@
               "absent": false,
               "inactive": true,
               "espoir": false
+            },
+            {
+              "name": "Riguene Kuka Malema",
+              "position": "5 - Pivot",
+              "gs40": null,
+              "fill": 14.49,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": true,
+              "espoir": true
             },
             {
               "name": "Myles Barry",
@@ -13645,17 +13645,6 @@
               "espoir": false
             },
             {
-              "name": "Riguene Kuka Malema",
-              "position": "5 - Pivot",
-              "gs40": null,
-              "fill": 14.49,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
-            },
-            {
               "name": "Nobel Boungou Colo",
               "position": "3 - Ailier",
               "gs40": null,
@@ -13665,6 +13654,17 @@
               "absent": false,
               "inactive": true,
               "espoir": false
+            },
+            {
+              "name": "Riguene Kuka Malema",
+              "position": "5 - Pivot",
+              "gs40": null,
+              "fill": 14.49,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": true,
+              "espoir": true
             },
             {
               "name": "Myles Barry",
@@ -18546,17 +18546,6 @@
               "espoir": true
             },
             {
-              "name": "Riguene Kuka Malema",
-              "position": "5 - Pivot",
-              "gs40": null,
-              "fill": 14.49,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
-            },
-            {
               "name": "Nobel Boungou Colo",
               "position": "3 - Ailier",
               "gs40": null,
@@ -18566,6 +18555,17 @@
               "absent": false,
               "inactive": true,
               "espoir": false
+            },
+            {
+              "name": "Riguene Kuka Malema",
+              "position": "5 - Pivot",
+              "gs40": null,
+              "fill": 14.49,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": true,
+              "espoir": true
             },
             {
               "name": "Myles Barry",
@@ -23537,17 +23537,6 @@
               "espoir": true
             },
             {
-              "name": "Riguene Kuka Malema",
-              "position": "5 - Pivot",
-              "gs40": null,
-              "fill": 14.49,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
-            },
-            {
               "name": "Nobel Boungou Colo",
               "position": "3 - Ailier",
               "gs40": null,
@@ -23557,6 +23546,17 @@
               "absent": false,
               "inactive": true,
               "espoir": false
+            },
+            {
+              "name": "Riguene Kuka Malema",
+              "position": "5 - Pivot",
+              "gs40": null,
+              "fill": 14.49,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": true,
+              "espoir": true
             },
             {
               "name": "Myles Barry",
@@ -25493,17 +25493,6 @@
               "espoir": true
             },
             {
-              "name": "Oumar Ba",
-              "position": "5 - Pivot",
-              "gs40": null,
-              "fill": 14.49,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
-            },
-            {
               "name": "Tyson Walker",
               "position": "1 - Meneur",
               "gs40": null,
@@ -25513,6 +25502,17 @@
               "absent": false,
               "inactive": true,
               "espoir": false
+            },
+            {
+              "name": "Oumar Ba",
+              "position": "5 - Pivot",
+              "gs40": null,
+              "fill": 14.49,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": true,
+              "espoir": true
             },
             {
               "name": "Julien Taponat",
@@ -28679,17 +28679,6 @@
               "espoir": true
             },
             {
-              "name": "Riguene Kuka Malema",
-              "position": "5 - Pivot",
-              "gs40": null,
-              "fill": 14.49,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
-            },
-            {
               "name": "Nobel Boungou Colo",
               "position": "3 - Ailier",
               "gs40": null,
@@ -28701,17 +28690,6 @@
               "espoir": false
             },
             {
-              "name": "Myles Barry",
-              "position": "1 - Meneur",
-              "gs40": null,
-              "fill": 11.71,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
-            },
-            {
               "name": "Frank Ntilikina",
               "position": "1/2 - Meneur/Arrière",
               "gs40": null,
@@ -28721,6 +28699,28 @@
               "absent": false,
               "inactive": true,
               "espoir": false
+            },
+            {
+              "name": "Riguene Kuka Malema",
+              "position": "5 - Pivot",
+              "gs40": null,
+              "fill": 14.49,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": true,
+              "espoir": true
+            },
+            {
+              "name": "Myles Barry",
+              "position": "1 - Meneur",
+              "gs40": null,
+              "fill": 11.71,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": true,
+              "espoir": true
             }
           ],
           "unrated_rotation": 0,
@@ -30682,17 +30682,6 @@
               "espoir": true
             },
             {
-              "name": "Oumar Ba",
-              "position": "5 - Pivot",
-              "gs40": null,
-              "fill": 14.49,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
-            },
-            {
               "name": "Tyson Walker",
               "position": "1 - Meneur",
               "gs40": null,
@@ -30702,6 +30691,17 @@
               "absent": false,
               "inactive": true,
               "espoir": false
+            },
+            {
+              "name": "Oumar Ba",
+              "position": "5 - Pivot",
+              "gs40": null,
+              "fill": 14.49,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": true,
+              "espoir": true
             },
             {
               "name": "Julien Taponat",
@@ -33922,17 +33922,6 @@
               "espoir": true
             },
             {
-              "name": "Riguene Kuka Malema",
-              "position": "5 - Pivot",
-              "gs40": null,
-              "fill": 14.49,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
-            },
-            {
               "name": "T.J. Warren",
               "position": "3/4 - Ailier/Ailier fort",
               "gs40": null,
@@ -33953,6 +33942,17 @@
               "absent": false,
               "inactive": true,
               "espoir": false
+            },
+            {
+              "name": "Riguene Kuka Malema",
+              "position": "5 - Pivot",
+              "gs40": null,
+              "fill": 14.49,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": true,
+              "espoir": true
             },
             {
               "name": "Myles Barry",
@@ -35961,17 +35961,6 @@
               "espoir": true
             },
             {
-              "name": "Oumar Ba",
-              "position": "5 - Pivot",
-              "gs40": null,
-              "fill": 14.49,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
-            },
-            {
               "name": "Tyson Walker",
               "position": "1 - Meneur",
               "gs40": null,
@@ -35981,6 +35970,17 @@
               "absent": false,
               "inactive": true,
               "espoir": false
+            },
+            {
+              "name": "Oumar Ba",
+              "position": "5 - Pivot",
+              "gs40": null,
+              "fill": 14.49,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": true,
+              "espoir": true
             },
             {
               "name": "Julien Taponat",
@@ -44721,17 +44721,6 @@
               "espoir": true
             },
             {
-              "name": "Jeremy Gohier",
-              "position": "5 - Pivot",
-              "gs40": null,
-              "fill": 14.49,
-              "minutes": 0,
-              "rating": null,
-              "absent": false,
-              "inactive": true,
-              "espoir": true
-            },
-            {
               "name": "J'Wan Roberts",
               "position": "4/5 - Ailier fort/Pivot",
               "gs40": null,
@@ -44741,6 +44730,17 @@
               "absent": false,
               "inactive": true,
               "espoir": false
+            },
+            {
+              "name": "Jeremy Gohier",
+              "position": "5 - Pivot",
+              "gs40": null,
+              "fill": 14.49,
+              "minutes": 0,
+              "rating": null,
+              "absent": false,
+              "inactive": true,
+              "espoir": true
             },
             {
               "name": "Yanis Mbuy Kabuaya-Diondo",

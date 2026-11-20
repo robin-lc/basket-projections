@@ -204,19 +204,31 @@ def benched(roster, comp, lnb, cutoff, n):
     return out
 
 
-def build_teams(roster, info, day="9999", benched=frozenset()):
+def build_teams(roster, info, day="9999", benched=frozenset(), started=None):
     """Team strength from the players' ratings `info` (rating.rate_players). Rated players take the rotation minutes
-    first (by GS40); unrated players, whose GS40 is mostly their position mean, only fill the remaining slots.
-    Players absent on `day` play no minutes; unrated players without minutes in the league this season ("inactive") neither.
-    Players who arrive after `day` ("since", SIGNED in fetch_roster.py) are left out. `benched` players (ids) are inactive too."""
+    first (by GS40); unrated players, whose GS40 is mostly their position mean, only fill the remaining slots, the
+    likely Espoirs last.
+    Players absent on `day` play no minutes. Once a team has played (`started`: ids of the teams with a game, None = all),
+    its unrated players without a minute in the league this season are "inactive" and play no minutes either: before its
+    first game nobody has any, so they all stay in the rotation. Players who arrive after `day` ("since", SIGNED in
+    fetch_roster.py) are left out. `benched` players (ids) are inactive too."""
     teams = []
     out = absent_on(day)
     for t in roster["teams"]:
         ps = [(p, info[str(p["id"])]) for p in t["players"] if p.get("since", "") <= day]
         is_out = lambda p: f"{p['first_name']} {p['last_name']}".casefold() in out
-        # unrated with 0 Élite 2 minutes this season = probably just Espoirs: listed, but not part of the rotation
-        idle = lambda x: (not x[1]["rating"] and not x[1]["data"]["cur"]) or str(x[0]["id"]) in benched
-        order = sorted(ps, key=lambda x: (is_out(x[0]) or idle(x), not x[1]["rating"], -x[1]["fill"]))
+        played = started is None or t["id"] in started
+        # unrated with 0 minutes in the league this season while the team has played = probably just Espoirs: listed,
+        # but not part of the rotation
+        idle = lambda x, played=played: (played and not x[1]["rating"] and not x[1]["data"]["cur"]) or str(x[0]["id"]) in benched
+        # before the team's first game: an unrated player who played Espoirs, and no pro minutes, last season or this one
+        youth = lambda x: (
+            not x[1]["rating"]
+            and not x[1]["data"]["cur"]
+            and any(x[1]["data"]["esp"].get(y) for y in (rating.SEASON - 1, rating.SEASON))
+            and not x[1]["data"]["lnb"].get(rating.SEASON - 1)
+        )
+        order = sorted(ps, key=lambda x: (is_out(x[0]) or idle(x), not x[1]["rating"], youth(x), -x[1]["fill"]))
         rotation = [
             {
                 "name": f"{p['first_name']} {p['last_name']}",
@@ -330,6 +342,7 @@ def main():
             rate_players(ctx, roster, cutoff),
             max(day, today) if j == last_j else day,
             benched(roster, comp, lnb, cutoff, L["inactive_after"]),
+            {team for _, home, away, _, _ in done for team in (home, away)},  # teams that have played
         )
         real = Counter()
         for _, home, away, margin, _ in done:
