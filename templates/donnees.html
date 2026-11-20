@@ -103,7 +103,8 @@ if (!window.LEAGUE.proballers) document.getElementById("pbnote").remove();  // L
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const $ = id => document.getElementById(id);
 const players = (window.DATA?.teams || []).flatMap(t => {
-  const top = t.players.filter(p => p.gs40 != null).sort((a, b) => b.gs40 - a.gs40).slice(0, ROTATION);
+  // ~ projection.py: rated players first by GS40, then the others who played this season (absents unknown here)
+  const top = t.players.filter(p => p.rating || p.data.cur).sort((a, b) => !a.rating - !b.rating || b.fill - a.fill).slice(0, ROTATION);
   return t.players.map(p => {
     const raw = sum(p.data.lnb) + sum(p.data.esp) + sum(p.data.ext);
     const status = p.rating ? "Noté" : raw ? "Pas assez de minutes" : "Aucune donnée";
@@ -117,7 +118,7 @@ for (const v of ["Noté", "Pas assez de minutes", "Aucune donnée"]) $("status")
 
 const n = f => players.filter(f).length;
 $("sub").textContent = players.length
-  ? `Seuil de notation : ${K} minutes retenues`
+  ? `Seuil de notation : ${K} minutes retenues (note provisoire sous ${window.DATA.provisional_threshold || 250})`
   : "Pas de données : ouvre site/donnees.html généré par build_page.py, pas le modèle.";
 $("tiles").innerHTML = [
   ["Joueurs", players.length],

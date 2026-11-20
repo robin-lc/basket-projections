@@ -44,6 +44,8 @@
   .bar { flex: 1; height: 6px; background: var(--bar-track); border-radius: 3px; overflow: hidden; }
   .bar i { display: block; height: 100%; background: var(--bar); border-radius: 0 3px 3px 0; }
   .global .bar { height: 8px; }
+  .prov b, .prov span { color: var(--muted); font-style: italic; }
+  .prov .bar i { opacity: .45; }
   .empty { padding: 24px; text-align: center; color: var(--text-2); }
 </style>
 </head>
@@ -58,6 +60,7 @@
     <select id="pos" aria-label="Poste"><option value="">Tous les postes</option></select>
     <label><input type="checkbox" id="rated"> Joueurs notés uniquement</label>
   </div>
+  <p class="sub" id="prov"></p>
   <p class="sub">* pas encore dans l'effectif officiel LNB : ajouté d'après son parcours (saison 2026-27).</p>
   <div class="wrap">
     <table>
@@ -99,9 +102,11 @@ const $ = id => document.getElementById(id);
 for (const v of [...new Set(players.map(p => p.team))].sort()) $("team").add(new Option(v, v));
 for (const v of [...new Set(players.map(p => p.position).filter(Boolean))].sort()) $("pos").add(new Option(v, v));
 
-const rated = players.filter(p => p.rating).length;
+const rated = players.filter(p => p.rating).length, prov = players.filter(p => p.rating?.provisoire).length;
+const KP = window.DATA?.provisional_threshold || 250;
+$("prov").textContent = `Notes en gris italique : provisoires (moins de ${KP} minutes retenues + saison), encore proches de la moyenne du poste.`;
 $("sub").textContent = players.length
-  ? `${players.length} joueurs · ${rated} notés`
+  ? `${players.length} joueurs · ${rated} notés, dont ${prov} provisoires`
   : "Pas de données : ouvre site/joueurs.html généré par build_page.py, pas le modèle.";
 
 function cell(c, p) {
@@ -109,7 +114,8 @@ function cell(c, p) {
   if (v == null || v === "") return `<td class="${c.num ? "num " : ""}muted">—</td>`;
   if (c.rating) {
     const B = c.key === "global" ? "b" : "span";
-    return `<td class="${c.key === "global" ? "global" : ""}"><div class="rating"><${B}>${v}</${B}>` +
+    const cls = [c.key === "global" && "global", p.rating.provisoire && "prov"].filter(Boolean).join(" ");
+    return `<td class="${cls}"${p.rating.provisoire ? ' title="Note provisoire"' : ""}><div class="rating"><${B}>${v}</${B}>` +
            `<div class="bar" aria-hidden="true"><i style="width:${v}%"></i></div></div></td>`;
   }
   const t = esc(c.fmt ? c.fmt(v) : v);

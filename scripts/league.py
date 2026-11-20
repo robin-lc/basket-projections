@@ -15,7 +15,6 @@ LEAGUES = {
         "career_tag": r"\(ELITE 2\)",
         # careers saying Élite 2 2026-27 although the web finds no such signing: Quinn, Boyer, I. Diallo
         "career_skip": {10073, 8383, 9697},
-        "rotation_first": "rating",  # who takes the rotation minutes first (projection.build_teams)
         "inactive_after": None,  # out of the rotation after N team games without playing (None: absents.txt only)
         "proballers": True,  # stats of the other leagues from the Proballers pages saved by hand (data/proballers/)
         # 1st promoted, 2-6 play-offs, 7-10 play-in, last 2 relegated. Probabilities are cumulative: top 6, top 10
@@ -33,7 +32,6 @@ LEAGUES = {
         # "(Betclic ELITE)", "(BETCLIC Elite)", "(-Betclic ELITE)" but not "(Espoirs ELITE)"
         "career_tag": r"(?i)\(-?betclic elite\)",
         "career_skip": set(),
-        "rotation_first": "gs40",
         # no absents entered by hand: a player without a minute in his team's last 3 games is out (injury, left out...)
         "inactive_after": 3,
         "proballers": False,  # LNB data only

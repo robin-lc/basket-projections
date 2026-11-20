@@ -1,157 +1,78 @@
 Joueurs de Betclic Élite 2026/2027 sans note
 ============================================
-94 joueurs sur 253, dont 47 dans la rotation de leur équipe [rotation].
-Seuil : 250 minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; Espoirs comptés à moitié) + saison en cours.
+37 joueurs sur 253, dont 1 dans la rotation de leur équipe [rotation].
+Seuil : 100 minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; Espoirs comptés à moitié) + saison en cours.
 Sources LNB uniquement : ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.
 
-1. Aucune minute LNB ces 3 dernières saisons (74 joueurs)
+1. Aucune minute LNB ces 3 dernières saisons (32 joueurs)
 --------------------------------------------------
 
 Boulazac
-  - Aaron Estrada (United States of America) [rotation] — dernier club : Filou Oostende (Belgique) puis ASK Karditsas Iaponiki (Grèce) (2025-26)
   - Matthew-Alexander Moncrieffe (United States of America) — dernier club : Motor City Cruise (NBA G League) puis  Brampton Honey Badgers (Canada) (2025-26)
   - Patrick Beverley (United States of America) — dernier club : PAOK Salonique (Grèce) (2025-26)
   - Yanis Pierrot (France) — dernier club : Pôle France (NM1) (2023-26)
 
 Bourg-en-Bresse
   - Kadin Shedrick (United States of America) — dernier club : Hapoel Gilboa Galil (Israël)2026-27 : Bourg-en-Bresse (Betclic ELITE) (2025-26)
-  - Keith Jordan (United States of America) [rotation] — dernier club : Sabah BK Baku (Azerbaïjan) (2025-26)
   - Oumar Ba (Senegal) — dernier club : STB Le Havre (NM3) (2025-26)
-  - Trey Woodbury (United States of America) [rotation] — dernier club : U-Banca Transilvania Cluj (Roumanie) (2025-26)
-  - Tyrese Samuel (Antigua and Barbuda) [rotation] — dernier club : Valley Suns (NBA G League) puis Raptors 905 (NBA G League) puis Vancouver Bandits (Canada) (2025-26)
   - Tyson Walker (United States of America) — dernier club : Melbourne United (Australie) (2025-26)
-
-Chalon/Saône
-  - Aher Uguak (Canada) — dernier club : NINERS Chemnitz (Allemagne) (2024-26)
-  - Damian Dunn (United States of America) [rotation] — dernier club : Lapuan Kobrat (Finlande) puis Hapoel Beer Sheva (Israël) (2025-26)
-  - Jeriah Horne (United States of America) [rotation] — dernier club : Hebei Xianglan (Chine) (2025-26)
-  - Noa Kouakou-Heugue (France) [rotation] — dernier club : Perth Wildcats (Australie) (2025-26)
 
 Cholet
   - Jarrod West (United States of America) — dernier club : KK Bosna Sarajevo (Bosnie Herzégovine) (2024-26)
   - Johnathan Williams (United States of America) — dernier club : London Lions (Grande Bretagne) puis Suwon KT Sonicboom (Corée du Sud) puis Phoenix Fuel Masters (Philippines-PBA) (2025-26)
-  - Lynn Kidd (United States of America) [rotation] — dernier club : Tofas Bursa (Turquie) (2025-26)
   - Messi Yangala (France) — dernier club : Pôle France (NM1) (2024-26)
   - Miralem Halilovic (Bosnia and Herzegovina) — dernier club : KK Bosna Sarajevo (Bosnie Herzégovine) (2025-26)
 
-Dijon
-  - Kevion Taylor (United States of America) [rotation] — dernier club : Urania Basket Milano (Italie-Serie A2) puis Hapoel Holon (Israël) (2025-26)
-  - Silas Melson (United States of America) [rotation] — dernier club : Filou Oostende (Belgique) (2025-26)
-
 Gravelines-Dunkerque
-  - Aubrey Dawkins (United States of America) [rotation] — dernier club : Old Wild West Udine (Italie) (2025-26)
   - Hassan Martin (United States of America) — dernier club : Hapoel Holon (Israël) (2025-26)
-  - L.J. Thorpe (United States of America) — dernier club : Veolia Towers Hamburg (Allemagne) (2025-26)
-  - Mikael Hopkins (Hungary) [rotation] — dernier club : Parma-Pari Perm (Russie) (2025-26)
+  - L.J. Thorpe (United States of America) [rotation] — dernier club : Veolia Towers Hamburg (Allemagne) (2025-26)
   - Moussa Boune (France)
   - R.J. Nembhard (United States of America) — dernier club : Windy City Bulls (NBA G League) puis Valley Suns (NBA G League) (2025-26)
 
-Le Mans
-  - Carlos Stewart (United States of America) [rotation] — dernier club : Towers Hamburg (Allemagne) puis Itelyum Varese (Italie) (2025-26)
-  - Jordan King (Jamaica) [rotation] — dernier club : HLA Alicante (Espagne-Primera FEB) (2024-25)
-  - Moses Wood (United States of America) [rotation] — dernier club : Alba Berlin (Allemagne) (2025-26)
-
 Limoges
-  - Andrew Albicy (France) — dernier club : Draemland Canaria (Espagne) (2020-26)
   - Chris Egwuatu (Switzerland) — dernier club : Bernex Basket (Suisse) (2025-26)
-  - D.J. Horne (United States of America) [rotation] — dernier club : MLP Academics Heidelberg (Allemagne) (2024-26)
   - Yael Masdieu-Reynaert (France) — dernier club : Pôle France (NM1) (2024-26)
 
 Lyon-Villeurbanne
-  - Hugo Besson (France) [rotation] — dernier club : Tofas Bursa (Turquie):2026-27 : Lyon-Villeurbanne (Betclic ELITE) (2025-26)
-  - Jae Crowder (United States of America) [rotation] — dernier club : Sacramento Kings (NBA) (2024-25)
-  - Joel Bolomboy (United States of America) [rotation] — dernier club : Etoile Rouge Belgrade (Serbie) (2023-26)
   - Myles Cale (United States of America) — dernier club : FC Barcelone (Espagne) (2025-26)
-  - Nate Sestina (United States of America) — dernier club : Valencia Basket (Espagne) puis Armani Exchange Milano (Italie) (2025-26)
-  - Patty Mills (United States of America) [rotation] — dernier club : Utah Jazz (NBA) puis Los Angeles Clippers (NBA) (2024-25)
-  - Tremont Waters (United States of America) [rotation] — dernier club : Gigantes de Carolina (Porto Rico) (2025-26)
   - TyTy Washington (United States of America) — dernier club : Los Angeles Clippers (NBA) et San Diego Clippers (NBA G League) (2025-26)
   - Yves Pons (France) — dernier club : MoraBanc Andorra (Espagne) (2025-26)
 
-Nancy
-  - Carlos Marshall Jr (United States of America) [rotation] — dernier club : Dinamo BDS Sassari (Italie) (2025-26)
-  - Micheal Weathers (United States of America) [rotation] — dernier club : MLP Academics Heidelberg (Allemagne) (2024-26)
-
 Nanterre
-  - Devin McGlockton (United States of America) [rotation] — dernier club : Vanderbilt University (NCAA I) (2024-26)
   - J'Wan Roberts (United States of America) — dernier club : Alba Berlin (Allemagne) (2025-26)
   - Jeremy Gohier (Canada) — dernier club : Nobel Elite (Canada) (2025-26)
   - Mehdi Chaouad (France) — dernier club : Pôle France (NM1) (2023-26)
   - Yanis Mbuy Kabuaya-Diondo (France) — dernier club : BC Orchies (NM1) (2024-26)
 
 Paris
-  - Alize Johnson (United States of America) — dernier club : Iowa Wolves (NBA G League) puis Shenzhen Leopards (Chine) (2025-26)
-  - Frank Ntilikina (France) [rotation] — dernier club : Strasbourg (Pro A) (2014-17)
   - Joao Maozinha (Brazil) — dernier club : Glint Manisa Basket (Turquie) (2025-26)
   - Riguene Kuka Malema (Congo, Democratic Republic of the) — dernier club : AD Los Toscones (Espagne) (2024-25)
   - T.J. Warren (United States of America) — dernier club : Westchester Knicks (NBA G League) (2024-26)
-  - Tyson Etienne (United States of America)
 
 Pau-Lacq-Orthez
-  - Ben Middlebrooks (United States of America) [rotation] — dernier club : Norrkoping Dolphins (Suède) (2025-26)
-  - Jayvon Maughmer (United States of America) [rotation] — dernier club : Orlen Zastal Zielona Gora (Pologne) (2025-26)
   - Juwan Gary (United States of America) — dernier club : University of Nebraska (NCAA I) (2022-25)
-  - Michael Flowers (United States of America) [rotation] — dernier club : MLP Academics Heidelberg (Allemagne) puis Panevezys Lietkabelis (Lituanie) puis Petkimspor Izmir (Turquie) (2025-26)
 
 Roanne
   - Darius Hannah (United States of America) — dernier club : Urban Latti Kiryat Ata (Israël) (2025-26)
-  - Darius Johnson (United States of America) [rotation] — dernier club : SC Derby Podgorica (Montenegro) (2025-26)
-  - Derek Needham (Montenegro) [rotation] — dernier club : Basquet Girona (Espagne) (2025-26)
   - Filip Stanic (Germany) — dernier club : EWE Baskets Oldenburg (Allemagne) (2025-26)
-
-Saint-Quentin
-  - Alexandre Gavrilovic (France) [rotation] — dernier club : Hong Kong Eastern Long Lions (Hong Kong) puis Onvo Buyukcekmece Basketbol (Turquie) (2025-26)
-  - Karvel Anderson (United States of America) [rotation] — dernier club : Giorgio Tesi Group Pistoia (Italie-Serie A2) (2025-26)
-  - Matthew Cleveland (United States of America) [rotation] — dernier club : Texas Legends (NBA G League) puis Salt Lake City Stars (NBA G League) puis  Ottawa Blackjacks (Canada) (2025-26)
-  - Taevion Kinsey (United States of America) [rotation] — dernier club : NBA G League United (NBA G League) puis Santa Cruz Warriors (NBA G League) (2025-26)
 
 Strasbourg
   - Clifford Omoruyi (Nigeria)
   - Jake Forrester (United States of America) — dernier club : Aris Salonique (Grèce) (2025-26)
-  - Justin McKoy (United States of America) [rotation] — dernier club : MoraBanc Andorra (Espagne) (2025-26)
   - Ladji Konaté (Côte d'Ivoire) — dernier club : JTS Fusion (Côte d'Ivoire) (2025-26)
-  - Samuel Alajiki (Ireland) [rotation] — dernier club : Hapoel Galil Elyon (Israël) puis Giorgio Tesi Group Pistoia (Italie-Serie A2) (2025-26)
-  - Tymu Chenery (United States of America) [rotation] — dernier club : Bakken Bears (Danemark) (2025-26)
 
-2. Quelques minutes LNB (20 joueurs)
+2. Quelques minutes LNB (5 joueurs)
 ------------------------------
 
-Boulazac
-  - Godwin Omenaka (Nigeria) [rotation] — 141 min retenues sur 250 — Betclic Élite 2023/2024 : 424 min — dernier club : Alba Fehervar (Hongrie) (2025-26)
-  - J.T. Shumate (United States of America) [rotation] — 21 min retenues sur 250 — Betclic Élite 2025/2026 : 21 min — dernier club : Bourg-en-Bresse (Betclic ELITE) (2025-26)
-
 Bourg-en-Bresse
-  - Julien Taponat (France) — 68 min retenues sur 250 — Espoirs Élite 2025/2026 : 135 min
-  - Tyger Campbell (United States of America) [rotation] — 151 min retenues sur 250 — Betclic Élite 2023/2024 : 453 min — dernier club : Saint-Quentin (Betclic ELITE) (2023-24)
-
-Chalon/Saône
-  - Jacob Grandison (Finland) [rotation] — 24 min retenues sur 250 — Betclic Élite 2025/2026 : 24 min — dernier club : Hestia Menorca (Espagne-LEB Oro) puis Salon Vilpas (Finlande) (2023-24)
-  - Théo Guedegbe (France) — 207 min retenues sur 250 — Espoirs Élite 2023/2024 : 649 min, Espoirs Élite 2024/2025 : 296 min — dernier club : Lyon-Villeurbanne (Betclic ELITE) (2025-26)
-
-Cholet
-  - Amadou Fall (France) [rotation] — 50 min retenues sur 250 — Betclic Élite 2025/2026 : 0 min, Espoirs Élite 2025/2026 : 100 min
-  - JeQuan Lewis (United States of America) [rotation] — 170 min retenues sur 250 — Betclic Élite 2023/2024 : 511 min — dernier club : Bourg-en-Bresse (Betclic ELITE) (2023-24)
-
-Gravelines-Dunkerque
-  - Sohan Boungo (France) — 184 min retenues sur 250 — Espoirs Élite 2024/2025 : 17 min, Espoirs Élite 2025/2026 : 357 min
-
-Limoges
-  - Tai Webster (New Zealand) [rotation] — 105 min retenues sur 250 — Betclic Élite 2024/2025 : 157 min — dernier club : New Zealand Breakers (Nouvelle Zélande (2025-26)
+  - Julien Taponat (France) — 68 min retenues sur 100 — Espoirs Élite 2025/2026 : 135 min
 
 Lyon-Villeurbanne
-  - Arthur Gruszka (France) — 156 min retenues sur 250 — Espoirs Élite 2024/2025 : 150 min, Espoirs Élite 2025/2026 : 213 min
-  - Chérif Ndiaye (Senegal) — 83 min retenues sur 250 — Espoirs Élite 2025/2026 : 166 min — dernier club : AS Douanes (Sénégal) (2021-22)
-  - Lorenz Sanz (France) [rotation] — 92 min retenues sur 250 — Espoirs Élite 2025/2026 : 184 min
+  - Chérif Ndiaye (Senegal) — 83 min retenues sur 100 — Espoirs Élite 2025/2026 : 166 min — dernier club : AS Douanes (Sénégal) (2021-22)
 
 Paris
-  - Myles Barry (United Kingdom of Great Britain and Northern Ireland) — 66 min retenues sur 250 — Espoirs Élite 2025/2026 : 132 min — dernier club : London Thunder Basketball (Grande Bretagne) (2024-25)
-  - Nobel Boungou Colo (France) — 10 min retenues sur 250 — Élite 2 2025/2026 : 10 min — dernier club : Blois (ELITE 2) (2025-26)
-
-Pau-Lacq-Orthez
-  - Justin Briggs (United States of America) [rotation] — 8 min retenues sur 250 — Betclic Élite 2024/2025 : 12 min — dernier club : Pau-Lacq-Orthez (ELITE 2),2026-27 : Pau-Lacq-Orthez (Betclic ELITE) (2025-26)
+  - Myles Barry (United Kingdom of Great Britain and Northern Ireland) — 66 min retenues sur 100 — Espoirs Élite 2025/2026 : 132 min — dernier club : London Thunder Basketball (Grande Bretagne) (2024-25)
+  - Nobel Boungou Colo (France) — 10 min retenues sur 100 — Élite 2 2025/2026 : 10 min — dernier club : Blois (ELITE 2) (2025-26)
 
 Strasbourg
-  - Boubacar-Sidy Traore (France) [rotation] — 231 min retenues sur 250 — Espoirs Élite 2024/2025 : 174 min, Espoirs Élite 2025/2026 : 345 min
-  - Tom Heidet (France) — 48 min retenues sur 250 — Espoirs Élite 2025/2026 : 97 min
-  - Yenge Diangitukwa (Switzerland) — 178 min retenues sur 250 — Espoirs Élite 2025/2026 : 357 min
-  - Ylan Lanza (France) — 152 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 4 min, Espoirs Élite 2 2025/2026 : 300 min
+  - Tom Heidet (France) — 48 min retenues sur 100 — Espoirs Élite 2025/2026 : 97 min

@@ -1,7 +1,7 @@
 Joueurs d'Élite 2 2026/2027 sans note
 =====================================
-25 joueurs sur 277, dont 3 dans la rotation de leur équipe [rotation].
-Seuil : 250 minutes retenues sur les 3 dernières saisons (poids 3/2/1 ; Espoirs et ligues hors LNB comptés à moitié) + saison en cours.
+7 joueurs sur 277, dont 0 dans la rotation de leur équipe [rotation].
+Seuil : 100 minutes retenues sur les 3 dernières saisons (poids 3/2/1 ; Espoirs et ligues hors LNB comptés à moitié) + saison en cours.
 Priorité : les joueurs [rotation] des groupes 1 et 2, leur page Proballers « Totaux » complète leur équipe.
 
 1. Aucune donnée : ni minutes LNB, ni page Proballers (6 joueurs) → page Proballers à enregistrer
@@ -21,51 +21,11 @@ Levallois
 Vichy
   - Arouna Sakho (France) — dernier club : C Chartres (NM1) (2025-26)
 
-2. Quelques minutes LNB, pas de page Proballers (9 joueurs) → une page Proballers peut suffire
+2. Quelques minutes LNB, pas de page Proballers (0 joueurs) → une page Proballers peut suffire
 ---------------------------------------------------------------------------------------
 
-Aix-Maurienne
-  - Aboubacar Konaté (France) — 108 min retenues sur 250 — Élite 2 2025/2026 : 8 min, Espoirs Élite 2 2025/2026 : 200 min
-  - Ange Buzer (France) — 214 min retenues sur 250 — Espoirs Élite 2025/2026 : 429 min — dernier club : Besançon AC (NM1) (2023-25)
-  - Ilari Seppala (Finland) [rotation] — 170 min retenues sur 250 — Élite 2 2023/2024 : 510 min — dernier club : Saint-Chamond (Élite 2) (2022-24)
-
-Fos-sur-Mer
-  - David Kambi (France) [rotation] — 110 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 330 min — dernier club : C Chartres (NM1) (2025-26)
-  - Tao Halbwachs (France) — 124 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 371 min — dernier club : Fos Provence (NM3) (2025-26)
-
-Gries-Souffel
-  - Jules Grotzinger (France) — 235 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 137 min, Élite 2 2025/2026 : 1 min, Espoirs Élite 2 2025/2026 : 378 min
-
-Orléans
-  - Dan Boudine (France) — 196 min retenues sur 250 — Espoirs Élite 2 2025/2026 : 392 min — dernier club : Orléans (ELITE 2) (2025-26)
-
-Poitiers
-  - Yves Castanier (France) — 123 min retenues sur 250 — Espoirs Élite 2 2025/2026 : 245 min
-
-Rouen
-  - Ephraim Masala (Congo, Democratic Republic of the) — 159 min retenues sur 250 — Espoirs Élite 2025/2026 : 318 min — dernier club : Ballers House (RD Congo) (2023-25)
-
-3. Page Proballers enregistrée, mais pas assez de minutes exploitables (10 joueurs) → rien à faire, noté après ~10 journées
+3. Page Proballers enregistrée, mais pas assez de minutes exploitables (1 joueurs) → rien à faire, noté après quelques matchs
 -----------------------------------------------------------------------------------------------------------
-
-Blois
-  - Elyon Mosengo Masa (France) — 198 min retenues sur 250 — Espoirs Élite 2023/2024 : 17 min, Espoirs Élite 2 2024/2025 : 258 min, Espoirs Élite 2 2025/2026 : 218 min
-  - Quentin Le Carrer (France) — 229 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 290 min, Élite 2 2025/2026 : 3 min, Espoirs Élite 2 2025/2026 : 259 min — dernier club : Blois (Espoirs Élite 2) (2024-25)
-
-Gries-Souffel
-  - Dylan Kadima Ntoso (France) — 189 min retenues sur 250 — Espoirs Élite 2025/2026 : 378 min
-  - Vasilije Bacovic (Montenegro) — 125 min retenues sur 250 — HUN-1 24-25 : 376 min — dernier club : Nadim Souaid Academy (Liban) puis SC Derby Podgorica (Monténégro) (2025-26)
 
 Hyères-Toulon
   - Raphaël Didelot (France)
-  - Stellan Rajaofera (Sweden) [rotation] — 19 min retenues sur 250 — CRO-1 23-24 : 70 min, CRO-1 24-25 : 23 min — dernier club : KK Dubrava Zagreb (Croatie) (2023-26)
-
-Orléans
-  - Sven Ngom (France) — 122 min retenues sur 250 — FRA-3 25-26 : 245 min — dernier club : Pôle France (NM1) (2025-26)
-
-Poitiers
-  - Nya-Julien Doumbia (France) — 207 min retenues sur 250 — Espoirs Élite 2 2025/2026 : 414 min
-
-Quimper
-  - Lucas Dvorak (France) [hors effectif officiel] — 114 min retenues sur 250 — Espoirs Élite 2 2025/2026 : 229 min
-  - Nathanael Criart-Joset (France) [hors effectif officiel] — 140 min retenues sur 250 — Élite 2 2025/2026 : 4 min, Espoirs Élite 2 2025/2026 : 272 min

@@ -5,7 +5,7 @@ import re
 from collections import defaultdict
 
 from league import L
-from rating import K, PAST, proballers_history
+from rating import PAST, RATED_MIN, proballers_history
 
 NAMES = {"PROA": "Betclic Élite", "PROB": "Élite 2", "ESPA": "Espoirs Élite", "ESPB": "Espoirs Élite 2"}
 
@@ -21,9 +21,8 @@ def main():
     if os.path.exists(L["teams"]):
         proj = json.load(open(L["teams"], encoding="utf-8"))
         last = proj["history"][-1]["teams"]  # latest journée
-        # rotation = the 10 best estimated GS40 of the team, absents and players under GS_MIN minutes excluded (same as the "data gap" of the Équipes page)
-        top = lambda ps: sorted((p for p in ps if not p.get("absent") and not p.get("inactive") and p["gs40"] is not None), key=lambda p: -p["gs40"])[:10]
-        rotation = {(t["name"], p["name"]) for t in proj["teams"] for p in top(last[str(t["id"])]["players"])}
+        # rotation = the players given minutes in the projection (same as the "data gap" of the Équipes page)
+        rotation = {(t["name"], p["name"]) for t in proj["teams"] for p in last[str(t["id"])]["players"] if p["minutes"]}
 
     groups = defaultdict(list)
     for t in roster["teams"]:
@@ -52,7 +51,7 @@ def main():
                 details += [f'{s["league"]} {s["season"]} : {round(s["min"])} min' + (" (minutes suspectes, ignorée)" if s["suspect_minutes"] else "")
                             for s in seasons if s["league"].split()[0] not in ("FRA-1", "FRA-2", "FRA-U21", "FRA-U21-B")]
             if eff:
-                line += f" — {round(eff)} min retenues sur {K}"
+                line += f" — {round(eff)} min retenues sur {RATED_MIN}"
             if details:
                 line += " — " + ", ".join(details)
             if prev:
@@ -80,7 +79,7 @@ def main():
         lines = [
             title, "=" * len(title),
             f"{total} joueurs sur {sum(len(t['players']) for t in roster['teams'])}, dont {in_rot} dans la rotation de leur équipe [rotation].",
-            f"Seuil : {K} minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; Espoirs comptés à moitié) + saison en cours.",
+            f"Seuil : {RATED_MIN} minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; Espoirs comptés à moitié) + saison en cours.",
             "Sources LNB uniquement : ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.",
             "",
             f"1. Aucune minute LNB ces 3 dernières saisons ({len(groups['none'])} joueurs)",
@@ -96,7 +95,7 @@ def main():
             title,
             "=" * len(title),
             f"{total} joueurs sur {sum(len(t['players']) for t in roster['teams'])}, dont {in_rot} dans la rotation de leur équipe [rotation].",
-            f"Seuil : {K} minutes retenues sur les 3 dernières saisons (poids 3/2/1 ; Espoirs et ligues hors LNB comptés à moitié) + saison en cours.",
+            f"Seuil : {RATED_MIN} minutes retenues sur les 3 dernières saisons (poids 3/2/1 ; Espoirs et ligues hors LNB comptés à moitié) + saison en cours.",
             "Priorité : les joueurs [rotation] des groupes 1 et 2, leur page Proballers « Totaux » complète leur équipe.",
             "",
             f"1. Aucune donnée : ni minutes LNB, ni page Proballers ({len(groups['none'])} joueurs) → page Proballers à enregistrer",
@@ -107,7 +106,7 @@ def main():
             "---------------------------------------------------------------------------------------",
             *block(groups["few"]),
             "",
-            f"3. Page Proballers enregistrée, mais pas assez de minutes exploitables ({len(groups['page'])} joueurs) → rien à faire, noté après ~10 journées",
+            f"3. Page Proballers enregistrée, mais pas assez de minutes exploitables ({len(groups['page'])} joueurs) → rien à faire, noté après quelques matchs",
             "-----------------------------------------------------------------------------------------------------------",
             *block(groups["page"]),
         ]

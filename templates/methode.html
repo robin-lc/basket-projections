@@ -226,9 +226,12 @@ S.push(["notes", "Les notes", `
 <p class="note">La note Défense est la plus fragile : les statistiques classiques mesurent mal la défense. Les notes Rebond et
 Défense ne sont pas corrigées par poste : les intérieurs y sont naturellement mieux classés.</p>
 <h3>Seuil de notation</h3>
-<p>Un joueur n'est <b>noté</b> que si <code>minutes retenues + minutes ${yy(M.season)} ≥ ${K}</code>. En dessous, sa note
-décrirait surtout un joueur moyen à son poste. Un nouvel arrivant sans historique est noté après environ ${K} minutes de jeu
-(une dizaine de matchs).</p>
+<p>Un joueur a un <b>GS/40 et des notes</b> dès que <code>minutes retenues + minutes ${yy(M.season)} ≥ ${M.rated_min}</code>
+(un nouvel arrivant sans historique : 4 ou 5 matchs). En dessous, son estimation est presque entièrement la moyenne de son poste :
+un test sur 2025/26 montre qu'elle ne fait alors pas mieux que cette moyenne.</p>
+<p>Jusqu'à <b>${K} minutes</b>, la note est <b>provisoire</b> (affichée en gris) : l'estimation se trompe à peu près autant qu'au-delà,
+mais elle sépare moins bien les joueurs, car elle reste proche de la moyenne du poste. Le même seuil vaut pour l'affichage du GS/40,
+les notes et la rotation des équipes.</p>
 <h3>Fiabilité</h3>
 <p>La fiabilité indique la part des données propres au joueur (historique + saison) dans ses stats finales, le reste venant
 de la moyenne du poste :</p>
@@ -242,12 +245,8 @@ une rotation type de 10 joueurs (200 minutes = 5 joueurs × 40 minutes) :</p>
 <pre>force = Σ (minutes × GS/40) ÷ 40</pre>
 <p>Avec moins de 10 joueurs disponibles, la moyenne des GS/40 (pondérée par les minutes distribuées) est ramenée à 200 minutes.</p>
 <ul>
-  ${LG.rotation_first === "rating" ? `<li>Les joueurs <b>notés</b> sont classés par GS/40 et prennent les minutes en premier.</li>
-  <li>Les joueurs <b>non notés</b> ne complètent la rotation qu'ensuite, avec un GS/40 estimé (surtout la moyenne de leur poste, non affiché sous
-  100 minutes, retenues + saison en cours).` : `<li>Les joueurs qui ont un <b>GS/40</b> (au moins 100 minutes, retenues + saison en cours), notés ou non,
-  sont classés par GS/40 et prennent les minutes en premier : sans historique hors LNB, une recrue titulaire n'est notée qu'après
-  plusieurs semaines, mais elle joue déjà.</li>
-  <li>Les autres ne complètent la rotation qu'ensuite, avec un GS/40 estimé (surtout la moyenne de leur poste).`}
+  <li>Les joueurs <b>notés</b> (au moins ${M.rated_min} minutes, voir plus haut) sont classés par GS/40 et prennent les minutes en premier.</li>
+  <li>Les autres ne complètent la rotation qu'ensuite, avec un GS/40 estimé (surtout la moyenne de leur poste).
   Un joueur non noté qui n'a <b>aucune minute en ${LG.name}</b> cette saison (probablement un espoir) est exclu de la rotation : il reste listé, sans minutes.
   Avant la 1<sup>re</sup> journée, aucun joueur non noté n'a encore joué : tous sont exclus de la rotation de la J0.</li>
   ${LG.inactive_after ? `<li>Un joueur, noté ou non, qui n'a joué <b>aucune minute lors des ${LG.inactive_after} derniers matchs</b> de son équipe
@@ -305,8 +304,8 @@ plus selon le résultat : probabilité si défaite → si victoire, mesurée dan
 <tr><td>Matchs décisifs</td><td>les ${M.decisive ?? 5} matchs restants d'une équipe au plus grand enjeu</td></tr>
 <tr><td>Profil</td><td>notes moyennes des joueurs <b>notés</b> de la rotation, pondérées par leurs minutes. Attaque = moyenne Tir et
 Création, Défense = moyenne Rebond et Défense ; les pointillés marquent la médiane des équipes</td></tr>
-<tr><td>Données (x/y notés)</td><td>parmi les ${M.rotation.length} meilleurs GS/40 estimés de l'équipe (absents, inactifs et joueurs sans GS/40
-exclus), combien ont une note</td></tr>
+<tr><td>Données (x/y notés)</td><td>parmi les joueurs qui reçoivent des minutes dans la rotation projetée, combien ont une note
+(les autres sont estimés à la moyenne de leur poste)</td></tr>
 </tbody></table>`]);
 
 S.push(["limites", "Limites connues", `

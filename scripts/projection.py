@@ -211,7 +211,7 @@ def benched(roster, comp, lnb, cutoff, n):
 def build_teams(roster, info, day="9999", benched=frozenset()):
     """Team strength from the players' ratings `info` (rating.rate_players). Rated players take the rotation minutes
     first (by GS40); unrated players, whose GS40 is mostly their position mean, only fill the remaining slots.
-    Players absent on `day` play no minutes; unrated players without Élite 2 minutes this season ("inactive") neither.
+    Players absent on `day` play no minutes; unrated players without minutes in the league this season ("inactive") neither.
     Players who arrive after `day` ("since", SIGNED in fetch_roster.py) are left out. `benched` players (ids) are inactive too."""
     teams = []
     out = absent_on(day)
@@ -220,29 +220,25 @@ def build_teams(roster, info, day="9999", benched=frozenset()):
         is_out = lambda p: f"{p['first_name']} {p['last_name']}".casefold() in out
         # unrated with 0 Élite 2 minutes this season = probably just Espoirs: listed, but not part of the rotation
         idle = lambda x: not x[1]["rating"] and not x[1]["data"]["cur"] or str(x[0]["id"]) in benched
-        # who takes the rotation minutes first: rated players (Élite 2), or every player with a GS40, i.e. >= GS_MIN minutes
-        # (Élite 1: without Proballers, a newcomer starting every game stays unrated for weeks)
-        first = (lambda i: i["rating"]) if L["rotation_first"] == "rating" else (lambda i: i["gs40"] is not None)
-        order = sorted(ps, key=lambda x: (is_out(x[0]) or idle(x), not first(x[1]), -x[1]["fill"]))
+        order = sorted(ps, key=lambda x: (is_out(x[0]) or idle(x), not x[1]["rating"], -x[1]["fill"]))
         rotation = [{
             "name": f"{p['first_name']} {p['last_name']}", "position": p["position"],
             "gs40": i["gs40"], "fill": i["fill"], "minutes": 0 if is_out(p) or idle((p, i)) else m, "rating": i["rating"], "absent": is_out(p),
             "inactive": idle((p, i)),
             "espoir": bool(i["data"]["esp"].get(rating.SEASON)),  # played Espoirs this season
         } for (p, i), m in zip(order, ROTATION + [0] * len(order))]
-        ps = [x for x in ps if not is_out(x[0]) and not idle(x)]
         mins = sum(p["minutes"] for p in rotation)  # < 200 only when the roster has fewer than 10 players
         power = sum(p["minutes"] * p["fill"] for p in rotation if p["minutes"]) / (mins or 1) * 5  # 5 = 200 min / 40
-        # data gap = unrated players who would be in the rotation, ranked by their estimated GS40 (diagnostic only)
-        top10 = sorted((i for _, i in ps if i["gs40"] is not None), key=lambda i: -i["gs40"])[:len(ROTATION)]
-        rated = [p for p in rotation if p["minutes"] and p["rating"]]
+        # data gap = players of the rotation (minutes > 0) without a rating, estimated at their position mean
+        playing = [p for p in rotation if p["minutes"]]
+        rated = [p for p in playing if p["rating"]]
         rated_mins = sum(p["minutes"] for p in rated)
         avg = lambda *keys: (round(sum(p["minutes"] * sum(p["rating"][k] for k in keys) / len(keys) for p in rated)
                                    / rated_mins) if rated_mins else None)
-        unrated_rotation = sum(1 for i in top10 if not i["rating"])
+        unrated_rotation = len(playing) - len(rated)
         teams.append({
             "id": t["id"], "power": power, "players": rotation,
-            "unrated_rotation": unrated_rotation, "rotation_size": len(top10),
+            "unrated_rotation": unrated_rotation, "rotation_size": len(playing),
             "complete": unrated_rotation == 0,  # every player of the rotation has a rating
             "profile": {"global": avg("global"), "tir": avg("tir"), "creation": avg("creation"),
                         "rebond": avg("rebond"), "defense": avg("defense"),
@@ -257,7 +253,7 @@ def build_teams(roster, info, day="9999", benched=frozenset()):
 def method(ctx, matches):
     """Parameters and coefficients actually used, shown on the Méthode page."""
     return {
-        "K": rating.K, "weights": {str(y): w for y, w in rating.PAST.items()}, "season": SEASON,
+        "K": rating.K, "rated_min": rating.RATED_MIN, "weights": {str(y): w for y, w in rating.PAST.items()}, "season": SEASON,
         "age": {"young": rating.AGE_YOUNG, "old": rating.AGE_OLD, "up": rating.AGE_UP, "down": rating.AGE_DOWN},
         "calib": {"min": rating.CALIB_MIN, "pairs": rating.CALIB_PAIRS},
         "ref": REF,

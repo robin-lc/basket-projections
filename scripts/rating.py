@@ -13,8 +13,8 @@ from league import L
 
 SEASON = 2026                      # current season (2026/2027)
 PAST = {2025: 3, 2024: 2, 2023: 1}  # season -> weight
-K = 250                            # minutes, prior weight and rating threshold
-GS_MIN = 100                       # minutes below which no GS40 is shown (projection.py still fills with `fill`)
+K = 250                            # minutes, prior weight; a rating under K minutes (kept + season) is "provisoire"
+RATED_MIN = 100                    # minutes (kept + season) for a GS40 and a rating (projection.py still fills with `fill`)
 AGE_YOUNG, AGE_OLD, AGE_UP, AGE_DOWN = 25, 31, 1.05, 0.95
 CALIB_MIN, CALIB_PAIRS = 300, 15
 REF = L["abbrev"]                  # the rated league, coefficient 1
@@ -248,11 +248,11 @@ def rate_players(ctx, roster, cutoff=None):
             out[pid] = {"rating": None,
                         "data": {k: {y: round(m) for y, m in v.items() if round(m)} for k, v in src.items()} | {
                             "page": pid in ctx["pb_pages"], "eff": round(min_eff), "cur": round(cur["min"])},
-                        # projected Game Score per 40 (unrated = mostly position mean); None under GS_MIN minutes,
+                        # projected Game Score per 40 (unrated = mostly position mean); None under RATED_MIN minutes,
                         # `fill` always has it so projection.py can still complete a rotation
-                        "gs40": round(game_score(final), 2) if min_eff + cur["min"] >= GS_MIN else None,
+                        "gs40": round(game_score(final), 2) if min_eff + cur["min"] >= RATED_MIN else None,
                         "fill": round(game_score(final), 2)}
-            if min_eff + cur["min"] >= K:
+            if min_eff + cur["min"] >= RATED_MIN:
                 rated.append((out[pid], sub_scores(final), cur["min"], min_eff))
 
     for key in ["global", "tir", "creation", "rebond", "defense"]:
@@ -263,6 +263,7 @@ def rate_players(ctx, roster, cutoff=None):
         o["rating"]["minutes_2026"] = round(m)
         # share of the player's own data (history + season) in the final stats, the rest is the position mean
         o["rating"]["fiabilite"] = round(1 - K * K / ((m + K) * (eff + K)), 2)
+        o["rating"]["provisoire"] = m + eff < K  # rated, but still mostly the position mean
     return out
 
 
@@ -274,7 +275,8 @@ def main():
         for pl in team["players"]:
             pl.update(info[str(pl["id"])])
 
-    roster["min_threshold"] = K  # read by the data page
+    roster["min_threshold"] = RATED_MIN  # read by the data page
+    roster["provisional_threshold"] = K
     with open(L["roster"], "w", encoding="utf-8") as f:
         json.dump(roster, f, ensure_ascii=False, indent=2)
     players = [p for t in roster["teams"] for p in t["players"]]
