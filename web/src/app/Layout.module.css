@@ -23,15 +23,59 @@
 }
 
 .nav a {
+  display: inline-flex;
+  flex-direction: column;
   color: var(--text-2);
   text-decoration: none;
   padding-bottom: 2px;
+  transition: color 150ms;
+}
+
+/* invisible bold copy of the label: the link always has the width of its bold version */
+.nav a::after {
+  content: attr(data-label);
+  block-size: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 600;
+}
+
+.nav a:hover {
+  color: var(--text);
 }
 
 .nav a[aria-current="page"] {
   color: var(--text);
   font-weight: 600;
-  border-bottom: 2px solid var(--blue);
+}
+
+/* underline of the current page, positioned by useIndicator (Layout.tsx) */
+.indicator {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  block-size: 2px;
+  background: var(--blue);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.indicator.ready {
+  transition:
+    translate 220ms cubic-bezier(0.2, 0, 0, 1),
+    width 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator.ready {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .indicator {
+    background: CanvasText;
+  }
 }
 
 .leagues {

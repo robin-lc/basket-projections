@@ -47,7 +47,7 @@ export function TeamsPage() {
           next.set(key, String(value));
           return next;
         },
-        { replace: true },
+        { replace: true, preventScrollReset: true },
       );
     },
     [setParams],
