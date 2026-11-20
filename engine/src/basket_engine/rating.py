@@ -1,7 +1,7 @@
-"""Rate the players of a league (--league e1|e2; method: Méthode page, templates/methode.html) from lnb_stats.json,
+"""Rate the players of a league (--league e1|e2; method: Méthode page of the site, web/src/pages/method/) from lnb_stats.json,
 write a "rating" field into its roster file (elite2_2026.json...).
 
-Run after fetch_roster.py and fetch_lnb_stats.py.  `python3 scripts/rating.py --selftest` checks the math offline.
+Run after fetch_roster.py and fetch_lnb_stats.py.  `basket-engine selftest` checks the math offline.
 """
 
 from collections import Counter, defaultdict
