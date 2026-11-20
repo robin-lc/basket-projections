@@ -127,7 +127,19 @@ function Roster({ team }: { team: TeamView }) {
                   )}
                 </td>
                 {p.rating ? <td className="num">{p.rating.global}</td> : <td className="num muted">non noté</td>}
-                {p.gs40 === null ? <td className="num muted">—</td> : <td className="num">{dec1(p.gs40)}</td>}
+                {p.gs40 !== null ? (
+                  <td className="num">{dec1(p.gs40)}</td>
+                ) : p.minutes ? (
+                  // the estimate the rotation uses: mostly the position mean below the rating threshold
+                  <td
+                    className={`num muted ${styles.estimate}`}
+                    title="Estimation, surtout la moyenne du poste (pas encore noté)"
+                  >
+                    {dec1(p.fill)}
+                  </td>
+                ) : (
+                  <td className="num muted">—</td>
+                )}
               </tr>
             );
           })}

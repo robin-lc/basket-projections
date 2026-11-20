@@ -1,6 +1,6 @@
 Joueurs d'Élite 2 2026/2027 sans note
 =====================================
-22 joueurs sur 274, dont 2 dans la rotation de leur équipe [rotation].
+22 joueurs sur 274, dont 4 dans la rotation de leur équipe [rotation].
 Seuil : 100 minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; Espoirs comptés à moitié) + saison en cours.
 Ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.
 
@@ -9,7 +9,7 @@ Ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent
 
 Caen
   - Adrien Roman-Charmois (France)
-  - Mathias M'Madi (France) — dernier club : BC Orchies (NM1) (2025-26)
+  - Mathias M'Madi (France) [rotation] — dernier club : BC Orchies (NM1) (2025-26)
   - Reginald Johnson (France) [rotation] — dernier club : Syntainics MBC Weissenfels (Allemagne) puis Antibes (Élite 2) (2021-22)
 
 Fos-sur-Mer
@@ -47,7 +47,7 @@ Rouen
 
 Vichy
   - Arouna Sakho (France) — dernier club : C Chartres (NM1) (2025-26)
-  - Théo Leon (France) — dernier club : Tours Métropole Basket (NM1) (2023-26)
+  - Théo Leon (France) [rotation] — dernier club : Tours Métropole Basket (NM1) (2023-26)
 
 2. Quelques minutes LNB (0 joueurs)
 ------------------------------

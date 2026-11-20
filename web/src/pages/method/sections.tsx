@@ -514,6 +514,13 @@ function Strength({ shared }: Ctx) {
           (probablement un espoir) est exclu de la rotation : il reste listé, sans minutes.
         </li>
         <li>
+          <b>Exception, les recrues de la saison</b> (pigiste médical ou autre signature après le premier match) : une
+          fois qu'elles ont joué, elles sont classées avec les joueurs notés, selon leur GS/40 estimé, même sans note.
+          Un club recrute en cours de saison pour faire jouer le joueur ; tant qu'il a peu de minutes, son estimation
+          reste surtout la moyenne de son poste (par exemple, avec 81 minutes : 24 % ses matchs, 76 % la moyenne du
+          poste).
+        </li>
+        <li>
           <b>Avant le premier match d'une équipe</b> (la J0), personne n'a encore de minutes : ses joueurs non notés
           restent dans la rotation, estimés à la moyenne de leur poste, et le badge « Données » de la page Équipes les
           compte comme non notés. Ceux qui sortent des Espoirs (minutes Espoirs, pas de minutes pro la saison passée)

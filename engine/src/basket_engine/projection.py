@@ -232,10 +232,11 @@ def absence_history(roster, index, history, today):
     return sorted(out, key=lambda a: (a["back"] is not None or a["gone"], a["team"], a["name"]))
 
 
-def build_teams(roster, info, day="9999", started=None, absent=None):
+def build_teams(roster, info, day="9999", started=None, absent=None, season_start=""):
     """Team strength from the players' ratings `info` (rating.rate_players). Rated players take the rotation minutes
     first (by GS40); unrated players, whose GS40 is mostly their position mean, only fill the remaining slots, the
-    likely Espoirs last.
+    likely Espoirs last. Exception: a player who arrived after `season_start` and has already played in the league
+    (medical joker, mid-season signing) is ranked by his estimated GS40 among the rated players: he was signed to play.
     Players `absent` (absences) play no minutes. Once a team has played (`started`: ids of the teams with a game, None = all),
     its unrated players without a minute in the league this season are "inactive" and play no minutes either: before its
     first game nobody has any, so they all stay in the rotation.
@@ -259,7 +260,9 @@ def build_teams(roster, info, day="9999", started=None, absent=None):
             and not x[1]["data"]["lnb"].get(rating.SEASON - 1)
         )
         off = lambda x, is_out=is_out, idle=idle, gone=gone: is_out(x[0]) or idle(x) or gone(x[0])
-        key = lambda x, off, youth=youth: (off(x), not x[1]["rating"], youth(x), -x[1]["fill"])
+        # rated, or signed during the season and already playing: ranked together by (estimated) GS40
+        first = lambda x: bool(x[1]["rating"]) or (x[0].get("since", "") > season_start and x[1]["data"]["cur"] > 0)
+        key = lambda x, off, youth=youth, first=first: (off(x), not first(x), youth(x), -x[1]["fill"])
         order = sorted(ps, key=lambda x: key(x, off))
         # the players who would play if nobody were absent: the absences that matter (Absents page)
         available = lambda x, idle=idle, gone=gone: idle(x) or gone(x[0])
@@ -345,6 +348,7 @@ def main():
     lnb = read_json(DATA / "lnb_stats.json")
     roster = read_json(L["roster"])
     index = game_index(lnb)
+    season_start = min((d for dates in index[0].values() for d in dates), default="")  # first game of the season
     cal = calibrate(lnb)
     print(
         f"calibration: k={cal['k']:.3f}, s={cal['s']:.2f} pts, home win {cal['home_win']:.1%}, R²={cal['r2']:.2f} "
@@ -382,6 +386,7 @@ def main():
             max(day, today) if j == last_j else day,
             {team for _, home, away, _, _ in done for team in (home, away)},  # teams that have played
             absences(roster, index, cutoff),
+            season_start,
         )
         real = Counter()
         for _, home, away, margin, _ in done:

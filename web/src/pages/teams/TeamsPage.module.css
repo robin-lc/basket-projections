@@ -186,3 +186,7 @@
 .swatch.unrated {
   border: 1px solid var(--orange);
 }
+
+.estimate {
+  font-style: italic;
+}

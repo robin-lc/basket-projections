@@ -1,6 +1,6 @@
 Joueurs de Betclic Élite 2026/2027 sans note
 ============================================
-37 joueurs sur 253, dont 1 dans la rotation de leur équipe [rotation].
+37 joueurs sur 253, dont 3 dans la rotation de leur équipe [rotation].
 Seuil : 100 minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; Espoirs comptés à moitié) + saison en cours.
 Ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.
 
@@ -8,7 +8,7 @@ Ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent
 --------------------------------------------------
 
 Boulazac
-  - Matthew-Alexander Moncrieffe (United States of America) — dernier club : Motor City Cruise (NBA G League) puis  Brampton Honey Badgers (Canada) (2025-26)
+  - Matthew-Alexander Moncrieffe (United States of America) [rotation] — dernier club : Motor City Cruise (NBA G League) puis  Brampton Honey Badgers (Canada) (2025-26)
   - Patrick Beverley (United States of America) — dernier club : PAOK Salonique (Grèce) (2025-26)
   - Yanis Pierrot (France) — dernier club : Pôle France (NM1) (2023-26)
 
@@ -19,7 +19,7 @@ Bourg-en-Bresse
 
 Cholet
   - Jarrod West (United States of America) — dernier club : KK Bosna Sarajevo (Bosnie Herzégovine) (2024-26)
-  - Johnathan Williams (United States of America) — dernier club : London Lions (Grande Bretagne) puis Suwon KT Sonicboom (Corée du Sud) puis Phoenix Fuel Masters (Philippines-PBA) (2025-26)
+  - Johnathan Williams (United States of America) [rotation] — dernier club : London Lions (Grande Bretagne) puis Suwon KT Sonicboom (Corée du Sud) puis Phoenix Fuel Masters (Philippines-PBA) (2025-26)
   - Messi Yangala (France) — dernier club : Pôle France (NM1) (2024-26)
   - Miralem Halilovic (Bosnia and Herzegovina) — dernier club : KK Bosna Sarajevo (Bosnie Herzégovine) (2025-26)
 
