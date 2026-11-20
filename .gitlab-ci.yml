@@ -1,5 +1,5 @@
 # engine/ (Python) and web/ (React) are checked on every push; web/ is built and published on the default branch.
-# The engine is not run here: it fetches the LNB API (and absences are entered by hand). Its published JSON
+# The engine is not run here: it fetches the LNB API (several minutes of calls). Its published JSON
 # (web/public/data/) is committed, and the front build ships it.
 stages:
   - check
