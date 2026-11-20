@@ -64,9 +64,10 @@ def game_dates(lnb):
     }
 
 
-def dated(player, dates, games):
+def dated(player, dates, games, season_start):
     """Adds the licence dates: "since" (arrival) and "until" (departure, absent for a full-season licence), corrected by
-    the games actually played (a player who played before his licence date had arrived)."""
+    the games actually played (a player who played before his licence date had arrived). "joker": a licence shorter than
+    the season signed after its start, most likely a medical joker (the LNB API does not say)."""
     start, end = dates
     played = games.get(str(player["id"]), [])
     if played and (not start or played[0] < start):
@@ -79,6 +80,8 @@ def dated(player, dates, games):
         player["since"] = start
     if end:
         player["until"] = end
+        if start and start > season_start:
+            player["joker"] = True
     return player
 
 
@@ -117,8 +120,9 @@ def main():
         if d[0]:  # licensed in that team: not on the official roster yet
             team["players"].append(player)
             print(f"+ {player['first_name']} {player['last_name']} -> {team['name']} (licence LNB, hors effectif officiel)")
+    season_start = min((g[0] for g in games.values() if g), default="")
     for (_, player), d in zip(pairs, dates, strict=True):
-        dated(player, d, games)
+        dated(player, d, games, season_start)
     left = [f"{p['first_name']} {p['last_name']} ({t['name']}, {p['until']})" for t in teams for p in t["players"] if p.get("until")]
     print(f"licences terminées ou courtes : {len(left)}")
     write_json(L["roster"], {"season": "2026/2027", "competition": L["competition_name"], "teams": teams}, indent=2)

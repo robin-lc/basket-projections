@@ -489,6 +489,7 @@
           "nationality": "Finland",
           "since": "2026-11-05",
           "until": "2026-12-04",
+          "joker": true,
           "rating": {
             "global": 38,
             "tir": 51,
@@ -1916,6 +1917,7 @@
           "nationality": "France",
           "since": "2026-11-02",
           "until": "2026-12-22",
+          "joker": true,
           "rating": null,
           "data": {
             "lnb": {
@@ -2843,6 +2845,7 @@
           "nationality": "France",
           "since": "2026-10-29",
           "until": "2026-12-28",
+          "joker": true,
           "rating": {
             "global": 37,
             "tir": 17,
@@ -4174,6 +4177,7 @@
           "nationality": "Ghana",
           "since": "2026-10-02",
           "until": "2026-11-22",
+          "joker": true,
           "rating": {
             "global": 69,
             "tir": 66,
@@ -5172,6 +5176,7 @@
           "nationality": "France",
           "since": "2026-10-22",
           "until": "2027-01-15",
+          "joker": true,
           "rating": {
             "global": 9,
             "tir": 4,
@@ -5970,6 +5975,7 @@
           "nationality": "France",
           "since": "2026-11-12",
           "until": "2026-12-11",
+          "joker": true,
           "rating": {
             "global": 22,
             "tir": 9,
@@ -8095,6 +8101,7 @@
           "nationality": "France",
           "since": "2026-10-19",
           "until": "2027-01-14",
+          "joker": true,
           "rating": {
             "global": 30,
             "tir": 21,
@@ -8984,6 +8991,7 @@
           "nationality": "France",
           "since": "2026-10-15",
           "until": "2027-04-30",
+          "joker": true,
           "rating": null,
           "data": {
             "lnb": {

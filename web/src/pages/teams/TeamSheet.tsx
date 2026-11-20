@@ -78,7 +78,7 @@ function Roster({ team }: { team: TeamView }) {
               <tr
                 key={p.name}
                 className={`${styles.static} ${rotation}`}
-                style={p.absent || p.until ? { opacity: 0.5 } : undefined}
+                style={p.absent || p.gone ? { opacity: 0.5 } : undefined}
               >
                 <td>
                   {p.name}
@@ -87,6 +87,17 @@ function Roster({ team }: { team: TeamView }) {
                       {" "}
                       <span className="badge" title="A joué en Espoirs cette saison">
                         Espoir
+                      </span>
+                    </>
+                  )}
+                  {p.joker && p.until && (
+                    <>
+                      {" "}
+                      <span
+                        className="badge"
+                        title={`Licence courte signée en cours de saison, jusqu'au ${isoToFr(p.until)} : très probablement un pigiste médical (la LNB ne le précise pas)`}
+                      >
+                        Pigiste médical
                       </span>
                     </>
                   )}
@@ -101,9 +112,17 @@ function Roster({ team }: { team: TeamView }) {
                   ) : (
                     <span
                       className="muted"
-                      title={p.until ? "Licence plus courte que la saison : pas compté" : undefined}
+                      title={
+                        p.absent && p.absent_since
+                          ? `Absent depuis le ${isoToFr(p.absent_since)} : ${p.missed} matchs sans jouer`
+                          : undefined
+                      }
                     >
-                      {p.absent ? "absent" : p.until ? `licence jusqu'au ${isoToFr(p.until)}` : "—"}
+                      {p.gone && p.until
+                        ? `parti le ${isoToFr(p.until)}`
+                        : p.absent
+                          ? `absent (${p.missed} matchs)`
+                          : "—"}
                     </span>
                   )}
                 </td>
@@ -203,6 +222,10 @@ export function TeamSheet(props: Props) {
             </span>
             <span>
               <span className="badge">Espoir</span> a joué en Espoirs cette saison
+            </span>
+            <span>
+              <span className="badge">Pigiste médical</span> licence courte signée en cours de saison, compté jusqu'à sa
+              fin
             </span>
           </p>
           <Roster team={team} />

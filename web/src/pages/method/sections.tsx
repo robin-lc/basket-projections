@@ -136,7 +136,8 @@ function Sources({ years }: Ctx) {
       <p>
         L'effectif d'une équipe est celui de la LNB, complété par les joueurs dont le parcours indique déjà le club
         cette saison et qui y ont une licence, mais n'apparaissent pas encore dans l'effectif officiel. Rien n'est saisi
-        à la main : chaque joueur a les <b>dates de sa licence</b> dans le club, données par la LNB.
+        à la main, ni effectif ni absences : chaque joueur a les <b>dates de sa licence</b> dans le club, données par la
+        LNB, et ses absences sont déduites des feuilles de match (voir « Force des équipes »).
       </p>
       <ul>
         <li>
@@ -144,9 +145,16 @@ function Sources({ years }: Ctx) {
           match, s'il est plus tôt).
         </li>
         <li>
-          <b>Licence plus courte que la saison</b> (joker médical, contrat court, départ) : le joueur est listé, mais ne
-          reçoit pas de minutes. La projection porte sur l'effectif durable de l'équipe ; un joker remplace un blessé
-          qui, lui, revient.
+          <b>Licence plus courte que la saison</b> (joker médical, contrat court) : le joueur compte comme les autres
+          tant que sa licence court, puis il est considéré parti. Aucun lien n'est fait avec le blessé qu'il remplace.
+        </li>
+        <li>
+          <b>Badge « Pigiste médical »</b> : une licence plus courte que la saison, signée après son début. La LNB ne
+          précise pas qu'il s'agit d'un pigiste médical : c'est une déduction, un contrat court pour une autre raison
+          aurait le même badge.
+        </li>
+        <li>
+          <b>Départ</b> : un joueur dont la licence est terminée ne reçoit plus de minutes et apparaît comme « parti ».
         </li>
         <li>Un transfert entre deux clubs n'est pris en compte qu'une fois enregistré par la LNB.</li>
       </ul>
@@ -513,12 +521,19 @@ function Strength({ shared }: Ctx) {
           large part de joueurs « moyens » à leur poste.
         </li>
         <li>
-          Les joueurs <b>absents</b> (blessure longue, mise à l'écart : onglet Absents) ne reçoivent aucune minute
-          pendant leur absence ; les suivants remontent dans la rotation.
+          <b>Absences, détectées automatiquement</b> : un joueur qui n'a joué aucune minute lors des 3 derniers matchs
+          de son équipe (comptés pendant sa licence) est considéré absent, à partir de ce 3<sup>e</sup> match : rien
+          n'est rétroactif, ni dans le calcul, ni dans l'affichage. La cause n'est pas connue (blessure, mise à l'écart,
+          choix de l'entraîneur). Aucune date de retour n'est supposée : il ne reçoit aucune minute pour toute la suite
+          de la saison, et revient dans la rotation dès qu'il rejoue un match. Les suivants remontent dans la rotation.
         </li>
         <li>
-          Les joueurs dont la <b>licence est plus courte que la saison</b> (joker médical, contrat court, départ : voir
-          « Données utilisées ») ne reçoivent pas de minutes non plus.
+          L'onglet <b>Absents</b> liste les absents de la dernière journée qui feraient partie de la rotation s'ils
+          jouaient ; les autres (fin de banc, espoirs) ne changent rien à la projection.
+        </li>
+        <li>
+          Les joueurs <b>partis</b> (licence terminée, voir « Données utilisées ») ne reçoivent plus de minutes ; les
+          pigistes médicaux comptent jusqu'à la fin de leur licence.
         </li>
       </ul>
       <p>
@@ -732,9 +747,11 @@ function Limits() {
         <b>Rotation type</b> identique pour toutes les équipes, attribuée par GS/40 sans tenir compte des postes.
       </li>
       <li>
-        <b>Absences</b> prises en compte seulement si elles sont saisies ; un absent avec une date de retour reste
-        compté absent pour tous les matchs restants. Transferts et départs : pris en compte quand la LNB les enregistre
-        (dates de licence) ; un joker médical n'est pas compté, même pendant la blessure du joueur qu'il remplace.
+        <b>Absences</b> détectées après 3 matchs sans jouer : une blessure courte sous-estime l'équipe jusqu'au retour
+        du joueur, et un joueur écarté par choix de l'entraîneur compte comme absent. Un absent manque tous les matchs
+        restants de la projection, et un pigiste médical les joue tous tant que sa licence court : une seule force par
+        équipe pour toute la fin de saison. Transferts et départs : pris en compte quand la LNB les enregistre (dates de
+        licence).
       </li>
       <li>
         <b>Égalités</b> : les critères « points marqués » du règlement LNB et le classement en dernier d'une équipe

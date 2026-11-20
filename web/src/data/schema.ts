@@ -69,6 +69,8 @@ export const rosterPlayerSchema = z.object({
   since: z.string().optional(),
   /** end of a licence shorter than the season: medical joker, short contract, departure */
   until: z.string().optional(),
+  /** short licence signed during the season: most likely a medical joker (the LNB does not say) */
+  joker: z.boolean().optional(),
 });
 
 export const rosterSchema = z.object({
@@ -103,10 +105,21 @@ const snapshotPlayerSchema = z.object({
   rating: ratingSchema.nullable(),
   gs40: z.number().nullable(),
   fill: z.number(),
+  /** absent: no minute in his team's last 3 games or more (as of the journée), back when he plays again */
   absent: z.boolean(),
+  /** date he became absent (3rd game missed in a row) */
+  absent_since: z.string().nullable(),
+  /** games missed in a row */
+  missed: z.number().int(),
+  /** would be in the rotation if he were not absent */
+  would_play: z.boolean(),
   inactive: z.boolean(),
-  /** end of a licence shorter than the season: listed without minutes */
+  /** end of a licence shorter than the season: counted until then */
   until: z.string().nullable(),
+  /** licence over at the journée: gone */
+  gone: z.boolean(),
+  /** short licence signed during the season: most likely a medical joker */
+  joker: z.boolean(),
   espoir: z.boolean(),
 });
 
@@ -208,14 +221,14 @@ export const teamsFileSchema = z.object({
   history: z.array(snapshotSchema).nonempty(),
   method: methodSchema,
   absents: z.array(
+    /** detected absences of the latest journée that change the projection (would_play) */
     z.object({
       name: z.string(),
-      reason: z.string(),
-      start: z.string(),
-      end: z.string(),
-      source: z.string(),
       team: z.string(),
       position: z.string(),
+      rating: z.number().int().nullable(),
+      since: z.string(),
+      missed: z.number().int(),
     }),
   ),
 });

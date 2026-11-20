@@ -23,7 +23,6 @@ LEAGUES = {
         "roster": DATA / "elite1_2026.json",
         "calendar": DATA / "elite1_calendar_2026.json",
         "teams": DATA / "elite1_teams_2026.json",
-        "absents": DATA / "elite1_absents.txt",
         "sans_stats": DATA / "elite1_joueurs_sans_stats.txt",
         # "(Betclic ELITE)", "(BETCLIC Elite)", "(-Betclic ELITE)" but not "(Espoirs ELITE)"
         "career_tag": r"(?i)\(-?betclic elite\)",
@@ -50,7 +49,6 @@ LEAGUES = {
         "roster": DATA / "elite2_2026.json",
         "calendar": DATA / "calendar_2026.json",
         "teams": DATA / "teams_2026.json",
-        "absents": DATA / "absents.txt",
         "sans_stats": DATA / "joueurs_sans_stats.txt",
         # LNB career line of a player signed this season, e.g. "2026-27 | Caen (ELITE 2)"
         "career_tag": r"\(ELITE 2\)",

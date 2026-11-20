@@ -431,6 +431,7 @@
           "nationality": "United States of America",
           "since": "2026-10-29",
           "until": "2026-11-24",
+          "joker": true,
           "rating": {
             "global": 74,
             "tir": 87,
@@ -465,6 +466,7 @@
           "nationality": "United States of America",
           "since": "2026-11-09",
           "until": "2026-11-22",
+          "joker": true,
           "rating": null,
           "data": {
             "lnb": {
@@ -926,6 +928,7 @@
           "nationality": "United States of America",
           "since": "2026-10-09",
           "until": "2026-11-22",
+          "joker": true,
           "rating": {
             "global": 87,
             "tir": 64,
@@ -1556,6 +1559,7 @@
           "nationality": "Finland",
           "since": "2026-10-01",
           "until": "2026-12-30",
+          "joker": true,
           "rating": {
             "global": 66,
             "tir": 65,
@@ -1936,6 +1940,7 @@
           "nationality": "United States of America",
           "since": "2026-10-16",
           "until": "2026-11-21",
+          "joker": true,
           "rating": null,
           "data": {
             "lnb": {
@@ -1959,6 +1964,7 @@
           "nationality": "United States of America",
           "since": "2026-10-29",
           "until": "2026-12-05",
+          "joker": true,
           "rating": {
             "global": 48,
             "tir": 47,
@@ -3398,6 +3404,7 @@
           "nationality": "Netherlands, Kingdom of the",
           "since": "2026-10-30",
           "until": "2027-01-31",
+          "joker": true,
           "rating": {
             "global": 73,
             "tir": 60,
@@ -3916,6 +3923,7 @@
           "nationality": "Norway",
           "since": "2026-11-05",
           "until": "2026-12-08",
+          "joker": true,
           "rating": {
             "global": 57,
             "tir": 51,
@@ -4701,6 +4709,7 @@
           "nationality": "France",
           "since": "2026-10-09",
           "until": "2026-11-08",
+          "joker": true,
           "rating": {
             "global": 47,
             "tir": 35,
@@ -7521,6 +7530,7 @@
           "nationality": "France",
           "since": "2026-10-22",
           "until": "2026-12-01",
+          "joker": true,
           "rating": {
             "global": 28,
             "tir": 28,
@@ -8059,6 +8069,7 @@
           "nationality": "France",
           "since": "2026-10-20",
           "until": "2027-01-21",
+          "joker": true,
           "rating": {
             "global": 46,
             "tir": 51,

@@ -3,7 +3,7 @@
 Run after rating.py (needs the "gs40" and "rating" fields of the roster file) and fetch_lnb_stats.py.
 
 Team power = team Game Score per game = Σ projected minutes × GS40 / 40 over a 10-man rotation: rated players first
-(by GS40), unrated ones (GS40 ≈ position mean) fill the remaining slots; absent players get no minutes.
+(by GS40), unrated ones (GS40 ≈ position mean) fill the remaining slots; absent players (absences) get no minutes.
 Calibration on the league's past seasons (from lnb_stats.json game logs):
   win% ≈ 0.5 + b × (power − season mean)   ->  game model P(A beats B) = logistic(4b × (pA − pB) ± h)
   h = home advantage, logit of the home win rate.
@@ -30,6 +30,7 @@ SIMS = 10_000
 PROMOTION, PLAYOFFS, PLAYIN, RELEGATION = (L["zones"][z] for z in ("promotion", "playoffs", "playin", "relegation"))
 ZONES = ["promotion", "playoffs", "playin", "relegation"]
 DECISIVE = 5  # most decisive remaining matches kept per team
+ABSENT_AFTER = 3  # team games in a row without a minute: absent (injury, left out...) until he plays again
 
 
 def zone_mask(rank, n):
@@ -164,39 +165,54 @@ def simulate(powers, k, h, s, sims=SIMS, seed=2026, played=None, track=()):
     return {t: [c / sims for c in r] for t, r in ranks.items()}, {t: wins_total[t] / sims for t in teams}, stakes
 
 
-def absents():
-    """Long absences (injury...) from absents.txt: "Prénom Nom | raison | début | fin | source" per line, dates AAAA-MM-JJ,
-    empty start = since the start of the season, empty end = unknown. Lines starting with # are comments."""
-    if not L["absents"].exists():
-        return []
-    out = []
-    for line in L["absents"].read_text(encoding="utf-8").splitlines():
-        if line.strip() and not line.lstrip().startswith("#"):
-            name, reason, start, end, source = ([f.strip() for f in line.split("|")] + [""] * 4)[:5]
-            out.append({"name": name, "reason": reason, "start": start, "end": end, "source": source})
+def game_index(lnb):
+    """Dates of the league's games this season: by team (id) and, with minutes played, by player (id str)."""
+    team_games, played = defaultdict(set), defaultdict(set)
+    for pid, p in lnb["players"].items():
+        for s in p["seasons"]:
+            if s["competition"] == L["competition"]:
+                for g in s["games"]:
+                    team_games[s["team"]].add(g["match_time_utc"][:10])
+                    if g.get("min"):
+                        played[pid].add(g["match_time_utc"][:10])
+    return team_games, played
+
+
+def absences(roster, index, cutoff):
+    """Players absent as of `cutoff` (the games played up to then only, nothing retroactive): no minute in their team's
+    last ABSENT_AFTER games or more, counted during their licence. Player id -> {"since": date of the ABSENT_AFTER-th
+    game missed, when he became absent; "missed": games missed in a row}. He is back as soon as he plays again."""
+    team_games, played = index
+    out = {}
+    for t in roster["teams"]:
+        dates = sorted(d for d in team_games[t["id"]] if d <= cutoff[:10])
+        for p in t["players"]:
+            games = [d for d in dates if p.get("since", "") <= d and (not p.get("until") or d <= p["until"])]
+            missed = 0
+            for d in reversed(games):
+                if d in played[str(p["id"])]:
+                    break
+                missed += 1
+            if missed >= ABSENT_AFTER:
+                out[p["id"]] = {"since": games[len(games) - missed + ABSENT_AFTER - 1], "missed": missed}
     return out
 
 
-def absent_on(day):
-    """Names (casefolded) of the players absent on `day` (AAAA-MM-JJ): start <= day < end."""
-    return {a["name"].casefold() for a in absents() if (not a["start"] or a["start"] <= day) and (not a["end"] or day < a["end"])}
-
-
-def build_teams(roster, info, day="9999", started=None):
+def build_teams(roster, info, day="9999", started=None, absent=None):
     """Team strength from the players' ratings `info` (rating.rate_players). Rated players take the rotation minutes
     first (by GS40); unrated players, whose GS40 is mostly their position mean, only fill the remaining slots, the
     likely Espoirs last.
-    Players absent on `day` play no minutes. Once a team has played (`started`: ids of the teams with a game, None = all),
+    Players `absent` (absences) play no minutes. Once a team has played (`started`: ids of the teams with a game, None = all),
     its unrated players without a minute in the league this season are "inactive" and play no minutes either: before its
     first game nobody has any, so they all stay in the rotation.
-    Licence dates (fetch_roster.py): players who arrive after `day` ("since") are left out; players whose licence ends
-    before the end of the season ("until": medical jokers, short contracts, departures) are listed without minutes, the
-    season projection is about the team's lasting roster."""
+    Licence dates (fetch_roster.py): players who arrive after `day` ("since") are left out; a licence shorter than the
+    season ("until": medical joker, short contract, departure) counts until its end, then the player is listed as gone."""
     teams = []
-    out = absent_on(day)
+    absent = absent or {}
     for t in roster["teams"]:
         ps = [(p, info[str(p["id"])]) for p in t["players"] if p.get("since", "") <= day]
-        is_out = lambda p: f"{p['first_name']} {p['last_name']}".casefold() in out
+        gone = lambda p: p.get("until", "9999") < day  # licence over: gone, not absent
+        is_out = lambda p, gone=gone: p["id"] in absent and not gone(p)
         played = started is None or t["id"] in started
         # unrated with 0 minutes in the league this season while the team has played = probably just Espoirs: listed,
         # but not part of the rotation
@@ -208,9 +224,13 @@ def build_teams(roster, info, day="9999", started=None):
             and any(x[1]["data"]["esp"].get(y) for y in (rating.SEASON - 1, rating.SEASON))
             and not x[1]["data"]["lnb"].get(rating.SEASON - 1)
         )
-        # "until": licence shorter than the season (medical joker, short contract, departure)
-        off = lambda x, is_out=is_out, idle=idle: is_out(x[0]) or idle(x) or "until" in x[0]
-        order = sorted(ps, key=lambda x: (off(x), not x[1]["rating"], youth(x), -x[1]["fill"]))
+        off = lambda x, is_out=is_out, idle=idle, gone=gone: is_out(x[0]) or idle(x) or gone(x[0])
+        key = lambda x, off, youth=youth: (off(x), not x[1]["rating"], youth(x), -x[1]["fill"])
+        order = sorted(ps, key=lambda x: key(x, off))
+        # the players who would play if nobody were absent: the absences that matter (Absents page)
+        available = lambda x, idle=idle, gone=gone: idle(x) or gone(x[0])
+        candidates = sorted((x for x in ps if not available(x)), key=lambda x: key(x, available))
+        would_play = {p["id"] for p, _ in candidates[: len(ROTATION)]}
         rotation = [
             {
                 "name": f"{p['first_name']} {p['last_name']}",
@@ -220,8 +240,13 @@ def build_teams(roster, info, day="9999", started=None):
                 "minutes": 0 if off((p, i)) else m,
                 "rating": i["rating"],
                 "absent": is_out(p),
+                "absent_since": absent[p["id"]]["since"] if is_out(p) else None,
+                "missed": absent[p["id"]]["missed"] if is_out(p) else 0,
+                "would_play": p["id"] in would_play,  # in the rotation if he were not absent
                 "inactive": idle((p, i)),
-                "until": p.get("until"),  # end of a licence shorter than the season: no minutes
+                "until": p.get("until"),  # end of a licence shorter than the season
+                "gone": gone(p),
+                "joker": bool(p.get("joker")),
                 "espoir": bool(i["data"]["esp"].get(rating.SEASON)),  # played Espoirs this season
             }
             for (p, i), m in zip(order, ROTATION + [0] * len(order), strict=False)
@@ -285,10 +310,7 @@ def method(ctx, matches):
 def main():
     lnb = read_json(DATA / "lnb_stats.json")
     roster = read_json(L["roster"])
-    players = {f"{p['first_name']} {p['last_name']}".casefold(): (p, t) for t in roster["teams"] for p in t["players"]}
-    for a in absents():
-        if a["name"].casefold() not in players:
-            print(f"{L['absents'].name} : « {a['name']} » introuvable dans l'effectif (orthographe de la page Joueurs)")
+    index = game_index(lnb)
     cal = calibrate(lnb)
     print(
         f"calibration: k={cal['k']:.3f}, s={cal['s']:.2f} pts, home win {cal['home_win']:.1%}, R²={cal['r2']:.2f} "
@@ -317,14 +339,15 @@ def main():
         done = [m for m in matches if m[0] <= j or j == last_j]
         # ponytail: a match postponed to a later date than journée j's last match leaks into j's ratings, tiny effect
         cutoff = max((m[4] for m in done), default="")
-        # absences as of the snapshot: last match played (J0: first match of the season), the latest one is today
+        # licences as of the snapshot: last match played (J0: first match of the season), the latest one is today
         day = cutoff[:10] or min((m[4][:10] for m in matches), default=today)
-        # ponytail: an absent player stays out for every remaining game, even with a known return date
+        # ponytail: an absent player stays out for every remaining game (no return date: he is back when he plays again)
         teams = build_teams(
             roster,
             rate_players(ctx, roster, cutoff),
             max(day, today) if j == last_j else day,
             {team for _, home, away, _, _ in done for team in (home, away)},  # teams that have played
+            absences(roster, index, cutoff),
         )
         real = Counter()
         for _, home, away, margin, _ in done:
@@ -411,11 +434,19 @@ def main():
         "teams": teams,
         "history": history,
         "method": method(ctx, matches),
+        # absences of the latest snapshot that change the projection: players who would play if they were not absent
         "absents": [
-            a | {"team": t["name"], "position": p["position"]}
-            for a in absents()
-            if a["name"].casefold() in players
-            for p, t in [players[a["name"].casefold()]]
+            {
+                "name": p["name"],
+                "team": t["name"],
+                "position": p["position"],
+                "rating": p["rating"]["global"] if p["rating"] else None,
+                "since": p["absent_since"],
+                "missed": p["missed"],
+            }
+            for t in teams
+            for p in history[-1]["teams"][t["id"]]["players"]
+            if p["absent"] and p["would_play"]
         ],
     }
     write_json(L["teams"], out, indent=2)
