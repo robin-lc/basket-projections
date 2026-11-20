@@ -202,6 +202,7 @@ def build_teams(roster, info, day="9999"):
             "name": f"{p['first_name']} {p['last_name']}", "position": p["position"],
             "gs40": i["gs40"], "fill": i["fill"], "minutes": 0 if is_out(p) or idle((p, i)) else m, "rating": i["rating"], "absent": is_out(p),
             "inactive": idle((p, i)),
+            "espoir": bool(i["data"]["esp"].get(rating.SEASON)),  # played Espoirs this season
         } for (p, i), m in zip(order, ROTATION + [0] * len(order))]
         ps = [x for x in ps if not is_out(x[0]) and not idle(x)]
         mins = sum(p["minutes"] for p in rotation)  # < 200 only when the roster has fewer than 10 players

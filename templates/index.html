@@ -132,7 +132,7 @@
     <div class="grid2">
       <div>
         <h3>Effectif</h3>
-        <p class="note legend"><span><i class="sw rot"></i>rotation, joueur noté</span><span><i class="sw flag"></i>rotation, sans note</span></p>
+        <p class="note legend"><span><i class="sw rot"></i>rotation, joueur noté</span><span><i class="sw flag"></i>rotation, sans note</span><span><span class="badge part">Espoir</span> a joué en Espoirs cette saison</span></p>
         <div class="card"><table>
           <thead><tr><th>Joueur</th><th>Poste</th><th class="num">Min. projetées</th><th class="num">Note</th><th class="num">GS/40 projeté</th></tr></thead>
           <tbody id="roster"></tbody>
@@ -379,7 +379,9 @@ function sheet() {
     else min.append(h("span", p.absent ? "absent" : "—", "muted"));
     if (p.absent) tr.style.opacity = 0.5;
     if (top.has(p)) tr.className = p.rating ? "rot" : "flag";  // green + red = the 10 of the "N/10 notés" badge
-    tr.append(h("td", p.name), h("td", p.position || "—"), min,
+    const nm = h("td", p.name);
+    if (p.espoir) nm.append(" ", Object.assign(h("span", "Espoir", "badge part"), { title: "A joué en Espoirs cette saison" }));
+    tr.append(nm, h("td", p.position || "—"), min,
       p.rating ? h("td", p.rating.global, "num") : h("td", "non noté", "num muted"),
       p.gs40 == null ? h("td", "—", "num muted") : h("td", p.gs40.toFixed(1).replace(".", ","), "num"));
     return tr;
