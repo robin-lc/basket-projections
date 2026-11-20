@@ -1806,40 +1806,6 @@
           "fill": 9.14
         },
         {
-          "id": 1046,
-          "first_name": "Sofiane",
-          "last_name": "Briki",
-          "number": "20",
-          "position": "2 - Arrière",
-          "birth_date": "1999-04-15",
-          "height_cm": 193,
-          "nationality": "France",
-          "rating": {
-            "global": 48,
-            "tir": 51,
-            "creation": 80,
-            "rebond": 42,
-            "defense": 41,
-            "minutes_2026": 29,
-            "fiabilite": 0.84
-          },
-          "data": {
-            "lnb": {
-              "2023": 4,
-              "2024": 740,
-              "2025": 654,
-              "2026": 29
-            },
-            "esp": {},
-            "ext": {},
-            "page": false,
-            "eff": 1149,
-            "cur": 29
-          },
-          "gs40": 11.06,
-          "fill": 11.06
-        },
-        {
           "id": 11105,
           "first_name": "Adrien",
           "last_name": "Roman-Charmois",
@@ -4737,6 +4703,41 @@
           },
           "gs40": 7.25,
           "fill": 7.25
+        },
+        {
+          "id": 1046,
+          "first_name": "Sofiane",
+          "last_name": "Briki",
+          "number": "20",
+          "position": "2 - Arrière",
+          "birth_date": "1999-04-15",
+          "height_cm": 193,
+          "nationality": "France",
+          "since": "2026-11-20",
+          "rating": {
+            "global": 48,
+            "tir": 51,
+            "creation": 80,
+            "rebond": 42,
+            "defense": 41,
+            "minutes_2026": 29,
+            "fiabilite": 0.84
+          },
+          "data": {
+            "lnb": {
+              "2023": 4,
+              "2024": 740,
+              "2025": 654,
+              "2026": 29
+            },
+            "esp": {},
+            "ext": {},
+            "page": false,
+            "eff": 1149,
+            "cur": 29
+          },
+          "gs40": 11.06,
+          "fill": 11.06
         }
       ]
     },

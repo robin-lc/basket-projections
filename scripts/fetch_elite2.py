@@ -55,6 +55,8 @@ SIGNED = [  # signings not on the LNB roster yet and without LNB career (first s
      "since": "2026-10-22"},  # pigiste médical de Derradji
     {"id": -1, "first_name": "Mathias", "last_name": "M'Madi", "team": "Caen", "position": "2 - Arrière",
      "since": "2026-11-09"},  # arrivé après la J8, pas encore dans l'effectif officiel
+    {"id": 1046, "first_name": "Sofiane", "last_name": "Briki", "team": "Hyères", "position": "2 - Arrière",
+     "since": "2026-11-20"},  # quitte Caen, signé le 19/11, encore dans l'effectif officiel de Caen
 ]
 
 
@@ -64,6 +66,13 @@ def signed_players(teams):
         team = next(t for t in teams if norm(t["name"]).startswith(norm(s["team"])))
         if p := names.get(norm(s["first_name"] + s["last_name"])):  # now on the official roster: keep only the arrival date
             p["since"] = s["since"]
+            if p not in team["players"]:  # transfer the LNB roster does not show yet: move him to his new team
+                for t in teams:
+                    if p in t["players"]:
+                        t["players"].remove(p)
+                team["players"].append(p)
+                print(f"SIGNED : {s['first_name']} {s['last_name']} déplacé vers {team['name']}")
+                continue
             print(f"SIGNED : {s['first_name']} {s['last_name']} est dans l'effectif officiel (id LNB {p['id']})")
             continue
         team["players"].append({"id": s["id"], "first_name": s["first_name"], "last_name": s["last_name"], "number": None,
