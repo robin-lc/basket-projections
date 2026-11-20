@@ -20,16 +20,15 @@ RATED_MIN = 100  # minutes (kept + season) for a GS40 and a rating (projection.p
 AGE_YOUNG, AGE_OLD, AGE_UP, AGE_DOWN = 25, 31, 1.05, 0.95
 CALIB_MIN, CALIB_PAIRS = 300, 15
 REF = L["abbrev"]  # the rated league, coefficient 1
-# Provisional coefficients from leagues.json (relative to Élite 2), replaced by calibration when enough transfers exist
-LNB_LEAGUES = {  # LNB API codes (PROB = Élite 2, ex-Pro B) -> leagues.json names
+LNB_LEAGUES = {  # LNB API codes (PROB = Élite 2, ex-Pro B) -> names on the Méthode page
     "PROB": "France Élite 2",
     "PROA": "France Betclic Elite",
     "ESPA": "France Espoirs Betclic Elite",
     "ESPB": "France Espoirs Élite 2",
 }
-LEAGUES = read_json(DATA / "leagues.json")
-_coefs = {lg["name"]: lg["coef"] for lg in LEAGUES["leagues"]}
-PROVISIONAL = {abbrev: _coefs[name] for abbrev, name in LNB_LEAGUES.items()}
+# Provisional coefficients, relative to Élite 2 (estimated from public league rankings), replaced by calibration
+# when enough players move between the league and the rated one
+PROVISIONAL = {"PROB": 1.0, "PROA": 1.3, "ESPA": 0.6, "ESPB": 0.4}
 STATS = ["pts", "fgm", "fga", "ftm", "fta", "orb", "drb", "ast", "stl", "blk", "tov", "pf"]
 
 
@@ -100,7 +99,7 @@ def notes(values):
 
 def calibrate(seasons_by_player, comps):
     """League -> (coef, calibrated?) from players moving between a league and the rated league (REF) in consecutive seasons.
-    A league with too few transfers keeps its leagues.json coefficient (relative to Élite 2), brought to the REF scale by the
+    A league with too few transfers keeps its PROVISIONAL coefficient (relative to Élite 2), brought to the REF scale by the
     Élite 2 coefficient: for Élite 1, ESPA = 0.60 (vs Élite 2) × measured coefficient of Élite 2 (vs Élite 1)."""
     pairs = defaultdict(list)  # league -> [(gs40 in league, gs40 in REF, weight)]
     for seasons in seasons_by_player.values():
@@ -146,34 +145,6 @@ def age_factor(birth_date, season):
     return f
 
 
-def proballers_history():
-    """LNB id -> [(year, coef, calibrated, totals)] from proballers_stats.json (parse_proballers.py).
-
-    Leagues already in lnb_stats.json are skipped. Coefficients come from leagues.json, never calibrated.
-    """
-    if not L["proballers"] or not (DATA / "proballers_stats.json").exists():
-        return {}
-    by_code = {c: lg for lg in LEAGUES["leagues"] for c in lg["codes"]}
-    fallback = LEAGUES["unknown_code_fallback"]
-    out, unknown = defaultdict(list), Counter()
-    for pid, p in read_json(DATA / "proballers_stats.json")["players"].items():
-        for s in p["seasons"]:
-            if s["year"] not in PAST or not s["min"] or s.get("suspect_minutes"):
-                continue
-            league = by_code.get(s["league"]) or by_code.get(s["league"].split()[0])
-            if league and (league["name"] in LNB_LEAGUES.values() or league["coef"] is None):
-                continue
-            if league:
-                coef = league["coef"]
-            else:  # unknown code: default by level, "GER-2" -> "2"
-                coef = fallback.get(s["league"].rsplit("-", 1)[-1][:1], fallback["other"])
-                unknown[s["league"]] += 1
-            out[pid].append((s["year"], coef, False, {k: s[k] for k in [*STATS, "min"]}))
-    if unknown:
-        print("codes de ligue inconnus, coefficient par défaut (à ajouter à leagues.json) :", dict(unknown))
-    return out
-
-
 def position(p):
     return (p or "")[:1] if (p or "")[:1].isdigit() else "?"
 
@@ -206,11 +177,6 @@ def prepare(lnb):
     seasons = {pid: {s["competition"]: totals(s["games"]) for s in p["seasons"]} for pid, p in lnb["players"].items()}
     # ponytail: league coefficients are calibrated once on all data, not re-calibrated as of each journée
     coefs = calibrate(seasons, comps)
-    pb_pages = (
-        set(read_json(DATA / "proballers_stats.json")["players"])
-        if L["proballers"] and (DATA / "proballers_stats.json").exists()
-        else set()
-    )
 
     # Position means: last season of the rated league, minutes-weighted
     pos_tot = defaultdict(lambda: defaultdict(float))
@@ -234,8 +200,6 @@ def prepare(lnb):
         "comps": comps,
         "seasons": seasons,
         "coefs": coefs,
-        "pb": proballers_history(),
-        "pb_pages": pb_pages,
         "pos40": {pos: per40(t) for pos, t in pos_tot.items() if t["min"]},
         "all40": per40({k: sum(t[k] for t in pos_tot.values()) for k in [*STATS, "min"]}),  # unknown position
         "cur_games": cur_games,
@@ -245,7 +209,7 @@ def prepare(lnb):
 def rate_players(ctx, roster, cutoff=None):
     """-> {player id (str): {"rating", "gs40", "fill", "data"}} using the current-season games played up to `cutoff`
     (a match_time_utc string, "" = before the season, None = all games)."""
-    comps, seasons, coefs, pb, pos40 = ctx["comps"], ctx["seasons"], ctx["coefs"], ctx["pb"], ctx["pos40"]
+    comps, seasons, coefs, pos40 = ctx["comps"], ctx["seasons"], ctx["coefs"], ctx["pos40"]
     rated, out = [], {}
     for team in roster["teams"]:
         for pl in team["players"]:
@@ -253,12 +217,10 @@ def rate_players(ctx, roster, cutoff=None):
             hist = defaultdict(float)
             w_min = min_eff = 0.0
             cur = totals([g for g in ctx["cur_games"].get(pid, []) if cutoff is None or g["match_time_utc"] <= cutoff])
-            past = list(pb.get(pid, []))  # (year, coef, calibrated, totals), LNB + Proballers
-            n_pb = len(past)
+            past = []  # (year, coef, calibrated, totals)
             src = {
                 "lnb": defaultdict(float),
                 "esp": defaultdict(float),
-                "ext": defaultdict(float),
             }  # raw minutes by source and season, for the data page
             for cid, t in seasons.get(pid, {}).items():
                 c = comps[cid]
@@ -266,11 +228,9 @@ def rate_players(ctx, roster, cutoff=None):
                     src["esp" if c["abbrev"] in ("ESPA", "ESPB") else "lnb"][c["year"]] += t["min"]
                 if c["year"] in PAST:
                     past.append((c["year"], *coefs[c["abbrev"]], t))
-            for i, (year, coef, calibrated, t) in enumerate(past):
+            for year, coef, calibrated, t in past:
                 if t["min"] <= 0:
                     continue
-                if i < n_pb:
-                    src["ext"][year] += t["min"]
                 w = PAST[year]
                 f = coef * age_factor(pl["birth_date"], year)
                 for k in STATS:
@@ -283,7 +243,7 @@ def rate_players(ctx, roster, cutoff=None):
             out[pid] = {
                 "rating": None,
                 "data": {k: {y: round(m) for y, m in v.items() if round(m)} for k, v in src.items()}
-                | {"page": pid in ctx["pb_pages"], "eff": round(min_eff), "cur": round(cur["min"])},
+                | {"eff": round(min_eff), "cur": round(cur["min"])},
                 # projected Game Score per 40 (unrated = mostly position mean); None under RATED_MIN minutes,
                 # `fill` always has it so projection.py can still complete a rotation
                 "gs40": round(game_score(final), 2) if min_eff + cur["min"] >= RATED_MIN else None,

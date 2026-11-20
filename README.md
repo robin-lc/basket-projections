@@ -23,14 +23,13 @@ Le format des JSON publiés est le contrat entre les deux parties. Si `engine/sr
 
 ## Moteur (`engine/`)
 
-Python ≥ 3.12, sans dépendance, géré avec [uv](https://docs.astral.sh/uv/). Une seule commande : `basket-engine <commande> [--league e1|e2]`. La ligue par défaut est `e2` (Élite 2) ; `e1` est la Betclic Élite, avec les **sources LNB uniquement** (pas de Proballers).
+Python ≥ 3.12, sans dépendance, géré avec [uv](https://docs.astral.sh/uv/). Une seule commande : `basket-engine <commande> [--league e1|e2]`. La ligue par défaut est `e2` (Élite 2) ; `e1` est la Betclic Élite. Les deux ligues reposent **uniquement sur les données LNB**.
 
 ```sh
 cd engine
 uv run basket-engine fetch-stats                 # stats LNB match par match (commun aux deux ligues)
 uv run basket-engine fetch-roster  --league e2   # effectifs
 uv run basket-engine fetch-calendar --league e2  # calendrier
-uv run basket-engine parse-proballers            # Élite 2, après avoir ajouté des pages dans data/proballers/
 uv run basket-engine compute --league e2         # notes + projections + joueurs sans note, puis export pour le site
 uv run basket-engine compute --league e1
 ```
@@ -38,7 +37,7 @@ uv run basket-engine compute --league e1
 - `compute` enchaîne `rate` (notes), `project` (projections) et `unrated` (`data/*joueurs_sans_stats.txt`). `rate` et `project` publient leurs JSON dans `web/public/data/`.
 - Pour republier les JSON sans rien recalculer : `uv run basket-engine export`.
 - Les ligues sont décrites dans `src/basket_engine/league.py`.
-- Seuls `data/leagues.json`, `data/absents.txt`, `data/elite1_absents.txt` et `data/proballers/` (pages Proballers enregistrées à la main) se modifient à la main.
+- Seuls `data/absents.txt` et `data/elite1_absents.txt` (absences longues) se modifient à la main, ainsi que les recrues pas encore dans l'effectif LNB (`SIGNED` dans `src/basket_engine/fetch_roster.py`).
 
 Qualité : `uv run ruff check`, `uv run ruff format`, `uv run basket-engine selftest`.
 

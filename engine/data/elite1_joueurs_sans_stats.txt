@@ -2,7 +2,7 @@ Joueurs de Betclic Élite 2026/2027 sans note
 ============================================
 37 joueurs sur 253, dont 1 dans la rotation de leur équipe [rotation].
 Seuil : 100 minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; Espoirs comptés à moitié) + saison en cours.
-Sources LNB uniquement : ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.
+Ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.
 
 1. Aucune minute LNB ces 3 dernières saisons (32 joueurs)
 --------------------------------------------------

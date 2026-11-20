@@ -10,14 +10,13 @@ COMMANDS = {
     "fetch-stats": ("fetch_lnb_stats", "stats LNB match par match de toutes les ligues (commun aux deux ligues)"),
     "fetch-roster": ("fetch_roster", "effectifs de la ligue"),
     "fetch-calendar": ("fetch_calendar", "calendrier de la ligue"),
-    "parse-proballers": ("parse_proballers", "pages Proballers enregistrées dans data/proballers/ (Élite 2)"),
     "rate": ("rating", "notes des joueurs, puis export"),
     "project": ("projection", "projections des équipes, puis export"),
     "unrated": ("unrated", "liste des joueurs sans note (data/*joueurs_sans_stats.txt)"),
     "export": ("export", "republie les JSON du front pour toutes les ligues"),
 }
 COMPUTE = ("rate", "project", "unrated")  # `compute`: the whole computation of a league, without fetching
-SELFTESTS = ("rating", "projection", "parse_proballers")
+SELFTESTS = ("rating", "projection")
 
 
 def main() -> None:

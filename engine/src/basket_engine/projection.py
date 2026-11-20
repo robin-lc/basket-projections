@@ -280,13 +280,6 @@ def method(ctx, matches):
             {"abbrev": a, "name": rating.LNB_LEAGUES[a], "coef": round(c, 2), "calibrated": ok, "estimate": rating.PROVISIONAL[a]}
             for a, (c, ok) in ctx["coefs"].items()
         ],
-        # other leagues (Proballers): estimated coefficients of leagues.json
-        "leagues": [
-            {k: lg.get(k) for k in ("name", "country", "level", "coef")} for lg in rating.LEAGUES["leagues"] if lg["coef"] is not None
-        ]
-        if L["proballers"]
-        else [],
-        "unknown_fallback": rating.LEAGUES["unknown_code_fallback"] if L["proballers"] else None,
         "pos_gs40": {p: round(game_score(s), 1) for p, s in sorted(ctx["pos40"].items()) if p != "?"},
         "rotation": ROTATION,
         "decisive": DECISIVE,

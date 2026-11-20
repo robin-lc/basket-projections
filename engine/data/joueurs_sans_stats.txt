@@ -1,14 +1,30 @@
 Joueurs d'Élite 2 2026/2027 sans note
 =====================================
-7 joueurs sur 277, dont 0 dans la rotation de leur équipe [rotation].
-Seuil : 100 minutes retenues sur les 3 dernières saisons (poids 3/2/1 ; Espoirs et ligues hors LNB comptés à moitié) + saison en cours.
-Priorité : les joueurs [rotation] des groupes 1 et 2, leur page Proballers « Totaux » complète leur équipe.
+22 joueurs sur 277, dont 1 dans la rotation de leur équipe [rotation].
+Seuil : 100 minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; Espoirs comptés à moitié) + saison en cours.
+Ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.
 
-1. Aucune donnée : ni minutes LNB, ni page Proballers (6 joueurs) → page Proballers à enregistrer
---------------------------------------------------------------------------------------
+1. Aucune minute LNB ces 3 dernières saisons (22 joueurs)
+--------------------------------------------------
 
 Caen
   - Adrien Roman-Charmois (France)
+  - Mathias M'Madi (France) — dernier club : BC Orchies (NM1) (2025-26)
+  - Reginald Johnson (France) — dernier club : Syntainics MBC Weissenfels (Allemagne) puis Antibes (Élite 2) (2021-22)
+
+Fos-sur-Mer
+  - Melvyn Da Silva (France) — dernier club : Etoile Charleville-Mezieres (NM1) (2025-26)
+
+Gries-Souffel
+  - Vasilije Bacovic (Montenegro) — dernier club : Nadim Souaid Academy (Liban) puis SC Derby Podgorica (Monténégro) (2025-26)
+
+Hyères-Toulon
+  - Luka Asceric (France) — dernier club : BC Vienna (Autriche) (2025-26)
+  - Raphaël Didelot (France)
+
+La Rochelle
+  - Jase Townsend (United States of America) — dernier club : Maccabi Raanana (Israël) puis Maccabi Haifa (Israël-D2) (2025-26)
+  - Josh Bascoe (Jamaica) — dernier club : Les Sables Vendee (NM1) (2025-26)
 
 Le Havre
   - Ebenezer Gianfranco Voitan (Benin) — dernier club : STB Le Havre (NM3) (2025-26)
@@ -16,16 +32,22 @@ Le Havre
 
 Levallois
   - Charles Minlend Jr (Cameroon) — dernier club : Levallois Metropolitans (NM1) (2025-26)
+  - Craig George Adzeh (France) [rotation] — dernier club : Gravelines-Dunkerque (Betclic ELITE) (2021-22)
+  - Hugo Kamdem (France) — dernier club : Union Rennes B35 (NM2) (2024-26)
+  - Kevin Thalien (France) — dernier club : Levallois SCB (NM2) (2022-24)
   - Noah Philibert (France)
+  - Solly Stansbury (France) — dernier club : Levallois SCB (NM2) (2022-24)
+
+Orléans
+  - Junior Elouma (France) — dernier club : Pôle France (NM1) (2023-26)
+  - Sven Ngom (France) — dernier club : Pôle France (NM1) (2025-26)
+
+Rouen
+  - Chris Mpaka (Congo, Democratic Republic of the) — dernier club : Tarleton State University (NCAA I) (2024-26)
 
 Vichy
   - Arouna Sakho (France) — dernier club : C Chartres (NM1) (2025-26)
+  - Théo Leon (France) — dernier club : Tours Métropole Basket (NM1) (2023-26)
 
-2. Quelques minutes LNB, pas de page Proballers (0 joueurs) → une page Proballers peut suffire
----------------------------------------------------------------------------------------
-
-3. Page Proballers enregistrée, mais pas assez de minutes exploitables (1 joueurs) → rien à faire, noté après quelques matchs
------------------------------------------------------------------------------------------------------------
-
-Hyères-Toulon
-  - Raphaël Didelot (France)
+2. Quelques minutes LNB (0 joueurs)
+------------------------------
