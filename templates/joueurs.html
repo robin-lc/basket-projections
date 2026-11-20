@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Notes Élite 2</title>
+<title>Notes {{LIGUE}}</title>
 <style>
   :root {
     color-scheme: light;
@@ -20,6 +20,8 @@
         background: var(--surface); border-bottom: 1px solid var(--border); }
   nav a { color: var(--text-2); text-decoration: none; padding-bottom: 2px; }
   nav a[aria-current] { color: var(--text); font-weight: 600; border-bottom: 2px solid var(--bar); }
+  nav .lg { margin-left: auto; display: flex; gap: 12px; font-size: 13px; }
+  nav .lg b { color: var(--text); font-weight: 600; }
   .sub { color: var(--text-2); margin: 0 0 16px; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
   input, select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border);
@@ -47,8 +49,8 @@
 </head>
 <body>
 <main>
-  <nav><a href="index.html">Équipes</a><a href="joueurs.html" aria-current="page">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html">Absents</a><a href="methode.html">Méthode</a></nav>
-  <h1>Notes des joueurs d'Élite 2</h1>
+  <nav><a href="index.html">Équipes</a><a href="joueurs.html" aria-current="page">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html">Absents</a><a href="methode.html">Méthode</a>{{SWITCH}}</nav>
+  <h1>Notes des joueurs {{DE_LIGUE}}</h1>
   <p class="sub" id="sub"></p>
   <div class="filters">
     <input type="search" id="q" placeholder="Rechercher un joueur…" aria-label="Rechercher un joueur">
@@ -64,8 +66,9 @@
     </table>
   </div>
 </main>
-<!-- build_page.py replaces the placeholder below with elite2_2026.json -->
+<!-- build_page.py replaces the placeholder below with the league's roster file (elite2_2026.json...) -->
 <script>window.DATA = /*DATA*/null;</script>
+<script>window.LEAGUE = /*LEAGUE*/null;</script>
 <script>
 const R = k => p => p.rating ? p.rating[k] : null;
 const COLS = [

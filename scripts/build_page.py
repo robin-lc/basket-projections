@@ -5,6 +5,8 @@ import os
 
 from league import LEAGUES
 
+META = ("key", "name", "de", "le", "proballers", "rotation_first", "labels")  # league fields the pages read (window.LEAGUE)
+
 PAGES = {  # page -> data file key in the league config
     "joueurs.html": "roster",
     "index.html": "teams",
@@ -14,14 +16,27 @@ PAGES = {  # page -> data file key in the league config
 }
 
 
+def switch(lg, page):
+    """League links of the nav bar, to the same page of the other league."""
+    out = []
+    for other in sorted(LEAGUES.values(), key=lambda x: x["key"]):  # Betclic Élite first
+        if other is lg:
+            out.append(f"<b>{other['name']}</b>")
+        else:
+            out.append(f'<a href="{os.path.relpath(other["site"], lg["site"])}/{page}">{other["name"]}</a>')
+    return f'<span class="lg">{"".join(out)}</span>'
+
+
 def build(lg):
+    meta = json.dumps({k: lg[k] for k in META}, ensure_ascii=False)
     for page, key in PAGES.items():
         if not os.path.exists(lg[key]):
             continue
         with open(lg[key], encoding="utf-8") as f:
             data = json.dumps(json.load(f), ensure_ascii=False).replace("</", "<\\/")  # can't close the <script>
         with open(f"templates/{page}", encoding="utf-8") as f:
-            html = f.read().replace("/*DATA*/null", data)
+            html = f.read().replace("/*DATA*/null", data).replace("/*LEAGUE*/null", meta)
+        html = html.replace("{{SWITCH}}", switch(lg, page)).replace("{{LIGUE}}", lg["name"]).replace("{{DE_LIGUE}}", lg["de"])
         os.makedirs(lg["site"], exist_ok=True)
         with open(f"{lg['site']}/{page}", "w", encoding="utf-8") as f:
             f.write(html)

@@ -75,25 +75,42 @@ def main():
 
     total = sum(len(v) for v in groups.values())
     in_rot = sum("[rotation]" in l for v in groups.values() for _, l in v)
-    lines = [
-        "Joueurs d'Élite 2 2026/2027 sans note",
-        "=====================================",
-        f"{total} joueurs sur {sum(len(t['players']) for t in roster['teams'])}, dont {in_rot} dans la rotation de leur équipe [rotation].",
-        f"Seuil : {K} minutes retenues sur les 3 dernières saisons (poids 3/2/1 ; Espoirs et ligues hors LNB comptés à moitié) + saison en cours.",
-        "Priorité : les joueurs [rotation] des groupes 1 et 2, leur page Proballers « Totaux » complète leur équipe.",
-        "",
-        f"1. Aucune donnée : ni minutes LNB, ni page Proballers ({len(groups['none'])} joueurs) → page Proballers à enregistrer",
-        "--------------------------------------------------------------------------------------",
-        *block(groups["none"]),
-        "",
-        f"2. Quelques minutes LNB, pas de page Proballers ({len(groups['few'])} joueurs) → une page Proballers peut suffire",
-        "---------------------------------------------------------------------------------------",
-        *block(groups["few"]),
-        "",
-        f"3. Page Proballers enregistrée, mais pas assez de minutes exploitables ({len(groups['page'])} joueurs) → rien à faire, noté après ~10 journées",
-        "-----------------------------------------------------------------------------------------------------------",
-        *block(groups["page"]),
-    ]
+    title = f"Joueurs {L['de']} 2026/2027 sans note"
+    if not L["proballers"]:  # LNB data only: nothing to add by hand, the season fills the gap
+        lines = [
+            title, "=" * len(title),
+            f"{total} joueurs sur {sum(len(t['players']) for t in roster['teams'])}, dont {in_rot} dans la rotation de leur équipe [rotation].",
+            f"Seuil : {K} minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; Espoirs comptés à moitié) + saison en cours.",
+            "Sources LNB uniquement : ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.",
+            "",
+            f"1. Aucune minute LNB ces 3 dernières saisons ({len(groups['none'])} joueurs)",
+            "-" * 50,
+            *block(groups["none"]),
+            "",
+            f"2. Quelques minutes LNB ({len(groups['few'])} joueurs)",
+            "-" * 30,
+            *block(groups["few"]),
+        ]
+    else:
+        lines = [
+            title,
+            "=" * len(title),
+            f"{total} joueurs sur {sum(len(t['players']) for t in roster['teams'])}, dont {in_rot} dans la rotation de leur équipe [rotation].",
+            f"Seuil : {K} minutes retenues sur les 3 dernières saisons (poids 3/2/1 ; Espoirs et ligues hors LNB comptés à moitié) + saison en cours.",
+            "Priorité : les joueurs [rotation] des groupes 1 et 2, leur page Proballers « Totaux » complète leur équipe.",
+            "",
+            f"1. Aucune donnée : ni minutes LNB, ni page Proballers ({len(groups['none'])} joueurs) → page Proballers à enregistrer",
+            "--------------------------------------------------------------------------------------",
+            *block(groups["none"]),
+            "",
+            f"2. Quelques minutes LNB, pas de page Proballers ({len(groups['few'])} joueurs) → une page Proballers peut suffire",
+            "---------------------------------------------------------------------------------------",
+            *block(groups["few"]),
+            "",
+            f"3. Page Proballers enregistrée, mais pas assez de minutes exploitables ({len(groups['page'])} joueurs) → rien à faire, noté après ~10 journées",
+            "-----------------------------------------------------------------------------------------------------------",
+            *block(groups["page"]),
+        ]
     with open(L["sans_stats"], "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print(f"{L['sans_stats']} : {total} joueurs ({len(groups['none'])} sans données, {len(groups['few'])} avec peu de minutes, "

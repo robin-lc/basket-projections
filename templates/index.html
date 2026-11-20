@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Équipes Élite 2</title>
+<title>Équipes {{LIGUE}}</title>
 <style>
   :root {
     color-scheme: light;
@@ -20,6 +20,8 @@
         background: var(--surface); border-bottom: 1px solid var(--border); }
   nav a { color: var(--text-2); text-decoration: none; padding-bottom: 2px; }
   nav a[aria-current] { color: var(--text); font-weight: 600; border-bottom: 2px solid var(--blue); }
+  nav .lg { margin-left: auto; display: flex; gap: 12px; font-size: 13px; }
+  nav .lg b { color: var(--text); font-weight: 600; }
   h1 { font-size: 22px; margin: 0 0 4px; }
   h2 { font-size: 16px; margin: 32px 0 4px; }
   .sub, .note { color: var(--text-2); margin: 0 0 12px; }
@@ -90,8 +92,8 @@
 </head>
 <body>
 <main>
-  <nav><a href="index.html" aria-current="page">Équipes</a><a href="joueurs.html">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html">Absents</a><a href="methode.html">Méthode</a></nav>
-  <h1>Équipes d'Élite 2 : projection de la saison</h1>
+  <nav><a href="index.html" aria-current="page">Équipes</a><a href="joueurs.html">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html">Absents</a><a href="methode.html">Méthode</a>{{SWITCH}}</nav>
+  <h1>Équipes {{DE_LIGUE}} : projection de la saison</h1>
   <div class="hist">
     <button id="prev" aria-label="Journée précédente">◀</button>
     <div id="days" role="group" aria-label="Journée de championnat"></div>
@@ -153,8 +155,9 @@
 
 </main>
 <div id="tip" role="tooltip"></div>
-<!-- build_page.py replaces the placeholder below with teams_2026.json -->
+<!-- build_page.py replaces the placeholder below with the league's teams file (teams_2026.json...) -->
 <script>window.DATA = /*DATA*/null;</script>
+<script>window.LEAGUE = /*LEAGUE*/null;</script>
 <script>
 const D = window.DATA;
 const $ = id => document.getElementById(id);
@@ -211,7 +214,7 @@ function view() {
 $("h1").textContent = Z.promotion === 1 ? "1er" : `Top ${Z.promotion}`;
 $("h9").textContent = "Play-off";
 $("hpi").textContent = "Play-in";
-$("hr").textContent = "Relégation";
+$("hr").textContent = window.LEAGUE.labels.relegation;
 function header() {
   const snap = H[J], full = N / 2;
   $("jlabel").textContent = J === 0 ? "J0 · avant le début de la saison"
@@ -230,7 +233,7 @@ function dataCell(t) {
 
 // ---------- schedule ----------
 const sign = (x, d = 1) => `${x > 0 ? "+" : ""}${x.toFixed(d).replace(".", ",")}`;
-const ZONE = { promotion: Z.promotion === 1 ? "1re place" : `top ${Z.promotion}`, playoffs: "play-off", playin: "play-in", relegation: "relégation" };
+const ZONE = { promotion: Z.promotion === 1 ? "1re place" : `top ${Z.promotion}`, playoffs: "play-off", playin: "play-in", relegation: window.LEAGUE.labels.relegation_zone };
 const team = id => D.teams.find(t => t.id === +id);
 function sosCell(t) {
   if (t.sos == null) return h("td", "—", "num muted");
@@ -360,7 +363,7 @@ function sheet() {
     [$("h1").textContent, pct(t.p_promotion), "de probabilité"],
     ["Play-off", pct(t.p_playoffs), `de finir dans le top ${Z.playoffs}`],
     ["Play-in", pct(t.p_playin), `de finir dans le top ${Z.playin}`],
-    ["Relégation", pct(t.p_relegation), `de probabilité (${Z.relegation} derniers)`],
+    [window.LEAGUE.labels.relegation, pct(t.p_relegation), `de probabilité (${Z.relegation} derniers)`],
     ["Calendrier restant", t.sos == null ? "—" : sign(t.sos),
      t.sos == null ? "saison terminée" : `${[...T].filter(o => o.sos != null).sort((a, b) => b.sos - a.sos).indexOf(t) + 1}e plus dur · ${t.left_home}/${t.left} à domicile`],
     ["Données", t.complete ? "✓ complètes" : `${rated(t)} / ${t.rotation_size}`,

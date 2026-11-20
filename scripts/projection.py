@@ -198,7 +198,10 @@ def build_teams(roster, info, day="9999"):
         is_out = lambda p: f"{p['first_name']} {p['last_name']}".casefold() in out
         # unrated with 0 Élite 2 minutes this season = probably just Espoirs: listed, but not part of the rotation
         idle = lambda x: not x[1]["rating"] and not x[1]["data"]["cur"]
-        order = sorted(ps, key=lambda x: (is_out(x[0]) or idle(x), not x[1]["rating"], -x[1]["fill"]))
+        # who takes the rotation minutes first: rated players (Élite 2), or every player with a GS40, i.e. >= GS_MIN minutes
+        # (Élite 1: without Proballers, a newcomer starting every game stays unrated for weeks)
+        first = (lambda i: i["rating"]) if L["rotation_first"] == "rating" else (lambda i: i["gs40"] is not None)
+        order = sorted(ps, key=lambda x: (is_out(x[0]) or idle(x), not first(x[1]), -x[1]["fill"]))
         rotation = [{
             "name": f"{p['first_name']} {p['last_name']}", "position": p["position"],
             "gs40": i["gs40"], "fill": i["fill"], "minutes": 0 if is_out(p) or idle((p, i)) else m, "rating": i["rating"], "absent": is_out(p),
@@ -235,11 +238,13 @@ def method(ctx, matches):
         "K": rating.K, "weights": {str(y): w for y, w in rating.PAST.items()}, "season": SEASON,
         "age": {"young": rating.AGE_YOUNG, "old": rating.AGE_OLD, "up": rating.AGE_UP, "down": rating.AGE_DOWN},
         "calib": {"min": rating.CALIB_MIN, "pairs": rating.CALIB_PAIRS},
-        "lnb_coefs": [{"name": rating.LNB_LEAGUES[a], "coef": round(c, 2), "calibrated": ok}
-                      for a, (c, ok) in ctx["coefs"].items()],
+        "ref": REF,
+        "lnb_coefs": [{"abbrev": a, "name": rating.LNB_LEAGUES[a], "coef": round(c, 2), "calibrated": ok,
+                       "estimate": rating.PROVISIONAL[a]} for a, (c, ok) in ctx["coefs"].items()],
+        # other leagues (Proballers): estimated coefficients of leagues.json
         "leagues": [{k: l.get(k) for k in ("name", "country", "level", "coef")}
-                    for l in rating.LEAGUES["leagues"] if l["coef"] is not None],
-        "unknown_fallback": rating.LEAGUES["unknown_code_fallback"],
+                    for l in rating.LEAGUES["leagues"] if l["coef"] is not None] if L["proballers"] else [],
+        "unknown_fallback": rating.LEAGUES["unknown_code_fallback"] if L["proballers"] else None,
         "pos_gs40": {p: round(game_score(s), 1) for p, s in sorted(ctx["pos40"].items()) if p != "?"},
         "rotation": ROTATION, "decisive": DECISIVE, "matches_played": len(matches),
     }

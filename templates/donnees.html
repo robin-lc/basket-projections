@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Données Élite 2</title>
+<title>Données {{LIGUE}}</title>
 <style>
   :root {
     color-scheme: light;
@@ -20,6 +20,8 @@
         background: var(--surface); border-bottom: 1px solid var(--border); }
   nav a { color: var(--text-2); text-decoration: none; padding-bottom: 2px; }
   nav a[aria-current] { color: var(--text); font-weight: 600; border-bottom: 2px solid var(--bar); }
+  nav .lg { margin-left: auto; display: flex; gap: 12px; font-size: 13px; }
+  nav .lg b { color: var(--text); font-weight: 600; }
   .sub { color: var(--text-2); margin: 0 0 16px; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 0 0 16px; }
   .tile { background: var(--surface-2); border-radius: 8px; padding: 12px 14px; }
@@ -54,7 +56,7 @@
 </head>
 <body>
 <main>
-  <nav><a href="index.html">Équipes</a><a href="joueurs.html">Joueurs</a><a href="donnees.html" aria-current="page">Données</a><a href="absents.html">Absents</a><a href="methode.html">Méthode</a></nav>
+  <nav><a href="index.html">Équipes</a><a href="joueurs.html">Joueurs</a><a href="donnees.html" aria-current="page">Données</a><a href="absents.html">Absents</a><a href="methode.html">Méthode</a>{{SWITCH}}</nav>
   <h1>Données disponibles par joueur</h1>
   <p class="sub" id="sub"></p>
   <div class="tiles" id="tiles"></div>
@@ -64,7 +66,7 @@
     <select id="status" aria-label="Statut"><option value="">Tous les statuts</option></select>
     <label><input type="checkbox" id="rot"> Rotation uniquement</label>
   </div>
-  <p class="sub">Minutes brutes par saison (25-26 = saison 2025/2026). « LNB » : Betclic Élite et Élite 2, suivies en gris des minutes Espoirs (+N esp.) ; « Autres » : pages Proballers (NM1, NCAA, étranger…).
+  <p class="sub">Minutes brutes par saison (25-26 = saison 2025/2026). « LNB » : Betclic Élite et Élite 2, suivies en gris des minutes Espoirs (+N esp.)<span id="pbnote"> ; « Autres » : pages Proballers (NM1, NCAA, étranger…)</span>.
     « Retenues » : minutes pondérées vers le seuil de notation (3/2/1 selon la saison, ligues non calibrées et Espoirs à moitié) + minutes 2026.
     * pas encore dans l'effectif officiel LNB.</p>
   <div class="wrap">
@@ -74,8 +76,9 @@
     </table>
   </div>
 </main>
-<!-- build_page.py replaces the placeholder below with elite2_2026.json -->
+<!-- build_page.py replaces the placeholder below with the league's roster file (elite2_2026.json...) -->
 <script>window.DATA = /*DATA*/null;</script>
+<script>window.LEAGUE = /*LEAGUE*/null;</script>
 <script>
 const K = window.DATA?.min_threshold || 250;
 const ROTATION = 10;  // same as projection.py: the 10 best gs40 of a team play
@@ -89,11 +92,13 @@ const COLS = [
   { key: "team", label: "Équipe", get: p => p.team },
   { key: "rot", label: "Rotation", num: true, get: p => p.rot, fmt: v => `n° ${v}` },
   { key: "status", label: "Statut", get: p => p.status },
-  ...["lnb", "ext"].flatMap(s => YEARS[s].map(y => (
+  ...(window.LEAGUE.proballers ? ["lnb", "ext"] : ["lnb"]).flatMap(s => YEARS[s].map(y => (
     { key: `${s}${y}`, label: `${s === "lnb" ? "LNB" : "Autres"} ${yy(y)}`, num: true, get: p => p.data[s][y] || null }))),
   { key: "page", label: "Source", get: p => [sum(p.data.lnb) + sum(p.data.esp) && "LNB", p.data.page && "Proballers"].filter(Boolean).join(" + ") || null },
   { key: "kept", label: `Retenues / ${K}`, num: true, get: kept },
 ];
+
+if (!window.LEAGUE.proballers) document.getElementById("pbnote").remove();  // LNB data only
 
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const $ = id => document.getElementById(id);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Absents Élite 2</title>
+<title>Absents {{LIGUE}}</title>
 <style>
   :root {
     color-scheme: light;
@@ -20,6 +20,8 @@
         background: var(--surface); border-bottom: 1px solid var(--border); }
   nav a { color: var(--text-2); text-decoration: none; padding-bottom: 2px; }
   nav a[aria-current] { color: var(--text); font-weight: 600; border-bottom: 2px solid var(--bar); }
+  nav .lg { margin-left: auto; display: flex; gap: 12px; font-size: 13px; }
+  nav .lg b { color: var(--text); font-weight: 600; }
   .sub { color: var(--text-2); margin: 0 0 16px; }
   .wrap { overflow: auto; border: 1px solid var(--border); border-radius: 8px; }
   table { border-collapse: collapse; width: 100%; }
@@ -38,7 +40,7 @@
 </head>
 <body>
 <main>
-  <nav><a href="index.html">Équipes</a><a href="joueurs.html">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html" aria-current="page">Absents</a><a href="methode.html">Méthode</a></nav>
+  <nav><a href="index.html">Équipes</a><a href="joueurs.html">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html" aria-current="page">Absents</a><a href="methode.html">Méthode</a>{{SWITCH}}</nav>
   <h1>Absents</h1>
   <p class="sub">Blessures et mises à l'écart connues jusqu'à la fin de saison. Un joueur absent ne reçoit pas de minutes
     dans la force de son équipe pour tous les matchs restants ; il garde sa note. Les absences terminées (joueur de retour)
@@ -50,8 +52,9 @@
     </table>
   </div>
 </main>
-<!-- build_page.py replaces the placeholder below with teams_2026.json -->
+<!-- build_page.py replaces the placeholder below with the league's teams file (teams_2026.json...) -->
 <script>window.DATA = /*DATA*/null;</script>
+<script>window.LEAGUE = /*LEAGUE*/null;</script>
 <script>
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const fr = d => d ? d.split("-").reverse().join("/") : "";

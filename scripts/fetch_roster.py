@@ -56,6 +56,10 @@ def missing_players(teams):
     for pid, p in lnb["players"].items():
         if int(pid) in on_roster:
             continue
+        # career not updated after a move: games this season in another LNB pro league (Fibleuil: "Paris", plays at Fos)
+        if any(s["competition"] != L["competition"] and s["games"] and lnb["competitions"][str(s["competition"])]["year"] == 2026
+               and lnb["competitions"][str(s["competition"])]["abbrev"] in ("PROA", "PROB") for s in p["seasons"]):
+            continue
         for c in p.get("career") or []:
             if not (c["year"].endswith("27") and re.search(L["career_tag"], c["title"])):
                 continue

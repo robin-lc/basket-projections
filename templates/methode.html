@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Méthode Élite 2</title>
+<title>Méthode {{LIGUE}}</title>
 <style>
   :root {
     color-scheme: light;
@@ -22,6 +22,8 @@
         background: var(--surface); border-bottom: 1px solid var(--border); }
   nav a { color: var(--text-2); text-decoration: none; padding-bottom: 2px; }
   nav a[aria-current] { color: var(--text); font-weight: 600; border-bottom: 2px solid var(--bar); }
+  nav .lg { margin-left: auto; display: flex; gap: 12px; font-size: 13px; }
+  nav .lg b { color: var(--text); font-weight: 600; }
   .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; align-items: start; }
   @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } .toc { position: static !important; } }
   .toc { position: sticky; top: calc(var(--nav-h) + 16px); font-size: 14px; }
@@ -59,7 +61,7 @@
 </head>
 <body>
 <main>
-  <nav><a href="index.html">Équipes</a><a href="joueurs.html">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html">Absents</a><a href="methode.html" aria-current="page">Méthode</a></nav>
+  <nav><a href="index.html">Équipes</a><a href="joueurs.html">Joueurs</a><a href="donnees.html">Données</a><a href="absents.html">Absents</a><a href="methode.html" aria-current="page">Méthode</a>{{SWITCH}}</nav>
   <h1>Méthode de calcul</h1>
   <p class="sub" id="sub"></p>
   <div class="layout">
@@ -67,8 +69,9 @@
     <article id="doc"></article>
   </div>
 </main>
-<!-- build_page.py replaces the placeholder below with teams_2026.json -->
+<!-- build_page.py replaces the placeholder below with the league's teams file (teams_2026.json...) -->
 <script>window.DATA = /*DATA*/null;</script>
+<script>window.LEAGUE = /*LEAGUE*/null;</script>
 <script>
 const D = window.DATA;
 const M = D?.method;
@@ -84,34 +87,41 @@ const cal = D.calibration, K = M.K, A = M.age;
 const years = Object.keys(M.weights).sort().reverse();       // N-1, N-2, N-3
 const wTxt = years.map(y => M.weights[y]).join(" / ");
 const ptsPerPower = cal.k / 4;                                // win% per power point
+const LG = window.LEAGUE, PB = LG.proballers;
+const E2 = M.lnb_coefs.find(c => c.abbrev === "PROB");  // bridge of the estimated coefficients
 const proa = M.lnb_coefs.find(c => c.name.includes("Betclic") && !c.name.includes("Espoirs"));
 const POS = { 1: "Meneur", 2: "Arrière", 3: "Ailier", 4: "Ailier fort", 5: "Pivot" };
 
 const S = [];  // [id, title, html]
 S.push(["vue", "Vue d'ensemble", `
-<p>Le site répond à deux questions : <b>quel est le niveau de chaque joueur d'Élite 2</b> cette saison, et <b>où chaque équipe
+<p>Le site répond à deux questions : <b>quel est le niveau de chaque joueur ${LG.de}</b> cette saison, et <b>où chaque équipe
 va-t-elle finir</b>. Tout part des statistiques individuelles, match par match.</p>
-<div class="flow"><span>Stats des 3 saisons passées + saison en cours</span><i>→</i><span>conversion au niveau Élite 2</span><i>→</i>
+<div class="flow"><span>Stats des 3 saisons passées + saison en cours</span><i>→</i><span>conversion au niveau ${LG.name}</span><i>→</i>
 <span>stats par 40 min estimées</span><i>→</i><span>notes des joueurs</span><i>→</i><span>force des équipes</span><i>→</i>
 <span>simulation de la saison</span></div>
 <p>Deux principes guident les calculs :</p>
 <ul>
-  <li><b>Tout est relatif à l'Élite 2.</b> Une note de 100 désigne le meilleur joueur de la ligue, pas du monde.</li>
+  <li><b>Tout est relatif à ${LG.le}.</b> Une note de 100 désigne le meilleur joueur de la ligue, pas du monde.</li>
   <li><b>On se méfie des petits échantillons.</b> Un joueur qui a peu joué est rapproché de la moyenne de son poste,
   d'autant plus qu'il a peu de minutes.</li>
+  ${PB ? "" : `<li><b>Sources LNB uniquement.</b> Aucune statistique hors LNB (étranger, NCAA, NM1) : un joueur qui arrive
+  d'ailleurs part de la moyenne de son poste, et sa saison en cours prend le relais au fil des matchs.</li>`}
 </ul>`]);
 
 S.push(["donnees", "Données utilisées", `
 <ul>
   <li><b>Ligue nationale (LNB)</b> : chaque match de chaque joueur en Betclic Élite, Élite 2, Espoirs Élite et Espoirs Élite 2,
-  depuis la saison ${yy(years[years.length - 1])}, ainsi que les effectifs actuels d'Élite 2.</li>
-  <li><b>Autres championnats</b> (NM1, étranger, université américaine…) : totaux par saison relevés sur Proballers pour les
+  depuis la saison ${yy(years[years.length - 1])}, ainsi que les effectifs actuels ${LG.de}.</li>
+  ${PB ? `<li><b>Autres championnats</b> (NM1, étranger, université américaine…) : totaux par saison relevés sur Proballers pour les
   joueurs arrivés d'ailleurs. Seule la saison régulière compte, pas les play-offs ; un championnat déjà couvert par la LNB est pris chez la LNB. Les saisons aux minutes
-  manifestement incomplètes (plus de 36 points par 40 minutes, ou des points sans minutes) sont écartées.</li>
+  manifestement incomplètes (plus de 36 points par 40 minutes, ou des points sans minutes) sont écartées.</li>` :
+  `<li><b>Rien d'autre</b> : ni Proballers, ni autre site. Les matchs de coupe d'Europe (EuroLeague, EuroCup, BCL…) ne sont
+  pas dans les données LNB et ne comptent pas.</li>`}
 </ul>
 <p>L'effectif d'une équipe est celui de la LNB, complété par les joueurs pas encore inscrits :</p>
 <ul>
-  <li>ceux dont le parcours LNB indique déjà ce club en Élite 2 cette saison (licence en attente…) ;</li>
+  <li>ceux dont le parcours LNB indique déjà ce club en ${LG.name} cette saison (licence en attente…), sauf s'ils ont déjà
+  joué cette saison dans une autre ligue pro LNB (parcours pas encore mis à jour) ;</li>
   <li>les recrues ajoutées à la main (pigiste médical, premier contrat en France…), avec leur <b>date d'arrivée</b> : elles
   ne comptent pas pour les journées jouées avant.</li>
 </ul>
@@ -125,30 +135,35 @@ S.push(["gs", "Le Game Score", `
 <pre>GS = PTS + 0,4 × tirs réussis − 0,7 × tirs tentés − 0,4 × lancers ratés
      + 0,7 × rebonds off. + 0,3 × rebonds déf. + interceptions + 0,7 × passes
      + 0,7 × contres − 0,4 × fautes − balles perdues</pre>
-<p>On l'utilise <b>par 40 minutes</b> (GS/40). À titre de repère, la moyenne d'Élite 2 la saison dernière, pondérée par les minutes :</p>
+<p>On l'utilise <b>par 40 minutes</b> (GS/40). À titre de repère, la moyenne ${LG.de} la saison dernière, pondérée par les minutes :</p>
 <table><thead><tr><th>Poste</th><th class="num">GS/40 moyen</th></tr></thead><tbody>
 ${Object.entries(M.pos_gs40).map(([p, g]) => `<tr><td>${p} – ${POS[p] || ""}</td><td class="num">${nf(g, 1)}</td></tr>`).join("")}
 </tbody></table>`]);
 
 S.push(["ligues", "Conversion des autres championnats", `
 <p>Marquer 15 points en Betclic Élite ne vaut pas 15 points en NM1. Les stats d'un autre championnat sont donc multipliées par
-un <b>coefficient</b> qui les ramène au niveau Élite 2 (Élite 2 = 1) :</p>
-<pre>stat40 en équivalent Élite 2 = stat40 dans sa ligue × coefficient</pre>
+un <b>coefficient</b> qui les ramène au niveau ${LG.name} (${LG.name} = 1) :</p>
+<pre>stat40 en équivalent ${LG.name} = stat40 dans sa ligue × coefficient</pre>
 <p>Le même coefficient s'applique à toutes les stats de volume : les pourcentages de réussite ne changent pas.</p>
 <h3>Coefficients calculés</h3>
-<p>Quand assez de joueurs ont fait le passage entre une ligue et l'Élite 2 d'une saison à l'autre (au moins ${M.calib.pairs}
+<p>Quand assez de joueurs ont fait le passage entre une ligue et ${LG.le} d'une saison à l'autre (au moins ${M.calib.pairs}
 joueurs, avec ${M.calib.min} minutes ou plus dans chaque ligue), le coefficient est <b>mesuré</b> :</p>
-<pre>coef = Σ poids × GS/40 en Élite 2  ÷  Σ poids × GS/40 dans l'autre ligue
+<pre>coef = Σ poids × GS/40 en ${LG.name}  ÷  Σ poids × GS/40 dans l'autre ligue
 poids = le plus petit des deux volumes de minutes</pre>
 <p>Les passages dans les deux sens comptent (montée et descente).</p>
 <table><thead><tr><th>Championnat LNB</th><th class="num">Coefficient</th><th>Origine</th></tr></thead><tbody>
-${M.lnb_coefs.map(c => `<tr><td>${c.name.replace("France ", "").replace("Elite", "Élite")}</td><td class="num">${nf(c.coef)}</td><td>${c.name === "France Élite 2" ? '<span class="badge">référence</span>'
+${M.lnb_coefs.map(c => `<tr><td>${c.name.replace("France ", "").replace("Elite", "Élite")}</td><td class="num">${nf(c.coef)}</td><td>${c.abbrev === M.ref ? '<span class="badge">référence</span>'
   : c.calibrated ? '<span class="badge ok">mesuré</span>' : '<span class="badge">estimé</span>'}</td></tr>`).join("")}
 </tbody></table>
 <p class="note">Biais connu : on change souvent de ligue après une saison atypique (on monte après une bonne saison, on descend après
 une mauvaise). Cela gonfle un peu le coefficient d'une ligue plus forte comme la Betclic Élite, et baisse celui
 d'une ligue plus faible.</p>
-<h3>Coefficients estimés</h3>
+${M.ref !== "PROB" && E2 ? `<p>Une ligue LNB avec trop peu de passages (les Espoirs) garde le coefficient <b>estimé</b> qu'elle a par
+rapport à l'Élite 2, ramené à l'échelle ${LG.de} par le coefficient mesuré de l'Élite 2 :</p>
+<pre>coef = coefficient estimé vs Élite 2 × ${nf(E2.coef)}</pre>
+<p>${M.lnb_coefs.filter(c => !c.calibrated).map(c => `${c.name.replace("France ", "").replace("Elite", "Élite")} : ${nf(c.estimate)} × ${nf(E2.coef)} = ${nf(c.coef)}`).join(" ; ")}.
+Ces minutes <b>comptent à moitié</b> pour le seuil de notation (voir plus bas).</p>` : ""}
+${PB ? `<h3>Coefficients estimés</h3>
 <p>Pour les autres championnats, le coefficient est une <b>estimation</b> tirée de classements publics des ligues
 (Eurohoops, German Basketball Analytics, coefficients FIBA). Comme on ne sait pas les convertir de façon fiable, ces minutes
 <b>comptent à moitié</b> pour le seuil de notation (voir plus bas). Un championnat absent de la liste reçoit un coefficient
@@ -156,7 +171,7 @@ selon sa division : ${Object.entries(M.unknown_fallback).map(([k, v]) => `${k ==
 <details><summary>Voir les ${M.leagues.length} coefficients estimés</summary>
 <table><thead><tr><th>Championnat</th><th>Pays</th><th class="num">Niveau</th><th class="num">Coefficient</th></tr></thead><tbody>
 ${[...M.leagues].sort((a, b) => b.coef - a.coef).map(l => `<tr><td>${l.name}</td><td>${l.country || ""}</td><td class="num">${l.level ?? ""}</td><td class="num">${nf(l.coef)}</td></tr>`).join("")}
-</tbody></table></details>`]);
+</tbody></table></details>` : ""}`]);
 
 S.push(["age", "Effet de l'âge", `
 <p>Un jeune joueur progresse, un joueur âgé décline. Les saisons passées sont donc ajustées, pour chaque année qui les sépare
@@ -179,7 +194,7 @@ S.push(["historique", "Historique pondéré", `
 <pre>historique40 = Σ (poids × minutes × stat40 convertie) ÷ Σ (poids × minutes)</pre>
 <p>On calcule aussi les <b>minutes retenues</b>, qui mesurent combien on peut faire confiance à cet historique :</p>
 <pre>minutes retenues = Σ (poids ÷ ${Math.max(...years.map(y => M.weights[y]))} × minutes × fiabilité de la ligue)</pre>
-<p>La fiabilité de la ligue vaut 1 pour l'Élite 2 et les ligues au coefficient mesuré, ½ pour les ligues au coefficient estimé
+<p>La fiabilité de la ligue vaut 1 pour ${LG.le} et les ligues au coefficient mesuré, ½ pour les ligues au coefficient estimé
 (dont les Espoirs). Un joueur qui a changé de club ou de ligue en cours de saison a une ligne par ligue, chacune convertie.</p>`]);
 
 S.push(["lissage", "Lissage vers la moyenne du poste", `
@@ -188,11 +203,11 @@ la saison dernière, en donnant à cette moyenne le poids de <b>K = ${K} minutes
 <h3>1. Référence avant la saison</h3>
 <pre>référence40 = (historique40 × minutes retenues + moyenne du poste40 × ${K}) ÷ (minutes retenues + ${K})</pre>
 <p>Un joueur sans aucun historique part de la moyenne de son poste. Le poste est le premier chiffre du poste LNB
-(1 à 5) ; un joueur sans poste prend la moyenne de toute l'Élite 2.</p>
+(1 à 5) ; un joueur sans poste prend la moyenne de toute ${LG.le}.</p>
 <h3>2. Saison en cours</h3>
 <pre>stat40 finale = (stat40 ${yy(M.season)} × minutes ${yy(M.season)} + référence40 × ${K}) ÷ (minutes ${yy(M.season)} + ${K})</pre>
 <p>Au fil des matchs, la saison en cours prend le dessus : à ${K} minutes jouées, elle pèse autant que la référence.</p>
-<p class="note">Pourquoi ${K} minutes ? Un test sur la saison dernière (prédire la 2<sup>e</sup> moitié de saison à partir de la
+<p class="note">Pourquoi ${K} minutes ? Un test sur la saison dernière${M.ref === "PROB" ? "" : " d'Élite 2"} (prédire la 2<sup>e</sup> moitié de saison à partir de la
 1<sup>re</sup> et des saisons précédentes) donne la plus petite erreur autour de cette valeur : écart moyen de 2,4 points de
 GS/40, contre 2,65 en ne regardant que la 1<sup>re</sup> moitié de saison.</p>`]);
 
@@ -227,10 +242,13 @@ une rotation type de 10 joueurs (200 minutes = 5 joueurs × 40 minutes) :</p>
 <pre>force = Σ (minutes × GS/40) ÷ 40</pre>
 <p>Avec moins de 10 joueurs disponibles, la moyenne des GS/40 (pondérée par les minutes distribuées) est ramenée à 200 minutes.</p>
 <ul>
-  <li>Les joueurs <b>notés</b> sont classés par GS/40 et prennent les minutes en premier.</li>
+  ${LG.rotation_first === "rating" ? `<li>Les joueurs <b>notés</b> sont classés par GS/40 et prennent les minutes en premier.</li>
   <li>Les joueurs <b>non notés</b> ne complètent la rotation qu'ensuite, avec un GS/40 estimé (surtout la moyenne de leur poste, non affiché sous
-  100 minutes, retenues + saison en cours).
-  Un joueur non noté qui n'a <b>aucune minute en Élite 2</b> cette saison (probablement un espoir) est exclu de la rotation : il reste listé, sans minutes.
+  100 minutes, retenues + saison en cours).` : `<li>Les joueurs qui ont un <b>GS/40</b> (au moins 100 minutes, retenues + saison en cours), notés ou non,
+  sont classés par GS/40 et prennent les minutes en premier : sans historique hors LNB, une recrue titulaire n'est notée qu'après
+  plusieurs semaines, mais elle joue déjà.</li>
+  <li>Les autres ne complètent la rotation qu'ensuite, avec un GS/40 estimé (surtout la moyenne de leur poste).`}
+  Un joueur non noté qui n'a <b>aucune minute en ${LG.name}</b> cette saison (probablement un espoir) est exclu de la rotation : il reste listé, sans minutes.
   Avant la 1<sup>re</sup> journée, aucun joueur non noté n'a encore joué : tous sont exclus de la rotation de la J0.</li>
   <li>Les joueurs <b>absents</b> (blessure longue, mise à l'écart : onglet Absents) ne reçoivent aucune minute pendant leur absence ;
   les suivants remontent dans la rotation.</li>
@@ -238,7 +256,7 @@ une rotation type de 10 joueurs (200 minutes = 5 joueurs × 40 minutes) :</p>
 <p>Le tableau des équipes affiche la force <b>relative</b> : l'écart avec la moyenne des équipes de la ligue.</p>`]);
 
 S.push(["victoire", "Probabilité de victoire", `
-<p>Sur les saisons d'Élite 2 passées (${cal.team_seasons} bilans au total : chaque équipe, chaque saison), on relie la force d'une équipe à son pourcentage de victoires :</p>
+<p>Sur les saisons ${LG.de} passées (${cal.team_seasons} bilans au total : chaque équipe, chaque saison), on relie la force d'une équipe à son pourcentage de victoires :</p>
 <pre>% de victoires ≈ 50 % + b × (force − force moyenne)</pre>
 <p>Ici, la force d'une équipe passée est le Game Score qu'elle a <b>réellement</b> produit par match cette saison-là (somme
 des Game Scores de ses joueurs), pas une projection. Seuls les bilans d'au moins 10 matchs comptent.</p>
@@ -261,11 +279,13 @@ vrai résultat et leur vrai score.</p>
 critère sépare une partie des équipes, on reprend depuis le début pour celles encore à égalité.</p>
 <p>On compte, sur toutes les simulations, combien de fois chaque équipe finit à chaque place :</p>
 <table><thead><tr><th>Colonne</th><th>Signification</th></tr></thead><tbody>
-<tr><td>1er</td><td>probabilité de finir 1<sup>er</sup> (montée directe en Betclic Élite)</td></tr>
-<tr><td>Play-off</td><td>probabilité de finir dans le top ${D.zones.playoffs} (le 1<sup>er</sup> monte, les 2<sup>e</sup> à ${D.zones.playoffs}<sup>e</sup> vont en play-offs)</td></tr>
+<tr><td>1er</td><td>probabilité de finir 1<sup>er</sup> (${LG.labels.promotion_note})</td></tr>
+<tr><td>Play-off</td><td>probabilité de finir dans le top ${D.zones.playoffs} (${M.ref === "PROB" ? `le 1<sup>er</sup> monte, les 2<sup>e</sup> à ${D.zones.playoffs}<sup>e</sup> vont en play-offs`
+  : `qualifiés directement pour les play-offs`})</td></tr>
 <tr><td>Play-in</td><td>probabilité de finir dans le top ${D.zones.playin} (les ${D.zones.playoffs + 1}<sup>e</sup> à ${D.zones.playin}<sup>e</sup> jouent le play-in pour 2 places en play-offs)</td></tr>
-<tr><td>Relégation</td><td>probabilité de finir dans les ${D.zones.relegation} derniers</td></tr>
+<tr><td>${LG.labels.relegation}</td><td>probabilité de finir dans les ${D.zones.relegation} derniers (${LG.labels.relegation_note})</td></tr>
 </tbody></table>
+${M.ref === "PROA" ? `<p class="note">Format 2026/27 non publié au moment du calcul : c'est celui de 2025/26 (communiqué LNB du 26/09/2025), 16 équipes et 30 matchs.</p>` : ""}
 <h3>Historique par journée</h3>
 <p>Le curseur de la page Équipes rejoue la projection telle qu'elle était après chaque journée : les notes sont recalculées
 avec les seuls matchs joués à cette date, les absences en cours à cette date sont appliquées, et la suite de la saison est
@@ -290,7 +310,9 @@ S.push(["limites", "Limites connues", `
 <ul>
   <li><b>Défense</b> mal mesurée par les statistiques de base (pas de +/- ni de stats avancées).</li>
   <li><b>Rythme de jeu</b> des équipes non corrigé : une équipe qui joue vite gonfle les stats de ses joueurs.</li>
-  <li><b>Coefficients estimés</b> pour la plupart des championnats étrangers et pour les Espoirs ; les coefficients mesurés
+  ${PB ? "" : `<li><b>Sources LNB uniquement</b> : environ un tiers des minutes jouées le sont par des joueurs sans passé LNB récent,
+  estimés à la moyenne de leur poste jusqu'à ce que leur saison prenne le relais. Coupes d'Europe ignorées (stats et fatigue).</li>`}
+  <li><b>Coefficients estimés</b> pour ${PB ? "la plupart des championnats étrangers et pour " : ""}les Espoirs ; les coefficients mesurés
   utilisent aussi les matchs de la saison en cours.</li>
   <li><b>Rotation type</b> identique pour toutes les équipes, attribuée par GS/40 sans tenir compte des postes.</li>
   <li><b>Absences</b> prises en compte seulement si elles sont saisies ; un absent avec une date de retour reste compté absent
