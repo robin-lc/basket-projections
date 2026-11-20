@@ -1,8 +1,46 @@
-# Publie site/ (déjà généré par scripts/build_page.py et commité) sur GitLab Pages
-pages:
-  image: alpine
+# engine/ (Python) and web/ (React) are checked on every push; web/ is built and published on the default branch.
+# The engine is not run here: it fetches the LNB API and reads Proballers pages saved by hand. Its published JSON
+# (web/public/data/) is committed, and the front build ships it.
+stages:
+  - check
+  - deploy
+
+engine:
+  stage: check
+  image: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+  variables:
+    UV_FROZEN: "1"
+  before_script:
+    - cd engine
   script:
-    - cp -r site public
+    - uv run ruff check
+    - uv run ruff format --check
+    - uv run basket-engine selftest
+
+web:
+  stage: check
+  image: node:24-slim
+  cache:
+    key:
+      files: [web/package-lock.json]
+    paths: [web/.npm/]
+  before_script:
+    - cd web
+    - npm ci --cache .npm --prefer-offline
+  script:
+    - npm run check
+    - npm run build
+  artifacts:
+    paths:
+      - web/dist
+    expire_in: 1 week
+
+pages:
+  stage: deploy
+  image: alpine
+  needs: [engine, web]
+  script:
+    - mv web/dist public
   artifacts:
     paths:
       - public
