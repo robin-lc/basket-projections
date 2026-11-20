@@ -37,7 +37,7 @@ uv run basket-engine compute --league e1
 - `compute` enchaîne `rate` (notes), `project` (projections) et `unrated` (`data/*joueurs_sans_stats.txt`). `rate` et `project` publient leurs JSON dans `web/public/data/`.
 - Pour republier les JSON sans rien recalculer : `uv run basket-engine export`.
 - Les ligues sont décrites dans `src/basket_engine/league.py`.
-- Seuls `data/absents.txt` et `data/elite1_absents.txt` (absences longues) se modifient à la main, ainsi que les recrues pas encore dans l'effectif LNB (`SIGNED` dans `src/basket_engine/fetch_roster.py`).
+- Seuls `data/absents.txt` et `data/elite1_absents.txt` (absences jusqu'à la fin de saison) se modifient à la main. Les arrivées, départs et jokers médicaux viennent des dates de licence de l'API LNB (`fetch-roster`).
 
 Qualité : `uv run ruff check`, `uv run ruff format`, `uv run basket-engine selftest`.
 

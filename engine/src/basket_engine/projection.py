@@ -210,8 +210,10 @@ def build_teams(roster, info, day="9999", benched=frozenset(), started=None):
     likely Espoirs last.
     Players absent on `day` play no minutes. Once a team has played (`started`: ids of the teams with a game, None = all),
     its unrated players without a minute in the league this season are "inactive" and play no minutes either: before its
-    first game nobody has any, so they all stay in the rotation. Players who arrive after `day` ("since", SIGNED in
-    fetch_roster.py) are left out. `benched` players (ids) are inactive too."""
+    first game nobody has any, so they all stay in the rotation. `benched` players (ids) are inactive too.
+    Licence dates (fetch_roster.py): players who arrive after `day` ("since") are left out; players whose licence ends
+    before the end of the season ("until": medical jokers, short contracts, departures) are listed without minutes, the
+    season projection is about the team's lasting roster."""
     teams = []
     out = absent_on(day)
     for t in roster["teams"]:
@@ -228,17 +230,20 @@ def build_teams(roster, info, day="9999", benched=frozenset(), started=None):
             and any(x[1]["data"]["esp"].get(y) for y in (rating.SEASON - 1, rating.SEASON))
             and not x[1]["data"]["lnb"].get(rating.SEASON - 1)
         )
-        order = sorted(ps, key=lambda x: (is_out(x[0]) or idle(x), not x[1]["rating"], youth(x), -x[1]["fill"]))
+        # "until": licence shorter than the season (medical joker, short contract, departure)
+        off = lambda x, is_out=is_out, idle=idle: is_out(x[0]) or idle(x) or "until" in x[0]
+        order = sorted(ps, key=lambda x: (off(x), not x[1]["rating"], youth(x), -x[1]["fill"]))
         rotation = [
             {
                 "name": f"{p['first_name']} {p['last_name']}",
                 "position": p["position"],
                 "gs40": i["gs40"],
                 "fill": i["fill"],
-                "minutes": 0 if is_out(p) or idle((p, i)) else m,
+                "minutes": 0 if off((p, i)) else m,
                 "rating": i["rating"],
                 "absent": is_out(p),
                 "inactive": idle((p, i)),
+                "until": p.get("until"),  # end of a licence shorter than the season: no minutes
                 "espoir": bool(i["data"]["esp"].get(rating.SEASON)),  # played Espoirs this season
             }
             for (p, i), m in zip(order, ROTATION + [0] * len(order), strict=False)

@@ -166,7 +166,7 @@ export function PlayersPage() {
       <p className="sub">
         {`Notes en gris italique : provisoires (moins de ${roster.provisional_threshold} minutes retenues + saison), encore proches de la moyenne du poste.`}
       </p>
-      <p className="sub">* pas encore dans l'effectif officiel LNB : ajouté d'après son parcours (saison 2026-27).</p>
+      <p className="sub">* pas encore dans l'effectif officiel LNB, mais licencié dans le club (données LNB).</p>
       <div className="wrap">
         <table>
           <thead>

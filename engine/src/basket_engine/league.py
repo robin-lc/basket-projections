@@ -27,7 +27,6 @@ LEAGUES = {
         "sans_stats": DATA / "elite1_joueurs_sans_stats.txt",
         # "(Betclic ELITE)", "(BETCLIC Elite)", "(-Betclic ELITE)" but not "(Espoirs ELITE)"
         "career_tag": r"(?i)\(-?betclic elite\)",
-        "career_skip": set(),
         # no absents entered by hand: a player without a minute in his team's last 3 games is out (injury, left out...)
         "inactive_after": 3,
         # 2025/26 format (LNB press release, 26/09/2025), carried over to 2026/27: 1-6 play-offs, 7-10 play-in,
@@ -57,8 +56,6 @@ LEAGUES = {
         "sans_stats": DATA / "joueurs_sans_stats.txt",
         # LNB career line of a player signed this season, e.g. "2026-27 | Caen (ELITE 2)"
         "career_tag": r"\(ELITE 2\)",
-        # careers saying Élite 2 2026-27 although the web finds no such signing: Quinn, Boyer, I. Diallo
-        "career_skip": {10073, 8383, 9697},
         "inactive_after": None,  # out of the rotation after N team games without playing (None: absents.txt only)
         # 1st promoted, 2-6 play-offs, 7-10 play-in, last 2 relegated. Probabilities are cumulative: top 6, top 10
         "zones": {"promotion": 1, "playoffs": 6, "playin": 10, "relegation": 2},

@@ -1,6 +1,6 @@
 import { Tile } from "../../components/Tile";
 import type { League, TeamsFile, Zone } from "../../data/schema";
-import { dec1, ordinal, pct, signed } from "../../lib/format";
+import { dec1, isoToFr, ordinal, pct, signed } from "../../lib/format";
 import { promotionHeader, ratedInRotation, scheduleRank, snapshotAt, teamSnapshot } from "./model";
 import type { TeamInfo, TeamView } from "./model";
 import { Profile } from "./Profile";
@@ -78,7 +78,7 @@ function Roster({ team }: { team: TeamView }) {
               <tr
                 key={p.name}
                 className={`${styles.static} ${rotation}`}
-                style={p.absent ? { opacity: 0.5 } : undefined}
+                style={p.absent || p.until ? { opacity: 0.5 } : undefined}
               >
                 <td>
                   {p.name}
@@ -99,7 +99,12 @@ function Roster({ team }: { team: TeamView }) {
                       {p.minutes}
                     </>
                   ) : (
-                    <span className="muted">{p.absent ? "absent" : "—"}</span>
+                    <span
+                      className="muted"
+                      title={p.until ? "Licence plus courte que la saison : pas compté" : undefined}
+                    >
+                      {p.absent ? "absent" : p.until ? `licence jusqu'au ${isoToFr(p.until)}` : "—"}
+                    </span>
                   )}
                 </td>
                 {p.rating ? <td className="num">{p.rating.global}</td> : <td className="num muted">non noté</td>}

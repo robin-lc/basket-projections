@@ -133,16 +133,22 @@ function Sources({ years }: Ctx) {
           BCL…) ne sont pas dans les données LNB et ne comptent pas.
         </li>
       </ul>
-      <p>L'effectif d'une équipe est celui de la LNB, complété par les joueurs pas encore inscrits :</p>
+      <p>
+        L'effectif d'une équipe est celui de la LNB, complété par les joueurs dont le parcours indique déjà le club
+        cette saison et qui y ont une licence, mais n'apparaissent pas encore dans l'effectif officiel. Rien n'est saisi
+        à la main : chaque joueur a les <b>dates de sa licence</b> dans le club, données par la LNB.
+      </p>
       <ul>
         <li>
-          ceux dont le parcours LNB indique déjà ce club dans sa ligue cette saison (licence en attente…), sauf s'ils
-          ont déjà joué cette saison dans une autre ligue pro LNB (parcours pas encore mis à jour) ;
+          <b>Arrivée</b> : un joueur ne compte pas pour les journées jouées avant le début de sa licence (ou son premier
+          match, s'il est plus tôt).
         </li>
         <li>
-          les recrues ajoutées à la main (pigiste médical, premier contrat en France…), avec leur <b>date d'arrivée</b>{" "}
-          : elles ne comptent pas pour les journées jouées avant.
+          <b>Licence plus courte que la saison</b> (joker médical, contrat court, départ) : le joueur est listé, mais ne
+          reçoit pas de minutes. La projection porte sur l'effectif durable de l'équipe ; un joker remplace un blessé
+          qui, lui, revient.
         </li>
+        <li>Un transfert entre deux clubs n'est pris en compte qu'une fois enregistré par la LNB.</li>
       </ul>
       <p>
         Pour chaque saison et chaque ligue, on utilise : matchs, minutes, points, tirs réussis et tentés, lancers francs
@@ -519,6 +525,10 @@ function Strength({ leagues, shared }: Ctx) {
           Les joueurs <b>absents</b> (blessure longue, mise à l'écart : onglet Absents) ne reçoivent aucune minute
           pendant leur absence ; les suivants remontent dans la rotation.
         </li>
+        <li>
+          Les joueurs dont la <b>licence est plus courte que la saison</b> (joker médical, contrat court, départ : voir
+          « Données utilisées ») ne reçoivent pas de minutes non plus.
+        </li>
       </ul>
       <p>
         Le tableau des équipes affiche la force <b>relative</b> : l'écart avec la moyenne des équipes de la ligue.
@@ -732,8 +742,8 @@ function Limits() {
       </li>
       <li>
         <b>Absences</b> prises en compte seulement si elles sont saisies ; un absent avec une date de retour reste
-        compté absent pour tous les matchs restants. Transferts en cours de saison : les arrivées hors effectif LNB sont
-        saisies à la main avec leur date ; les départs ne sont pas gérés (le joueur disparaît de tout l'historique).
+        compté absent pour tous les matchs restants. Transferts et départs : pris en compte quand la LNB les enregistre
+        (dates de licence) ; un joker médical n'est pas compté, même pendant la blessure du joueur qu'il remplace.
       </li>
       <li>
         <b>Égalités</b> : les critères « points marqués » du règlement LNB et le classement en dernier d'une équipe

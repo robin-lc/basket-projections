@@ -65,10 +65,12 @@ export const rosterPlayerSchema = z.object({
   }),
   gs40: z.number().nullable(),
   fill: z.number(),
-  /** not on the official LNB roster yet: added from his career */
+  /** not on the official LNB roster yet: licensed in the team (LNB API), found through his career */
   off_roster: z.boolean().optional(),
-  /** signed during the season, on this date */
+  /** start of his licence in the team (LNB API) */
   since: z.string().optional(),
+  /** end of a licence shorter than the season: medical joker, short contract, departure */
+  until: z.string().optional(),
 });
 
 export const rosterSchema = z.object({
@@ -105,6 +107,8 @@ const snapshotPlayerSchema = z.object({
   fill: z.number(),
   absent: z.boolean(),
   inactive: z.boolean(),
+  /** end of a licence shorter than the season: listed without minutes */
+  until: z.string().nullable(),
   espoir: z.boolean(),
 });
 
