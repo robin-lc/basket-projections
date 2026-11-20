@@ -1,6 +1,6 @@
 Joueurs d'Élite 2 2026/2027 sans note
 =====================================
-25 joueurs sur 277, dont 6 dans la rotation de leur équipe [rotation].
+25 joueurs sur 277, dont 3 dans la rotation de leur équipe [rotation].
 Seuil : 250 minutes retenues sur les 3 dernières saisons (poids 3/2/1 ; Espoirs et ligues hors LNB comptés à moitié) + saison en cours.
 Priorité : les joueurs [rotation] des groupes 1 et 2, leur page Proballers « Totaux » complète leur équipe.
 
@@ -25,7 +25,7 @@ Vichy
 ---------------------------------------------------------------------------------------
 
 Aix-Maurienne
-  - Aboubacar Konaté (France) [rotation] — 108 min retenues sur 250 — Élite 2 2025/2026 : 8 min, Espoirs Élite 2 2025/2026 : 200 min
+  - Aboubacar Konaté (France) — 108 min retenues sur 250 — Élite 2 2025/2026 : 8 min, Espoirs Élite 2 2025/2026 : 200 min
   - Ange Buzer (France) — 214 min retenues sur 250 — Espoirs Élite 2025/2026 : 429 min — dernier club : Besançon AC (NM1) (2023-25)
   - Ilari Seppala (Finland) [rotation] — 170 min retenues sur 250 — Élite 2 2023/2024 : 510 min — dernier club : Saint-Chamond (Élite 2) (2022-24)
 
@@ -34,7 +34,7 @@ Fos-sur-Mer
   - Tao Halbwachs (France) — 124 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 371 min — dernier club : Fos Provence (NM3) (2025-26)
 
 Gries-Souffel
-  - Jules Grotzinger (France) [rotation] — 235 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 137 min, Élite 2 2025/2026 : 1 min, Espoirs Élite 2 2025/2026 : 378 min
+  - Jules Grotzinger (France) — 235 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 137 min, Élite 2 2025/2026 : 1 min, Espoirs Élite 2 2025/2026 : 378 min
 
 Orléans
   - Dan Boudine (France) — 196 min retenues sur 250 — Espoirs Élite 2 2025/2026 : 392 min — dernier club : Orléans (ELITE 2) (2025-26)
@@ -50,7 +50,7 @@ Rouen
 
 Blois
   - Elyon Mosengo Masa (France) — 198 min retenues sur 250 — Espoirs Élite 2023/2024 : 17 min, Espoirs Élite 2 2024/2025 : 258 min, Espoirs Élite 2 2025/2026 : 218 min
-  - Quentin Le Carrer (France) [rotation] — 229 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 290 min, Élite 2 2025/2026 : 3 min, Espoirs Élite 2 2025/2026 : 259 min — dernier club : Blois (Espoirs Élite 2) (2024-25)
+  - Quentin Le Carrer (France) — 229 min retenues sur 250 — Espoirs Élite 2 2024/2025 : 290 min, Élite 2 2025/2026 : 3 min, Espoirs Élite 2 2025/2026 : 259 min — dernier club : Blois (Espoirs Élite 2) (2024-25)
 
 Gries-Souffel
   - Dylan Kadima Ntoso (France) — 189 min retenues sur 250 — Espoirs Élite 2025/2026 : 378 min
