@@ -58092,68 +58092,14 @@
   },
   "absents": [
     {
-      "name": "Karl Chris Zamatta",
-      "team": "Dijon",
-      "position": "4 - Ailier fort",
-      "rating": 32,
-      "since": "2026-10-09",
-      "missed": 8
-    },
-    {
-      "name": "Sohann Mendy",
-      "team": "Chalon/Saône",
-      "position": "5 - Pivot",
-      "rating": 34,
-      "since": "2026-10-10",
-      "missed": 8
-    },
-    {
-      "name": "Jahvon Blair",
-      "team": "Roanne",
-      "position": "2 - Arrière",
-      "rating": 69,
-      "since": "2026-10-31",
-      "missed": 5
-    },
-    {
-      "name": "Ylan Lanza",
-      "team": "Strasbourg",
-      "position": "4 - Ailier fort",
-      "rating": 24,
-      "since": "2026-10-11",
-      "missed": 9
-    },
-    {
-      "name": "Nicolas Lang",
-      "team": "Limoges",
-      "position": "3 - Ailier",
-      "rating": 68,
-      "since": "2026-11-14",
-      "missed": 3
-    },
-    {
-      "name": "Abdoul Ba",
-      "team": "Nancy",
-      "position": "5 - Pivot",
-      "rating": 36,
-      "since": "2026-10-10",
-      "missed": 8
-    },
-    {
-      "name": "Kany N'Kouka",
-      "team": "Nancy",
-      "position": "5 - Pivot",
-      "rating": 21,
-      "since": "2026-11-07",
-      "missed": 4
-    },
-    {
       "name": "Godwin Omenaka",
       "team": "Boulazac",
       "position": "5 - Pivot",
       "rating": 54,
       "since": "2026-11-06",
-      "missed": 4
+      "back": null,
+      "missed": 4,
+      "gone": false
     },
     {
       "name": "Hugo Lasalvary",
@@ -58161,15 +58107,49 @@
       "position": "1/2 - Meneur/Arrière",
       "rating": 18,
       "since": "2026-10-10",
-      "missed": 8
+      "back": null,
+      "missed": 8,
+      "gone": false
     },
     {
-      "name": "Sohan Boungo",
-      "team": "Gravelines-Dunkerque",
-      "position": "1/2 - Meneur/Arrière",
-      "rating": 20,
+      "name": "Jelani Kante",
+      "team": "Chalon/Saône",
+      "position": "2/3 - Arrière/Ailier",
+      "rating": 17,
       "since": "2026-10-10",
-      "missed": 8
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Klark Riethauser",
+      "team": "Chalon/Saône",
+      "position": "3 - Ailier",
+      "rating": 33,
+      "since": "2026-10-10",
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Sohann Mendy",
+      "team": "Chalon/Saône",
+      "position": "5 - Pivot",
+      "rating": 34,
+      "since": "2026-10-10",
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Karl Chris Zamatta",
+      "team": "Dijon",
+      "position": "4 - Ailier fort",
+      "rating": 32,
+      "since": "2026-10-09",
+      "back": null,
+      "missed": 8,
+      "gone": false
     },
     {
       "name": "César Thenawha Nougha",
@@ -58177,7 +58157,339 @@
       "position": "4/5 - Ailier fort/Pivot",
       "rating": 13,
       "since": "2026-10-10",
-      "missed": 8
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Sohan Boungo",
+      "team": "Gravelines-Dunkerque",
+      "position": "1/2 - Meneur/Arrière",
+      "rating": 20,
+      "since": "2026-10-10",
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Tanguy Peyre",
+      "team": "Gravelines-Dunkerque",
+      "position": "3/4 - Ailier/Ailier fort",
+      "rating": 1,
+      "since": "2026-10-10",
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Afény Cognet",
+      "team": "Le Mans",
+      "position": "1 - Meneur",
+      "rating": 20,
+      "since": "2026-10-11",
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Nicolas Lang",
+      "team": "Limoges",
+      "position": "3 - Ailier",
+      "rating": 68,
+      "since": "2026-11-14",
+      "back": null,
+      "missed": 3,
+      "gone": false
+    },
+    {
+      "name": "Noam Masdieu-Reynaert",
+      "team": "Limoges",
+      "position": "1/2 - Meneur/Arrière",
+      "rating": 41,
+      "since": "2026-10-09",
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Sidy Sene",
+      "team": "Limoges",
+      "position": "5 - Pivot",
+      "rating": 10,
+      "since": "2026-10-09",
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Arthur Gruszka",
+      "team": "Lyon-Villeurbanne",
+      "position": "3 - Ailier",
+      "rating": 24,
+      "since": "2026-10-11",
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Benjamin Ruol",
+      "team": "Lyon-Villeurbanne",
+      "position": "2 - Arrière",
+      "rating": 26,
+      "since": "2026-10-11",
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Devon Agot Fortes",
+      "team": "Lyon-Villeurbanne",
+      "position": "1 - Meneur",
+      "rating": 24,
+      "since": "2026-10-11",
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Noha Sylves",
+      "team": "Lyon-Villeurbanne",
+      "position": "5 - Pivot",
+      "rating": 23,
+      "since": "2026-10-11",
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Abdoul Ba",
+      "team": "Nancy",
+      "position": "5 - Pivot",
+      "rating": 36,
+      "since": "2026-10-10",
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Kany N'Kouka",
+      "team": "Nancy",
+      "position": "5 - Pivot",
+      "rating": 21,
+      "since": "2026-11-07",
+      "back": null,
+      "missed": 4,
+      "gone": false
+    },
+    {
+      "name": "Théo Chaney",
+      "team": "Nancy",
+      "position": "1/2 - Meneur/Arrière",
+      "rating": 19,
+      "since": "2026-10-10",
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Emeric Yomi",
+      "team": "Roanne",
+      "position": "4/5 - Ailier fort/Pivot",
+      "rating": 10,
+      "since": "2026-10-11",
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Jahvon Blair",
+      "team": "Roanne",
+      "position": "2 - Arrière",
+      "rating": 69,
+      "since": "2026-10-31",
+      "back": null,
+      "missed": 5,
+      "gone": false
+    },
+    {
+      "name": "Deh-Dimitri Azema",
+      "team": "Saint-Quentin",
+      "position": "4 - Ailier fort",
+      "rating": 4,
+      "since": "2026-10-11",
+      "back": null,
+      "missed": 9,
+      "gone": false
+    },
+    {
+      "name": "Noa Mani",
+      "team": "Saint-Quentin",
+      "position": "1 - Meneur",
+      "rating": 0,
+      "since": "2026-10-11",
+      "back": null,
+      "missed": 9,
+      "gone": false
+    },
+    {
+      "name": "Romain Berthelin",
+      "team": "Saint-Quentin",
+      "position": "1 - Meneur",
+      "rating": 15,
+      "since": "2026-10-17",
+      "back": null,
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Yenge Diangitukwa",
+      "team": "Strasbourg",
+      "position": "1 - Meneur",
+      "rating": 23,
+      "since": "2026-10-11",
+      "back": null,
+      "missed": 9,
+      "gone": false
+    },
+    {
+      "name": "Ylan Lanza",
+      "team": "Strasbourg",
+      "position": "4 - Ailier fort",
+      "rating": 24,
+      "since": "2026-10-11",
+      "back": null,
+      "missed": 9,
+      "gone": false
+    },
+    {
+      "name": "Bastien Courant",
+      "team": "Boulazac",
+      "position": "5 - Pivot",
+      "rating": 9,
+      "since": "2026-10-10",
+      "back": "2026-10-31",
+      "missed": 5,
+      "gone": false
+    },
+    {
+      "name": "Hugo Robineau",
+      "team": "Bourg-en-Bresse",
+      "position": "1/2 - Meneur/Arrière",
+      "rating": 95,
+      "since": "2026-10-10",
+      "back": "2026-10-24",
+      "missed": 4,
+      "gone": false
+    },
+    {
+      "name": "Yanis Tonnellier",
+      "team": "Chalon/Saône",
+      "position": "4/5 - Ailier fort/Pivot",
+      "rating": 19,
+      "since": "2026-10-17",
+      "back": "2026-11-14",
+      "missed": 6,
+      "gone": false
+    },
+    {
+      "name": "Miralem Halilovic",
+      "team": "Cholet",
+      "position": "5 - Pivot",
+      "rating": null,
+      "since": "2026-10-24",
+      "back": "2026-11-14",
+      "missed": 6,
+      "gone": false
+    },
+    {
+      "name": "Neal Quinn",
+      "team": "Gravelines-Dunkerque",
+      "position": "5 - Pivot",
+      "rating": 92,
+      "since": "2026-10-10",
+      "back": "2026-10-24",
+      "missed": 4,
+      "gone": false
+    },
+    {
+      "name": "Vafessa Fofana",
+      "team": "Gravelines-Dunkerque",
+      "position": "3/4 - Ailier/Ailier fort",
+      "rating": 13,
+      "since": "2026-10-10",
+      "back": "2026-11-06",
+      "missed": 6,
+      "gone": false
+    },
+    {
+      "name": "Madiba Diaby-Cisse",
+      "team": "Le Mans",
+      "position": "3/4 - Ailier/Ailier fort",
+      "rating": 27,
+      "since": "2026-10-11",
+      "back": "2026-10-24",
+      "missed": 4,
+      "gone": false
+    },
+    {
+      "name": "Jean-Fabrice Dossou",
+      "team": "Limoges",
+      "position": "5 - Pivot",
+      "rating": 50,
+      "since": "2026-10-09",
+      "back": "2026-10-25",
+      "missed": 4,
+      "gone": false
+    },
+    {
+      "name": "Mathis Dossou-Yovo",
+      "team": "Lyon-Villeurbanne",
+      "position": "5 - Pivot",
+      "rating": 99,
+      "since": "2026-10-11",
+      "back": "2026-11-15",
+      "missed": 7,
+      "gone": false
+    },
+    {
+      "name": "Jeremy Morgan",
+      "team": "Paris",
+      "position": "2/3 - Arrière/Ailier",
+      "rating": 63,
+      "since": "2026-10-11",
+      "back": "2026-10-25",
+      "missed": 4,
+      "gone": false
+    },
+    {
+      "name": "Heyrold Nathan Assira Engoute",
+      "team": "Pau-Lacq-Orthez",
+      "position": "3 - Ailier",
+      "rating": 5,
+      "since": "2026-10-17",
+      "back": "2026-10-31",
+      "missed": 4,
+      "gone": false
+    },
+    {
+      "name": "Boubacar-Sidy Traore",
+      "team": "Strasbourg",
+      "position": "1 - Meneur",
+      "rating": 34,
+      "since": "2026-10-11",
+      "back": "2026-10-24",
+      "missed": 4,
+      "gone": false
+    },
+    {
+      "name": "Miguell Nguidjol",
+      "team": "Strasbourg",
+      "position": "2/3 - Arrière/Ailier",
+      "rating": 2,
+      "since": "2026-10-11",
+      "back": "2026-10-24",
+      "missed": 4,
+      "gone": false
     }
   ]
 }

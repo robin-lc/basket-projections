@@ -198,6 +198,40 @@ def absences(roster, index, cutoff):
     return out
 
 
+def absence_history(roster, index, history, today):
+    """Every absence that changed the projection of a journée (absent, and in the rotation otherwise), as one episode:
+    "since" = when he became absent (3rd game missed, as in the calculation), "back" = first game played again (None:
+    still absent), "missed" = games missed in a row, "gone" = his licence ended during the absence."""
+    team_games, played = index
+    players = {(t["id"], f"{p['first_name']} {p['last_name']}"): (p, t) for t in roster["teams"] for p in t["players"]}
+    episodes = {}
+    for snap in history:
+        for tid, team in snap["teams"].items():
+            for p in team["players"]:
+                if p["absent"] and p["would_play"]:
+                    episodes[(tid, p["name"], p["absent_since"])] = p  # the latest journée wins (rating)
+    out = []
+    for (tid, name, since), p in episodes.items():
+        player, team = players[(tid, name)]
+        dates = sorted(d for d in team_games[tid] if player.get("since", "") <= d and (not player.get("until") or d <= player["until"]))
+        mine = played[str(player["id"])]
+        back = next((d for d in dates if d > since and d in mine), None)
+        last_played = max((d for d in mine if d < since), default="")
+        out.append(
+            {
+                "name": name,
+                "team": team["name"],
+                "position": p["position"],
+                "rating": p["rating"]["global"] if p["rating"] else None,
+                "since": since,
+                "back": back,
+                "missed": sum(1 for d in dates if last_played < d and (back is None or d < back)),
+                "gone": back is None and player.get("until", "9999") < today,
+            }
+        )
+    return sorted(out, key=lambda a: (a["back"] is not None or a["gone"], a["team"], a["name"]))
+
+
 def build_teams(roster, info, day="9999", started=None, absent=None):
     """Team strength from the players' ratings `info` (rating.rate_players). Rated players take the rotation minutes
     first (by GS40); unrated players, whose GS40 is mostly their position mean, only fill the remaining slots, the
@@ -434,20 +468,8 @@ def main():
         "teams": teams,
         "history": history,
         "method": method(ctx, matches),
-        # absences of the latest snapshot that change the projection: players who would play if they were not absent
-        "absents": [
-            {
-                "name": p["name"],
-                "team": t["name"],
-                "position": p["position"],
-                "rating": p["rating"]["global"] if p["rating"] else None,
-                "since": p["absent_since"],
-                "missed": p["missed"],
-            }
-            for t in teams
-            for p in history[-1]["teams"][t["id"]]["players"]
-            if p["absent"] and p["would_play"]
-        ],
+        # every absence of the season that changed a projection: current ones first, then the past ones
+        "absents": absence_history(roster, index, history, today),
     }
     write_json(L["teams"], out, indent=2)
     for i, t in enumerate(teams, 1):

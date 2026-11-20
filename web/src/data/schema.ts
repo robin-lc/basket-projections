@@ -221,14 +221,20 @@ export const teamsFileSchema = z.object({
   history: z.array(snapshotSchema).nonempty(),
   method: methodSchema,
   absents: z.array(
-    /** detected absences of the latest journée that change the projection (would_play) */
+    /** every absence of the season that changed the projection of a journée (absent and would_play), as episodes */
     z.object({
       name: z.string(),
       team: z.string(),
       position: z.string(),
       rating: z.number().int().nullable(),
+      /** when he became absent: 3rd game missed in a row */
       since: z.string(),
+      /** first game played again, null: still absent */
+      back: z.string().nullable(),
+      /** games missed in a row */
       missed: z.number().int(),
+      /** his licence ended during the absence */
+      gone: z.boolean(),
     }),
   ),
 });

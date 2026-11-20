@@ -1,11 +1,26 @@
+import { useState } from "react";
 import { useLeagueData } from "../../app/useLeagueData";
+import type { Absent } from "../../data/schema";
 import { isoToFr } from "../../lib/format";
 import styles from "./AbsentsPage.module.css";
 
-/** Absents: the players detected absent at the latest journée (3 games in a row without playing) who would play. */
+type Filter = "" | "current" | "past";
+
+const isCurrent = (a: Absent) => a.back === null && !a.gone;
+
+function Status({ absence }: { absence: Absent }) {
+  if (absence.gone) return <span className="badge">Parti</span>;
+  if (absence.back !== null) return <span className={`badge ${styles.back ?? ""}`}>Revenu</span>;
+  return <span className={`badge ${styles.current ?? ""}`}>En cours</span>;
+}
+
+/** Absents: every absence detected this season (3 games in a row without playing) that changed a projection. */
 export function AbsentsPage() {
   const { league, teams } = useLeagueData();
-  const list = [...teams.absents].sort((x, y) => x.team.localeCompare(y.team) || x.name.localeCompare(y.name));
+  const [filter, setFilter] = useState<Filter>("");
+  // from the engine: current absences first, then the past ones
+  const list = teams.absents.filter((a) => filter === "" || (filter === "current" ? isCurrent(a) : !isCurrent(a)));
+  const current = teams.absents.filter(isCurrent).length;
 
   return (
     <>
@@ -15,9 +30,23 @@ export function AbsentsPage() {
         Détectés automatiquement à partir des feuilles de match : un joueur qui n'a joué aucune minute lors des 3
         derniers matchs de son équipe est considéré absent (blessure, mise à l'écart… la cause n'est pas connue), à
         partir de ce 3<sup>e</sup> match. Il ne reçoit plus de minutes dans la force de son équipe, et revient dès qu'il
-        rejoue. Seuls les absents qui feraient partie de la rotation sont listés ; les autres ne changent rien à la
-        projection.
+        rejoue. Sont listées toutes les absences de la saison qui ont changé la projection d'au moins une journée (le
+        joueur aurait fait partie de la rotation).
       </p>
+      <div className="filters">
+        <select
+          aria-label="Absences"
+          value={filter}
+          onChange={(e) => {
+            const v = e.target.value;
+            setFilter(v === "current" || v === "past" ? v : "");
+          }}
+        >
+          <option value="">{`Toutes les absences (${teams.absents.length})`}</option>
+          <option value="current">{`En cours (${current})`}</option>
+          <option value="past">{`Terminées (${teams.absents.length - current})`}</option>
+        </select>
+      </div>
       <div className={`wrap ${styles.wrap}`}>
         <table>
           <thead>
@@ -27,19 +56,21 @@ export function AbsentsPage() {
               <th>Poste</th>
               <th className="num">Note</th>
               <th>Absent depuis</th>
+              <th>Retour</th>
               <th className="num">Matchs manqués</th>
+              <th>Statut</th>
             </tr>
           </thead>
           <tbody>
             {list.length === 0 && (
               <tr>
-                <td className="empty" colSpan={6}>
-                  Aucun absent pour le moment.
+                <td className="empty" colSpan={8}>
+                  Aucune absence.
                 </td>
               </tr>
             )}
             {list.map((a) => (
-              <tr key={`${a.team}-${a.name}`}>
+              <tr key={`${a.team}-${a.name}-${a.since}`}>
                 <td>{a.name}</td>
                 <td className="clip" title={a.team}>
                   {a.team}
@@ -47,7 +78,11 @@ export function AbsentsPage() {
                 <td>{a.position || "—"}</td>
                 {a.rating === null ? <td className="num muted">non noté</td> : <td className="num">{a.rating}</td>}
                 <td>{isoToFr(a.since)}</td>
+                {a.back === null ? <td className="muted">—</td> : <td>{isoToFr(a.back)}</td>}
                 <td className="num">{a.missed}</td>
+                <td>
+                  <Status absence={a} />
+                </td>
               </tr>
             ))}
           </tbody>

@@ -1,3 +1,14 @@
 .wrap {
   max-height: none;
 }
+
+.current {
+  background: color-mix(in oklab, var(--orange) 16%, var(--surface));
+  color: var(--bad-text);
+  font-weight: 600;
+}
+
+.back {
+  background: color-mix(in oklab, var(--good) 14%, var(--surface));
+  color: var(--good-text);
+}

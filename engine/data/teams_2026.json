@@ -79723,44 +79723,24 @@
   },
   "absents": [
     {
-      "name": "Quentin Le Carrer",
-      "team": "Blois",
-      "position": "1/2 - Meneur/Arrière",
-      "rating": 21,
-      "since": "2026-11-07",
-      "missed": 5
-    },
-    {
-      "name": "Christopher Manerlax",
-      "team": "Nantes",
-      "position": "5 - Pivot",
-      "rating": 42,
-      "since": "2026-10-23",
-      "missed": 7
-    },
-    {
-      "name": "Alain Nkombe",
-      "team": "Quimper",
-      "position": "1 - Meneur",
-      "rating": 10,
-      "since": "2026-11-17",
-      "missed": 3
-    },
-    {
-      "name": "Hugo Colette",
-      "team": "Hyères-Toulon",
+      "name": "Enzo Oudart",
+      "team": "Aix-Maurienne",
       "position": "2 - Arrière",
-      "rating": 5,
+      "rating": 35,
       "since": "2026-10-09",
-      "missed": 10
+      "back": null,
+      "missed": 10,
+      "gone": false
     },
     {
-      "name": "Youri Golitin",
-      "team": "Antibes",
-      "position": "4 - Ailier fort",
-      "rating": 36,
-      "since": "2026-10-25",
-      "missed": 7
+      "name": "Romain Hoeltzel",
+      "team": "Aix-Maurienne",
+      "position": "1 - Meneur",
+      "rating": 22,
+      "since": "2026-10-09",
+      "back": null,
+      "missed": 10,
+      "gone": false
     },
     {
       "name": "Lenny Nahounou",
@@ -79768,71 +79748,39 @@
       "position": "4/5 - Ailier fort/Pivot",
       "rating": 12,
       "since": "2026-10-16",
-      "missed": 9
+      "back": null,
+      "missed": 9,
+      "gone": false
     },
     {
-      "name": "Christian Nelson",
-      "team": "Denain",
+      "name": "Youri Golitin",
+      "team": "Antibes",
       "position": "4 - Ailier fort",
-      "rating": 68,
-      "since": "2026-11-06",
-      "missed": 5
+      "rating": 36,
+      "since": "2026-10-25",
+      "back": null,
+      "missed": 7,
+      "gone": false
     },
     {
-      "name": "Yves Castanier",
-      "team": "Poitiers",
+      "name": "Quentin Le Carrer",
+      "team": "Blois",
       "position": "1/2 - Meneur/Arrière",
-      "rating": 44,
-      "since": "2026-10-09",
-      "missed": 11
+      "rating": 21,
+      "since": "2026-11-07",
+      "back": null,
+      "missed": 5,
+      "gone": false
     },
     {
-      "name": "Vincent Vent",
-      "team": "Rouen",
-      "position": "4/5 - Ailier fort/Pivot",
-      "rating": 65,
-      "since": "2026-10-23",
-      "missed": 7
-    },
-    {
-      "name": "Elian Benitez",
-      "team": "Vichy",
-      "position": "1 - Meneur",
-      "rating": 46,
-      "since": "2026-10-16",
-      "missed": 9
-    },
-    {
-      "name": "Maël Hamon-Crespin",
-      "team": "SCABB Saint-Étienne-Métropole",
-      "position": "4 - Ailier fort",
-      "rating": 44,
-      "since": "2026-11-17",
-      "missed": 3
-    },
-    {
-      "name": "Gabin Lefort",
-      "team": "SCABB Saint-Étienne-Métropole",
-      "position": "4 - Ailier fort",
-      "rating": 29,
-      "since": "2026-10-09",
-      "missed": 10
-    },
-    {
-      "name": "Sasha Derradji",
-      "team": "La Rochelle",
-      "position": "1 - Meneur",
-      "rating": 94,
-      "since": "2026-10-30",
-      "missed": 6
-    },
-    {
-      "name": "Karl Djopmo Komguep",
-      "team": "La Rochelle",
+      "name": "Karl-Randell Kouame-Zeze",
+      "team": "Caen",
       "position": "2 - Arrière",
-      "rating": 28,
-      "since": "2026-10-23",
-      "missed": 7
+      "rating": 24,
+      "since": "2026-10-09",
+      "back": null,
+      "missed": 10,
+      "gone": false
     },
     {
       "name": "Lee Moore",
@@ -79840,7 +79788,9 @@
       "position": "2 - Arrière",
       "rating": 99,
       "since": "2026-11-06",
-      "missed": 5
+      "back": null,
+      "missed": 5,
+      "gone": false
     },
     {
       "name": "Sofiane Briki",
@@ -79848,31 +79798,39 @@
       "position": "2 - Arrière",
       "rating": 49,
       "since": "2026-11-13",
-      "missed": 4
+      "back": null,
+      "missed": 4,
+      "gone": false
     },
     {
-      "name": "Enzo Oudart",
-      "team": "Aix-Maurienne",
-      "position": "2 - Arrière",
-      "rating": 35,
+      "name": "Alban Lambinet",
+      "team": "Châlons-Reims",
+      "position": "4 - Ailier fort",
+      "rating": 16,
       "since": "2026-10-09",
-      "missed": 10
+      "back": null,
+      "missed": 10,
+      "gone": false
     },
     {
-      "name": "Ludovic Beyhurst",
-      "team": "Gries-Souffel",
-      "position": "1 - Meneur",
-      "rating": 54,
-      "since": "2026-11-17",
-      "missed": 3
+      "name": "Elliot Valcy",
+      "team": "Châlons-Reims",
+      "position": "1/2 - Meneur/Arrière",
+      "rating": 17,
+      "since": "2026-10-09",
+      "back": null,
+      "missed": 10,
+      "gone": false
     },
     {
-      "name": "Dylan Kadima Ntoso",
-      "team": "Gries-Souffel",
-      "position": "4/5 - Ailier fort/Pivot",
-      "rating": 23,
-      "since": "2026-10-10",
-      "missed": 10
+      "name": "Christian Nelson",
+      "team": "Denain",
+      "position": "4 - Ailier fort",
+      "rating": 68,
+      "since": "2026-11-06",
+      "back": null,
+      "missed": 5,
+      "gone": false
     },
     {
       "name": "Tao Halbwachs",
@@ -79880,7 +79838,309 @@
       "position": "1 - Meneur",
       "rating": 34,
       "since": "2026-10-30",
-      "missed": 6
+      "back": null,
+      "missed": 6,
+      "gone": false
+    },
+    {
+      "name": "Cheikh Tandia",
+      "team": "Gries-Souffel",
+      "position": "1 - Meneur",
+      "rating": 2,
+      "since": "2026-10-10",
+      "back": null,
+      "missed": 10,
+      "gone": false
+    },
+    {
+      "name": "Dylan Kadima Ntoso",
+      "team": "Gries-Souffel",
+      "position": "4/5 - Ailier fort/Pivot",
+      "rating": 23,
+      "since": "2026-10-10",
+      "back": null,
+      "missed": 10,
+      "gone": false
+    },
+    {
+      "name": "Ludovic Beyhurst",
+      "team": "Gries-Souffel",
+      "position": "1 - Meneur",
+      "rating": 54,
+      "since": "2026-11-17",
+      "back": null,
+      "missed": 3,
+      "gone": false
+    },
+    {
+      "name": "Hugo Colette",
+      "team": "Hyères-Toulon",
+      "position": "2 - Arrière",
+      "rating": 5,
+      "since": "2026-10-09",
+      "back": null,
+      "missed": 10,
+      "gone": false
+    },
+    {
+      "name": "Karl Djopmo Komguep",
+      "team": "La Rochelle",
+      "position": "2 - Arrière",
+      "rating": 28,
+      "since": "2026-10-23",
+      "back": null,
+      "missed": 7,
+      "gone": false
+    },
+    {
+      "name": "Sasha Derradji",
+      "team": "La Rochelle",
+      "position": "1 - Meneur",
+      "rating": 94,
+      "since": "2026-10-30",
+      "back": null,
+      "missed": 6,
+      "gone": false
+    },
+    {
+      "name": "Tayris Diabate",
+      "team": "La Rochelle",
+      "position": "3/4 - Ailier/Ailier fort",
+      "rating": 9,
+      "since": "2026-10-09",
+      "back": null,
+      "missed": 10,
+      "gone": false
+    },
+    {
+      "name": "Christopher Manerlax",
+      "team": "Nantes",
+      "position": "5 - Pivot",
+      "rating": 42,
+      "since": "2026-10-23",
+      "back": null,
+      "missed": 7,
+      "gone": false
+    },
+    {
+      "name": "Nya-Julien Doumbia",
+      "team": "Poitiers",
+      "position": "2/3 - Arrière/Ailier",
+      "rating": 20,
+      "since": "2026-10-30",
+      "back": null,
+      "missed": 7,
+      "gone": false
+    },
+    {
+      "name": "Yves Castanier",
+      "team": "Poitiers",
+      "position": "1/2 - Meneur/Arrière",
+      "rating": 44,
+      "since": "2026-10-09",
+      "back": null,
+      "missed": 11,
+      "gone": false
+    },
+    {
+      "name": "Alain Nkombe",
+      "team": "Quimper",
+      "position": "1 - Meneur",
+      "rating": 10,
+      "since": "2026-11-17",
+      "back": null,
+      "missed": 3,
+      "gone": false
+    },
+    {
+      "name": "Ephraim Masala",
+      "team": "Rouen",
+      "position": "4/5 - Ailier fort/Pivot",
+      "rating": 18,
+      "since": "2026-11-13",
+      "back": null,
+      "missed": 4,
+      "gone": false
+    },
+    {
+      "name": "Vincent Vent",
+      "team": "Rouen",
+      "position": "4/5 - Ailier fort/Pivot",
+      "rating": 65,
+      "since": "2026-10-23",
+      "back": null,
+      "missed": 7,
+      "gone": false
+    },
+    {
+      "name": "Gabin Lefort",
+      "team": "SCABB Saint-Étienne-Métropole",
+      "position": "4 - Ailier fort",
+      "rating": 29,
+      "since": "2026-10-09",
+      "back": null,
+      "missed": 10,
+      "gone": false
+    },
+    {
+      "name": "Maël Hamon-Crespin",
+      "team": "SCABB Saint-Étienne-Métropole",
+      "position": "4 - Ailier fort",
+      "rating": 44,
+      "since": "2026-11-17",
+      "back": null,
+      "missed": 3,
+      "gone": false
+    },
+    {
+      "name": "Elian Benitez",
+      "team": "Vichy",
+      "position": "1 - Meneur",
+      "rating": 46,
+      "since": "2026-10-16",
+      "back": null,
+      "missed": 9,
+      "gone": false
+    },
+    {
+      "name": "Aboubacar Konaté",
+      "team": "Aix-Maurienne",
+      "position": "3 - Ailier",
+      "rating": 33,
+      "since": "2026-10-16",
+      "back": "2026-11-17",
+      "missed": 8,
+      "gone": false
+    },
+    {
+      "name": "Quentin Le Carrer",
+      "team": "Blois",
+      "position": "1/2 - Meneur/Arrière",
+      "rating": 24,
+      "since": "2026-10-09",
+      "back": "2026-10-20",
+      "missed": 4,
+      "gone": false
+    },
+    {
+      "name": "Sofiane Briki",
+      "team": "Caen",
+      "position": "2 - Arrière",
+      "rating": 56,
+      "since": "2026-10-09",
+      "back": "2026-10-16",
+      "missed": 3,
+      "gone": false
+    },
+    {
+      "name": "Raphael Tahet",
+      "team": "Denain",
+      "position": "5 - Pivot",
+      "rating": 3,
+      "since": "2026-10-09",
+      "back": "2026-10-20",
+      "missed": 4,
+      "gone": false
+    },
+    {
+      "name": "Garlon Green",
+      "team": "Fos-sur-Mer",
+      "position": "3/4 - Ailier/Ailier fort",
+      "rating": 80,
+      "since": "2026-10-21",
+      "back": "2026-10-30",
+      "missed": 4,
+      "gone": false
+    },
+    {
+      "name": "Idrissa Ba",
+      "team": "Gries-Souffel",
+      "position": "5 - Pivot",
+      "rating": 79,
+      "since": "2026-10-10",
+      "back": "2026-10-16",
+      "missed": 3,
+      "gone": false
+    },
+    {
+      "name": "Jules Grotzinger",
+      "team": "Gries-Souffel",
+      "position": "2/3 - Arrière/Ailier",
+      "rating": 13,
+      "since": "2026-10-10",
+      "back": "2026-11-06",
+      "missed": 7,
+      "gone": false
+    },
+    {
+      "name": "Axel Julien",
+      "team": "Hyères-Toulon",
+      "position": "1 - Meneur",
+      "rating": 72,
+      "since": "2026-10-09",
+      "back": "2026-10-20",
+      "missed": 4,
+      "gone": false
+    },
+    {
+      "name": "Axel Julien",
+      "team": "Hyères-Toulon",
+      "position": "1 - Meneur",
+      "rating": 67,
+      "since": "2026-11-06",
+      "back": "2026-11-17",
+      "missed": 4,
+      "gone": false
+    },
+    {
+      "name": "Lionel Kouadio",
+      "team": "Orléans",
+      "position": "2 - Arrière",
+      "rating": 86,
+      "since": "2026-10-09",
+      "back": "2026-10-31",
+      "missed": 6,
+      "gone": false
+    },
+    {
+      "name": "Elie Ntowoa",
+      "team": "Poitiers",
+      "position": "4/5 - Ailier fort/Pivot",
+      "rating": 7,
+      "since": "2026-10-09",
+      "back": "2026-10-16",
+      "missed": 3,
+      "gone": false
+    },
+    {
+      "name": "Nya-Julien Doumbia",
+      "team": "Poitiers",
+      "position": "2/3 - Arrière/Ailier",
+      "rating": 26,
+      "since": "2026-10-09",
+      "back": "2026-10-16",
+      "missed": 3,
+      "gone": false
+    },
+    {
+      "name": "Zakaria Mechergui",
+      "team": "SCABB Saint-Étienne-Métropole",
+      "position": "2/3 - Arrière/Ailier",
+      "rating": 34,
+      "since": "2026-10-09",
+      "back": "2026-10-16",
+      "missed": 3,
+      "gone": false
+    },
+    {
+      "name": "Zakaria Mechergui",
+      "team": "SCABB Saint-Étienne-Métropole",
+      "position": "2/3 - Arrière/Ailier",
+      "rating": 28,
+      "since": "2026-10-30",
+      "back": "2026-11-06",
+      "missed": 3,
+      "gone": false
     }
   ]
 }
