@@ -182,35 +182,13 @@ def absent_on(day):
     return {a["name"].casefold() for a in absents() if (not a["start"] or a["start"] <= day) and (not a["end"] or day < a["end"])}
 
 
-def benched(roster, comp, lnb, cutoff, n):
-    """Ids (str) of the players without a minute in their team's last `n` games before `cutoff` (L["inactive_after"]).
-    Teams with fewer than `n` games played: nobody."""
-    if not n:
-        return set()
-    team_games, played = defaultdict(set), defaultdict(set)
-    for pid, p in lnb["players"].items():
-        for s in p["seasons"]:
-            if s["competition"] == comp:
-                for g in s["games"]:
-                    if g["match_time_utc"] <= cutoff:
-                        team_games[s["team"]].add(g["match_time_utc"])
-                        if g.get("min"):
-                            played[pid].add(g["match_time_utc"])
-    out = set()
-    for t in roster["teams"]:
-        last = sorted(team_games[t["id"]])[-n:]
-        if len(last) == n:
-            out |= {str(p["id"]) for p in t["players"] if not played[str(p["id"])] & set(last)}
-    return out
-
-
-def build_teams(roster, info, day="9999", benched=frozenset(), started=None):
+def build_teams(roster, info, day="9999", started=None):
     """Team strength from the players' ratings `info` (rating.rate_players). Rated players take the rotation minutes
     first (by GS40); unrated players, whose GS40 is mostly their position mean, only fill the remaining slots, the
     likely Espoirs last.
     Players absent on `day` play no minutes. Once a team has played (`started`: ids of the teams with a game, None = all),
     its unrated players without a minute in the league this season are "inactive" and play no minutes either: before its
-    first game nobody has any, so they all stay in the rotation. `benched` players (ids) are inactive too.
+    first game nobody has any, so they all stay in the rotation.
     Licence dates (fetch_roster.py): players who arrive after `day` ("since") are left out; players whose licence ends
     before the end of the season ("until": medical jokers, short contracts, departures) are listed without minutes, the
     season projection is about the team's lasting roster."""
@@ -222,7 +200,7 @@ def build_teams(roster, info, day="9999", benched=frozenset(), started=None):
         played = started is None or t["id"] in started
         # unrated with 0 minutes in the league this season while the team has played = probably just Espoirs: listed,
         # but not part of the rotation
-        idle = lambda x, played=played: (played and not x[1]["rating"] and not x[1]["data"]["cur"]) or str(x[0]["id"]) in benched
+        idle = lambda x, played=played: played and not x[1]["rating"] and not x[1]["data"]["cur"]
         # before the team's first game: an unrated player who played Espoirs, and no pro minutes, last season or this one
         youth = lambda x: (
             not x[1]["rating"]
@@ -346,7 +324,6 @@ def main():
             roster,
             rate_players(ctx, roster, cutoff),
             max(day, today) if j == last_j else day,
-            benched(roster, comp, lnb, cutoff, L["inactive_after"]),
             {team for _, home, away, _, _ in done for team in (home, away)},  # teams that have played
         )
         real = Counter()

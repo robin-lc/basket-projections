@@ -23,8 +23,6 @@ export const leagueSchema = z.object({
   name: z.string(),
   de: z.string(),
   le: z.string(),
-  /** out of the rotation after this many team games without playing; null: absences entered by hand only */
-  inactive_after: z.number().int().nullable(),
   labels: leagueLabelsSchema,
 });
 export const leaguesSchema = z.array(leagueSchema).nonempty();

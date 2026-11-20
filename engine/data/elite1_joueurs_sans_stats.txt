@@ -1,6 +1,6 @@
 Joueurs de Betclic Élite 2026/2027 sans note
 ============================================
-37 joueurs sur 253, dont 3 dans la rotation de leur équipe [rotation].
+37 joueurs sur 253, dont 1 dans la rotation de leur équipe [rotation].
 Seuil : 100 minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; Espoirs comptés à moitié) + saison en cours.
 Ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.
 
@@ -25,13 +25,13 @@ Cholet
 
 Gravelines-Dunkerque
   - Hassan Martin (United States of America) — dernier club : Hapoel Holon (Israël) (2025-26)
-  - L.J. Thorpe (United States of America) [rotation] — dernier club : Veolia Towers Hamburg (Allemagne) (2025-26)
+  - L.J. Thorpe (United States of America) — dernier club : Veolia Towers Hamburg (Allemagne) (2025-26)
   - Moussa Boune (France)
   - R.J. Nembhard (United States of America) — dernier club : Windy City Bulls (NBA G League) puis Valley Suns (NBA G League) (2025-26)
 
 Limoges
   - Chris Egwuatu (Switzerland) — dernier club : Bernex Basket (Suisse) (2025-26)
-  - Yael Masdieu-Reynaert (France) [rotation] — dernier club : Pôle France (NM1) (2024-26)
+  - Yael Masdieu-Reynaert (France) — dernier club : Pôle France (NM1) (2024-26)
 
 Lyon-Villeurbanne
   - Myles Cale (United States of America) — dernier club : FC Barcelone (Espagne) (2025-26)

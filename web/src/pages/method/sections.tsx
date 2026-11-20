@@ -460,9 +460,8 @@ function Ratings({ shared }: Ctx) {
   );
 }
 
-function Strength({ leagues, shared }: Ctx) {
+function Strength({ shared }: Ctx) {
   const rotation = shared.rotation.map((minutes, i) => ({ rank: i + 1, minutes }));
-  const benching = leagues.filter((l) => l.league.inactive_after !== null);
   return (
     <>
       <p>
@@ -513,14 +512,6 @@ function Strength({ leagues, shared }: Ctx) {
           passent après les autres. Une équipe qui a beaucoup recruté hors LNB est donc projetée, à la J0, avec une
           large part de joueurs « moyens » à leur poste.
         </li>
-        {benching.map((l) => (
-          <li key={l.league.key}>
-            <Only leagues={[l]} /> un joueur, noté ou non, qui n'a joué{" "}
-            <b>aucune minute lors des {l.league.inactive_after} derniers matchs</b> de son équipe (blessure, mise à
-            l'écart, départ) est lui aussi exclu de la rotation : sans saisie à la main des absences, c'est le seul
-            signal disponible dans les données LNB. Il y revient dès qu'il rejoue.
-          </li>
-        ))}
         <li>
           Les joueurs <b>absents</b> (blessure longue, mise à l'écart : onglet Absents) ne reçoivent aucune minute
           pendant leur absence ; les suivants remontent dans la rotation.
