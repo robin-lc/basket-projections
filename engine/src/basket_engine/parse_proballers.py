@@ -4,14 +4,15 @@ Save each page from the player's "Totaux" tab ("Page web, HTML uniquement"). Oth
 Each page is matched to a player of elite2_2026.json by name. Fix a wrong or missing match in MANUAL.
 """
 import difflib
-import glob
 import html
-import json
 import re
-import sys
 import unicodedata
 
-SRC = "data/proballers"
+from .league import LEAGUES
+from .paths import DATA
+from .store import read_json, write_json
+
+SRC = DATA / "proballers"
 MANUAL = {  # proballers id -> LNB person id, when the name matching fails or is wrong
     "259408": "10936",  # Nick McMullen -> Nicholas McMullen (Évreux)
     "244255": "10917",  # Achille Elouma -> Junior Elouma (Orléans)
@@ -98,10 +99,11 @@ def match(name, roster):
 
 def main():
     roster = {str(p["id"]): (p["first_name"], p["last_name"])
-              for t in json.load(open("data/elite2_2026.json", encoding="utf-8"))["teams"] for p in t["players"]}
+              for t in read_json(LEAGUES["e2"]["roster"])["teams"] for p in t["players"]}
     players, unmatched, skipped = {}, [], []
-    for f in sorted(glob.glob(f"{SRC}/*.html")):
-        page = open(f, encoding="utf-8").read()
+    for path in sorted(SRC.glob("*.html")):
+        f = f"data/proballers/{path.name}"  # kept in the output as before: relative to engine/
+        page = path.read_text(encoding="utf-8")
         tbs = tables(page)
         regular = next((t for t in tbs if [EN.get(h, h) for h in t["headers"][:3]] == ["Saison", "Equipe", "Ligue"]
                         and "FGM-FGA" in t["headers"]), None)
@@ -125,8 +127,7 @@ def main():
         else:
             unmatched.append(entry)
             print(f"???  {name:<28} pas trouvé dans l'effectif, ajoute-le à MANUAL")
-    with open("data/proballers_stats.json", "w", encoding="utf-8") as out:
-        json.dump({"players": players, "unmatched": unmatched}, out, ensure_ascii=False, indent=1)
+    write_json(DATA / "proballers_stats.json", {"players": players, "unmatched": unmatched}, indent=1)
     print(f"{len(players)} joueurs associés, {len(unmatched)} non associés, {len(skipped)} pages ignorées (pas une page Totaux)")
 
 
@@ -148,7 +149,3 @@ def selftest():
     t["rows"][0][8] = "40"  # 84 pts in 40 min
     assert season_rows(t)[0]["suspect_minutes"]
     print("selftest ok")
-
-
-if __name__ == "__main__":
-    selftest() if "--selftest" in sys.argv else main()

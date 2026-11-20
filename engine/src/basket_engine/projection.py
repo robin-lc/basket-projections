@@ -11,17 +11,17 @@ Simulated games also get a point margin, logistic around s × (k × Δpower + h)
 with the LNB rules (rank_tied).
 """
 import datetime
-import json
 import math
-import os
 import random
-import sys
 from collections import Counter, defaultdict
 
-import build_page
-import rating
-from league import L
-from rating import REF, SEASON, game_score, played_matches, prepare, rate_players, totals
+from . import export, rating
+from .league import selected
+from .paths import DATA
+from .rating import REF, SEASON, game_score, played_matches, prepare, rate_players, totals
+from .store import read_json, write_json
+
+L = selected()
 
 ROTATION = [33, 31, 29, 27, 25, 20, 15, 10, 6, 4]  # minutes by rank in the team, sums to 200 = 5 × 40
 SIMS = 10_000
@@ -170,10 +170,10 @@ def simulate(powers, k, h, s, sims=SIMS, seed=2026, played=None, track=()):
 def absents():
     """Long absences (injury...) from absents.txt: "Prénom Nom | raison | début | fin | source" per line, dates AAAA-MM-JJ,
     empty start = since the start of the season, empty end = unknown. Lines starting with # are comments."""
-    if not os.path.exists(L["absents"]):
+    if not L["absents"].exists():
         return []
     out = []
-    for line in open(L["absents"], encoding="utf-8"):
+    for line in L["absents"].read_text(encoding="utf-8").splitlines():
         if line.strip() and not line.lstrip().startswith("#"):
             name, reason, start, end, source = ([f.strip() for f in line.split("|")] + [""] * 4)[:5]
             out.append({"name": name, "reason": reason, "start": start, "end": end, "source": source})
@@ -219,7 +219,7 @@ def build_teams(roster, info, day="9999", benched=frozenset()):
         ps = [(p, info[str(p["id"])]) for p in t["players"] if p.get("since", "") <= day]
         is_out = lambda p: f"{p['first_name']} {p['last_name']}".casefold() in out
         # unrated with 0 Élite 2 minutes this season = probably just Espoirs: listed, but not part of the rotation
-        idle = lambda x: not x[1]["rating"] and not x[1]["data"]["cur"] or str(x[0]["id"]) in benched
+        idle = lambda x: (not x[1]["rating"] and not x[1]["data"]["cur"]) or str(x[0]["id"]) in benched
         order = sorted(ps, key=lambda x: (is_out(x[0]) or idle(x), not x[1]["rating"], -x[1]["fill"]))
         rotation = [{
             "name": f"{p['first_name']} {p['last_name']}", "position": p["position"],
@@ -269,12 +269,12 @@ def method(ctx, matches):
 
 
 def main():
-    lnb = json.load(open("data/lnb_stats.json", encoding="utf-8"))
-    roster = json.load(open(L["roster"], encoding="utf-8"))
+    lnb = read_json(DATA / "lnb_stats.json")
+    roster = read_json(L["roster"])
     players = {f"{p['first_name']} {p['last_name']}".casefold(): (p, t) for t in roster["teams"] for p in t["players"]}
     for a in absents():
         if a["name"].casefold() not in players:
-            print(f"{L['absents']} : « {a['name']} » introuvable dans l'effectif (orthographe de la page Joueurs)")
+            print(f"{L['absents'].name} : « {a['name']} » introuvable dans l'effectif (orthographe de la page Joueurs)")
     cal = calibrate(lnb)
     print(f"calibration: k={cal['k']:.3f}, s={cal['s']:.2f} pts, home win {cal['home_win']:.1%}, R²={cal['r2']:.2f} "
           f"on {cal['team_seasons']} team-seasons")
@@ -285,7 +285,7 @@ def main():
     matches = played_matches(comp, lnb)
     results = {(home, away): margin > 0 for _, home, away, margin, _ in matches}
     # schedule (fetch_calendar.py): next journée and remaining games
-    schedule = json.load(open(L["calendar"], encoding="utf-8"))["matches"]
+    schedule = read_json(L["calendar"])["matches"]
     # official journée of the calendar (a game brought forward or postponed keeps its journée)
     official = {(m["home"], m["away"]): m["journee"] for m in schedule}
     matches = [(official.get((h, a), jn), h, a, mg, t) for jn, h, a, mg, t in matches]
@@ -363,13 +363,12 @@ def main():
            "absents": [a | {"team": t["name"], "position": p["position"]}
                        for a in absents() if a["name"].casefold() in players
                        for p, t in [players[a["name"].casefold()]]]}
-    with open(L["teams"], "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=2)
+    write_json(L["teams"], out, indent=2)
     for i, t in enumerate(teams, 1):
         h = last[t["id"]]
         print(f"{i:2} {t['name']:<36} {h['wins']:4.1f}-{h['losses']:4.1f}  power {h['power_rel']:+.2f}  "
               f"1er {h['p_promotion']:5.1%}  PO {h['p_playoffs']:5.1%}  PI {h['p_playin']:5.1%}  releg {h['p_relegation']:5.1%}")
-    build_page.main(L)
+    export.league(L)
 
 
 def selftest():
@@ -389,7 +388,3 @@ def selftest():
     m = {("A", "B"): 1, ("B", "A"): -1, ("A", "C"): 30, ("C", "A"): -30, ("B", "C"): 1, ("C", "B"): 20}
     assert rank_tied(["B", "C", "A"], m, random.Random(0)) == ["A", "C", "B"]
     print("selftest ok")
-
-
-if __name__ == "__main__":
-    selftest() if "--selftest" in sys.argv else main()

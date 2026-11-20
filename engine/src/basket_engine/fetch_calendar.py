@@ -1,8 +1,10 @@
 """Dump the schedule of a league (--league e1|e2, every journée, played or not) from the LNB API to its calendar file."""
-import json
 
-from league import L
-from lnb_api import get
+from .league import selected
+from .lnb_api import get
+from .store import write_json
+
+L = selected()
 
 
 def main():
@@ -17,10 +19,5 @@ def main():
             matches.append({"journee": rnd, "time": m["match_time_utc"], "status": m["match_status"],
                             "home": home["external_id"], "away": away["external_id"], "venue": m["venue_name"]})
         rnd += 1
-    with open(L["calendar"], "w", encoding="utf-8") as f:
-        json.dump({"matches": matches}, f, ensure_ascii=False, indent=1)
+    write_json(L["calendar"], {"matches": matches}, indent=1)
     print(f"{rnd - 1} journées, {len(matches)} matchs")
-
-
-if __name__ == "__main__":
-    main()

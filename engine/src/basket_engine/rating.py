@@ -3,13 +3,14 @@ write a "rating" field into its roster file (elite2_2026.json...).
 
 Run after fetch_roster.py and fetch_lnb_stats.py.  `python3 scripts/rating.py --selftest` checks the math offline.
 """
-import json
-import os
-import sys
 from collections import Counter, defaultdict
 
-import build_page
-from league import L
+from . import export
+from .league import selected
+from .paths import DATA
+from .store import read_json, write_json
+
+L = selected()
 
 SEASON = 2026                      # current season (2026/2027)
 PAST = {2025: 3, 2024: 2, 2023: 1}  # season -> weight
@@ -22,7 +23,7 @@ REF = L["abbrev"]                  # the rated league, coefficient 1
 LNB_LEAGUES = {  # LNB API codes (PROB = Élite 2, ex-Pro B) -> leagues.json names
                "PROB": "France Élite 2", "PROA": "France Betclic Elite",
                "ESPA": "France Espoirs Betclic Elite", "ESPB": "France Espoirs Élite 2"}
-LEAGUES = json.load(open("data/leagues.json", encoding="utf-8"))
+LEAGUES = read_json(DATA / "leagues.json")
 _coefs = {l["name"]: l["coef"] for l in LEAGUES["leagues"]}
 PROVISIONAL = {abbrev: _coefs[name] for abbrev, name in LNB_LEAGUES.items()}
 STATS = ["pts", "fgm", "fga", "ftm", "fta", "orb", "drb", "ast", "stl", "blk", "tov", "pf"]
@@ -135,12 +136,12 @@ def proballers_history():
 
     Leagues already in lnb_stats.json are skipped. Coefficients come from leagues.json, never calibrated.
     """
-    if not L["proballers"] or not os.path.exists("data/proballers_stats.json"):
+    if not L["proballers"] or not (DATA / "proballers_stats.json").exists():
         return {}
     by_code = {c: l for l in LEAGUES["leagues"] for c in l["codes"]}
     fallback = LEAGUES["unknown_code_fallback"]
     out, unknown = defaultdict(list), Counter()
-    for pid, p in json.load(open("data/proballers_stats.json", encoding="utf-8"))["players"].items():
+    for pid, p in read_json(DATA / "proballers_stats.json")["players"].items():
         for s in p["seasons"]:
             if s["year"] not in PAST or not s["min"] or s.get("suspect_minutes"):
                 continue
@@ -190,8 +191,8 @@ def prepare(lnb):
     seasons = {pid: {s["competition"]: totals(s["games"]) for s in p["seasons"]} for pid, p in lnb["players"].items()}
     # ponytail: league coefficients are calibrated once on all data, not re-calibrated as of each journée
     coefs = calibrate(seasons, comps)
-    pb_pages = (set(json.load(open("data/proballers_stats.json", encoding="utf-8"))["players"])
-                if L["proballers"] and os.path.exists("data/proballers_stats.json") else set())
+    pb_pages = (set(read_json(DATA / "proballers_stats.json")["players"])
+                if L["proballers"] and (DATA / "proballers_stats.json").exists() else set())
 
     # Position means: last season of the rated league, minutes-weighted
     pos_tot = defaultdict(lambda: defaultdict(float))
@@ -268,8 +269,8 @@ def rate_players(ctx, roster, cutoff=None):
 
 
 def main():
-    lnb = json.load(open("data/lnb_stats.json", encoding="utf-8"))
-    roster = json.load(open(L["roster"], encoding="utf-8"))
+    lnb = read_json(DATA / "lnb_stats.json")
+    roster = read_json(L["roster"])
     info = rate_players(prepare(lnb), roster)
     for team in roster["teams"]:
         for pl in team["players"]:
@@ -277,15 +278,14 @@ def main():
 
     roster["min_threshold"] = RATED_MIN  # read by the data page
     roster["provisional_threshold"] = K
-    with open(L["roster"], "w", encoding="utf-8") as f:
-        json.dump(roster, f, ensure_ascii=False, indent=2)
+    write_json(L["roster"], roster, indent=2)
     players = [p for t in roster["teams"] for p in t["players"]]
     print(f"{sum(1 for p in players if p['rating'])}/{len(players)} players rated")
     for pl in sorted((p for p in players if p["rating"]), key=lambda p: -p["rating"]["global"])[:15]:
         r = pl["rating"]
         print(f"{r['global']:3} {pl['first_name']} {pl['last_name']} "
               f"(tir {r['tir']}, créa {r['creation']}, reb {r['rebond']}, déf {r['defense']})")
-    build_page.main(L)
+    export.league(L)
 
 
 def selftest():
@@ -299,7 +299,3 @@ def selftest():
     assert abs(game_score(per40(t)) - 19.8) < 1e-9
     assert age_factor("2004-01-01", 2023) == AGE_UP ** 3 and age_factor(None, 2023) == 1.0
     print("selftest ok")
-
-
-if __name__ == "__main__":
-    selftest() if "--selftest" in sys.argv else main()

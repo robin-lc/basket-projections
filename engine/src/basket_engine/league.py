@@ -1,16 +1,21 @@
-"""The leagues the scripts handle. Every script takes `--league e1|e2` (default e2 = Élite 2) and reads `L` from here.
+"""The leagues the engine handles. The CLI selects one (`--league e1|e2`) before importing the command modules,
+which read it once at import: `L = selected()`.
 
-Élite 2 keeps its historical file names (data/elite2_2026.json..., site/ at the root, the published URLs).
+Élite 2 keeps its historical file names (data/elite2_2026.json...).
 """
-import sys
+from typing import Any
+
+from .paths import DATA
+
+League = dict[str, Any]
 
 LEAGUES = {
     "e2": {
         "key": "e2", "name": "Élite 2", "de": "d'Élite 2", "le": "l'Élite 2", "competition_name": "ÉLITE 2",
         "competition": 318,  # ÉLITE 2 2026/2027, from competition/getMainCompetition
         "abbrev": "PROB",    # LNB API code of the league (PROB = Élite 2, ex-Pro B)
-        "roster": "data/elite2_2026.json", "calendar": "data/calendar_2026.json", "teams": "data/teams_2026.json",
-        "absents": "data/absents.txt", "sans_stats": "data/joueurs_sans_stats.txt", "site": "site",
+        "roster": DATA / "elite2_2026.json", "calendar": DATA / "calendar_2026.json", "teams": DATA / "teams_2026.json",
+        "absents": DATA / "absents.txt", "sans_stats": DATA / "joueurs_sans_stats.txt",
         # LNB career line of a player signed this season, e.g. "2026-27 | Caen (ELITE 2)"
         "career_tag": r"\(ELITE 2\)",
         # careers saying Élite 2 2026-27 although the web finds no such signing: Quinn, Boyer, I. Diallo
@@ -26,9 +31,9 @@ LEAGUES = {
         "key": "e1", "name": "Betclic Élite", "de": "de Betclic Élite", "le": "la Betclic Élite", "competition_name": "Betclic ÉLITE",
         "competition": 317,  # Betclic ÉLITE 2026/2027
         "abbrev": "PROA",
-        "roster": "data/elite1_2026.json", "calendar": "data/elite1_calendar_2026.json",
-        "teams": "data/elite1_teams_2026.json", "absents": "data/elite1_absents.txt",
-        "sans_stats": "data/elite1_joueurs_sans_stats.txt", "site": "site/elite1",
+        "roster": DATA / "elite1_2026.json", "calendar": DATA / "elite1_calendar_2026.json",
+        "teams": DATA / "elite1_teams_2026.json", "absents": DATA / "elite1_absents.txt",
+        "sans_stats": DATA / "elite1_joueurs_sans_stats.txt",
         # "(Betclic ELITE)", "(BETCLIC Elite)", "(-Betclic ELITE)" but not "(Espoirs ELITE)"
         "career_tag": r"(?i)\(-?betclic elite\)",
         "career_skip": set(),
@@ -44,13 +49,19 @@ LEAGUES = {
     },
 }
 
+# league fields the front reads (exported to leagues.json)
+PUBLIC = ("key", "name", "de", "le", "proballers", "inactive_after", "labels")
 
-def current():
-    args = sys.argv
-    key = args[args.index("--league") + 1] if "--league" in args else "e2"
-    if key not in LEAGUES:
-        sys.exit(f"--league : {key} inconnue ({', '.join(LEAGUES)})")
-    return LEAGUES[key]
+_selected: League | None = None
 
 
-L = current()
+def select(key: str) -> League:
+    global _selected
+    _selected = LEAGUES[key]
+    return _selected
+
+
+def selected() -> League:
+    if _selected is None:
+        raise RuntimeError("no league selected: run the engine through its CLI (python -m basket_engine ... --league e1|e2)")
+    return _selected

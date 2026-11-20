@@ -1,25 +1,27 @@
 """List the unrated players of a league (--league e1|e2) -> its joueurs_sans_stats file. Run after rating.py (and projection.py for rotations)."""
-import json
-import os
 import re
 from collections import defaultdict
 
-from league import L
-from rating import PAST, RATED_MIN, proballers_history
+from .league import selected
+from .paths import DATA
+from .rating import PAST, RATED_MIN, proballers_history
+from .store import read_json, write_text
+
+L = selected()
 
 NAMES = {"PROA": "Betclic Élite", "PROB": "Élite 2", "ESPA": "Espoirs Élite", "ESPB": "Espoirs Élite 2"}
 
 
 def main():
-    lnb = json.load(open("data/lnb_stats.json", encoding="utf-8"))
+    lnb = read_json(DATA / "lnb_stats.json")
     comps = {int(k): v for k, v in lnb["competitions"].items()}
-    roster = json.load(open(L["roster"], encoding="utf-8"))
-    pb_pages = (json.load(open("data/proballers_stats.json", encoding="utf-8"))["players"]
-                if L["proballers"] and os.path.exists("data/proballers_stats.json") else {})
+    roster = read_json(L["roster"])
+    pb_pages = (read_json(DATA / "proballers_stats.json")["players"]
+                if L["proballers"] and (DATA / "proballers_stats.json").exists() else {})
     pb = proballers_history()
     rotation = set()
-    if os.path.exists(L["teams"]):
-        proj = json.load(open(L["teams"], encoding="utf-8"))
+    if L["teams"].exists():
+        proj = read_json(L["teams"])
         last = proj["history"][-1]["teams"]  # latest journée
         # rotation = the players given minutes in the projection (same as the "data gap" of the Équipes page)
         rotation = {(t["name"], p["name"]) for t in proj["teams"] for p in last[str(t["id"])]["players"] if p["minutes"]}
@@ -110,11 +112,6 @@ def main():
             "-----------------------------------------------------------------------------------------------------------",
             *block(groups["page"]),
         ]
-    with open(L["sans_stats"], "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
-    print(f"{L['sans_stats']} : {total} joueurs ({len(groups['none'])} sans données, {len(groups['few'])} avec peu de minutes, "
+    write_text(L["sans_stats"], "\n".join(lines) + "\n")
+    print(f"{L['sans_stats'].name} : {total} joueurs ({len(groups['none'])} sans données, {len(groups['few'])} avec peu de minutes, "
           f"{len(groups['page'])} avec page mais trop peu de minutes), {in_rot} dans une rotation")
-
-
-if __name__ == "__main__":
-    main()

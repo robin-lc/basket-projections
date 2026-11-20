@@ -1,0 +1,23 @@
+[project]
+name = "basket-engine"
+version = "1.0.0"
+description = "Notes des joueurs et projections des équipes de Betclic Élite et d'Élite 2"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+basket-engine = "basket_engine.__main__:main"
+
+[dependency-groups]
+dev = ["ruff>=0.14"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.12"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "PTH", "RUF"]

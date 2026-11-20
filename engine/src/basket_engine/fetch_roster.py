@@ -1,10 +1,12 @@
 """Dump the teams + rosters of a league (--league e1|e2) from the LNB API to its roster file (elite2_2026.json...)."""
-import json
-import os
 import re
 
-from league import L
-from lnb_api import get, norm
+from .league import selected
+from .lnb_api import get, norm
+from .paths import DATA
+from .store import read_json, write_json
+
+L = selected()
 
 SIGNED = {"e2": [  # signings not on the LNB roster yet and without LNB career (first season in France): added by hand.
     # Negative id until the LNB has one; once the player is on the official roster (same name), only "since" is kept.
@@ -48,9 +50,9 @@ def signed_players(teams):
 def missing_players(teams):
     """Players whose LNB career says "2026-27 <team> (ELITE 2)" (L["career_tag"]) but who are not on the official roster yet
     (licence pending, injury...). Taken from lnb_stats.json (fetch_lnb_stats.py), when it exists."""
-    if not os.path.exists("data/lnb_stats.json"):
+    if not (DATA / "lnb_stats.json").exists():
         return
-    lnb = json.load(open("data/lnb_stats.json", encoding="utf-8"))
+    lnb = read_json(DATA / "lnb_stats.json")
     on_roster = {p["id"] for t in teams for p in t["players"]} | L["career_skip"]
     by_name = {norm(t["name"]): t for t in teams}
     for pid, p in lnb["players"].items():
@@ -98,10 +100,5 @@ def main():
 
     missing_players(teams)
     signed_players(teams)
-    with open(L["roster"], "w", encoding="utf-8") as f:
-        json.dump({"season": "2026/2027", "competition": L["competition_name"], "teams": teams}, f, ensure_ascii=False, indent=2)
+    write_json(L["roster"], {"season": "2026/2027", "competition": L["competition_name"], "teams": teams}, indent=2)
     print(f"{len(teams)} teams, {sum(len(t['players']) for t in teams)} players")
-
-
-if __name__ == "__main__":
-    main()

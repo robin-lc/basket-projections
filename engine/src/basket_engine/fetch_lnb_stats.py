@@ -7,14 +7,15 @@ ro/rd/rt (def/off/total rebounds: the API swaps ro and rd), pd (assists), in (st
 bp (turnovers), fte (fouls committed), fpr (fouls drawn), five_d (starter), plus_minus, eval, min.
 """
 import json
-import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from lnb_api import get
+from .lnb_api import get
+from .paths import DATA
+from .store import read_json, write_text
 
 YEARS = [2023, 2024, 2025, 2026]  # last one = current season, always refetched to add its games
-OUT = "data/lnb_stats.json"
+OUT = DATA / "lnb_stats.json"
 DELAY = 0.3  # s between calls, per worker
 WORKERS = 4  # parallel calls, ~4 req/s in total
 
@@ -34,18 +35,15 @@ def call(path, body=None):
 
 
 def save(competitions, players):
-    with open(OUT + ".tmp", "w", encoding="utf-8") as f:
-        json.dump({"competitions": competitions, "players": players}, f, ensure_ascii=False)
-    os.replace(OUT + ".tmp", OUT)  # atomic: a crash never leaves a half-written file
+    write_text(OUT, json.dumps({"competitions": competitions, "players": players}, ensure_ascii=False))
 
 
 def main():
     """Resumable: saved after each competition; finished past competitions and fetched careers are skipped."""
     competitions, players = {}, {}
     pool = ThreadPoolExecutor(WORKERS)
-    if os.path.exists(OUT):
-        with open(OUT, encoding="utf-8") as f:
-            data = json.load(f)
+    if OUT.exists():
+        data = read_json(OUT)
         competitions = {int(k): v for k, v in data["competitions"].items()}
         players = {int(k): v for k, v in data["players"].items()}
     for year in YEARS:
@@ -85,7 +83,3 @@ def main():
         print(f"careers {i + len(chunk)}/{len(todo)}", flush=True)
 
     print(f"{len(competitions)} competitions, {len(players)} players")
-
-
-if __name__ == "__main__":
-    main()
