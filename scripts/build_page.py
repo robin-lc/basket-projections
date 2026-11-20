@@ -5,7 +5,7 @@ import os
 
 from league import LEAGUES
 
-META = ("key", "name", "de", "le", "proballers", "rotation_first", "labels")  # league fields the pages read (window.LEAGUE)
+META = ("key", "name", "de", "le", "proballers", "rotation_first", "inactive_after", "labels")  # league fields the pages read (window.LEAGUE)
 
 PAGES = {  # page -> data file key in the league config
     "joueurs.html": "roster",

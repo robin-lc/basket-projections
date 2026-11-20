@@ -186,18 +186,40 @@ def absent_on(day):
             if (not a["start"] or a["start"] <= day) and (not a["end"] or day < a["end"])}
 
 
-def build_teams(roster, info, day="9999"):
+def benched(roster, comp, lnb, cutoff, n):
+    """Ids (str) of the players without a minute in their team's last `n` games before `cutoff` (L["inactive_after"]).
+    Teams with fewer than `n` games played: nobody."""
+    if not n:
+        return set()
+    team_games, played = defaultdict(set), defaultdict(set)
+    for pid, p in lnb["players"].items():
+        for s in p["seasons"]:
+            if s["competition"] == comp:
+                for g in s["games"]:
+                    if g["match_time_utc"] <= cutoff:
+                        team_games[s["team"]].add(g["match_time_utc"])
+                        if g.get("min"):
+                            played[pid].add(g["match_time_utc"])
+    out = set()
+    for t in roster["teams"]:
+        last = sorted(team_games[t["id"]])[-n:]
+        if len(last) == n:
+            out |= {str(p["id"]) for p in t["players"] if not played[str(p["id"])] & set(last)}
+    return out
+
+
+def build_teams(roster, info, day="9999", benched=frozenset()):
     """Team strength from the players' ratings `info` (rating.rate_players). Rated players take the rotation minutes
     first (by GS40); unrated players, whose GS40 is mostly their position mean, only fill the remaining slots.
     Players absent on `day` play no minutes; unrated players without Élite 2 minutes this season ("inactive") neither.
-    Players who arrive after `day` ("since", SIGNED in fetch_roster.py) are left out."""
+    Players who arrive after `day` ("since", SIGNED in fetch_roster.py) are left out. `benched` players (ids) are inactive too."""
     teams = []
     out = absent_on(day)
     for t in roster["teams"]:
         ps = [(p, info[str(p["id"])]) for p in t["players"] if p.get("since", "") <= day]
         is_out = lambda p: f"{p['first_name']} {p['last_name']}".casefold() in out
         # unrated with 0 Élite 2 minutes this season = probably just Espoirs: listed, but not part of the rotation
-        idle = lambda x: not x[1]["rating"] and not x[1]["data"]["cur"]
+        idle = lambda x: not x[1]["rating"] and not x[1]["data"]["cur"] or str(x[0]["id"]) in benched
         # who takes the rotation minutes first: rated players (Élite 2), or every player with a GS40, i.e. >= GS_MIN minutes
         # (Élite 1: without Proballers, a newcomer starting every game stays unrated for weeks)
         first = (lambda i: i["rating"]) if L["rotation_first"] == "rating" else (lambda i: i["gs40"] is not None)
@@ -286,7 +308,8 @@ def main():
         # absences as of the snapshot: last match played (J0: first match of the season), the latest one is today
         day = cutoff[:10] or min((m[4][:10] for m in matches), default=today)
         # ponytail: an absent player stays out for every remaining game, even with a known return date
-        teams = build_teams(roster, rate_players(ctx, roster, cutoff), max(day, today) if j == last_j else day)
+        teams = build_teams(roster, rate_players(ctx, roster, cutoff), max(day, today) if j == last_j else day,
+                            benched(roster, comp, lnb, cutoff, L["inactive_after"]))
         real = Counter()
         for _, home, away, margin, _ in done:
             real[home if margin > 0 else away] += 1

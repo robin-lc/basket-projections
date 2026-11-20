@@ -250,6 +250,9 @@ une rotation type de 10 joueurs (200 minutes = 5 joueurs × 40 minutes) :</p>
   <li>Les autres ne complètent la rotation qu'ensuite, avec un GS/40 estimé (surtout la moyenne de leur poste).`}
   Un joueur non noté qui n'a <b>aucune minute en ${LG.name}</b> cette saison (probablement un espoir) est exclu de la rotation : il reste listé, sans minutes.
   Avant la 1<sup>re</sup> journée, aucun joueur non noté n'a encore joué : tous sont exclus de la rotation de la J0.</li>
+  ${LG.inactive_after ? `<li>Un joueur, noté ou non, qui n'a joué <b>aucune minute lors des ${LG.inactive_after} derniers matchs</b> de son équipe
+  (blessure, mise à l'écart, départ) est lui aussi exclu de la rotation : sans saisie à la main des absences, c'est le seul signal
+  disponible dans les données LNB. Il y revient dès qu'il rejoue.</li>` : ""}
   <li>Les joueurs <b>absents</b> (blessure longue, mise à l'écart : onglet Absents) ne reçoivent aucune minute pendant leur absence ;
   les suivants remontent dans la rotation.</li>
 </ul>
@@ -285,7 +288,7 @@ critère sépare une partie des équipes, on reprend depuis le début pour celle
 <tr><td>Play-in</td><td>probabilité de finir dans le top ${D.zones.playin} (les ${D.zones.playoffs + 1}<sup>e</sup> à ${D.zones.playin}<sup>e</sup> jouent le play-in pour 2 places en play-offs)</td></tr>
 <tr><td>${LG.labels.relegation}</td><td>probabilité de finir dans les ${D.zones.relegation} derniers (${LG.labels.relegation_note})</td></tr>
 </tbody></table>
-${M.ref === "PROA" ? `<p class="note">Format 2026/27 non publié au moment du calcul : c'est celui de 2025/26 (communiqué LNB du 26/09/2025), 16 équipes et 30 matchs.</p>` : ""}
+${M.ref === "PROA" ? `<p class="note">Zones reprises du format 2025/26 (communiqué LNB du 26/09/2025 : 16 équipes, 30 matchs), non vérifiées pour 2026/27.</p>` : ""}
 <h3>Historique par journée</h3>
 <p>Le curseur de la page Équipes rejoue la projection telle qu'elle était après chaque journée : les notes sont recalculées
 avec les seuls matchs joués à cette date, les absences en cours à cette date sont appliquées, et la suite de la saison est
