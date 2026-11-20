@@ -19,7 +19,10 @@ async function homeLoader() {
 
 const leagueLoader = ({ params }: LoaderFunctionArgs) => loadLeague(params.league ?? "");
 
-// Hash routing (#/e1/joueurs): GitLab Pages serves static files under a sub-path, with no rewrite to index.html.
+/** Former page addresses of a league -> current ones (old links keep working). */
+const RENAMED = { joueurs: "notes", donnees: "sources", absents: "absences", methode: "methode" };
+
+// Hash routing (#/e1/notes): GitLab Pages serves static files under a sub-path, with no rewrite to index.html.
 export const router = createHashRouter([
   {
     id: ROOT_ROUTE,
@@ -39,11 +42,15 @@ export const router = createHashRouter([
         errorElement: <ErrorPage />,
         children: [
           { index: true, element: <TeamsPage /> },
-          { path: "joueurs", element: <PlayersPage /> },
-          { path: "donnees", element: <DataPage /> },
-          { path: "absents", element: <AbsentsPage /> },
-          // former address of the per-league Méthode page
-          { path: "methode", loader: () => redirect("/methode") },
+          { path: "notes", element: <PlayersPage /> },
+          { path: "absences", element: <AbsentsPage /> },
+          { path: "sources", element: <DataPage /> },
+          // former addresses
+          ...Object.entries(RENAMED).map(([from, to]) => ({
+            path: from,
+            loader: ({ params }: LoaderFunctionArgs) =>
+              redirect(to === "methode" ? "/methode" : `/${params.league ?? ""}/${to}`),
+          })),
         ],
       },
     ],

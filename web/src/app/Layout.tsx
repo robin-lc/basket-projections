@@ -4,13 +4,13 @@ import { useLeagues } from "./useLeagueData";
 import styles from "./Layout.module.css";
 
 const LEAGUE_PAGES = [
-  { path: "", label: "Équipes" },
-  { path: "joueurs", label: "Joueurs" },
-  { path: "donnees", label: "Données" },
-  { path: "absents", label: "Absents" },
+  { path: "", label: "Projections" },
+  { path: "notes", label: "Notes" },
+  { path: "absences", label: "Absences" },
+  { path: "sources", label: "Sources" },
 ] as const;
 
-/** Page part of the current path: "/e1/joueurs" -> "joueurs", "/e1" -> "". */
+/** Page part of the current path: "/e1/notes" -> "notes", "/e1" -> "". */
 function usePagePath(): string {
   const { pathname } = useLocation();
   return pathname.split("/").slice(2).join("/");

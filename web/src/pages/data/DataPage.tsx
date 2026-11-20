@@ -166,8 +166,8 @@ export function DataPage() {
 
   return (
     <>
-      <title>{`Données ${league.name}`}</title>
-      <h1>Données disponibles par joueur</h1>
+      <title>{`Sources ${league.name}`}</title>
+      <h1>{`Sources des notes ${league.de}`}</h1>
       <p className="sub">{`Seuil de notation : ${threshold} minutes retenues (note provisoire sous ${roster.provisional_threshold})`}</p>
       <div className="tiles">
         <Tile label="Joueurs" value={players.length} />

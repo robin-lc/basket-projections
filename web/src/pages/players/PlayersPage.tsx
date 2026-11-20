@@ -115,7 +115,7 @@ export function PlayersPage() {
 
   return (
     <>
-      <title>{`Joueurs ${league.name}`}</title>
+      <title>{`Notes ${league.name}`}</title>
       <h1>{`Notes des joueurs ${league.de}`}</h1>
       <p className="sub">{`${players.length} joueurs · ${rated} notés, dont ${provisional} provisoires`}</p>
       <div className="filters">

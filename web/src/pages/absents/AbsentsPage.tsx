@@ -14,7 +14,7 @@ function Status({ absence }: { absence: Absent }) {
   return <span className={`badge ${styles.current ?? ""}`}>En cours</span>;
 }
 
-/** Absents: every absence detected this season (3 games in a row without playing) that changed a projection. */
+/** Absences: every absence detected this season (3 games in a row without playing) that changed a projection. */
 export function AbsentsPage() {
   const { league, teams } = useLeagueData();
   const [filter, setFilter] = useState<Filter>("");
@@ -24,8 +24,8 @@ export function AbsentsPage() {
 
   return (
     <>
-      <title>{`Absents ${league.name}`}</title>
-      <h1>Absents</h1>
+      <title>{`Absences ${league.name}`}</title>
+      <h1>{`Absences ${league.de}`}</h1>
       <p className="sub">
         Détectés automatiquement à partir des feuilles de match : un joueur qui n'a joué aucune minute lors des 3
         derniers matchs de son équipe est considéré absent (blessure, mise à l'écart… la cause n'est pas connue), à

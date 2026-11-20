@@ -522,10 +522,10 @@ function Strength({ shared }: Ctx) {
         </li>
         <li>
           <b>Avant le premier match d'une équipe</b> (la J0), personne n'a encore de minutes : ses joueurs non notés
-          restent dans la rotation, estimés à la moyenne de leur poste, et le badge « Données » de la page Équipes les
-          compte comme non notés. Ceux qui sortent des Espoirs (minutes Espoirs, pas de minutes pro la saison passée)
-          passent après les autres. Une équipe qui a beaucoup recruté hors LNB est donc projetée, à la J0, avec une
-          large part de joueurs « moyens » à leur poste.
+          restent dans la rotation, estimés à la moyenne de leur poste, et le badge « Données » de la page Projections
+          les compte comme non notés. Ceux qui sortent des Espoirs (minutes Espoirs, pas de minutes pro la saison
+          passée) passent après les autres. Une équipe qui a beaucoup recruté hors LNB est donc projetée, à la J0, avec
+          une large part de joueurs « moyens » à leur poste.
         </li>
         <li>
           <b>Absences, détectées automatiquement</b> : un joueur qui n'a joué aucune minute lors des 3 derniers matchs
@@ -535,7 +535,7 @@ function Strength({ shared }: Ctx) {
           de la saison, et revient dans la rotation dès qu'il rejoue un match. Les suivants remontent dans la rotation.
         </li>
         <li>
-          L'onglet <b>Absents</b> garde l'historique de la saison : chaque absence qui a changé la projection d'au moins
+          La page <b>Absences</b> garde l'historique de la saison : chaque absence qui a changé la projection d'au moins
           une journée (le joueur aurait fait partie de la rotation), avec sa date de début (3<sup>e</sup> match manqué),
           sa date de retour (premier match rejoué) ou son statut en cours. Les absences des joueurs qui ne seraient pas
           entrés dans la rotation (fin de banc, espoirs) ne changent rien à la projection et n'y figurent pas.
@@ -670,7 +670,7 @@ function Simulation({ leagues, sims }: Ctx) {
       )}
       <h3>Historique par journée</h3>
       <p>
-        Le curseur de la page Équipes rejoue la projection telle qu'elle était après chaque journée : les notes sont
+        Le curseur de la page Projections rejoue la projection telle qu'elle était après chaque journée : les notes sont
         recalculées avec les seuls matchs joués à cette date, les absences en cours à cette date sont appliquées, et la
         suite de la saison est simulée à nouveau. Matchs joués à ce jour :{" "}
         {leagues.map((l) => `${l.teams.method.matches_played} en ${l.league.name}`).join(", ")}.
@@ -787,6 +787,6 @@ export const SECTIONS: readonly Section[] = [
   { id: "force", title: "Force des équipes", body: Strength },
   { id: "victoire", title: "Probabilité de victoire", body: WinProbability },
   { id: "simulation", title: "Simulation de la saison", body: Simulation },
-  { id: "equipes", title: "Indicateurs de la page Équipes", body: Indicators },
+  { id: "equipes", title: "Indicateurs de la page Projections", body: Indicators },
   { id: "limites", title: "Limites connues", body: Limits },
 ];

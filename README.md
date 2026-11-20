@@ -53,7 +53,7 @@ npm run check    # types + lint + format + tests
 npm run build    # dist/
 ```
 
-Adresses : `#/e1` (Équipes de Betclic Élite, page d'accueil), `#/e2/joueurs`… La page Méthode, commune aux deux ligues, est à `#/methode` : elle met côte à côte les paramètres propres à chaque ligue. La page Équipes garde la journée et l'équipe choisies dans l'adresse (`?j=5&equipe=1874`).
+Pages d'une ligue : Projections (`#/e1`, page d'accueil), Notes (`#/e1/notes`), Absences (`#/e1/absences`), Sources (`#/e1/sources`) ; les anciennes adresses (`joueurs`, `donnees`, `absents`) redirigent. La page Méthode, commune aux deux ligues, est à `#/methode` : elle met côte à côte les paramètres propres à chaque ligue. La page Projections garde la journée et l'équipe choisies dans l'adresse (`?j=5&equipe=1874`).
 
 ## Publication
 

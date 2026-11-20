@@ -69,8 +69,8 @@ export function TeamsPage() {
   return (
     <TooltipProvider>
       <div className={styles.page}>
-        <title>{`Équipes ${league.name}`}</title>
-        <h1>{`Équipes ${league.de} : projection de la saison`}</h1>
+        <title>{`Projections ${league.name}`}</title>
+        <h1>{`Projections ${league.de} : fin de saison`}</h1>
         <JourneeBar file={file} journee={journee} onChange={onJournee} />
 
         <section>
