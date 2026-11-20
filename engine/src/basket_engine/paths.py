@@ -1,4 +1,5 @@
 """Where the engine reads and writes, whatever the current directory."""
+
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parents[2]  # engine/

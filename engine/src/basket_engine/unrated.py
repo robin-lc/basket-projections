@@ -1,4 +1,6 @@
-"""List the unrated players of a league (--league e1|e2) -> its joueurs_sans_stats file. Run after rating.py (and projection.py for rotations)."""
+"""List the unrated players of a league (--league e1|e2) -> its joueurs_sans_stats file.
+Run after rating.py (and projection.py for rotations)."""
+
 import re
 from collections import defaultdict
 
@@ -16,8 +18,7 @@ def main():
     lnb = read_json(DATA / "lnb_stats.json")
     comps = {int(k): v for k, v in lnb["competitions"].items()}
     roster = read_json(L["roster"])
-    pb_pages = (read_json(DATA / "proballers_stats.json")["players"]
-                if L["proballers"] and (DATA / "proballers_stats.json").exists() else {})
+    pb_pages = read_json(DATA / "proballers_stats.json")["players"] if L["proballers"] and (DATA / "proballers_stats.json").exists() else {}
     pb = proballers_history()
     rotation = set()
     if L["teams"].exists():
@@ -41,8 +42,8 @@ def main():
             eff = sum(PAST[y] / 3 * v * (1 if n in ("Betclic Élite", "Élite 2") else 0.5) for (n, y), v in mins.items())
             eff += sum(PAST[y] / 3 * t_["min"] * 0.5 for y, _, _, t_ in pb.get(pid, []))
             prev = [c for c in lp.get("career") or [] if not re.search(r"2026|2027|-27", c["year"])]
-            name = f'{p["first_name"]} {p["last_name"]}'
-            line = f'{name} ({p["nationality"] or "?"})'
+            name = f"{p['first_name']} {p['last_name']}"
+            line = f"{name} ({p['nationality'] or '?'})"
             if (t["name"], name) in rotation:
                 line += " [rotation]"
             if p.get("off_roster"):
@@ -50,14 +51,18 @@ def main():
             details = [f"{n} {y}/{y + 1} : {round(v)} min" for (n, y), v in sorted(mins.items(), key=lambda x: x[0][1]) if v]
             if pid in pb_pages:
                 seasons = [s for s in pb_pages[pid]["seasons"] if s["year"] in PAST]
-                details += [f'{s["league"]} {s["season"]} : {round(s["min"])} min' + (" (minutes suspectes, ignorée)" if s["suspect_minutes"] else "")
-                            for s in seasons if s["league"].split()[0] not in ("FRA-1", "FRA-2", "FRA-U21", "FRA-U21-B")]
+                details += [
+                    f"{s['league']} {s['season']} : {round(s['min'])} min"
+                    + (" (minutes suspectes, ignorée)" if s["suspect_minutes"] else "")
+                    for s in seasons
+                    if s["league"].split()[0] not in ("FRA-1", "FRA-2", "FRA-U21", "FRA-U21-B")
+                ]
             if eff:
                 line += f" — {round(eff)} min retenues sur {RATED_MIN}"
             if details:
                 line += " — " + ", ".join(details)
             if prev:
-                line += f' — dernier club : {re.sub(r"(?i)pro b\b", "Élite 2", prev[-1]["title"])} ({prev[-1]["year"]})'
+                line += f" — dernier club : {re.sub(r'(?i)pro b\b', 'Élite 2', prev[-1]['title'])} ({prev[-1]['year']})"
             if pid in pb_pages:
                 groups["page"].append((t["name"], line))
             elif eff:
@@ -75,11 +80,12 @@ def main():
         return out
 
     total = sum(len(v) for v in groups.values())
-    in_rot = sum("[rotation]" in l for v in groups.values() for _, l in v)
+    in_rot = sum("[rotation]" in line for v in groups.values() for _, line in v)
     title = f"Joueurs {L['de']} 2026/2027 sans note"
     if not L["proballers"]:  # LNB data only: nothing to add by hand, the season fills the gap
         lines = [
-            title, "=" * len(title),
+            title,
+            "=" * len(title),
             f"{total} joueurs sur {sum(len(t['players']) for t in roster['teams'])}, dont {in_rot} dans la rotation de leur équipe [rotation].",
             f"Seuil : {RATED_MIN} minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; Espoirs comptés à moitié) + saison en cours.",
             "Sources LNB uniquement : ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.",
@@ -113,5 +119,7 @@ def main():
             *block(groups["page"]),
         ]
     write_text(L["sans_stats"], "\n".join(lines) + "\n")
-    print(f"{L['sans_stats'].name} : {total} joueurs ({len(groups['none'])} sans données, {len(groups['few'])} avec peu de minutes, "
-          f"{len(groups['page'])} avec page mais trop peu de minutes), {in_rot} dans une rotation")
+    print(
+        f"{L['sans_stats'].name} : {total} joueurs ({len(groups['none'])} sans données, {len(groups['few'])} avec peu de minutes, "
+        f"{len(groups['page'])} avec page mais trop peu de minutes), {in_rot} dans une rotation"
+    )

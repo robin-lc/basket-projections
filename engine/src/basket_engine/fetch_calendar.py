@@ -16,8 +16,16 @@ def main():
             break
         for m in ms:
             home, away = m["teams"]  # the API lists the home team first
-            matches.append({"journee": rnd, "time": m["match_time_utc"], "status": m["match_status"],
-                            "home": home["external_id"], "away": away["external_id"], "venue": m["venue_name"]})
+            matches.append(
+                {
+                    "journee": rnd,
+                    "time": m["match_time_utc"],
+                    "status": m["match_status"],
+                    "home": home["external_id"],
+                    "away": away["external_id"],
+                    "venue": m["venue_name"],
+                }
+            )
         rnd += 1
     write_json(L["calendar"], {"matches": matches}, indent=1)
     print(f"{rnd - 1} journées, {len(matches)} matchs")

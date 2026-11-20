@@ -1,4 +1,5 @@
 """Client of the (undocumented) LNB API used by lnb.fr."""
+
 import json
 import re
 import time
@@ -22,8 +23,7 @@ def token():
 
 def get(path, body=None):
     """GET, or POST with a JSON body. Retries network errors 3 times."""
-    headers = {"device_type": "web", "User-Agent": "Mozilla/5.0", "Content-Type": "application/json",
-               "Authorization": f"Bearer {token()}"}
+    headers = {"device_type": "web", "User-Agent": "Mozilla/5.0", "Content-Type": "application/json", "Authorization": f"Bearer {token()}"}
     data = json.dumps(body).encode() if body is not None else None
     for attempt in range(3):
         try:

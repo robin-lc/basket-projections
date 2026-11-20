@@ -10,6 +10,7 @@ Calibration on the league's past seasons (from lnb_stats.json game logs):
 Simulated games also get a point margin, logistic around s × (k × Δpower + h), so that ties in the standings can be broken
 with the LNB rules (rank_tied).
 """
+
 import datetime
 import math
 import random
@@ -47,8 +48,7 @@ def team_records(comp_id, lnb):
             t = s["team"]
             names[t] = s["team_name"]
             for g in s["games"]:
-                games[t][g["match_time_utc"]].append((g.get("is_win") == "yes", bool(g.get("is_home_game")),
-                                                      game_score(totals([g]))))
+                games[t][g["match_time_utc"]].append((g.get("is_win") == "yes", bool(g.get("is_home_game")), game_score(totals([g]))))
     out = {}
     for t, by_match in games.items():
         # a traded player's games are all filed under his first team: >= 3 logs per match drops the matches he played
@@ -57,8 +57,7 @@ def team_records(comp_id, lnb):
         results = [Counter((w, h) for w, h, _ in v).most_common(1)[0][0] for v in kept]
         n = len(results)
         gs = sum(x for v in kept for *_, x in v)
-        out[t] = (names[t], gs / n, n, sum(w for w, _ in results),
-                  sum(h for _, h in results), sum(w and h for w, h in results))
+        out[t] = (names[t], gs / n, n, sum(w for w, _ in results), sum(h for _, h in results), sum(w and h for w, h in results))
     return out
 
 
@@ -70,14 +69,14 @@ def calibrate(lnb):
             continue
         rec = team_records(cid, lnb)
         mean = sum(r[1] for r in rec.values()) / len(rec)
-        for name, power, n, w, hn, hw in rec.values():
+        for _name, power, n, w, hn, hw in rec.values():
             if n >= 10:
                 xs.append(power - mean)
                 ys.append(w / n - 0.5)
                 home_n += hn
                 home_w += hw
-    b = sum(x * y for x, y in zip(xs, ys)) / sum(x * x for x in xs)
-    ss_res = sum((y - b * x) ** 2 for x, y in zip(xs, ys))
+    b = sum(x * y for x, y in zip(xs, ys, strict=False)) / sum(x * x for x in xs)
+    ss_res = sum((y - b * x) ** 2 for x, y in zip(xs, ys, strict=False))
     r2 = 1 - ss_res / sum(y * y for y in ys)
     home = home_w / home_n
     k, h = 4 * b, math.log(home / (1 - home))
@@ -128,8 +127,7 @@ def simulate(powers, k, h, s, sims=SIMS, seed=2026, played=None, track=()):
     n = len(teams)
     played = played or {}
     base = Counter(a if m > 0 else b for (a, b), m in played.items())
-    logit_home = {(a, b): k * (powers[a] - powers[b]) + h
-                  for a in teams for b in teams if a != b and (a, b) not in played}
+    logit_home = {(a, b): k * (powers[a] - powers[b]) + h for a in teams for b in teams if a != b and (a, b) not in played}
     track = [m for m in track if m in logit_home]
     tracked = set(track)
     ranks = {t: [0] * n for t in teams}
@@ -162,8 +160,7 @@ def simulate(powers, k, h, s, sims=SIMS, seed=2026, played=None, track=()):
                 for t in m:
                     hits[m, t, t == w][mask[t]] += 1
     share = lambda c, i: sum(v for mk, v in c.items() if mk >> i & 1) / (sum(c.values()) or 1)
-    stakes = {m: {t: {z: (share(hits[m, t, True], i), share(hits[m, t, False], i)) for i, z in enumerate(ZONES)}
-                  for t in m} for m in track}
+    stakes = {m: {t: {z: (share(hits[m, t, True], i), share(hits[m, t, False], i)) for i, z in enumerate(ZONES)} for t in m} for m in track}
     return {t: [c / sims for c in r] for t, r in ranks.items()}, {t: wins_total[t] / sims for t in teams}, stakes
 
 
@@ -182,8 +179,7 @@ def absents():
 
 def absent_on(day):
     """Names (casefolded) of the players absent on `day` (AAAA-MM-JJ): start <= day < end."""
-    return {a["name"].casefold() for a in absents()
-            if (not a["start"] or a["start"] <= day) and (not a["end"] or day < a["end"])}
+    return {a["name"].casefold() for a in absents() if (not a["start"] or a["start"] <= day) and (not a["end"] or day < a["end"])}
 
 
 def benched(roster, comp, lnb, cutoff, n):
@@ -221,29 +217,49 @@ def build_teams(roster, info, day="9999", benched=frozenset()):
         # unrated with 0 Élite 2 minutes this season = probably just Espoirs: listed, but not part of the rotation
         idle = lambda x: (not x[1]["rating"] and not x[1]["data"]["cur"]) or str(x[0]["id"]) in benched
         order = sorted(ps, key=lambda x: (is_out(x[0]) or idle(x), not x[1]["rating"], -x[1]["fill"]))
-        rotation = [{
-            "name": f"{p['first_name']} {p['last_name']}", "position": p["position"],
-            "gs40": i["gs40"], "fill": i["fill"], "minutes": 0 if is_out(p) or idle((p, i)) else m, "rating": i["rating"], "absent": is_out(p),
-            "inactive": idle((p, i)),
-            "espoir": bool(i["data"]["esp"].get(rating.SEASON)),  # played Espoirs this season
-        } for (p, i), m in zip(order, ROTATION + [0] * len(order))]
+        rotation = [
+            {
+                "name": f"{p['first_name']} {p['last_name']}",
+                "position": p["position"],
+                "gs40": i["gs40"],
+                "fill": i["fill"],
+                "minutes": 0 if is_out(p) or idle((p, i)) else m,
+                "rating": i["rating"],
+                "absent": is_out(p),
+                "inactive": idle((p, i)),
+                "espoir": bool(i["data"]["esp"].get(rating.SEASON)),  # played Espoirs this season
+            }
+            for (p, i), m in zip(order, ROTATION + [0] * len(order), strict=False)
+        ]
         mins = sum(p["minutes"] for p in rotation)  # < 200 only when the roster has fewer than 10 players
         power = sum(p["minutes"] * p["fill"] for p in rotation if p["minutes"]) / (mins or 1) * 5  # 5 = 200 min / 40
         # data gap = players of the rotation (minutes > 0) without a rating, estimated at their position mean
         playing = [p for p in rotation if p["minutes"]]
         rated = [p for p in playing if p["rating"]]
         rated_mins = sum(p["minutes"] for p in rated)
-        avg = lambda *keys: (round(sum(p["minutes"] * sum(p["rating"][k] for k in keys) / len(keys) for p in rated)
-                                   / rated_mins) if rated_mins else None)
+        avg = lambda *keys, rated=rated, rated_mins=rated_mins: (
+            round(sum(p["minutes"] * sum(p["rating"][k] for k in keys) / len(keys) for p in rated) / rated_mins) if rated_mins else None
+        )
         unrated_rotation = len(playing) - len(rated)
-        teams.append({
-            "id": t["id"], "power": power, "players": rotation,
-            "unrated_rotation": unrated_rotation, "rotation_size": len(playing),
-            "complete": unrated_rotation == 0,  # every player of the rotation has a rating
-            "profile": {"global": avg("global"), "tir": avg("tir"), "creation": avg("creation"),
-                        "rebond": avg("rebond"), "defense": avg("defense"),
-                        "attaque": avg("tir", "creation"), "defense_reb": avg("rebond", "defense")},
-        })
+        teams.append(
+            {
+                "id": t["id"],
+                "power": power,
+                "players": rotation,
+                "unrated_rotation": unrated_rotation,
+                "rotation_size": len(playing),
+                "complete": unrated_rotation == 0,  # every player of the rotation has a rating
+                "profile": {
+                    "global": avg("global"),
+                    "tir": avg("tir"),
+                    "creation": avg("creation"),
+                    "rebond": avg("rebond"),
+                    "defense": avg("defense"),
+                    "attaque": avg("tir", "creation"),
+                    "defense_reb": avg("rebond", "defense"),
+                },
+            }
+        )
     mean = sum(t["power"] for t in teams) / len(teams)
     for t in teams:
         t.update({"power_rel": round(t["power"] - mean, 2), "power": round(t["power"], 2)})
@@ -253,18 +269,28 @@ def build_teams(roster, info, day="9999", benched=frozenset()):
 def method(ctx, matches):
     """Parameters and coefficients actually used, shown on the Méthode page."""
     return {
-        "K": rating.K, "rated_min": rating.RATED_MIN, "weights": {str(y): w for y, w in rating.PAST.items()}, "season": SEASON,
+        "K": rating.K,
+        "rated_min": rating.RATED_MIN,
+        "weights": {str(y): w for y, w in rating.PAST.items()},
+        "season": SEASON,
         "age": {"young": rating.AGE_YOUNG, "old": rating.AGE_OLD, "up": rating.AGE_UP, "down": rating.AGE_DOWN},
         "calib": {"min": rating.CALIB_MIN, "pairs": rating.CALIB_PAIRS},
         "ref": REF,
-        "lnb_coefs": [{"abbrev": a, "name": rating.LNB_LEAGUES[a], "coef": round(c, 2), "calibrated": ok,
-                       "estimate": rating.PROVISIONAL[a]} for a, (c, ok) in ctx["coefs"].items()],
+        "lnb_coefs": [
+            {"abbrev": a, "name": rating.LNB_LEAGUES[a], "coef": round(c, 2), "calibrated": ok, "estimate": rating.PROVISIONAL[a]}
+            for a, (c, ok) in ctx["coefs"].items()
+        ],
         # other leagues (Proballers): estimated coefficients of leagues.json
-        "leagues": [{k: l.get(k) for k in ("name", "country", "level", "coef")}
-                    for l in rating.LEAGUES["leagues"] if l["coef"] is not None] if L["proballers"] else [],
+        "leagues": [
+            {k: lg.get(k) for k in ("name", "country", "level", "coef")} for lg in rating.LEAGUES["leagues"] if lg["coef"] is not None
+        ]
+        if L["proballers"]
+        else [],
         "unknown_fallback": rating.LEAGUES["unknown_code_fallback"] if L["proballers"] else None,
         "pos_gs40": {p: round(game_score(s), 1) for p, s in sorted(ctx["pos40"].items()) if p != "?"},
-        "rotation": ROTATION, "decisive": DECISIVE, "matches_played": len(matches),
+        "rotation": ROTATION,
+        "decisive": DECISIVE,
+        "matches_played": len(matches),
     }
 
 
@@ -276,8 +302,10 @@ def main():
         if a["name"].casefold() not in players:
             print(f"{L['absents'].name} : « {a['name']} » introuvable dans l'effectif (orthographe de la page Joueurs)")
     cal = calibrate(lnb)
-    print(f"calibration: k={cal['k']:.3f}, s={cal['s']:.2f} pts, home win {cal['home_win']:.1%}, R²={cal['r2']:.2f} "
-          f"on {cal['team_seasons']} team-seasons")
+    print(
+        f"calibration: k={cal['k']:.3f}, s={cal['s']:.2f} pts, home win {cal['home_win']:.1%}, R²={cal['r2']:.2f} "
+        f"on {cal['team_seasons']} team-seasons"
+    )
 
     ctx = prepare(lnb)
     games = 2 * (len(roster["teams"]) - 1)
@@ -304,8 +332,12 @@ def main():
         # absences as of the snapshot: last match played (J0: first match of the season), the latest one is today
         day = cutoff[:10] or min((m[4][:10] for m in matches), default=today)
         # ponytail: an absent player stays out for every remaining game, even with a known return date
-        teams = build_teams(roster, rate_players(ctx, roster, cutoff), max(day, today) if j == last_j else day,
-                            benched(roster, comp, lnb, cutoff, L["inactive_after"]))
+        teams = build_teams(
+            roster,
+            rate_players(ctx, roster, cutoff),
+            max(day, today) if j == last_j else day,
+            benched(roster, comp, lnb, cutoff, L["inactive_after"]),
+        )
         real = Counter()
         for _, home, away, margin, _ in done:
             real[home if margin > 0 else away] += 1
@@ -317,37 +349,62 @@ def main():
         # stakes of every remaining game for the latest snapshot (team sheet), of the next journée only before (too slow)
         track = [(m["home"], m["away"]) for m in (remaining if j == last_j else upcoming)]
         ranks, wins, stakes = simulate(powers, cal["k"], cal["h"], cal["s"], played=played, track=track)
-        p_home = lambda m: 1 / (1 + math.exp(-(cal["k"] * (powers[m["home"]] - powers[m["away"]]) + cal["h"])))
+        p_home = lambda m, powers=powers: 1 / (1 + math.exp(-(cal["k"] * (powers[m["home"]] - powers[m["away"]]) + cal["h"])))
         mean = sum(powers.values()) / len(powers)
 
-        def stake(m, team):
+        def stake(m, team, stakes=stakes):
             """The zone whose probability this game moves the most for `team`."""
-            z, (w, l) = max(stakes.get((m["home"], m["away"]), {}).get(team, {}).items(), key=lambda x: abs(x[1][0] - x[1][1]),
-                            default=(None, (0, 0)))
-            return {"zone": z, "win": round(w, 3), "loss": round(l, 3)} if z else None
+            z, (w, lo) = max(
+                stakes.get((m["home"], m["away"]), {}).get(team, {}).items(), key=lambda x: abs(x[1][0] - x[1][1]), default=(None, (0, 0))
+            )
+            return {"zone": z, "win": round(w, 3), "loss": round(lo, 3)} if z else None
 
-        nxt = [{"home": m["home"], "away": m["away"], "time": m["time"], "p_home": round(p_home(m), 3),
+        nxt = [
+            {
+                "home": m["home"],
+                "away": m["away"],
+                "time": m["time"],
+                "p_home": round(p_home(m), 3),
                 "home_won": results.get((m["home"], m["away"])) if j < last_j else None,
-                "stakes": {str(t): stake(m, t) for t in (m["home"], m["away"])}} for m in upcoming]
+                "stakes": {str(t): stake(m, t) for t in (m["home"], m["away"])},
+            }
+            for m in upcoming
+        ]
         for t in teams:
             r = ranks[t["id"]]
             mine = [m for m in remaining if t["id"] in (m["home"], m["away"])]
-            opp = lambda m: m["away"] if m["home"] == t["id"] else m["home"]
-            decisive = sorted(({"journee": m["journee"], "opp": opp(m), "home": m["home"] == t["id"],
-                                "p_win": round(p_home(m) if m["home"] == t["id"] else 1 - p_home(m), 3),
-                                **(stake(m, t["id"]) or {})} for m in mine if j == last_j),
-                              key=lambda d: -abs(d.get("win", 0) - d.get("loss", 0)))[:DECISIVE]
-            t.update({
-                # schedule difficulty: mean power of the remaining opponents, relative to the league mean
-                "sos": round(sum(powers[opp(m)] for m in mine) / len(mine) - mean, 2) if mine else None,
-                "left": len(mine), "left_home": sum(m["home"] == t["id"] for m in mine),
-                **({"decisive": decisive} if j == last_j else {}),
-                "real_wins": real[t["id"]], "real_losses": sum(t["id"] in (m[1], m[2]) for m in done) - real[t["id"]],
-                "wins": round(wins[t["id"]], 1), "losses": round(games - wins[t["id"]], 1),
-                "p_promotion": round(sum(r[:PROMOTION]), 4), "p_playoffs": round(sum(r[:PLAYOFFS]), 4),
-                "p_playin": round(sum(r[:PLAYIN]), 4),
-                "p_relegation": round(sum(r[-RELEGATION:]), 4),
-            })
+            opp = lambda m, tid=t["id"]: m["away"] if m["home"] == tid else m["home"]
+            decisive = sorted(
+                (
+                    {
+                        "journee": m["journee"],
+                        "opp": opp(m),
+                        "home": m["home"] == t["id"],
+                        "p_win": round(p_home(m) if m["home"] == t["id"] else 1 - p_home(m), 3),
+                        **(stake(m, t["id"]) or {}),
+                    }
+                    for m in mine
+                    if j == last_j
+                ),
+                key=lambda d: -abs(d.get("win", 0) - d.get("loss", 0)),
+            )[:DECISIVE]
+            t.update(
+                {
+                    # schedule difficulty: mean power of the remaining opponents, relative to the league mean
+                    "sos": round(sum(powers[opp(m)] for m in mine) / len(mine) - mean, 2) if mine else None,
+                    "left": len(mine),
+                    "left_home": sum(m["home"] == t["id"] for m in mine),
+                    **({"decisive": decisive} if j == last_j else {}),
+                    "real_wins": real[t["id"]],
+                    "real_losses": sum(t["id"] in (m[1], m[2]) for m in done) - real[t["id"]],
+                    "wins": round(wins[t["id"]], 1),
+                    "losses": round(games - wins[t["id"]], 1),
+                    "p_promotion": round(sum(r[:PROMOTION]), 4),
+                    "p_playoffs": round(sum(r[:PLAYOFFS]), 4),
+                    "p_playin": round(sum(r[:PLAYIN]), 4),
+                    "p_relegation": round(sum(r[-RELEGATION:]), 4),
+                }
+            )
         history.append({"journee": j, "matches": len(done), "next": nxt, "teams": {t["id"]: t for t in teams}})
         print(f"journée {j}: {len(done)} matchs joués", flush=True)
 
@@ -355,32 +412,44 @@ def main():
     for h in history:
         for t in h["teams"].values():
             del t["id"]
-    teams = sorted(({"id": t["id"], "name": t["name"], "code": t["code"]} for t in roster["teams"]),
-                   key=lambda t: -last[t["id"]]["wins"])
-    out = {"season": roster["season"], "competition": roster["competition"], "games": games, "sims": SIMS,
-           "zones": {"promotion": PROMOTION, "playoffs": PLAYOFFS, "playin": PLAYIN, "relegation": RELEGATION},
-           "calibration": cal, "teams": teams, "history": history, "method": method(ctx, matches),
-           "absents": [a | {"team": t["name"], "position": p["position"]}
-                       for a in absents() if a["name"].casefold() in players
-                       for p, t in [players[a["name"].casefold()]]]}
+    teams = sorted(({"id": t["id"], "name": t["name"], "code": t["code"]} for t in roster["teams"]), key=lambda t: -last[t["id"]]["wins"])
+    out = {
+        "season": roster["season"],
+        "competition": roster["competition"],
+        "games": games,
+        "sims": SIMS,
+        "zones": {"promotion": PROMOTION, "playoffs": PLAYOFFS, "playin": PLAYIN, "relegation": RELEGATION},
+        "calibration": cal,
+        "teams": teams,
+        "history": history,
+        "method": method(ctx, matches),
+        "absents": [
+            a | {"team": t["name"], "position": p["position"]}
+            for a in absents()
+            if a["name"].casefold() in players
+            for p, t in [players[a["name"].casefold()]]
+        ],
+    }
     write_json(L["teams"], out, indent=2)
     for i, t in enumerate(teams, 1):
         h = last[t["id"]]
-        print(f"{i:2} {t['name']:<36} {h['wins']:4.1f}-{h['losses']:4.1f}  power {h['power_rel']:+.2f}  "
-              f"1er {h['p_promotion']:5.1%}  PO {h['p_playoffs']:5.1%}  PI {h['p_playin']:5.1%}  releg {h['p_relegation']:5.1%}")
+        print(
+            f"{i:2} {t['name']:<36} {h['wins']:4.1f}-{h['losses']:4.1f}  power {h['power_rel']:+.2f}  "
+            f"1er {h['p_promotion']:5.1%}  PO {h['p_playoffs']:5.1%}  PI {h['p_playin']:5.1%}  releg {h['p_relegation']:5.1%}"
+        )
     export.league(L)
 
 
 def selftest():
     ranks, wins, _ = simulate({"A": 10, "B": 0}, k=1, h=0, s=6, sims=2000)
     assert ranks["A"][0] > 0.99 and abs(sum(ranks["A"]) - 1) < 1e-9
-    assert abs(wins["A"] + wins["B"] - 2) < 1e-9          # 2 games per season
+    assert abs(wins["A"] + wins["B"] - 2) < 1e-9  # 2 games per season
     ranks, _, stakes = simulate({"A": 0, "B": 0}, k=1, h=0, s=6, sims=4000, track=[("A", "B")])
-    assert 0.45 < ranks["A"][0] < 0.55                     # equal teams ~ coin flip
+    assert 0.45 < ranks["A"][0] < 0.55  # equal teams ~ coin flip
     win, loss = stakes[("A", "B")]["A"]["promotion"]
-    assert 0.7 < win < 0.8 and 0.2 < loss < 0.3            # winning A-B: 1st unless B wins B-A, then a 1-1 coin flip
+    assert 0.7 < win < 0.8 and 0.2 < loss < 0.3  # winning A-B: 1st unless B wins B-A, then a 1-1 coin flip
     ranks, wins, _ = simulate({"A": 0, "B": 0}, k=1, h=0, s=6, sims=100, played={("A", "B"): 5, ("B", "A"): -3})
-    assert ranks["A"][0] == 1 and wins["A"] == 2           # played games are kept, not re-simulated
+    assert ranks["A"][0] == 1 and wins["A"] == 2  # played games are kept, not re-simulated
     # LNB tiebreak: A, B, C 2-2 between them -> point difference between them: A +10-4-1+5 = 10, B -7, C -3
     m = {("A", "B"): 10, ("B", "A"): 4, ("B", "C"): 2, ("C", "B"): 3, ("C", "A"): 1, ("A", "C"): 5}
     assert rank_tied(["C", "B", "A"], m, random.Random(0)) == ["A", "C", "B"]

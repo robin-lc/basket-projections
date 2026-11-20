@@ -1,4 +1,5 @@
 """Command line of the engine: `python -m basket_engine <command> [--league e1|e2]` (or `uv run basket-engine ...`)."""
+
 import argparse
 import importlib
 
@@ -21,9 +22,11 @@ SELFTESTS = ("rating", "projection", "parse_proballers")
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="basket-engine", description=__doc__)
-    parser.add_argument("command", choices=[*COMMANDS, "compute", "selftest"],
-                        help="; ".join(f"{c}: {h}" for c, (_, h) in COMMANDS.items())
-                        + f"; compute: {' + '.join(COMPUTE)}; selftest: tests intégrés")
+    parser.add_argument(
+        "command",
+        choices=[*COMMANDS, "compute", "selftest"],
+        help="; ".join(f"{c}: {h}" for c, (_, h) in COMMANDS.items()) + f"; compute: {' + '.join(COMPUTE)}; selftest: tests intégrés",
+    )
     parser.add_argument("--league", choices=LEAGUES, default="e2", help="e2 = Élite 2 (défaut), e1 = Betclic Élite")
     args = parser.parse_args()
     select(args.league)

@@ -1,6 +1,6 @@
 """JSON and text files of the engine. Writes are atomic: a crash never leaves a half-written file."""
+
 import json
-import os
 from pathlib import Path
 from typing import Any
 
@@ -14,7 +14,7 @@ def write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(text, encoding="utf-8")
-    os.replace(tmp, path)
+    tmp.replace(path)
 
 
 def write_json(path: Path, obj: Any, indent: int | None = None) -> None:

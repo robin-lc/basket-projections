@@ -6,6 +6,7 @@
 
 The front validates these files against its schemas (web/src/data/schema.ts): change both together.
 """
+
 from .league import LEAGUES, PUBLIC, League
 from .paths import EXPORT
 from .store import read_json, write_json

@@ -6,6 +6,7 @@ Field names are the LNB ones: two_r/two_t (2 pts made/attempted), three_r/three_
 ro/rd/rt (def/off/total rebounds: the API swaps ro and rd), pd (assists), in (steals), ct (blocks), cs (blocks received),
 bp (turnovers), fte (fouls committed), fpr (fouls drawn), five_d (starter), plus_minus, eval, min.
 """
+
 import json
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -57,27 +58,41 @@ def main():
             for t in call(f"competition/getCompetitionTeams?competition_external_id={cid}"):
                 for r in call(f"teams/getRoster?team_external_id={t['external_id']}&competition_external_id={cid}"):
                     p = r["person"]
-                    players.setdefault(p["external_id"], {
-                        "first_name": p["first_name"], "last_name": p["family_name"],
-                        "birth_date": (p["dob"] or "")[:10] or None, "height_cm": p["height"],
-                        "nationality": p["nationality"], "seasons": [],
-                    })
+                    players.setdefault(
+                        p["external_id"],
+                        {
+                            "first_name": p["first_name"],
+                            "last_name": p["family_name"],
+                            "birth_date": (p["dob"] or "")[:10] or None,
+                            "height_cm": p["height"],
+                            "nationality": p["nationality"],
+                            "seasons": [],
+                        },
+                    )
                     todo.setdefault(p["external_id"], (t, r))
-            games = pool.map(lambda pid: call("altrstats/getPersonSeasonAdvanced",
-                                              {"competition_external_id": cid, "person_external_id": pid}), todo)
-            for (pid, (t, r)), g in zip(todo.items(), games):
-                players[pid]["seasons"].append({
-                    "competition": cid, "team": t["external_id"], "team_name": t["team_name"],
-                    "position": r["player_role"]["playing_position"], "games": strip(g),
-                })
+            games = pool.map(
+                lambda pid, cid=cid: call("altrstats/getPersonSeasonAdvanced", {"competition_external_id": cid, "person_external_id": pid}),
+                todo,
+            )
+            for (pid, (t, r)), g in zip(todo.items(), games, strict=False):
+                players[pid]["seasons"].append(
+                    {
+                        "competition": cid,
+                        "team": t["external_id"],
+                        "team_name": t["team_name"],
+                        "position": r["player_role"]["playing_position"],
+                        "games": strip(g),
+                    }
+                )
             competitions[cid] = {"abbrev": c["competition_abbrev"], "name": c["competition_name"], "year": year}
             save(competitions, players)
             print(f"{year} {c['competition_abbrev']}: {len(players)} players so far", flush=True)
 
     todo = [pid for pid, p in players.items() if "career" not in p]
     for i in range(0, len(todo), 200):
-        chunk = todo[i:i + 200]
-        for pid, career in zip(chunk, pool.map(lambda pid: call("altrstats/getPersonCareer", {"person_external_id": pid}), chunk)):
+        chunk = todo[i : i + 200]
+        careers = pool.map(lambda pid: call("altrstats/getPersonCareer", {"person_external_id": pid}), chunk)
+        for pid, career in zip(chunk, careers, strict=False):
             players[pid]["career"] = career
         save(competitions, players)
         print(f"careers {i + len(chunk)}/{len(todo)}", flush=True)
