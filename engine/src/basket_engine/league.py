@@ -10,37 +10,8 @@ from .paths import DATA
 
 League = dict[str, Any]
 
+# in this order on the site: the first one is its home page
 LEAGUES = {
-    "e2": {
-        "key": "e2",
-        "name": "Élite 2",
-        "de": "d'Élite 2",
-        "le": "l'Élite 2",
-        "competition_name": "ÉLITE 2",
-        "competition": 318,  # ÉLITE 2 2026/2027, from competition/getMainCompetition
-        "abbrev": "PROB",  # LNB API code of the league (PROB = Élite 2, ex-Pro B)
-        "roster": DATA / "elite2_2026.json",
-        "calendar": DATA / "calendar_2026.json",
-        "teams": DATA / "teams_2026.json",
-        "absents": DATA / "absents.txt",
-        "sans_stats": DATA / "joueurs_sans_stats.txt",
-        # LNB career line of a player signed this season, e.g. "2026-27 | Caen (ELITE 2)"
-        "career_tag": r"\(ELITE 2\)",
-        # careers saying Élite 2 2026-27 although the web finds no such signing: Quinn, Boyer, I. Diallo
-        "career_skip": {10073, 8383, 9697},
-        "inactive_after": None,  # out of the rotation after N team games without playing (None: absents.txt only)
-        "proballers": True,  # stats of the other leagues from the Proballers pages saved by hand (data/proballers/)
-        # 1st promoted, 2-6 play-offs, 7-10 play-in, last 2 relegated. Probabilities are cumulative: top 6, top 10
-        "zones": {"promotion": 1, "playoffs": 6, "playin": 10, "relegation": 2},
-        "labels": {
-            "promotion": "1er",
-            "promotion_long": "1re place",
-            "relegation": "Relégation",
-            "relegation_zone": "relégation",
-            "promotion_note": "montée directe en Betclic Élite",
-            "relegation_note": "relégués en NM1",
-        },
-    },
     "e1": {
         "key": "e1",
         "name": "Betclic Élite",
@@ -70,6 +41,36 @@ LEAGUES = {
             "relegation_zone": "barrage ou relégation",
             "promotion_note": "1er de la saison régulière",
             "relegation_note": "le 15e joue les play-offs d'accession contre des clubs d'Élite 2, le 16e descend",
+        },
+    },
+    "e2": {
+        "key": "e2",
+        "name": "Élite 2",
+        "de": "d'Élite 2",
+        "le": "l'Élite 2",
+        "competition_name": "ÉLITE 2",
+        "competition": 318,  # ÉLITE 2 2026/2027, from competition/getMainCompetition
+        "abbrev": "PROB",  # LNB API code of the league (PROB = Élite 2, ex-Pro B)
+        "roster": DATA / "elite2_2026.json",
+        "calendar": DATA / "calendar_2026.json",
+        "teams": DATA / "teams_2026.json",
+        "absents": DATA / "absents.txt",
+        "sans_stats": DATA / "joueurs_sans_stats.txt",
+        # LNB career line of a player signed this season, e.g. "2026-27 | Caen (ELITE 2)"
+        "career_tag": r"\(ELITE 2\)",
+        # careers saying Élite 2 2026-27 although the web finds no such signing: Quinn, Boyer, I. Diallo
+        "career_skip": {10073, 8383, 9697},
+        "inactive_after": None,  # out of the rotation after N team games without playing (None: absents.txt only)
+        "proballers": True,  # stats of the other leagues from the Proballers pages saved by hand (data/proballers/)
+        # 1st promoted, 2-6 play-offs, 7-10 play-in, last 2 relegated. Probabilities are cumulative: top 6, top 10
+        "zones": {"promotion": 1, "playoffs": 6, "playin": 10, "relegation": 2},
+        "labels": {
+            "promotion": "1er",
+            "promotion_long": "1re place",
+            "relegation": "Relégation",
+            "relegation_zone": "relégation",
+            "promotion_note": "montée directe en Betclic Élite",
+            "relegation_note": "relégués en NM1",
         },
     },
 }

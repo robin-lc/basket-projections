@@ -10,7 +10,7 @@ import { ErrorPage } from "./ErrorPage";
 import { Layout, LoadingPage } from "./Layout";
 import { LEAGUE_ROUTE } from "./useLeagueData";
 
-/** "/" opens the first league of leagues.json (Élite 2, the historical home page). */
+/** "/" opens the first league of leagues.json (Betclic Élite). */
 async function homeLoader() {
   const [first] = await loadLeagues();
   if (!first) throw new DataError("leagues.json ne contient aucune ligue");

@@ -19,11 +19,10 @@ function usePagePath(): string {
 function LeagueSwitch() {
   const { leagues, league } = useLeagueData();
   const page = usePagePath();
-  // Betclic Élite (e1) first
-  const sorted = [...leagues].sort((a, b) => a.key.localeCompare(b.key));
+  // in the order of leagues.json (engine/src/basket_engine/league.py)
   return (
     <span className={styles.leagues}>
-      {sorted.map((l) =>
+      {leagues.map((l) =>
         l.key === league.key ? (
           <b key={l.key}>{l.name}</b>
         ) : (

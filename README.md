@@ -54,7 +54,7 @@ npm run check    # types + lint + format + tests
 npm run build    # dist/
 ```
 
-Adresses : `#/e2` (Équipes d'Élite 2), `#/e1/joueurs`, `#/e2/methode`… La page Équipes garde la journée et l'équipe choisies dans l'adresse (`?j=5&equipe=1874`).
+Adresses : `#/e1` (Équipes de Betclic Élite, page d'accueil), `#/e2/joueurs`, `#/e1/methode`… La page Équipes garde la journée et l'équipe choisies dans l'adresse (`?j=5&equipe=1874`).
 
 ## Publication
 
