@@ -68,50 +68,52 @@ export function TeamsPage() {
 
   return (
     <TooltipProvider>
-      <title>{`Équipes ${league.name}`}</title>
-      <h1>{`Équipes ${league.de} : projection de la saison`}</h1>
-      <JourneeBar file={file} journee={journee} onChange={onJournee} />
+      <div className={styles.page}>
+        <title>{`Équipes ${league.name}`}</title>
+        <h1>{`Équipes ${league.de} : projection de la saison`}</h1>
+        <JourneeBar file={file} journee={journee} onChange={onJournee} />
 
-      <section>
-        <h2>Classement projeté</h2>
-        <p className="note">
-          Force = écart au Game Score par match moyen de la ligue (points de GS). Calendrier = force moyenne des
-          adversaires restants (+ = plus dur).
-        </p>
-        <Standings
-          file={file}
-          league={league}
-          teams={teams}
-          previousRanks={previousRanks}
-          selected={selected}
-          onSelect={onSelect}
-        />
-      </section>
-
-      <section className={styles.grid2}>
-        <Fixtures snapshot={snapshotAt(file, journee)} latest={journee === last} team={byId} zoneLabel={zoneLabel} />
-        <div>
-          <h2>Profil des effectifs</h2>
+        <section>
+          <h2>Classement projeté</h2>
           <p className="note">
-            Notes moyennes de la rotation, pondérées par les minutes ; pointillés = médiane des équipes. Couleur = force
-            projetée : bleu au-dessus de la moyenne, rouge en dessous, plus foncé quand l'écart est grand.
+            Force = écart au Game Score par match moyen de la ligue (points de GS). Calendrier = force moyenne des
+            adversaires restants (+ = plus dur).
           </p>
-          <Scatter teams={teams} selected={selected} onSelect={onSelect} />
-        </div>
-      </section>
+          <Standings
+            file={file}
+            league={league}
+            teams={teams}
+            previousRanks={previousRanks}
+            selected={selected}
+            onSelect={onSelect}
+          />
+        </section>
 
-      {team && (
-        <TeamSheet
-          file={file}
-          league={league}
-          teams={teams}
-          team={team}
-          journee={journee}
-          byId={byId}
-          zoneLabel={zoneLabel}
-          onSelect={onSelect}
-        />
-      )}
+        <section className={styles.grid2}>
+          <Fixtures snapshot={snapshotAt(file, journee)} latest={journee === last} team={byId} zoneLabel={zoneLabel} />
+          <div>
+            <h2>Profil des effectifs</h2>
+            <p className="note">
+              Notes moyennes de la rotation, pondérées par les minutes ; pointillés = médiane des équipes. Couleur =
+              force projetée : bleu au-dessus de la moyenne, rouge en dessous, plus foncé quand l'écart est grand.
+            </p>
+            <Scatter teams={teams} selected={selected} onSelect={onSelect} />
+          </div>
+        </section>
+
+        {team && (
+          <TeamSheet
+            file={file}
+            league={league}
+            teams={teams}
+            team={team}
+            journee={journee}
+            byId={byId}
+            zoneLabel={zoneLabel}
+            onSelect={onSelect}
+          />
+        )}
+      </div>
     </TooltipProvider>
   );
 }

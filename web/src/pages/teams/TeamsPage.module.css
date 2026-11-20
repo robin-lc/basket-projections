@@ -10,7 +10,7 @@
   }
 }
 
-section {
+.page section {
   margin-top: 8px;
 }
 
@@ -124,21 +124,20 @@ section {
 }
 
 /* ---------- charts ---------- */
-.grid2 svg,
-section svg {
+.page svg {
   overflow: visible;
 }
 
-section svg text {
+.page svg text {
   fill: var(--text-2);
   font-size: 11px;
 }
 
-section svg :global(.lbl) {
+.page svg :global(.lbl) {
   fill: var(--text);
 }
 
-section svg [tabindex]:focus-visible {
+.page svg [tabindex]:focus-visible {
   outline: 2px solid var(--blue);
 }
 

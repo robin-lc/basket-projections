@@ -48,17 +48,16 @@ export function MethodPage() {
           <ol>
             {SECTIONS.map((s, i) => (
               <li key={s.id}>
-                <a
-                  href={`#${s.id}`}
+                {/* buttons, not #anchors: with hash routing the URL hash is the route */}
+                <button
+                  type="button"
                   aria-current={i === current ? "location" : undefined}
-                  onClick={(e) => {
-                    // hash routing: the URL hash is the route, so scroll without changing it
-                    e.preventDefault();
+                  onClick={() => {
                     refs.current[i]?.scrollIntoView();
                   }}
                 >
                   {s.title}
-                </a>
+                </button>
               </li>
             ))}
           </ol>

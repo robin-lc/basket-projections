@@ -54,7 +54,11 @@
   counter-increment: toc;
 }
 
-.toc a {
+.toc button {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  cursor: pointer;
   display: flex;
   gap: 8px;
   margin-left: -2px;
@@ -70,26 +74,31 @@
     border-color 0.15s;
 }
 
-.toc a::before {
+.toc button::before {
   content: counter(toc);
   min-width: 1.2em;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
-.toc a:hover {
+.toc button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+
+.toc button:hover {
   color: var(--text);
   background: var(--surface-2);
 }
 
-.toc a[aria-current] {
+.toc button[aria-current] {
   color: var(--text);
   font-weight: 600;
   border-left-color: var(--blue);
   background: color-mix(in oklab, var(--blue) 8%, var(--surface));
 }
 
-.toc a[aria-current]::before {
+.toc button[aria-current]::before {
   color: var(--blue);
 }
 
