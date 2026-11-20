@@ -7,15 +7,17 @@ function message(error: unknown): string {
   return "Erreur inconnue.";
 }
 
-export function ErrorPage() {
+/** `standalone`: the root route failed, there is no layout (menu, margins) around the message. */
+export function ErrorPage({ standalone = false }: { standalone?: boolean }) {
   const error = useRouteError();
-  return (
-    <main className={styles.main}>
+  const content = (
+    <>
       <h1>Impossible d'afficher la page</h1>
       <p className="sub">{message(error)}</p>
       <p>
         <Link to="/">Retour à l'accueil</Link>
       </p>
-    </main>
+    </>
   );
+  return standalone ? <main className={styles.main}>{content}</main> : content;
 }

@@ -31,3 +31,14 @@ describe("published data", () => {
     });
   });
 });
+
+describe("engine constants", () => {
+  it("are the same in every league (the Méthode page states them once)", () => {
+    const shared = leagues.map((l) => {
+      const file = teamsFileSchema.parse(read(`${l.key}/teams.json`));
+      const { K, rated_min, weights, season, age, calib, rotation, decisive } = file.method;
+      return { K, rated_min, weights, season, age, calib, rotation, decisive, sims: file.sims };
+    });
+    for (const s of shared) expect(s).toEqual(shared[0]);
+  });
+});

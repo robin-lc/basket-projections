@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
-import { useLeagueData } from "../../app/useLeagueData";
+import { useLoaderData } from "react-router";
+import type { LeagueTeams } from "../../data/api";
 import { SECTIONS } from "./sections";
 import type { Ctx } from "./sections";
 import styles from "./MethodPage.module.css";
@@ -28,21 +29,23 @@ function useCurrentSection(refs: RefObject<(HTMLElement | null)[]>): number {
   return current;
 }
 
-/** Méthode: how the ratings and projections are computed, with the league's own parameters. */
+/** Méthode: how the ratings and projections are computed, the same for every league, with their own parameters. */
 export function MethodPage() {
-  const { league, teams: file } = useLeagueData();
-  const years = Object.keys(file.method.weights)
-    .map(Number)
-    .sort((a, b) => b - a); // N-1, N-2, N-3
-  const ctx: Ctx = { league, file, years };
+  const leagues = useLoaderData<LeagueTeams[]>();
+  const [first] = leagues;
   const refs = useRef<(HTMLElement | null)[]>([]);
   const current = useCurrentSection(refs);
+  if (!first) return <p className="empty">Aucune ligue.</p>;
+  const years = Object.keys(first.teams.method.weights)
+    .map(Number)
+    .sort((a, b) => b - a); // N-1, N-2, N-3
+  const ctx: Ctx = { leagues, shared: first.teams.method, sims: first.teams.sims, years };
 
   return (
     <div className={styles.page}>
-      <title>{`Méthode ${league.name}`}</title>
+      <title>Méthode</title>
       <h1>Méthode de calcul</h1>
-      <p className="sub">Comment sont calculées les notes des joueurs et les projections des équipes</p>
+      <p className="sub">{`Comment sont calculées les notes des joueurs et les projections des équipes, en ${leagues.map((l) => l.league.name).join(" et ")}`}</p>
       <div className={styles.layout}>
         <nav className={styles.toc} aria-label="Sommaire">
           <ol>

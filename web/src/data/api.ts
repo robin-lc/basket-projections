@@ -55,3 +55,14 @@ export async function loadLeague(key: string): Promise<LeagueData> {
   const [roster, teams] = await Promise.all([rosterFile(`${key}/roster.json`), teamsFile(`${key}/teams.json`)]);
   return { leagues, league, roster, teams };
 }
+
+export interface LeagueTeams {
+  league: League;
+  teams: TeamsFile;
+}
+
+/** The projections of every league, in the order of leagues.json (the Méthode page compares them). */
+export async function loadAllTeams(): Promise<LeagueTeams[]> {
+  const leagues = await loadLeagues();
+  return Promise.all(leagues.map(async (league) => ({ league, teams: await teamsFile(`${league.key}/teams.json`) })));
+}

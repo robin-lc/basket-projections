@@ -1,6 +1,6 @@
 # Notes Élite 2 et Betclic Élite
 
-Notes des joueurs et projections des équipes d'Élite 2 et de Betclic Élite. La méthode est décrite sur la page Méthode du site, qui fait référence.
+Notes des joueurs et projections des équipes d'Élite 2 et de Betclic Élite. La méthode est décrite sur la page Méthode du site (commune aux deux ligues), qui fait référence.
 
 Le projet a deux parties, reliées par des fichiers JSON :
 
@@ -54,7 +54,7 @@ npm run check    # types + lint + format + tests
 npm run build    # dist/
 ```
 
-Adresses : `#/e1` (Équipes de Betclic Élite, page d'accueil), `#/e2/joueurs`, `#/e1/methode`… La page Équipes garde la journée et l'équipe choisies dans l'adresse (`?j=5&equipe=1874`).
+Adresses : `#/e1` (Équipes de Betclic Élite, page d'accueil), `#/e2/joueurs`… La page Méthode, commune aux deux ligues, est à `#/methode` : elle met côte à côte les paramètres propres à chaque ligue. La page Équipes garde la journée et l'équipe choisies dans l'adresse (`?j=5&equipe=1874`).
 
 ## Publication
 
