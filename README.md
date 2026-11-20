@@ -1,36 +1,61 @@
 # Notes Élite 2 et Betclic Élite
 
-Notes des joueurs et projections des équipes d'Élite 2 et de Betclic Élite (méthode : page Méthode, `templates/methode.html`, qui fait référence).
+Notes des joueurs et projections des équipes d'Élite 2 et de Betclic Élite. La méthode est décrite sur la page Méthode du site, qui fait référence.
 
-Les ligues sont décrites dans `scripts/league.py`. Chaque script prend `--league e1|e2` (par défaut `e2`, Élite 2) :
+Le projet a deux parties, reliées par des fichiers JSON :
 
-- Élite 2 : `data/elite2_2026.json`, `data/teams_2026.json`… et `site/` ; stats LNB + pages Proballers
-- Betclic Élite (`e1`) : `data/elite1_*` et `site/elite1/` ; **sources LNB uniquement** (pas de Proballers)
-
-- `scripts/` : le code, à lancer depuis la racine du repo
-- `data/` : données récupérées et calculées ; seuls `leagues.json`, `absents.txt` / `elite1_absents.txt` et `proballers/` (pages Proballers enregistrées à la main) se modifient à la main
-- `templates/` → `site/` : pages HTML, à ouvrir directement (`site/index.html`)
-
-## Mise à jour
-
-```sh
-python3 scripts/fetch_roster.py        # effectifs
-python3 scripts/fetch_lnb_stats.py     # stats LNB match par match
-python3 scripts/fetch_calendar.py      # calendrier (prochaine journée, matchs restants)
-python3 scripts/parse_proballers.py    # après avoir ajouté des pages dans data/proballers/
-python3 scripts/rating.py              # notes
-python3 scripts/projection.py          # projections + site/
-python3 scripts/joueurs_sans_stats.py  # data/joueurs_sans_stats.txt
+```
+engine/   moteur Python : récupère les données LNB, calcule notes et projections, publie les JSON
+web/      site React (TypeScript) : lit ces JSON comme une base de données en lecture seule
 ```
 
-Betclic Élite : `fetch_lnb_stats.py` est commun aux deux ligues, le reste avec `--league e1` (pas de `parse_proballers.py`) :
-
-```sh
-python3 scripts/fetch_roster.py --league e1
-python3 scripts/fetch_calendar.py --league e1
-python3 scripts/rating.py --league e1
-python3 scripts/projection.py --league e1
-python3 scripts/joueurs_sans_stats.py --league e1
+```
+engine/data/            données de travail du moteur (dont lnb_stats.json, 46 Mo)
+        │  export
+        ▼
+web/public/data/        JSON publiés : leagues.json, <ligue>/roster.json, <ligue>/teams.json
+        │  fetch + validation zod (web/src/data/schema.ts)
+        ▼
+pages du site
 ```
 
-Seule la page change ? `python3 scripts/build_page.py` (reconstruit les deux ligues).
+Le format des JSON publiés est le contrat entre les deux parties. Si `engine/src/basket_engine/export.py` change ce format, il faut mettre à jour `web/src/data/schema.ts` en même temps. Un test du front (`npm test`) vérifie les vrais fichiers par rapport aux schémas.
+
+## Moteur (`engine/`)
+
+Python ≥ 3.12, sans dépendance, géré avec [uv](https://docs.astral.sh/uv/). Une seule commande : `basket-engine <commande> [--league e1|e2]`. La ligue par défaut est `e2` (Élite 2) ; `e1` est la Betclic Élite, avec les **sources LNB uniquement** (pas de Proballers).
+
+```sh
+cd engine
+uv run basket-engine fetch-stats                 # stats LNB match par match (commun aux deux ligues)
+uv run basket-engine fetch-roster  --league e2   # effectifs
+uv run basket-engine fetch-calendar --league e2  # calendrier
+uv run basket-engine parse-proballers            # Élite 2, après avoir ajouté des pages dans data/proballers/
+uv run basket-engine compute --league e2         # notes + projections + joueurs sans note, puis export pour le site
+uv run basket-engine compute --league e1
+```
+
+- `compute` enchaîne `rate` (notes), `project` (projections) et `unrated` (`data/*joueurs_sans_stats.txt`). `rate` et `project` publient leurs JSON dans `web/public/data/`.
+- Pour republier les JSON sans rien recalculer : `uv run basket-engine export`.
+- Les ligues sont décrites dans `src/basket_engine/league.py`.
+- Seuls `data/leagues.json`, `data/absents.txt`, `data/elite1_absents.txt` et `data/proballers/` (pages Proballers enregistrées à la main) se modifient à la main.
+
+Qualité : `uv run ruff check`, `uv run ruff format`, `uv run basket-engine selftest`.
+
+## Site (`web/`)
+
+React 19, TypeScript 6 strict, Vite, React Router (routage par `#`, pour GitLab Pages), zod. Le lint est ESLint en `strictTypeChecked` + `stylisticTypeChecked`. Node ≥ 22.22.
+
+```sh
+cd web
+npm ci
+npm run dev      # http://localhost:5173
+npm run check    # types + lint + format + tests
+npm run build    # dist/
+```
+
+Adresses : `#/e2` (Équipes d'Élite 2), `#/e1/joueurs`, `#/e2/methode`… La page Équipes garde la journée et l'équipe choisies dans l'adresse (`?j=5&equipe=1874`).
+
+## Publication
+
+GitLab CI vérifie les deux parties à chaque push (`.gitlab-ci.yml`). Sur la branche par défaut, il construit le site et le publie sur GitLab Pages. Le moteur ne tourne pas en CI : on commite les JSON qu'il a publiés dans `web/public/data/`.
