@@ -49,7 +49,7 @@ Le format des JSON publiés est le contrat entre les deux parties. Si `engine/sr
 
 ## Moteur (`engine/`)
 
-Python ≥ 3.12, sans dépendance, géré avec [uv](https://docs.astral.sh/uv/). Une seule commande : `basket-engine <commande> [--league e1|e2]`. La ligue par défaut est `e2` (Élite 2) ; `e1` est la Betclic Élite.
+Python ≥ 3.12, sans dépendance à l'exécution (ruff et pytest pour le développement), géré avec [uv](https://docs.astral.sh/uv/). Une seule commande : `basket-engine <commande> [--league e1|e2]`. La ligue par défaut est `e2` (Élite 2) ; `e1` est la Betclic Élite.
 
 ```sh
 cd engine
@@ -62,7 +62,31 @@ uv run basket-engine compute --league e1
 
 - `compute` enchaîne `rate` (notes), `project` (projections) et `unrated` (liste des joueurs sans note). `rate` et `project` publient leurs JSON dans `web/public/data/`.
 - Pour republier les JSON sans rien recalculer : `uv run basket-engine export`.
-- Les ligues sont décrites dans `src/basket_engine/league.py`.
+- Les ligues sont décrites dans `src/basket_engine/league.py`, la saison en cours dans `src/basket_engine/season.py`.
+
+Les modules, du calcul de base aux commandes :
+
+| Module | Rôle |
+| --- | --- |
+| `boxscore.py` | totaux, stats par 40 minutes, Game Score |
+| `matches.py` | matchs reconstruits à partir des feuilles de stats des joueurs |
+| `rating.py` | notes des joueurs |
+| `rotation.py` | absences, minutes de la rotation, force des équipes |
+| `simulation.py` | simulation de la saison et départage des égalités (règlement LNB) |
+| `projection.py` | calibration du modèle et une projection par journée |
+| `unrated.py`, `export.py` | liste des joueurs sans note, publication des JSON |
+| `fetch_*.py`, `lnb_api.py` | récupération des données LNB |
+
+### Tests
+
+```sh
+cd engine
+uv run pytest                    # toute la suite, quelques secondes, sans réseau
+uv run pytest --cov              # avec la couverture
+uv run pytest tests/test_rotation.py -k absent
+```
+
+Les tests n'appellent jamais l'API LNB. Ils s'appuient sur une ligue fictive de 6 équipes (`tests/data/mini/`) qui réunit les cas particuliers : joueur transféré, absences, joker médical, licence terminée, match reporté ou avancé. `tests/golden/` contient les notes et les projections attendues pour cette ligue : tout écart fait échouer `test_golden.py`. Après un changement de méthode voulu, `uv run pytest --update-golden` les réécrit ; le diff montre alors ce que le changement déplace. Détails dans `engine/tests/README.md`.
 
 ## Site (`web/`)
 
@@ -83,7 +107,7 @@ Remplacer `e1` par `e2` pour l'Élite 2. La page Méthode est commune aux deux l
 Les issues et les pull requests sont les bienvenues. Avant de proposer un changement, vérifier que tout passe :
 
 ```sh
-cd engine && uv run ruff check && uv run ruff format --check && uv run basket-engine selftest
+cd engine && uv run ruff check && uv run ruff format --check && uv run pytest
 cd web && npm run check && npm run build
 ```
 
