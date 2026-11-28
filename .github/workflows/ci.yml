@@ -31,7 +31,7 @@ jobs:
           enable-cache: true
       - run: uv run ruff check
       - run: uv run ruff format --check
-      - run: uv run basket-engine selftest
+      - run: uv run pytest --cov
 
   web:
     runs-on: ubuntu-latest
