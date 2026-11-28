@@ -803,7 +803,7 @@
   {
    "journee": 11,
    "time": "2026-11-20T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1884,
    "away": 1893,
    "venue": "Docks Océane"
@@ -811,7 +811,7 @@
   {
    "journee": 11,
    "time": "2026-11-20T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1874,
    "away": 1876,
    "venue": "Halle Marlioz"
@@ -819,7 +819,7 @@
   {
    "journee": 11,
    "time": "2026-11-20T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1886,
    "away": 1891,
    "venue": "La Trocardière"
@@ -827,7 +827,7 @@
   {
    "journee": 11,
    "time": "2026-11-20T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1887,
    "away": 1888,
    "venue": "CO'Met"
@@ -835,7 +835,7 @@
   {
    "journee": 11,
    "time": "2026-11-20T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1875,
    "away": 1880,
    "venue": "Azur Arena"
@@ -843,7 +843,7 @@
   {
    "journee": 11,
    "time": "2026-11-20T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1877,
    "away": 1883,
    "venue": "Palais des Sports de Caen la mer"
@@ -851,7 +851,7 @@
   {
    "journee": 11,
    "time": "2026-11-20T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1881,
    "away": 1878,
    "venue": "Espace Sport La Forêt"
@@ -859,7 +859,7 @@
   {
    "journee": 11,
    "time": "2026-11-21T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1930,
    "away": 1879,
    "venue": "Halle des Sports Parsemain"
@@ -867,7 +867,7 @@
   {
    "journee": 11,
    "time": "2026-11-21T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1889,
    "away": 1882,
    "venue": "Kostum Park - A nous la vie"
@@ -875,7 +875,7 @@
   {
    "journee": 11,
    "time": "2026-11-22T17:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1885,
    "away": 1890,
    "venue": "Palais des Sports Marcel Cerdan"
@@ -1178,6 +1178,14 @@
   },
   {
    "journee": 15,
+   "time": "2026-12-18T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1886,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 15,
    "time": "2026-12-18T19:30:00.000Z",
    "status": "SCHEDULED",
    "home": 1875,
@@ -1190,15 +1198,7 @@
    "status": "SCHEDULED",
    "home": 1885,
    "away": 1882,
-   "venue": "Palais des Sports Marcel Cerdan"
-  },
-  {
-   "journee": 15,
-   "time": "2026-12-19T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1876,
-   "away": 1886,
-   "venue": "Le Jeu de Paume"
+   "venue": "Clichy Hall"
   },
   {
    "journee": 16,
@@ -1290,7 +1290,7 @@
   },
   {
    "journee": 17,
-   "time": "2026-12-27T16:00:00.000Z",
+   "time": "2026-12-27T15:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1876,
    "away": 1882,
