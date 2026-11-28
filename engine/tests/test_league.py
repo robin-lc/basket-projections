@@ -56,7 +56,7 @@ def test_career_tags_tell_the_leagues_apart():
 
 def test_a_league_cannot_be_modified():
     with pytest.raises(dataclasses.FrozenInstanceError):
-        LEAGUES["e2"].competition = 1
+        LEAGUES["e2"].competition = 1  # pyright: ignore[reportAttributeAccessIssue]
 
 
 def test_zones_have_a_field_per_name():

@@ -74,7 +74,7 @@ class LnbBuilder:
         return {"competitions": self.competitions, "players": dict(self.players)}
 
 
-def player(pid, position="1 - Meneur", birth_date="1998-01-01", **licence):
+def player(pid, position: str | None = "1 - Meneur", birth_date="1998-01-01", **licence):
     """A roster player. `licence`: since, until, joker."""
     return {"id": pid, "first_name": "Prénom", "last_name": f"Nom{pid}", "position": position, "birth_date": birth_date, **licence}
 

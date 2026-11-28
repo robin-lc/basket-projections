@@ -117,7 +117,7 @@ def main():
     roster = {t: [] for t in TEAMS}
 
     def sign(team, pid, number, position, **licence):
-        p = players.get(pid)
+        p = players[pid]
         roster[team].append(
             {
                 "id": pid,
@@ -238,7 +238,10 @@ def main():
         s["games"].sort(key=lambda g: g["match_time_utc"])
 
     OUT.mkdir(exist_ok=True)
-    dump = lambda name, obj, indent=1: (OUT / name).write_text(json.dumps(obj, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
+
+    def dump(name, obj, indent: int | None = 1):
+        (OUT / name).write_text(json.dumps(obj, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
+
     dump(
         "lnb_stats.json",
         {

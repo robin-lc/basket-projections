@@ -193,6 +193,7 @@ class TestFetchRoster:
             if path == "teams/getRoster?team_external_id=1&competition_external_id=30":
                 return [roster_entry(11, number="4"), roster_entry(12, dob=None)]
             if path == "person/getPersonDetail":
+                assert body is not None
                 since, until = self.LICENCES.get((body["person_external_id"], body["team_external_id"]), (None, None))
                 return {"from_date": since, "to_date": until} if since else []
             raise AssertionError(path)
@@ -283,6 +284,7 @@ class TestFetchLnbStats:
                 current = path.endswith(f"={SEASON}")
                 return [roster_entry(pid) for pid in ((1, 2, 3) if current else (1, 2))]
             if path == "altrstats/getPersonSeasonAdvanced":
+                assert body is not None
                 return [{"pts": body["person_external_id"], "competition": {"x": 1}}] * calls.games
             if path == "altrstats/getPersonCareer":
                 return [{"year": "2020-27", "title": "Caen"}]

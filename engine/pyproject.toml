@@ -36,7 +36,7 @@ ignore = [
 "tests/*" = ["RUF012"]  # class constants of the test classes: shared read-only data
 
 [tool.pyright]
-include = ["src"]
+include = ["src", "tests"]
 pythonVersion = "3.12"
 
 [tool.pytest.ini_options]
