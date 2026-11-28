@@ -171,6 +171,25 @@ def played_matches(comp_id, lnb):
     return out
 
 
+def game_teams(comp_id, lnb, matches=None):
+    """[(player id str, team id, game log)] of a competition, each game with the team the player played it for: the LNB
+    files a traded player's games under his first team, the match at that time against his opponent says which. A log
+    without minutes on a day the player has another one (two sheets) is left out."""
+    at = {}
+    for _, h, a, _, t in matches if matches is not None else played_matches(comp_id, lnb):
+        at[t, h] = a
+        at[t, a] = h
+    out = []
+    for pid, p in lnb["players"].items():
+        logs = [g for s in p["seasons"] if s["competition"] == comp_id for g in s["games"]]
+        timed = Counter(g["match_time_utc"][:10] for g in logs if g.get("min"))
+        for g in logs:
+            team = at.get((g["match_time_utc"], g["away_team"]["external_id"]))
+            if team is not None and (g.get("min") or not timed[g["match_time_utc"][:10]]):
+                out.append((pid, team, g))
+    return out
+
+
 def prepare(lnb):
     """Everything the ratings need that does not depend on the journée."""
     comps = {int(k): v for k, v in lnb["competitions"].items()}

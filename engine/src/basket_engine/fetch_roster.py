@@ -4,11 +4,13 @@ Nothing is entered by hand: the official rosters, completed by the players licen
 each with the dates of his licence (arrival "since", departure "until") read from the LNB API."""
 
 import re
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
 from .league import selected
 from .lnb_api import get, norm
 from .paths import DATA
+from .rating import game_teams
 from .store import read_json, write_json
 
 L = selected()
@@ -55,21 +57,21 @@ def career_players(teams, lnb):
 
 
 def game_dates(lnb):
-    """LNB id (str) -> sorted dates of the games played in the league this season."""
-    return {
-        pid: sorted(
-            g["match_time_utc"][:10] for s in p["seasons"] if s["competition"] == L["competition"] for g in s["games"] if g.get("min")
-        )
-        for pid, p in lnb["players"].items()
-    }
+    """(LNB id str, team id) -> sorted dates of the games he played in the league this season for that team."""
+    out = defaultdict(list)
+    for pid, team, g in game_teams(L["competition"], lnb) if lnb["players"] else []:
+        if g.get("min"):
+            out[pid, team].append(g["match_time_utc"][:10])
+    return {k: sorted(v) for k, v in out.items()}
 
 
-def dated(player, dates, games, season_start):
+def dated(player, team, dates, games, season_start):
     """Adds the licence dates: "since" (arrival) and "until" (departure, absent for a full-season licence), corrected by
-    the games actually played (a player who played before his licence date had arrived). "joker": a licence shorter than
-    the season signed after its start, most likely a medical joker (the LNB API does not say)."""
+    the games actually played for that team (a player who played for it before his licence date had arrived).
+    "joker": a licence shorter than the season signed after its start, most likely a medical joker (the LNB API does
+    not say)."""
     start, end = dates
-    played = games.get(str(player["id"]), [])
+    played = games.get((str(player["id"]), team["id"]), [])
     if played and (not start or played[0] < start):
         start = played[0]
     if end and (end < (start or "") or end >= SEASON_END):  # inconsistent (before the arrival) or full season
@@ -121,8 +123,8 @@ def main():
             team["players"].append(player)
             print(f"+ {player['first_name']} {player['last_name']} -> {team['name']} (licence LNB, hors effectif officiel)")
     season_start = min((g[0] for g in games.values() if g), default="")
-    for (_, player), d in zip(pairs, dates, strict=True):
-        dated(player, d, games, season_start)
+    for (team, player), d in zip(pairs, dates, strict=True):
+        dated(player, team, d, games, season_start)
     left = [f"{p['first_name']} {p['last_name']} ({t['name']}, {p['until']})" for t in teams for p in t["players"] if p.get("until")]
     print(f"licences terminées ou courtes : {len(left)}")
     write_json(L["roster"], {"season": "2026/2027", "competition": L["competition_name"], "teams": teams}, indent=2)

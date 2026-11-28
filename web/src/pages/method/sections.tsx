@@ -676,8 +676,9 @@ function Simulation({ leagues, sims }: Ctx) {
         {leagues.map((l) => `${l.teams.method.matches_played} en ${l.league.name}`).join(", ")}.
       </p>
       <p>
-        La date d'une journée est celle de son dernier match (la J0 : le jour du premier match joué ; la dernière
-        journée : aujourd'hui). Toutes les journées utilisent l'effectif actuel (un joueur parti disparaît de tout
+        La date d'une journée est celle de son dernier match joué à temps, avant que la journée suivante commence (la J0
+        : le jour du premier match joué ; la dernière journée : aujourd'hui) : un match reporté compte à partir de la
+        journée où il est joué. Toutes les journées utilisent l'effectif actuel (un joueur parti disparaît de tout
         l'historique, une recrue datée n'apparaît qu'après son arrivée) et les coefficients de ligue calculés avec
         toutes les données.
       </p>

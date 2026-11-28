@@ -168,13 +168,10 @@ def simulate(powers, k, h, s, sims=SIMS, seed=2026, played=None, track=()):
 def game_index(lnb):
     """Dates of the league's games this season: by team (id) and, with minutes played, by player (id str)."""
     team_games, played = defaultdict(set), defaultdict(set)
-    for pid, p in lnb["players"].items():
-        for s in p["seasons"]:
-            if s["competition"] == L["competition"]:
-                for g in s["games"]:
-                    team_games[s["team"]].add(g["match_time_utc"][:10])
-                    if g.get("min"):
-                        played[pid].add(g["match_time_utc"][:10])
+    for pid, team, g in rating.game_teams(L["competition"], lnb):  # the team he played for (transfers)
+        team_games[team].add(g["match_time_utc"][:10])
+        if g.get("min"):
+            played[pid].add(g["match_time_utc"][:10])
     return team_games, played
 
 
@@ -371,12 +368,23 @@ def main():
     last_j = max([j for j in played_j if played_j[j] * 2 >= per_j[j]], default=0)
     # History: one snapshot per journée, J0 = before the season. Real results up to journée j are kept, the rest is
     # simulated, and players are re-rated with the games played up to then (rating.rate_players).
+    # a past journée is seen as of its last game played on time, before the next journée starts (the median of its
+    # dates): a postponed game counts from the journée when it is played, and its data are not used before; a game
+    # played early counts from its own journée
+    by_j = defaultdict(list)
+    for m in schedule:
+        if m.get("time"):
+            by_j[m["journee"]].append(m["time"][:19])  # same format as the game logs
+    start = {j: sorted(ts)[len(ts) // 2] for j, ts in by_j.items()}
     history = []
     today = datetime.date.today().isoformat()
+    cutoff = ""
     for j in range(last_j + 1):
-        done = [m for m in matches if m[0] <= j or j == last_j]
-        # ponytail: a match postponed to a later date than journée j's last match leaks into j's ratings, tiny effect
-        cutoff = max((m[4] for m in done), default="")
+        if j == last_j:
+            cutoff = max((m[4] for m in matches), default="")
+        elif j:
+            cutoff = max([cutoff] + [m[4] for m in matches if m[0] == j and (j + 1 not in start or m[4] < start[j + 1])])
+        done = [m for m in matches if j == last_j or (m[0] <= j and m[4] <= cutoff)]
         # licences as of the snapshot: last match played (J0: first match of the season), the latest one is today
         day = cutoff[:10] or min((m[4][:10] for m in matches), default=today)
         # ponytail: an absent player stays out for every remaining game (no return date: he is back when he plays again)
@@ -415,7 +423,8 @@ def main():
                 "away": m["away"],
                 "time": m["time"],
                 "p_home": round(p_home(m), 3),
-                "home_won": results.get((m["home"], m["away"])) if j < last_j else None,
+                # the result once played; at the latest journée, those of its games already played
+                "home_won": results.get((m["home"], m["away"])) if j < last_j or (m["home"], m["away"]) in played else None,
                 "stakes": {str(t): stake(m, t) for t in (m["home"], m["away"])},
             }
             for m in upcoming
