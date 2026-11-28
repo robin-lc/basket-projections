@@ -33,8 +33,8 @@ def rank_tied(group, margin, rng, overall=None):
                 wins[a if m > 0 else b] += 1
                 diff[a] += m
                 diff[b] -= m
-    # ponytail: skips "points scored" (between them, then overall) after each point difference: margins only, rare
-    # ponytail: teams that have not all met yet (before the last journées) still go through the head-to-head criteria
+    # skips "points scored" (between them, then overall) after each point difference: margins only, rare
+    # teams that have not all met yet (before the last journées) still go through the head-to-head criteria
     for crit in (wins, diff, overall):
         values = sorted({crit[t] for t in group}, reverse=True)
         if len(values) > 1:

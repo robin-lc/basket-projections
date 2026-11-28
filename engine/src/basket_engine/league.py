@@ -40,7 +40,6 @@ class League:
     career_tag: str  # regex of the league in the LNB career line of a player signed this season
     zones: Zones
     labels: dict[str, str]
-    # working files of the engine
     roster: Path
     calendar: Path
     teams: Path

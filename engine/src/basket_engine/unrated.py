@@ -60,9 +60,9 @@ def report(lnb, roster, projection, league: League):
     comps = {int(k): v for k, v in lnb["competitions"].items()}
     rotation = set()
     if projection:
-        last = projection["history"][-1]["teams"]  # latest journée
+        last = projection["history"][-1]["teams"]
         # rotation = the players given minutes in the projection (same as the "data gap" of the Équipes page)
-        # ponytail: by name, the published rotation has no player id: two namesakes in a team would both be flagged
+        # by name, the published rotation has no player id: two namesakes in a team would both be flagged
         rotation = {(t["name"], p["name"]) for t in projection["teams"] for p in last[str(t["id"])]["players"] if p["minutes"]}
 
     none, few, in_rot = [], [], 0

@@ -21,7 +21,7 @@ def full_name(p):
 def game_index(comp_id, lnb, matches=None):
     """Dates of the competition's games: by team (id) and, with minutes played, by player (id str)."""
     team_games, played = defaultdict(set), defaultdict(set)
-    for pid, team, g in game_teams(comp_id, lnb, matches):  # the team he played for (transfers)
+    for pid, team, g in game_teams(comp_id, lnb, matches):
         team_games[team].add(g["match_time_utc"][:10])
         if g.get("min"):
             played[pid].add(g["match_time_utc"][:10])
@@ -106,9 +106,9 @@ def team_rotation(team, info, day, played, absent, season_start):
             "absent": is_out(p),
             "absent_since": absent[p["id"]]["since"] if is_out(p) else None,
             "missed": absent[p["id"]]["missed"] if is_out(p) else 0,
-            "would_play": p["id"] in would_play,  # in the rotation if he were not absent
+            "would_play": p["id"] in would_play,
             "inactive": idle(i),
-            "until": p.get("until"),  # end of a licence shorter than the season
+            "until": p.get("until"),
             "gone": gone(p),
             "joker": bool(p.get("joker")),
             "espoir": bool(i["data"]["esp"].get(SEASON)),  # played Espoirs this season
@@ -160,7 +160,7 @@ def build_teams(roster, info, day=OPEN, started=None, absent=None, season_start=
                 "players": rotation,
                 "unrated_rotation": unrated,
                 "rotation_size": len(playing),
-                "complete": unrated == 0,  # every player of the rotation has a rating
+                "complete": unrated == 0,
                 "profile": team_profile(rotation),
             }
         )

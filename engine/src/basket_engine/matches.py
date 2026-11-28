@@ -74,7 +74,7 @@ def game_teams(comp_id, lnb, matches=None):
 
 def team_records(comp_id, lnb):
     """Past season: team id -> TeamRecord."""
-    # ponytail: goes by the team the logs are filed under, not game_teams: a traded player's later games are lost for
+    # goes by the team the logs are filed under, not game_teams: a traded player's later games are lost for
     # both teams. Kept as is, the calibration of the game model was made on these numbers
     games = defaultdict(lambda: defaultdict(list))  # team -> match time -> [(is_win, is_home, game score)] from its players
     names = {}

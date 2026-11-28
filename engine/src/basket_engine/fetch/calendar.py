@@ -8,7 +8,7 @@ from .lnb_api import get
 def main(league: League):
     matches, rnd = [], 1
     while True:
-        # ponytail: stops at the first empty journée, the regular season has no gap
+        # stops at the first empty journée, the regular season has no gap
         ms = get("match/getMatchesByCompetitionAndRound", {"competition_external_id": league.competition, "round_number": rnd})["matches"]
         if not ms:
             break

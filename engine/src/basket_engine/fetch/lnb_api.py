@@ -10,7 +10,7 @@ _token = (0, "")
 
 
 def token():
-    """Anonymous bearer token of the lnb.fr website (valid 15 min), required by the API since 2026-10."""
+    """Anonymous bearer token of the lnb.fr website (valid 15 min), required by the API."""
     global _token
     if time.time() - _token[0] > 600:
         req = urllib.request.Request("https://lnb.fr/api/token", headers={"User-Agent": "Mozilla/5.0"})

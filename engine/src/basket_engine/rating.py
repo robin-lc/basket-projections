@@ -49,7 +49,7 @@ def sub_scores(s):
     shots = 2 * (s["fga"] + 0.44 * s["fta"])
     return {
         "global": game_score(s),
-        # ponytail: no division by the league TS%, a constant that doesn't change ranks
+        # no division by the league TS%, a constant that doesn't change ranks
         "tir": s["pts"] * (s["pts"] / shots if shots else 0),
         "creation": s["ast"] - 0.5 * s["tov"],
         "rebond": 0.7 * s["orb"] + 0.3 * s["drb"],
@@ -82,11 +82,11 @@ def calibrate(seasons_by_player, comps, ref, report=print):
             for a, (gs_a, min_a) in leagues.items():
                 if a == ref:
                     continue
-                e2_next = by_year.get(y + 1, {}).get(ref)  # league A then the rated one
-                e2_prev = by_year.get(y - 1, {}).get(ref)  # the rated one then league A
-                for e2 in (e2_next, e2_prev):
-                    if e2 is not None:
-                        pairs[a].append((gs_a, e2[0], min(min_a, e2[1])))  # weight: the smaller sample of the two
+                in_ref_next_year = by_year.get(y + 1, {}).get(ref)
+                in_ref_last_year = by_year.get(y - 1, {}).get(ref)
+                for in_ref in (in_ref_next_year, in_ref_last_year):
+                    if in_ref is not None:
+                        pairs[a].append((gs_a, in_ref[0], min(min_a, in_ref[1])))  # weight: the smaller sample of the two
     measured, n = {}, {}
     for league in PROVISIONAL:
         p = pairs.get(league, [])

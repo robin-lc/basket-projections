@@ -45,7 +45,6 @@ export const router = createHashRouter([
           { path: "notes", element: <PlayersPage /> },
           { path: "absences", element: <AbsentsPage /> },
           { path: "sources", element: <DataPage /> },
-          // former addresses
           ...Object.entries(RENAMED).map(([from, to]) => ({
             path: from,
             loader: ({ params }: LoaderFunctionArgs) =>

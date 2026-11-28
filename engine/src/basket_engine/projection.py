@@ -132,13 +132,14 @@ def snapshot(season: Season, journee, cutoff, latest):
     done = [m for m in matches if latest or (m.journee <= journee and m.time <= cutoff)]
     # licences as of the snapshot: last match played (journée 0: first match of the season), the latest one is today
     day = cutoff[:10] or min((m.time[:10] for m in matches), default=season.today)
-    # ponytail: an absent player stays out for every remaining game (no return date: he is back when he plays again)
+    started = {team for m in done for team in (m.home, m.away)}
+    # an absent player stays out for every remaining game (no return date: he is back when he plays again)
     teams = build_teams(
         season.roster,
         # the latest one is rated like the roster file (rating.rate): with every game played, in every league
         rate_players(season.ctx, season.roster, None if latest else cutoff),
         max(day, season.today) if latest else day,
-        {team for m in done for team in (m.home, m.away)},  # teams that have played
+        started,
         absences(season.roster, season.index, cutoff),
         season.start,
     )
