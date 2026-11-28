@@ -1,0 +1,25 @@
+# Pushing a v*.*.* tag (scripts/release.sh) publishes a GitHub release whose notes are the section of that version
+# in CHANGELOG.md.
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Extract the notes of the version
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          awk -v v="$version" '/^## /{f = ($2 == v)} f && !/^## /' CHANGELOG.md | sed -e '/./,$!d' > notes.md
+          test -s notes.md
+      - name: Publish the GitHub release
+        run: gh release create "$GITHUB_REF_NAME" --title "${GITHUB_REF_NAME#v}" --notes-file notes.md --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
