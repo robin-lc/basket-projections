@@ -136,8 +136,11 @@ const decisiveSchema = z.object({
 });
 
 const teamSnapshotSchema = z.object({
+  /** players' power + correction */
   power: z.number(),
   power_rel: z.number(),
+  /** what the results of the season add to the players' power */
+  correction: z.number(),
   players: z.array(snapshotPlayerSchema),
   unrated_rotation: z.number().int(),
   rotation_size: z.number().int(),
@@ -213,9 +216,27 @@ export const teamsFileSchema = z.object({
     k: z.number(),
     h: z.number(),
     s: z.number(),
+    /** points of margin per point of power (k × s) */
+    beta: z.number(),
+    /** games without surprise the players' power is worth, against the results of the season */
+    prior_games: z.number().int(),
+    /** points a game's margin is off the expected one (standard deviation) */
+    sigma: z.number(),
     home_win: z.number(),
-    r2: z.number(),
-    team_seasons: z.number().int(),
+    /** the past seasons replayed to fit the model, and their games */
+    seasons: z.array(z.number().int()),
+    games: z.number().int(),
+    brier: z.number(),
+    /** Brier score of always giving the home team its usual win rate */
+    brier_home: z.number(),
+    /** each replayed season forecast by a model fitted on the others */
+    held_out: z.boolean(),
+  }),
+  /** the next-journée forecasts of the season against the real results */
+  accuracy: z.object({
+    games: z.number().int(),
+    brier: z.number().nullable(),
+    brier_home: z.number().nullable(),
   }),
   teams: z.array(z.object({ id: z.number().int(), name: z.string(), code: z.string() })),
   history: z.array(snapshotSchema).nonempty(),

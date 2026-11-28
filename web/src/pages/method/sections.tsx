@@ -24,6 +24,9 @@ export interface Section {
   body: (ctx: Ctx) => ReactNode;
 }
 
+/** points: backtest.MARGIN_CAP of the engine */
+const MARGIN_CAP = 25;
+
 const POSITIONS: Record<string, string> = { 1: "Meneur", 2: "Arrière", 3: "Ailier", 4: "Ailier fort", 5: "Pivot" };
 
 const cleanName = (name: string) => name.replace("France ", "").replace("Elite", "Élite");
@@ -92,6 +95,7 @@ function Overview({ leagues }: Ctx) {
           "stats par 40 min estimées",
           "notes des joueurs",
           "force des équipes",
+          "correction par les résultats",
           "simulation de la saison",
         ].map((step, i) => (
           <span key={step} className="flowStep">
@@ -547,7 +551,9 @@ function Strength({ shared }: Ctx) {
         </li>
       </ul>
       <p>
-        Le tableau des équipes affiche la force <b>relative</b> : l'écart avec la moyenne des équipes de la ligue.
+        Cette force ne vient que des joueurs. Elle est ensuite corrigée par les résultats de la saison (voir «
+        Correction par les résultats ») : le tableau des équipes affiche la force corrigée, en écart avec la moyenne des
+        équipes de la ligue.
       </p>
     </>
   );
@@ -555,52 +561,96 @@ function Strength({ shared }: Ctx) {
 
 const winAt = (k: number, h: number, diff: number) => 1 / (1 + Math.exp(-(k * diff + h)));
 
+const seasonList = (years: readonly number[]) => years.map(seasonLong).join(", ");
+
 function WinProbability({ leagues }: Ctx) {
   return (
     <>
       <p>
-        Sur les saisons passées de chaque ligue (chaque équipe, chaque saison), on relie la force d'une équipe à son
-        pourcentage de victoires :
+        Pour savoir ce que vaut un écart de force, les <b>saisons passées sont rejouées journée par journée</b>. Avant
+        chaque journée, la force de chaque équipe est calculée comme elle l'aurait été ce jour-là : notes des joueurs
+        avec les seuls matchs déjà joués, absences connues à cette date, rien de ce qui s'est passé ensuite. On relie
+        alors l'écart de force prévu à l'écart de points réel du match :
       </p>
-      <pre>% de victoires ≈ 50 % + b × (force − force moyenne)</pre>
-      <p>
-        Ici, la force d'une équipe passée est le Game Score qu'elle a <b>réellement</b> produit par match cette
-        saison-là (somme des Game Scores de ses joueurs), pas une projection. Seuls les bilans d'au moins 10 matchs
-        comptent. Pour un match entre deux équipes A et B, une courbe logistique de même pente au centre (k = 4 × b) :
-      </p>
+      <pre>écart de points attendu = β × (force A − force B) ± avantage du terrain</pre>
+      <p>Une courbe logistique transforme cet écart attendu en probabilité de victoire :</p>
       <pre>
         {"P(A gagne) = 1 ÷ (1 + e"}
-        <sup>−(k × (force A − force B) ± h)</sup>
+        <sup>−(écart attendu ÷ s)</sup>
         {")"}
       </pre>
-      <p>
-        Le terme h est l'<b>avantage du terrain</b> (+ pour l'équipe qui reçoit). Chaque ligue a ses propres valeurs :
-      </p>
+      <p>Chaque ligue a ses propres valeurs :</p>
       <PerLeague
         head="Calibration"
         leagues={leagues}
         rows={[
-          { key: "n", label: "Bilans d'équipes utilisés", value: (l) => l.teams.calibration.team_seasons },
+          { key: "seasons", label: "Saisons rejouées", value: (l) => seasonList(l.teams.calibration.seasons) },
+          { key: "n", label: "Matchs rejoués", value: (l) => l.teams.calibration.games },
+          { key: "beta", label: "β : points d'écart par point de force", value: (l) => num(l.teams.calibration.beta) },
           {
-            key: "b",
-            label: "b : victoires par point de force",
-            value: (l) => `${num((l.teams.calibration.k / 4) * 100, 1)} %`,
+            key: "home",
+            label: "Avantage du terrain (points)",
+            value: (l) => num(l.teams.calibration.h * l.teams.calibration.s, 1),
           },
-          { key: "k", label: "k", value: (l) => num(l.teams.calibration.k, 3) },
-          { key: "h", label: "h (avantage du terrain)", value: (l) => num(l.teams.calibration.h, 3) },
-          { key: "home", label: "Victoires à domicile", value: (l) => pctFr(l.teams.calibration.home_win) },
+          { key: "s", label: "s (points)", value: (l) => num(l.teams.calibration.s, 1) },
+          { key: "homewin", label: "Victoires à domicile", value: (l) => pctFr(l.teams.calibration.home_win) },
           {
             key: "plus5",
             label: "À domicile, avec 5 points de force d'avance",
             value: (l) => pctFr(winAt(l.teams.calibration.k, l.teams.calibration.h, 5)),
           },
-          { key: "r2", label: "R²", value: (l) => num(l.teams.calibration.r2) },
         ]}
       />
       <p className="note">
-        R² : la part des écarts de victoires que la force explique (
-        {leagues.map((l) => `${Math.round(l.teams.calibration.r2 * 100)} % en ${l.league.name}`).join(", ")}). Le Game
-        Score mesure surtout l'attaque ; la défense collective, le banc et le coaching n'y sont pas.
+        Les effectifs des saisons passées sont reconstitués à partir des feuilles de match : ce sont les joueurs qui ont
+        réellement joué pour l'équipe, ce qu'on ne sait pas à l'avance. Ces saisons ont aussi moins d'historique (une ou
+        deux saisons précédentes, contre trois pour la saison en cours).
+      </p>
+    </>
+  );
+}
+
+function Results({ leagues }: Ctx) {
+  return (
+    <>
+      <p>
+        Les notes des joueurs ne voient pas tout : défense collective, complémentarité, coaching. Les{" "}
+        <b>résultats de la saison</b> disent ce qui leur échappe. Pour chaque match joué, on mesure la surprise :
+      </p>
+      <pre>surprise = écart de points réel − écart de points attendu d'après les joueurs</pre>
+      <p>
+        L'écart attendu est celui d'<b>avant le match</b>, avec les absents de ce jour-là : une blessure déjà comptée
+        dans la force des joueurs n'est pas comptée une seconde fois. L'écart réel est plafonné à {MARGIN_CAP} points :
+        une victoire plus large n'en dit pas plus. Chaque équipe reçoit alors une <b>correction</b>, celle qui explique
+        le mieux ses surprises compte tenu de ses adversaires, ramenée vers zéro tant qu'elle a peu joué :
+      </p>
+      <pre>
+        {`correction ≈ surprise moyenne × matchs joués ÷ (matchs joués + N)
+force de l'équipe = force des joueurs + correction ÷ β`}
+      </pre>
+      <p>
+        N est le nombre de matchs que « vaut » la force des joueurs : après N matchs, les résultats pèsent autant
+        qu'elle. C'est la valeur qui donne les meilleurs pronostics sur les saisons rejouées.
+      </p>
+      <PerLeague
+        head="Correction"
+        leagues={leagues}
+        rows={[
+          { key: "n", label: "N (matchs)", value: (l) => l.teams.calibration.prior_games },
+          {
+            key: "max",
+            label: "Plus grande correction actuelle (points de force)",
+            value: (l) => {
+              const latest = l.teams.history[l.teams.history.length - 1];
+              const all = Object.values(latest?.teams ?? {}).map((t) => Math.abs(t.correction));
+              return num(Math.max(0, ...all), 1);
+            },
+          },
+        ]}
+      />
+      <p className="note">
+        Avant le premier match, la correction vaut zéro. Dans le tableau des équipes, le survol de la colonne Force
+        donne la part qui vient des résultats.
       </p>
     </>
   );
@@ -608,16 +658,39 @@ function WinProbability({ leagues }: Ctx) {
 
 function Simulation({ leagues, sims }: Ctx) {
   const proa = leagues.filter((l) => l.teams.method.ref === "PROA");
+  const spread = (l: LeagueTeams, played: number) =>
+    l.teams.calibration.sigma / l.teams.calibration.beta / Math.sqrt(played + l.teams.calibration.prior_games);
   return (
     <>
       <p>
         La saison (matchs aller et retour) est simulée <b>{sims.toLocaleString("fr-FR")} fois</b>. À chaque simulation,
         chaque match restant est tiré au sort avec la probabilité ci-dessus, avec un écart de points cohérent avec cette
-        probabilité (calé sur les saisons passées, écart-type d'environ{" "}
-        {leagues
-          .map((l) => `${num((l.teams.calibration.s * Math.PI) / Math.sqrt(3), 0)} points en ${l.league.name}`)
-          .join(" et ")}
-        ) ; les matchs <b>déjà joués</b> gardent leur vrai résultat et leur vrai score.
+        probabilité ; les matchs <b>déjà joués</b> gardent leur vrai résultat et leur vrai score.
+      </p>
+      <p>
+        La force d'une équipe n'est qu'une <b>estimation</b>. Chaque simulation tire donc, pour chaque équipe, une force
+        autour de cette estimation, et la garde pour tous ses matchs restants : une équipe peut être meilleure ou moins
+        bonne que prévu sur toute la fin de saison. La marge d'erreur diminue quand les résultats s'accumulent :
+      </p>
+      <pre>écart-type de la force = σ ÷ β ÷ √(matchs joués + N)</pre>
+      <PerLeague
+        head="Marge d'erreur sur la force (écart-type)"
+        leagues={leagues}
+        rows={[
+          {
+            key: "sigma",
+            label: "σ : écart-type d'un match (points)",
+            value: (l) => num(l.teams.calibration.sigma, 1),
+          },
+          { key: "j0", label: "Avant la saison (points de force)", value: (l) => num(spread(l, 0), 1) },
+          { key: "j10", label: "Après 10 matchs", value: (l) => num(spread(l, 10), 1) },
+          { key: "j25", label: "Après 25 matchs", value: (l) => num(spread(l, 25), 1) },
+        ]}
+      />
+      <p className="note">
+        Sans ce tirage, les probabilités de fin de saison étaient trop tranchées : sur les saisons rejouées, le bilan
+        final d'une équipe tombait dans l'intervalle annoncé à 80 % un peu plus d'une fois sur deux en début de saison,
+        contre environ trois fois sur quatre avec le tirage.
       </p>
       <p>
         Les égalités au classement sont départagées selon le <b>règlement LNB</b> (article 205.2) : victoires dans les
@@ -672,9 +745,9 @@ function Simulation({ leagues, sims }: Ctx) {
       <h3>Historique par journée</h3>
       <p>
         Le curseur de la page Projections rejoue la projection telle qu'elle était après chaque journée : les notes sont
-        recalculées avec les seuls matchs joués à cette date, les absences en cours à cette date sont appliquées, et la
-        suite de la saison est simulée à nouveau. Matchs joués à ce jour :{" "}
-        {leagues.map((l) => `${l.teams.method.matches_played} en ${l.league.name}`).join(", ")}.
+        recalculées avec les seuls matchs joués à cette date, les absences en cours à cette date sont appliquées, la
+        correction ne connaît que les résultats de cette date, et la suite de la saison est simulée à nouveau. Matchs
+        joués à ce jour : {leagues.map((l) => `${l.teams.method.matches_played} en ${l.league.name}`).join(", ")}.
       </p>
       <p>
         La date d'une journée est celle de son dernier match joué à temps, avant que la journée suivante commence (la J0
@@ -683,6 +756,58 @@ function Simulation({ leagues, sims }: Ctx) {
         l'historique, une recrue datée n'apparaît qu'après son arrivée). Les coefficients de ligue, eux, sont ceux de la
         date de la journée : ils ignorent les matchs joués ensuite, dans toutes les ligues.
       </p>
+    </>
+  );
+}
+
+const brierCell = (x: number | null) => (x === null ? "—" : num(x, 3));
+
+function Quality({ leagues }: Ctx) {
+  const heldOut = leagues.every((l) => l.teams.calibration.held_out);
+  return (
+    <>
+      <p>
+        Un pronostic se juge avec le <b>score de Brier</b> : l'écart entre la probabilité annoncée et le résultat (1 si
+        l'équipe qui reçoit gagne, 0 sinon), au carré, en moyenne sur tous les matchs.
+      </p>
+      <pre>
+        {`annoncer 70 % et gagner : (0,7 − 1)² = 0,09
+annoncer 70 % et perdre : (0,7 − 0)² = 0,49`}
+      </pre>
+      <p>
+        Plus le score est bas, mieux c'est : 0 est parfait, 0,25 est celui de qui annonce toujours 50 %. Le repère utile
+        est « le terrain seul » : toujours donner à l'équipe qui reçoit son taux de victoires habituel. Un modèle qui ne
+        fait pas mieux n'apporte rien.
+      </p>
+      <PerLeague
+        head="Score de Brier"
+        leagues={leagues}
+        rows={[
+          { key: "pn", label: "Saisons rejouées : matchs", value: (l) => l.teams.calibration.games },
+          { key: "pm", label: "Saisons rejouées : modèle", value: (l) => num(l.teams.calibration.brier, 3) },
+          { key: "ph", label: "Saisons rejouées : terrain seul", value: (l) => num(l.teams.calibration.brier_home, 3) },
+          { key: "cn", label: "Saison en cours : matchs", value: (l) => l.teams.accuracy.games },
+          { key: "cm", label: "Saison en cours : modèle", value: (l) => brierCell(l.teams.accuracy.brier) },
+          { key: "ch", label: "Saison en cours : terrain seul", value: (l) => brierCell(l.teams.accuracy.brier_home) },
+        ]}
+      />
+      <ul>
+        <li>
+          <b>Saisons rejouées</b> :{" "}
+          {heldOut
+            ? "chaque saison est pronostiquée par un modèle réglé sur les autres saisons, jamais sur elle-même."
+            : "le modèle est réglé sur ces mêmes matchs, ce qui flatte son score."}
+        </li>
+        <li>
+          <b>Saison en cours</b> : les pronostics de chaque journée, tels que le curseur de la page Projections les
+          rejoue, comparés aux résultats. Le modèle n'est jamais réglé sur ces matchs. Ils utilisent l'effectif actuel :
+          ce ne sont pas tout à fait les pronostics de l'époque.
+        </li>
+        <li>
+          <b>Petits nombres</b> : sur une centaine de matchs, le score varie d'environ 0,02 par simple hasard. Un écart
+          plus petit entre le modèle et le terrain seul ne prouve rien, dans un sens comme dans l'autre.
+        </li>
+      </ul>
     </>
   );
 }
@@ -740,6 +865,14 @@ function Limits() {
   return (
     <ul>
       <li>
+        <b>Calibration sur deux saisons</b> rejouées par ligue, avec des effectifs reconstitués après coup et moins
+        d'historique que la saison en cours : β, N et la marge d'erreur restent des estimations.
+      </li>
+      <li>
+        <b>Correction par les résultats</b> : une seule valeur par équipe pour toute la saison. Une équipe transformée
+        par un changement d'entraîneur ou de joueurs garde un temps la correction de ses anciens résultats.
+      </li>
+      <li>
         <b>Défense</b> mal mesurée par les statistiques de base (pas de +/- ni de stats avancées).
       </li>
       <li>
@@ -770,8 +903,8 @@ function Limits() {
         ne se sont pas encore toutes rencontrées.
       </li>
       <li>
-        <b>Pistes non retenues pour l'instant</b> : +/- pour la défense, stats avancées (USG%, on/off), notes séparées
-        par poste.
+        <b>Pistes non retenues pour l'instant</b> : minutes réelles à la place de la rotation type, +/- pour la défense,
+        stats avancées (USG%, on/off), notes séparées par poste.
       </li>
     </ul>
   );
@@ -788,7 +921,9 @@ export const SECTIONS: readonly Section[] = [
   { id: "notes", title: "Les notes", body: Ratings },
   { id: "force", title: "Force des équipes", body: Strength },
   { id: "victoire", title: "Probabilité de victoire", body: WinProbability },
+  { id: "resultats", title: "Correction par les résultats", body: Results },
   { id: "simulation", title: "Simulation de la saison", body: Simulation },
+  { id: "qualite", title: "Qualité des pronostics", body: Quality },
   { id: "equipes", title: "Indicateurs de la page Projections", body: Indicators },
   { id: "limites", title: "Limites connues", body: Limits },
 ];

@@ -35,10 +35,10 @@ function Trend({ delta }: { delta: number }) {
   );
 }
 
-function PowerBar({ value, maxAbs }: { value: number; maxAbs: number }) {
+function PowerBar({ value, correction, maxAbs }: { value: number; correction: number; maxAbs: number }) {
   const w = Math.round((40 * Math.abs(value)) / (maxAbs || 1));
   return (
-    <td>
+    <td title={`Dont résultats de la saison : ${signed(correction)}`}>
       <svg width="84" height="12" className={styles.inline} aria-hidden="true">
         <line x1="42" x2="42" y1="0" y2="12" style={{ stroke: "var(--muted)" }} />
         <rect
@@ -97,7 +97,11 @@ export function Standings({ file, league, teams, previousRanks, selected, onSele
             <th title="Évolution du rang projeté depuis la journée précédente" />
             {header("real", "Réel", "Bilan réel à cette journée")}
             {header("wins", "V – D proj.", "Bilan attendu en fin de saison")}
-            {header("power_rel", "Force")}
+            {header(
+              "power_rel",
+              "Force",
+              "Force des joueurs, corrigée par les résultats de la saison : écart à la moyenne de la ligue",
+            )}
             {header("p_promotion", promotionHeader(zones, league.labels))}
             {header("p_playoffs", "Play-off")}
             {header("p_playin", "Play-in")}
@@ -137,7 +141,7 @@ export function Standings({ file, league, teams, previousRanks, selected, onSele
                   <td className="num muted">—</td>
                 )}
                 <td className="num">{`${wins} – ${file.games - wins}`}</td>
-                <PowerBar value={t.power_rel} maxAbs={maxAbs} />
+                <PowerBar value={t.power_rel} correction={t.correction} maxAbs={maxAbs} />
                 <td className="num" style={heat(t.p_promotion, "--blue")}>
                   {pct(t.p_promotion)}
                 </td>
