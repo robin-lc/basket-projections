@@ -2,6 +2,9 @@
 
 Game model: P(home beats away) = logistic(k × (power home − power away) + h). A simulated game also gets a point margin,
 logistic around s × that logit, so that ties in the standings can be broken (rank_tied).
+
+A team's power is an estimate: with `spread`, each simulated season draws every team's own around it, and keeps it for
+all its remaining games.
 """
 
 import math
@@ -46,10 +49,11 @@ def win_probability(logit):
     return 1 / (1 + math.exp(-logit))
 
 
-def simulate(powers, k, h, s, zones: Zones, sims=SIMS, seed=SEED, played=None, track=()):
+def simulate(powers, k, h, s, zones: Zones, sims=SIMS, seed=SEED, played=None, track=(), spread=None):
     """Double round robin. -> {team: [P(rank 1), ..., P(rank n)]}, {team: expected wins}, stakes.
     `played` = {(home, away): home margin} of the games already played: only the other games are simulated.
-    stakes = {(home, away): {team: {zone: (P(zone | team wins it), P(zone | team loses it))}}} for the `track`ed games."""
+    stakes = {(home, away): {team: {zone: (P(zone | team wins it), P(zone | team loses it))}}} for the `track`ed games.
+    `spread` = {team: standard deviation of its power}, None = the powers are exact."""
     rng = random.Random(seed)
     teams = list(powers)
     n = len(teams)
@@ -65,7 +69,10 @@ def simulate(powers, k, h, s, zones: Zones, sims=SIMS, seed=SEED, played=None, t
         wins = Counter(base)
         margin = dict(played)
         winner = {}
+        shift = {t: k * rng.gauss(0, spread[t]) for t in teams} if spread else None
         for m, x in logit_home.items():
+            if shift:
+                x += shift[m[0]] - shift[m[1]]
             # margin ~ logistic(s·x, s): the home team wins with probability logistic(x), as in the game model
             u = rng.random() or 0.5
             margin[m] = s * (x - math.log(u / (1 - u)))

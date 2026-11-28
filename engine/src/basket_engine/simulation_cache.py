@@ -39,15 +39,15 @@ class SimulationCache:
         self.kept = read_json(path) if path.exists() else {}
         self.used = {}
 
-    def simulate(self, powers, k, h, s, zones: Zones, sims, played, track):
+    def simulate(self, powers, k, h, s, zones: Zones, sims, played, track, spread=None):
         # the order of the teams and of the games is part of the call: the random draws follow it
         games = [[*m, margin] for m, margin in played.items()]
-        call = [CODE, list(powers.items()), k, h, s, asdict(zones), sims, simulation.SEED, games, track]
+        call = [CODE, list(powers.items()), k, h, s, asdict(zones), sims, simulation.SEED, games, track, spread and list(spread.items())]
         key = hashlib.sha256(json.dumps(call).encode()).hexdigest()
         if key in self.kept:
             result = decode(self.kept[key])
         else:
-            result = simulation.simulate(powers, k, h, s, zones, sims=sims, played=played, track=track)
+            result = simulation.simulate(powers, k, h, s, zones, sims=sims, played=played, track=track, spread=spread)
         self.used[key] = encode(result)
         return result
 

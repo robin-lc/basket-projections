@@ -5,10 +5,9 @@ The LNB files a traded player's games under his first team. A real match has the
 his later games create with his first team have one: keeping the matches with >= 3 logs drops them.
 """
 
-from collections import Counter, defaultdict
+from collections import Counter
 from typing import NamedTuple
 
-from .boxscore import game_score, totals
 from .ids import TeamId
 
 MIN_LOGS = 3  # logs for a (time, home, away) to be a real match
@@ -20,17 +19,6 @@ class Match(NamedTuple):
     away: TeamId
     margin: int  # home points - away points
     time: str  # match_time_utc of the game logs
-
-
-class TeamRecord(NamedTuple):
-    """A team's season."""
-
-    name: str
-    power: float  # team Game Score per game
-    games: int
-    wins: int
-    home_games: int
-    home_wins: int
 
 
 def played_matches(comp_id, lnb):
@@ -70,28 +58,4 @@ def game_teams(comp_id, lnb, matches=None):
             team = at.get((g["match_time_utc"], g["away_team"]["external_id"]))
             if team is not None and (g.get("min") or not timed[g["match_time_utc"][:10]]):
                 out.append((pid, team, g))
-    return out
-
-
-def team_records(comp_id, lnb):
-    """Past season: team id -> TeamRecord."""
-    # goes by the team the logs are filed under, not game_teams: a traded player's later games are lost for
-    # both teams. Kept as is, the calibration of the game model was made on these numbers
-    games = defaultdict(lambda: defaultdict(list))  # team -> match time -> [(is_win, is_home, game score)] from its players
-    names = {}
-    for p in lnb["players"].values():
-        for s in p["seasons"]:
-            if s["competition"] != comp_id or not s["games"]:
-                continue
-            t = s["team"]
-            names[t] = s["team_name"]
-            for g in s["games"]:
-                games[t][g["match_time_utc"]].append((g.get("is_win") == "yes", bool(g.get("is_home_game")), game_score(totals([g]))))
-    out = {}
-    for t, by_match in games.items():
-        kept = [v for v in by_match.values() if len(v) >= MIN_LOGS]  # the matches of this team, majority vote on the result
-        results = [Counter((w, h) for w, h, _ in v).most_common(1)[0][0] for v in kept]
-        n = len(results)
-        gs = sum(x for v in kept for *_, x in v)
-        out[t] = TeamRecord(names[t], gs / n, n, sum(w for w, _ in results), sum(h for _, h in results), sum(w and h for w, h in results))
     return out

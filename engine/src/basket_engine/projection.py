@@ -2,10 +2,9 @@
 
 Run after the fetch commands (fetch/). The players are rated here again, as of each journée.
 
-Team power: rotation.py. Calibration on the league's past seasons (from lnb_stats.json game logs):
-  win% ≈ 0.5 + b × (power − season mean)   ->  game model P(A beats B) = logistic(4b × (pA − pB) ± h)
-  h = home advantage, logit of the home win rate.
-Season simulation and LNB tie-breaks: simulation.py.
+Team power = the players' power (rotation.py) + a correction from the results of the season (backtest.corrections).
+Game model P(A beats B) = logistic(k × (pA − pB) ± h), fitted on the league's past seasons replayed journée by journée
+(backtest.py). Season simulation and LNB tie-breaks: simulation.py.
 """
 
 import datetime
@@ -15,10 +14,10 @@ from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from typing import TypedDict
 
-from . import export, rating
+from . import backtest, export, rating
 from .boxscore import game_score
 from .league import League
-from .matches import Match, played_matches, team_records
+from .matches import Match, played_matches
 from .paths import LNB_STATS
 from .rating import Context, prepare, rate_players
 from .rotation import OPEN, ROTATION, GameIndex, absences, build_teams, full_name, game_index, licensed_games
@@ -28,44 +27,62 @@ from .simulation_cache import SimulationCache
 from .store import read_json, write_json
 
 DECISIVE = 5  # most decisive remaining matches kept per team
-MIN_GAMES = 10  # games of a past team-season to count in the calibration
 
 
 class Calibration(TypedDict):
-    k: float
-    h: float
-    s: float
+    k: float  # logit per point of power
+    h: float  # home advantage, logit
+    s: float  # points of margin per logit
+    beta: float  # points of margin per point of power (k × s)
+    prior_games: int  # games without surprise the players' power is worth, against the results of the season
+    sigma: float  # points a game's margin is off the expected one (standard deviation)
     home_win: float
-    r2: float
-    team_seasons: int
+    seasons: list[int]  # the replayed seasons
+    games: int
+    brier: float  # of the forecasts of those games
+    brier_home: float  # of always giving the home team its usual win rate
+    held_out: bool  # each season forecast by a model fitted on the others
 
 
 def calibrate(lnb, ref, season=SEASON) -> Calibration:
-    """Game model of the league `ref` (LNB code) from its past seasons: k, h, s (module docstring) and how they fit."""
-    past = [int(cid) for cid, c in lnb["competitions"].items() if c["abbrev"] == ref and c["year"] < season]
-    records = {cid: team_records(cid, lnb) for cid in past}
-    xs, ys, home_n, home_w = [], [], 0, 0
-    for rec in records.values():
-        mean = sum(r.power for r in rec.values()) / len(rec)
-        for r in rec.values():
-            if r.games >= MIN_GAMES:
-                xs.append(r.power - mean)
-                ys.append(r.wins / r.games - 0.5)
-                home_n += r.home_games
-                home_w += r.home_wins
-    b = sum(x * y for x, y in zip(xs, ys, strict=True)) / sum(x * x for x in xs)
-    ss_res = sum((y - b * x) ** 2 for x, y in zip(xs, ys, strict=True))
-    r2 = 1 - ss_res / sum(y * y for y in ys)
-    home = home_w / home_n
-    k, h = 4 * b, math.log(home / (1 - home))
-    # margin scale: home margin ≈ s × logit(P(home win)) over the same past games (regression through 0)
-    xm = []
-    for cid, rec in records.items():
-        xm += [
-            (k * (rec[m.home].power - rec[m.away].power) + h, m.margin) for m in played_matches(cid, lnb) if m.home in rec and m.away in rec
-        ]
-    s = sum(x * m for x, m in xm) / sum(x * x for x, _ in xm)
-    return {"k": k, "h": h, "s": s, "home_win": home, "r2": r2, "team_seasons": len(xs)}
+    """Game model of the league `ref` (LNB code), fitted on its past seasons as the engine would have projected them."""
+    seasons = {year: backtest.replay(lnb, ref, year) for year in backtest.backtestable(lnb, ref, season)}
+    if not seasons:
+        raise ValueError(f"{ref}: no past season to replay, the game model cannot be fitted")
+    model = backtest.fit(seasons)
+    evaluation = backtest.evaluate(seasons)
+    games = [g for played in seasons.values() for g in played]
+    return {
+        "k": model.beta / model.s,
+        "h": model.home / model.s,
+        "s": model.s,
+        "beta": model.beta,
+        "prior_games": model.prior_games,
+        "sigma": backtest.residual_sd(model, seasons),
+        "home_win": backtest.home_rate(games),
+        "seasons": list(seasons),
+        "games": len(games),
+        "brier": evaluation.brier,
+        "brier_home": evaluation.brier_home,
+        "held_out": evaluation.held_out,
+    }
+
+
+def results_corrections(cal: Calibration, done, powers, earlier):
+    """Team -> (correction in points of power, games played) from the games `done`: what their margins say the
+    players' powers miss. A game is compared with the powers projected before it: those of the last of the `earlier`
+    snapshots [(cutoff, powers)] seen before the game, the current `powers` when there is none."""
+
+    def before(m):
+        return next((p for cutoff, p in reversed(earlier) if cutoff < m.time), powers)
+
+    surprises = [
+        (m.home, m.away, backtest.capped(m.margin) - cal["beta"] * (before(m)[m.home] - before(m)[m.away]) - cal["h"] * cal["s"])
+        for m in done
+    ]
+    points = backtest.corrections(surprises, cal["prior_games"])
+    played = Counter(t for m in done for t in (m.home, m.away))
+    return {t: (points.get(t, 0.0) / cal["beta"], played[t]) for t in powers}
 
 
 def official_journees(matches, schedule):
@@ -134,10 +151,11 @@ def main_stake(stakes, match, team):
     return {"zone": zone, "win": round(win, 3), "loss": round(loss, 3)} if zone else None
 
 
-def snapshot(season: Season, journee, cutoff, latest):
+def snapshot(season: Season, journee, cutoff, latest, earlier):
     """The projection as of a journée (0 = before the season): the real results up to it are kept, the rest is
     simulated, and the players are rated with the games played up to `cutoff` (cutoffs). `latest`: the current one,
-    which sees everything played, today's licences, and gets the stakes of every remaining game."""
+    which sees everything played, today's licences, and gets the stakes of every remaining game. `earlier`: the
+    (cutoff, players' powers) of the snapshots before this one. -> the snapshot, its players' powers."""
     lg, cal, schedule, matches = season.league, season.cal, season.schedule, season.matches
     done = [m for m in matches if latest or (m.journee <= journee and m.time <= cutoff)]
     # licences as of the snapshot: last match played (journée 0: first match of the season), the latest one is today
@@ -155,14 +173,30 @@ def snapshot(season: Season, journee, cutoff, latest):
     )
     played = {(m.home, m.away): m.margin for m in done}
     real = Counter(m.home if m.margin > 0 else m.away for m in done)
-    powers = {t["id"]: t["power"] for t in teams}
+    players_powers = {t["id"]: t["power"] for t in teams}
+    corrected = results_corrections(cal, done, players_powers, earlier)
+    powers = {tid: power + corrected[tid][0] for tid, power in players_powers.items()}
     mean = sum(powers.values()) / len(powers)
+    for t in teams:
+        t.update(
+            {
+                "power": round(powers[t["id"]], 2),
+                "power_rel": round(powers[t["id"]] - mean, 2),
+                "correction": round(corrected[t["id"]][0], 2) + 0.0,  # no -0.0
+            }
+        )
+    # how far the real power may be from the estimate: less as the results come in
+    spread = cal["prior_games"] and {
+        tid: cal["sigma"] / cal["beta"] / math.sqrt(n + cal["prior_games"]) for tid, (_, n) in corrected.items()
+    }
     games = 2 * (len(teams) - 1)
     remaining = [m for m in schedule if (m["home"], m["away"]) not in played]
     upcoming = [m for m in schedule if m["journee"] == journee + 1]
     # stakes of every remaining game for the latest snapshot (team sheet), of the next journée only before (too slow)
     track = [(m["home"], m["away"]) for m in (remaining if latest else upcoming)]
-    ranks, wins, stakes = season.simulate(powers, cal["k"], cal["h"], cal["s"], lg.zones, sims=season.sims, played=played, track=track)
+    ranks, wins, stakes = season.simulate(
+        powers, cal["k"], cal["h"], cal["s"], lg.zones, sims=season.sims, played=played, track=track, spread=spread or None
+    )
     p_home = lambda m: win_probability(cal["k"] * (powers[m["home"]] - powers[m["away"]]) + cal["h"])
     nxt = [
         {
@@ -212,7 +246,27 @@ def snapshot(season: Season, journee, cutoff, latest):
                 "p_relegation": round(sum(r[-lg.zones.relegation :]), 4),
             }
         )
-    return {"journee": journee, "matches": len(done), "next": nxt, "teams": {t["id"]: t for t in teams}}
+    return {"journee": journee, "matches": len(done), "next": nxt, "teams": {t["id"]: t for t in teams}}, players_powers
+
+
+def accuracy(history, seen, matches, home_win):
+    """How the forecasts of the season did so far: the Brier score of the next-journée forecasts of every past
+    snapshot against the real results, and the one of always giving the home team `home_win`. `seen` = the cutoff of
+    each snapshot: a game already played when the forecast was made does not count."""
+    time = {(m.home, m.away): m.time for m in matches}
+    forecasts = [
+        (m["p_home"], m["home_won"])
+        for snap, cutoff in zip(history[:-1], seen, strict=False)
+        for m in snap["next"]
+        if m["home_won"] is not None and time[m["home"], m["away"]] > cutoff
+    ]
+    if not forecasts:
+        return {"games": 0, "brier": None, "brier_home": None}
+    return {
+        "games": len(forecasts),
+        "brier": round(backtest.brier(forecasts), 4),
+        "brier_home": round(backtest.brier([(home_win, won) for _, won in forecasts]), 4),
+    }
 
 
 def absence_history(roster, index, history, today):
@@ -275,8 +329,8 @@ def project(lnb, roster, schedule, league: League, today, sims=SIMS, simulate=si
     latest being the current projection. `schedule` = the calendar's matches, `today` = ISO date."""
     cal = calibrate(lnb, league.abbrev)
     print(
-        f"calibration: k={cal['k']:.3f}, s={cal['s']:.2f} pts, home win {cal['home_win']:.1%}, R²={cal['r2']:.2f} "
-        f"on {cal['team_seasons']} team-seasons"
+        f"calibration: k={cal['k']:.3f}, s={cal['s']:.2f} pts, players' power worth {cal['prior_games']} games, "
+        f"Brier {cal['brier']:.3f} (home team alone {cal['brier_home']:.3f}) on {cal['games']} games"
     )
     matches = official_journees(played_matches(league.competition, lnb), schedule)
     season = Season(
@@ -292,9 +346,11 @@ def project(lnb, roster, schedule, league: League, today, sims=SIMS, simulate=si
         simulate=simulate,
     )
     last = last_journee(matches, schedule)
-    history = []
+    history, earlier = [], []
     for journee, cutoff in enumerate(cutoffs(matches, schedule, last)):
-        history.append(snapshot(season, journee, cutoff, latest=journee == last))
+        snap, players_powers = snapshot(season, journee, cutoff, journee == last, earlier)
+        history.append(snap)
+        earlier.append((cutoff, players_powers))
         print(f"journée {journee}: {history[-1]['matches']} matchs joués", flush=True)
 
     absents = absence_history(roster, season.index, history, today)
@@ -312,6 +368,7 @@ def project(lnb, roster, schedule, league: League, today, sims=SIMS, simulate=si
         "sims": sims,
         "zones": asdict(league.zones),
         "calibration": cal,
+        "accuracy": accuracy(history, [cutoff for cutoff, _ in earlier], matches, cal["home_win"]),
         "teams": [{"id": t["id"], "name": t["name"], "code": t["code"]} for t in order],
         "history": history,
         "method": method(season.ctx, matches),

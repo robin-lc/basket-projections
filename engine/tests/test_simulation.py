@@ -110,3 +110,14 @@ class TestSimulate:
 
     def test_no_tracking_no_stakes(self):
         assert simulate({"A": 0, "B": 0}, k=1, h=0, s=6, zones=ZONES_2, sims=10)[2] == {}
+
+    def test_uncertain_powers_spread_the_final_records(self):
+        powers = {"A": 2, "B": 0, "C": -2}
+        run = lambda spread: simulate(powers, k=0.5, h=0, s=6, zones=ZONES_2, sims=3000, spread=spread)[0]
+        exact, uncertain = run(None), run(dict.fromkeys(powers, 4.0))
+        assert uncertain["A"][0] < exact["A"][0]  # the favourite is less sure to finish first
+        assert uncertain["C"][0] > exact["C"][0]
+
+    def test_no_spread_is_the_exact_powers(self):
+        run = lambda spread: simulate({"A": 1, "B": 0}, k=0.5, h=0.2, s=6, zones=ZONES_2, sims=200, spread=spread)
+        assert run(None) == run({})

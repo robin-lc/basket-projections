@@ -91,7 +91,8 @@ Les modules, du calcul de base aux commandes :
 | `rating.py` | notes des joueurs |
 | `rotation.py` | absences, minutes de la rotation, force des équipes |
 | `simulation.py` | simulation de la saison et départage des égalités (règlement LNB) |
-| `projection.py` | calibration du modèle et une projection par journée |
+| `backtest.py` | saisons passées rejouées journée par journée : modèle de match, correction par les résultats, score de Brier |
+| `projection.py` | une projection par journée |
 | `simulation_cache.py` | simulations gardées d'une projection à la suivante |
 | `unrated.py`, `export.py` | liste des joueurs sans note, publication des JSON |
 | `fetch/` | récupération des données LNB : `stats.py`, `roster.py` et `calendar.py` (une commande chacun), `lnb_api.py` (client de l'API) |

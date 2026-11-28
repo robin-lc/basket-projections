@@ -145,11 +145,11 @@ def position(p):
     return (p or "")[:1] if (p or "")[:1].isdigit() else "?"
 
 
-def prepare(lnb, ref, season=SEASON):
+def prepare(lnb, ref, season=SEASON, report=print):
     """The Context of the ratings of the league `ref` (LNB code) for `season`."""
     comps = {int(k): v for k, v in lnb["competitions"].items()}
     seasons = {pid: {s["competition"]: totals(s["games"]) for s in p["seasons"]} for pid, p in lnb["players"].items()}
-    coefs = calibrate(seasons, comps, ref)
+    coefs = calibrate(seasons, comps, ref, report)
 
     # Position means: last season of the rated league, minutes-weighted
     pos_tot = defaultdict(lambda: defaultdict(float))

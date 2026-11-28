@@ -17,8 +17,8 @@ Qui va finir en play-offs, qui risque de descendre ? Ce projet note chaque joueu
 ## Comment ça marche
 
 1. **Noter les joueurs.** Chaque joueur est jugé sur ses feuilles de match des quatre dernières saisons, les plus récentes comptant davantage. Une saison jouée dans une ligue plus forte ou plus faible est ajustée en conséquence. Un joueur qui a peu joué reste proche de la moyenne de son poste, le temps que ses matchs parlent pour lui.
-2. **Estimer la force des équipes.** Les dix meilleurs joueurs disponibles d'une équipe se partagent les minutes. Un joueur qui n'a pas joué trois matchs de suite est compté comme absent jusqu'à son retour.
-3. **Simuler la fin de saison.** Les matchs restants sont joués 10 000 fois, en tenant compte de l'avantage du terrain et des règles de départage de la LNB. Les chances affichées sont la part des simulations où chaque scénario se produit.
+2. **Estimer la force des équipes.** Les dix meilleurs joueurs disponibles d'une équipe se partagent les minutes. Un joueur qui n'a pas joué trois matchs de suite est compté comme absent jusqu'à son retour. Les résultats de la saison corrigent ensuite cette force : une équipe qui gagne plus largement que ses joueurs ne le laissaient prévoir est revue à la hausse.
+3. **Simuler la fin de saison.** Les matchs restants sont joués 10 000 fois, en tenant compte de l'avantage du terrain, de la marge d'erreur sur la force de chaque équipe et des règles de départage de la LNB. Le modèle est réglé sur les saisons passées, rejouées journée par journée. Les chances affichées sont la part des simulations où chaque scénario se produit.
 
 Rien n'est saisi à la main : effectifs, transferts et pigistes médicaux viennent des licences enregistrées par la LNB. Les données sont mises à jour automatiquement chaque dimanche soir.
 

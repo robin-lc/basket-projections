@@ -1,6 +1,6 @@
 import pytest
 
-from basket_engine.matches import Match, game_teams, played_matches, team_records
+from basket_engine.matches import Match, game_teams, played_matches
 
 from .factories import LnbBuilder
 
@@ -79,27 +79,3 @@ class TestGameTeams:
         builder.match(30, T1, A, B, (80, 70), LINEUPS)
         lnb = builder.build()
         assert game_teams(30, lnb, played_matches(30, lnb)) == game_teams(30, lnb)
-
-
-class TestTeamRecords:
-    def test_record_of_a_two_game_season(self, builder):
-        builder.match(30, T1, A, B, (80, 70), LINEUPS, pts=10)
-        builder.match(30, T2, B, A, (60, 75), LINEUPS, pts=10)
-        rec = team_records(30, builder.build())
-        assert (rec[A].games, rec[A].wins, rec[A].home_games, rec[A].home_wins) == (2, 2, 1, 1)
-        assert (rec[B].games, rec[B].wins, rec[B].home_games, rec[B].home_wins) == (2, 0, 1, 0)
-        assert rec[A].name == "Team 1"
-
-    def test_power_is_the_team_game_score_per_game(self, builder):
-        builder.match(30, T1, A, B, (80, 70), LINEUPS, pts=10)  # 3 players × 10 points, nothing else
-        assert team_records(30, builder.build())[A].power == pytest.approx(30)
-
-    def test_mini_league_past_season_is_a_full_double_round_robin(self, mini_lnb):
-        rec = team_records(20, mini_lnb)
-        assert len(rec) == 6
-        assert all(r.games == 10 and r.home_games == 5 for r in rec.values())
-        assert sum(r.wins for r in rec.values()) == 30  # one winner per game
-
-    def test_games_a_traded_player_played_elsewhere_do_not_count_for_his_first_team(self, mini_lnb):
-        # mini league, last season: 9002 played 5 journées for Alpha (101) then 5 for Charlie (103), all filed under Alpha
-        assert team_records(20, mini_lnb)[101].games == 10

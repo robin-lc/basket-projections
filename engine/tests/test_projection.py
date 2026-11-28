@@ -1,10 +1,17 @@
-import math
-
 import pytest
 
 from basket_engine.league import ZONES
 from basket_engine.matches import Match, played_matches
-from basket_engine.projection import DECISIVE, calibrate, cutoffs, last_journee, main_stake, official_journees
+from basket_engine.projection import (
+    DECISIVE,
+    accuracy,
+    calibrate,
+    cutoffs,
+    last_journee,
+    main_stake,
+    official_journees,
+    results_corrections,
+)
 from basket_engine.rotation import ROTATION
 
 J1, J2, J3 = "2026-09-25", "2026-10-02", "2026-10-09"
@@ -100,16 +107,68 @@ class TestMainStake:
 class TestCalibrate:
     def test_game_model_of_the_mini_league(self, mini_lnb):
         cal = calibrate(mini_lnb, "PROB")
-        assert set(cal) == {"k", "h", "s", "home_win", "r2", "team_seasons"}
-        assert cal["team_seasons"] == 12  # 6 teams, 2 past seasons
-        assert cal["k"] > 0  # stronger teams win more
-        assert cal["s"] > 0  # and by more
-        assert cal["h"] == pytest.approx(math.log(cal["home_win"] / (1 - cal["home_win"])))
-        assert 0 < cal["r2"] <= 1
+        assert cal["seasons"] == [2025]  # 2024 has no season before it for the position means
+        assert cal["games"] == 30  # 6 teams, double round robin
+        assert cal["beta"] > 0  # stronger teams win by more
+        assert cal["k"] == pytest.approx(cal["beta"] / cal["s"])
+        assert cal["sigma"] > 0
+        assert 0 < cal["brier"] < 1
+        assert not cal["held_out"]  # one season only: forecast by the model fitted on it
 
-    def test_only_the_past_seasons_of_the_league(self, mini_lnb):
-        lnb = {**mini_lnb, "competitions": {k: v for k, v in mini_lnb["competitions"].items() if v["year"] != 2024}}
-        assert calibrate(lnb, "PROB")["team_seasons"] == 6
+    def test_a_league_without_a_season_to_replay_cannot_be_projected(self, mini_lnb):
+        with pytest.raises(ValueError, match="no past season"):
+            calibrate(mini_lnb, "PROB", 2025)  # the seasons from 2025 on are not used
+
+
+class TestResultsCorrections:
+    CAL = {"beta": 0.5, "h": 0.4, "s": 5.0, "prior_games": 8}  # home advantage: 2 points
+
+    def corrections(self, done, powers, earlier=()):
+        return results_corrections(self.CAL, done, powers, list(earlier))  # pyright: ignore[reportArgumentType]
+
+    def test_no_game_no_correction(self):
+        assert self.corrections([], {1: 10.0, 2: 0.0}) == {1: (0.0, 0), 2: (0.0, 0)}
+
+    def test_a_result_as_expected_changes_nothing(self):
+        # 10 points of power × 0.5 + 2 at home = 7 points
+        out = self.corrections([played(1, J1, 1, 2, margin=7)], {1: 10.0, 2: 0.0})
+        assert out[1] == (pytest.approx(0), 1)
+
+    def test_a_team_that_does_better_than_its_players_goes_up(self):
+        out = self.corrections([played(1, J1, 1, 2, margin=17)], {1: 10.0, 2: 0.0})
+        assert out[1][0] == pytest.approx(-out[2][0])
+        assert 0 < out[1][0] < 10 / 0.5  # part of the 10 points of surprise only, in points of power
+
+    def test_a_game_is_compared_with_the_powers_projected_before_it(self):
+        game = played(2, J2, 1, 2, margin=7)
+        now = {1: 0.0, 2: 0.0}  # team 1 has lost a player since
+        earlier = [("", {1: 10.0, 2: 0.0}), (f"{J1}T18:00:00", {1: 10.0, 2: 0.0}), (f"{J2}T18:00:00", now)]
+        assert self.corrections([game], now, earlier)[1][0] == pytest.approx(0)
+        assert self.corrections([game], now)[1][0] > 0
+
+
+class TestAccuracy:
+    MATCHES = [played(1, J1, 1, 2, margin=5), played(1, J1, 3, 4, margin=-5)]
+
+    def snap(self, *forecasts):
+        return {"next": [{"home": h, "away": a, "p_home": p, "home_won": won} for h, a, p, won in forecasts]}
+
+    def test_brier_of_the_forecasts_made_before_the_games(self):
+        history = [self.snap((1, 2, 0.8, True), (3, 4, 0.6, False)), self.snap()]
+        out = accuracy(history, ["", f"{J1}T18:00:00"], self.MATCHES, home_win=0.5)
+        assert out == {"games": 2, "brier": pytest.approx((0.04 + 0.36) / 2), "brier_home": 0.25}
+
+    def test_the_latest_snapshot_and_the_games_still_to_play_do_not_count(self):
+        history = [self.snap((1, 2, 0.8, True), (5, 6, 0.5, None)), self.snap((3, 4, 0.6, False))]
+        assert accuracy(history, ["", f"{J1}T18:00:00"], self.MATCHES, home_win=0.5)["games"] == 1
+
+    def test_a_game_already_played_when_the_forecast_was_made_does_not_count(self):
+        history = [self.snap((1, 2, 0.8, True)), self.snap()]
+        assert accuracy(history, [f"{J1}T18:00:00", f"{J2}T18:00:00"], self.MATCHES, home_win=0.5) == {
+            "games": 0,
+            "brier": None,
+            "brier_home": None,
+        }
 
 
 class TestProject:

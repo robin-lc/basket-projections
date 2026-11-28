@@ -1,6 +1,6 @@
 """The simulations kept between two projections: same results as simulating again, and only while nothing changed."""
 
-from typing import TypedDict
+from typing import NotRequired, TypedDict
 
 import pytest
 
@@ -22,6 +22,7 @@ class Call(TypedDict):
     sims: int
     played: dict[tuple[str, str], int]
     track: list[tuple[str, str]]
+    spread: NotRequired[dict[str, float]]
 
 
 CALL: Call = {"k": 0.5, "h": 0.3, "s": 8, "zones": ZONES, "sims": 200, "played": {("A", "B"): 7}, "track": [("B", "C"), ("C", "A")]}
@@ -62,6 +63,7 @@ def test_a_kept_call_gives_the_same_result_without_simulating(tmp_path, simulate
         {"played": {}},
         {"played": {("A", "B"): 8}},
         {"track": [("B", "C")]},
+        {"spread": {"A": 1.0, "B": 1.0, "C": 1.0}},
         {"zones": Zones(promotion=1, playoffs=2, playin=2, relegation=1)},
     ],
 )
