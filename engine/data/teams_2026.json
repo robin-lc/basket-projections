@@ -78717,7 +78717,7 @@
           "away": 1888,
           "time": "2026-11-03T19:30:00.000Z",
           "p_home": 0.632,
-          "home_won": null,
+          "home_won": false,
           "stakes": {
             "1885": null,
             "1888": null
