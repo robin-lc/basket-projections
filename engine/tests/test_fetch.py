@@ -4,8 +4,10 @@ import dataclasses
 
 import pytest
 
-from basket_engine import fetch_calendar, fetch_lnb_stats, fetch_roster
-from basket_engine.fetch_roster import career_players, dated, game_dates, norm
+from basket_engine.fetch import calendar as fetch_calendar
+from basket_engine.fetch import roster as fetch_roster
+from basket_engine.fetch import stats as fetch_stats
+from basket_engine.fetch.roster import career_players, dated, game_dates, norm
 from basket_engine.league import LEAGUES
 from basket_engine.season import SEASON
 from basket_engine.store import read_json, write_json
@@ -257,7 +259,7 @@ class TestFetchRoster:
 
 def test_strip_drops_the_logos_and_the_competition_block_at_any_depth():
     raw = [{"pts": 3, "competition": {"id": 1}, "away_team": {"external_id": 2, "logo_white": "w", "logo_black": "b"}}]
-    assert fetch_lnb_stats.strip(raw) == [{"pts": 3, "away_team": {"external_id": 2}}]
+    assert fetch_stats.strip(raw) == [{"pts": 3, "away_team": {"external_id": 2}}]
 
 
 class TestFetchLnbStats:
@@ -286,16 +288,16 @@ class TestFetchLnbStats:
                 return [{"year": "2020-27", "title": "Caen"}]
             raise AssertionError(path)
 
-        monkeypatch.setattr(fetch_lnb_stats, "get", get)
-        monkeypatch.setattr(fetch_lnb_stats, "DELAY", 0)
-        monkeypatch.setattr(fetch_lnb_stats, "OUT", tmp_path / "lnb_stats.json")
+        monkeypatch.setattr(fetch_stats, "get", get)
+        monkeypatch.setattr(fetch_stats, "DELAY", 0)
+        monkeypatch.setattr(fetch_stats, "OUT", tmp_path / "lnb_stats.json")
         return calls
 
     def count(self, calls, path):
         return sum(1 for p, _ in calls if p == path)
 
     def test_first_run_fetches_four_seasons_and_the_careers(self, api, tmp_path):
-        fetch_lnb_stats.main()
+        fetch_stats.main()
         data = read_json(tmp_path / "lnb_stats.json")
         assert {int(k): v["year"] for k, v in data["competitions"].items()} == {y: y for y in range(SEASON - 3, SEASON + 1)}
         assert sorted(data["players"]) == ["1", "2", "3"]
@@ -317,37 +319,37 @@ class TestFetchLnbStats:
         assert self.count(api, "altrstats/getPersonCareer") == 3
 
     def test_second_run_only_refetches_the_current_season(self, api, tmp_path):
-        fetch_lnb_stats.main()
+        fetch_stats.main()
         api.clear()
         api.games = 2  # a journée later
-        fetch_lnb_stats.main()
+        fetch_stats.main()
         assert self.count(api, "altrstats/getPersonSeasonAdvanced") == 3
         assert self.count(api, "altrstats/getPersonCareer") == 0
         seasons = read_json(tmp_path / "lnb_stats.json")["players"]["1"]["seasons"]
         assert [(s["competition"], len(s["games"])) for s in seasons] == [(SEASON - 3, 1), (SEASON - 2, 1), (SEASON - 1, 1), (SEASON, 2)]
 
     def test_with_a_league_only_its_competition_is_refetched(self, api, tmp_path):
-        fetch_lnb_stats.main()
+        fetch_stats.main()
         api.clear()
         api.games = 2
-        fetch_lnb_stats.main(dataclasses.replace(LEAGUES["e2"], competition=SEASON + 100))
+        fetch_stats.main(dataclasses.replace(LEAGUES["e2"], competition=SEASON + 100))
         assert self.count(api, "altrstats/getPersonSeasonAdvanced") == 0
         assert self.count(api, "teams/getRoster") == 0
-        fetch_lnb_stats.main(dataclasses.replace(LEAGUES["e2"], competition=SEASON))
+        fetch_stats.main(dataclasses.replace(LEAGUES["e2"], competition=SEASON))
         assert self.count(api, "altrstats/getPersonSeasonAdvanced") == 3
         assert len(read_json(tmp_path / "lnb_stats.json")["players"]["1"]["seasons"][-1]["games"]) == 2
 
     def test_a_competition_refetched_alone_keeps_its_place(self, api, tmp_path):
         out, league = tmp_path / "lnb_stats.json", dataclasses.replace(LEAGUES["e2"], competition=SEASON)
-        fetch_lnb_stats.main()
+        fetch_stats.main()
         expected = out.read_text(encoding="utf-8")
         data = read_json(out)
         for p in data["players"].values():
             p["seasons"].reverse()
         write_json(out, data)
-        fetch_lnb_stats.main(league)
+        fetch_stats.main(league)
         assert out.read_text(encoding="utf-8") == expected
 
     def test_with_a_league_a_competition_never_fetched_still_is(self, api, tmp_path):
-        fetch_lnb_stats.main(dataclasses.replace(LEAGUES["e2"], competition=SEASON + 100))
+        fetch_stats.main(dataclasses.replace(LEAGUES["e2"], competition=SEASON + 100))
         assert len(read_json(tmp_path / "lnb_stats.json")["competitions"]) == 4

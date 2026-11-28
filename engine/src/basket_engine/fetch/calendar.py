@@ -1,8 +1,8 @@
 """Dump the schedule of a league (every journée, played or not) from the LNB API to its calendar file."""
 
-from .league import League
+from ..league import League
+from ..store import write_json
 from .lnb_api import get
-from .store import write_json
 
 
 def main(league: League):

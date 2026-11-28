@@ -144,7 +144,7 @@ def build_teams(roster, info, day=OPEN, started=None, absent=None, season_start=
     Players `absent` (absences) play no minutes. Once a team has played (`started`: ids of the teams with a game, None = all),
     its unrated players without a minute in the league this season are "inactive" and play no minutes either: before its
     first game nobody has any, so they all stay in the rotation.
-    Licence dates (fetch_roster.py): players who arrive after `day` ("since") are left out; a licence shorter than the
+    Licence dates (fetch/roster.py): players who arrive after `day` ("since") are left out; a licence shorter than the
     season ("until": medical joker, short contract, departure) counts until its end, then the player is listed as gone."""
     teams = []
     for t in roster["teams"]:

@@ -1,6 +1,6 @@
 """Team strength + season simulation for a league -> its teams file (teams_2026.json...).
 
-Run after fetch_roster.py, fetch_calendar.py and fetch_lnb_stats.py. The players are rated here again, as of each journée.
+Run after the fetch commands (fetch/). The players are rated here again, as of each journée.
 
 Team power: rotation.py. Calibration on the league's past seasons (from lnb_stats.json game logs):
   win% ≈ 0.5 + b × (power − season mean)   ->  game model P(A beats B) = logistic(4b × (pA − pB) ± h)

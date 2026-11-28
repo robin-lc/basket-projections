@@ -1,7 +1,7 @@
 """Rate the players of a league (method: Méthode page of the site, web/src/pages/method/) from lnb_stats.json, write a
 "rating" field into its roster file (elite2_2026.json...).
 
-Run after fetch_roster.py and fetch_lnb_stats.py.
+Run after fetch/roster.py and fetch/stats.py.
 """
 
 from collections import defaultdict

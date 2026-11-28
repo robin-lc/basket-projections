@@ -79,7 +79,7 @@ Les modules, du calcul de base aux commandes :
 | `projection.py` | calibration du modèle et une projection par journée |
 | `simulation_cache.py` | simulations gardées d'une projection à la suivante |
 | `unrated.py`, `export.py` | liste des joueurs sans note, publication des JSON |
-| `fetch_*.py`, `lnb_api.py` | récupération des données LNB |
+| `fetch/` | récupération des données LNB : `stats.py`, `roster.py` et `calendar.py` (une commande chacun), `lnb_api.py` (client de l'API) |
 
 ### Tests
 

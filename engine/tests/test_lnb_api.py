@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from basket_engine import lnb_api
+from basket_engine.fetch import lnb_api
 
 
 class FakeWeb:

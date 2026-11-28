@@ -3,14 +3,15 @@
 import argparse
 from collections.abc import Sequence
 
-from . import export, fetch_calendar, fetch_lnb_stats, fetch_roster, projection, rating, unrated
+from . import export, projection, rating, unrated
+from .fetch import calendar, roster, stats
 from .league import LEAGUES
 
 # command -> (what it runs with the league, help)
 COMMANDS = {
-    "fetch-stats": (fetch_lnb_stats.main, "stats LNB match par match : toutes les ligues, ou la seule ligue donnée par --league"),
-    "fetch-roster": (fetch_roster.main, "effectifs de la ligue"),
-    "fetch-calendar": (fetch_calendar.main, "calendrier de la ligue"),
+    "fetch-stats": (stats.main, "stats LNB match par match : toutes les ligues, ou la seule ligue donnée par --league"),
+    "fetch-roster": (roster.main, "effectifs de la ligue"),
+    "fetch-calendar": (calendar.main, "calendrier de la ligue"),
     "rate": (rating.main, "notes des joueurs, puis export"),
     "project": (projection.main, "projections des équipes, puis export"),
     "unrated": (unrated.main, "liste des joueurs sans note (data/*joueurs_sans_stats.txt)"),

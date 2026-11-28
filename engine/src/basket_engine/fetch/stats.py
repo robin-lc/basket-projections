@@ -11,11 +11,11 @@ import json
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from .league import League
+from ..league import League
+from ..paths import LNB_STATS as OUT
+from ..season import SEASON
+from ..store import read_json, write_text
 from .lnb_api import get
-from .paths import LNB_STATS as OUT
-from .season import SEASON
-from .store import read_json, write_text
 
 YEARS = [SEASON - 3, SEASON - 2, SEASON - 1, SEASON]  # last one = current season, always refetched to add its games
 DELAY = 0.3  # s between calls, per worker

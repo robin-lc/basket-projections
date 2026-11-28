@@ -8,12 +8,12 @@ import unicodedata
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-from . import season
-from .league import League
+from .. import season
+from ..league import League
+from ..matches import game_teams
+from ..paths import LNB_STATS
+from ..store import read_json, write_json
 from .lnb_api import get
-from .matches import game_teams
-from .paths import LNB_STATS
-from .store import read_json, write_json
 
 WORKERS = 4
 
