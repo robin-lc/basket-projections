@@ -53,7 +53,8 @@ Python ≥ 3.12, sans dépendance à l'exécution (ruff et pytest pour le dével
 
 ```sh
 cd engine
-uv run basket-engine fetch-stats                 # stats LNB match par match (commun aux deux ligues)
+uv run basket-engine fetch-stats                 # stats LNB match par match de toutes les ligues (plusieurs minutes)
+uv run basket-engine fetch-stats   --league e2   # ou seulement les matchs de la saison d'une ligue (moins d'une minute)
 uv run basket-engine fetch-roster  --league e2   # effectifs
 uv run basket-engine fetch-calendar --league e2  # calendrier
 uv run basket-engine compute --league e2         # notes + projections, puis export pour le site
@@ -61,6 +62,8 @@ uv run basket-engine compute --league e1
 ```
 
 - `compute` enchaîne `rate` (notes), `project` (projections) et `unrated` (liste des joueurs sans note). `rate` et `project` publient leurs JSON dans `web/public/data/`.
+- `fetch-stats --league` ne rafraîchit que la ligue demandée. Les autres ligues et les Espoirs gardent leurs matchs de la dernière récupération complète : en relancer une sans `--league` de temps en temps, elles comptent dans les coefficients de ligue et dans la page Sources.
+- `project` garde ses simulations dans `engine/data/*simulations_*.json` (non commité) : une journée dont rien n'a changé n'est pas simulée à nouveau. Supprimer le fichier suffit à tout recalculer.
 - Pour republier les JSON sans rien recalculer : `uv run basket-engine export`.
 - Les ligues sont décrites dans `src/basket_engine/league.py`, la saison en cours dans `src/basket_engine/season.py`.
 
@@ -74,6 +77,7 @@ Les modules, du calcul de base aux commandes :
 | `rotation.py` | absences, minutes de la rotation, force des équipes |
 | `simulation.py` | simulation de la saison et départage des égalités (règlement LNB) |
 | `projection.py` | calibration du modèle et une projection par journée |
+| `simulation_cache.py` | simulations gardées d'une projection à la suivante |
 | `unrated.py`, `export.py` | liste des joueurs sans note, publication des JSON |
 | `fetch_*.py`, `lnb_api.py` | récupération des données LNB |
 
