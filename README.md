@@ -43,7 +43,7 @@ Qualité : `uv run ruff check`, `uv run ruff format`, `uv run basket-engine self
 
 ## Site (`web/`)
 
-React 19, TypeScript 6 strict, Vite, React Router (routage par `#`, pour GitLab Pages), zod. Le lint est ESLint en `strictTypeChecked` + `stylisticTypeChecked`. Node ≥ 22.22.
+React 19, TypeScript 6 strict, Vite, React Router (routage par `#`, pour GitHub Pages), zod. Le lint est ESLint en `strictTypeChecked` + `stylisticTypeChecked`. Node ≥ 22.22.
 
 ```sh
 cd web
@@ -57,4 +57,4 @@ Pages d'une ligue : Projections (`#/e1`, page d'accueil), Notes (`#/e1/notes`), 
 
 ## Publication
 
-GitLab CI vérifie les deux parties à chaque push (`.gitlab-ci.yml`). Sur la branche par défaut, il construit le site et le publie sur GitLab Pages. Le moteur ne tourne pas en CI : on commite les JSON qu'il a publiés dans `web/public/data/`.
+GitHub Actions vérifie les deux parties à chaque push (`.github/workflows/ci.yml`). Sur la branche par défaut, il construit le site et le publie sur GitHub Pages. Le moteur ne tourne pas en CI : on commite les JSON qu'il a publiés dans `web/public/data/`.

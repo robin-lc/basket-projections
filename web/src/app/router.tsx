@@ -22,7 +22,7 @@ const leagueLoader = ({ params }: LoaderFunctionArgs) => loadLeague(params.leagu
 /** Former page addresses of a league -> current ones (old links keep working). */
 const RENAMED = { joueurs: "notes", donnees: "sources", absents: "absences", methode: "methode" };
 
-// Hash routing (#/e1/notes): GitLab Pages serves static files under a sub-path, with no rewrite to index.html.
+// Hash routing (#/e1/notes): GitHub Pages serves static files under a sub-path, with no rewrite to index.html.
 export const router = createHashRouter([
   {
     id: ROOT_ROUTE,
