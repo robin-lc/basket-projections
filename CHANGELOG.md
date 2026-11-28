@@ -2,6 +2,38 @@
 
 All notable changes to this project are listed here.
 
+## 1.1.0 - 2026-11-28
+
+### ⛰️ Features
+
+- _(fetch)_ Fetch-stats --league ne rafraîchit que la ligue demandée, effectifs en parallèle ([4109105](https://github.com/robin-lc/basket-projections/commit/410910568af4bbc291e77cd1b834ed9be1dfeb46))
+- _(projection)_ Coefficients de ligue calculés à la date de chaque journée ([5a1d1e4](https://github.com/robin-lc/basket-projections/commit/5a1d1e47d6780c6f7662b3aebe3b2ad96023c0af))
+
+### ⚡ Performance
+
+- _(projection)_ Simulations gardées tant que leurs entrées ne changent pas ([b772803](https://github.com/robin-lc/basket-projections/commit/b772803119a40f2d88af944c20c4ca8658ac85f6))
+
+### 🚜 Refactoring
+
+- _(engine)_ [**breaking**] Ligue passée en paramètre, modules découpés ([6d48de0](https://github.com/robin-lc/basket-projections/commit/6d48de033420273314e06c61c092ee1d0fb9b0bf))
+- _(engine)_ Modules de récupération regroupés dans fetch/ ([6da6983](https://github.com/robin-lc/basket-projections/commit/6da6983812dab2f55d99d60bf178248e8125340d))
+
+### 📚 Documentation
+
+- Consignes pour les agents (AGENTS.md) ([6d13992](https://github.com/robin-lc/basket-projections/commit/6d13992765da65b4f1f4950ba85779ccd5a1f7e8))
+- _(readme)_ Modules et tests du moteur ([c0a9040](https://github.com/robin-lc/basket-projections/commit/c0a90405d382befeac13bf91222582071b3454f3))
+- _(readme)_ Fetch-stats --league et cache des simulations ([ae30dd0](https://github.com/robin-lc/basket-projections/commit/ae30dd0d41107a0d982fbb36c5f610b60d2798bd))
+- _(readme)_ Les trois workflows GitHub Actions ([2120c83](https://github.com/robin-lc/basket-projections/commit/2120c83af47c96600bbcdadb0276c716f394ee04))
+
+### 🧪 Tests
+
+- _(engine)_ Suite pytest, ligue mini et fichiers de référence ([b0f261a](https://github.com/robin-lc/basket-projections/commit/b0f261ab8b407f2ddb50575383fb9c05c9ed1c27))
+
+### 🤖 CI
+
+- Pytest à la place de selftest ([0fe8a21](https://github.com/robin-lc/basket-projections/commit/0fe8a21b731e5cbb017311b63cd6ba94457af7e2))
+- Site publié à chaque version, ci.yml renommé en push.yml ([a7e6e55](https://github.com/robin-lc/basket-projections/commit/a7e6e55c6757cce3fcca5e5aab6731e85944d00f))
+- _(data)_ Mise à jour et publication des données le dimanche soir ([21800af](https://github.com/robin-lc/basket-projections/commit/21800af2a34b37bba564a59f1b5b4b0ceca4278b))
 ## 1.0.0 - 2026-11-28
 
 ### ⛰️ Features
