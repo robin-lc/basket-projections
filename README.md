@@ -1,6 +1,32 @@
-# Notes Élite 2 et Betclic Élite
+# basket-projections
 
-Notes des joueurs et projections des équipes d'Élite 2 et de Betclic Élite. La méthode est décrite sur la page Méthode du site (commune aux deux ligues), qui fait référence.
+[![CI](https://github.com/robin-lc/basket-projections/actions/workflows/ci.yml/badge.svg)](https://github.com/robin-lc/basket-projections/actions/workflows/ci.yml)
+
+Notes des joueurs et projections de fin de saison pour la **Betclic Élite** et l'**Élite 2**, calculées uniquement à partir des données publiques de la LNB.
+
+**Site : <https://robin-lc.github.io/basket-projections/>**
+
+## Ce que fait le projet
+
+- **Notes** : chaque joueur reçoit une note tirée de ses feuilles de match (Game Score ramené à 40 minutes), pondérée sur les saisons récentes et ajustée selon le niveau de la ligue où il a joué.
+- **Projections** : la force d'une équipe est la somme des notes de sa rotation de 10 joueurs. La fin de saison est simulée 10 000 fois pour estimer les chances de play-offs, de play-in, de montée et de descente.
+- **Absences** : un joueur qui ne joue pas 3 matchs de suite est considéré comme absent et sort de la rotation.
+
+Rien n'est saisi à la main : effectifs, arrivées, départs et pigistes médicaux viennent des dates de licence de la LNB. La méthode complète, avec les paramètres de chaque ligue, est décrite sur la [page Méthode](https://robin-lc.github.io/basket-projections/#/methode) du site, qui fait référence.
+
+## Démarrage rapide
+
+Les données calculées sont commitées dans le dépôt : le site se lance sans faire tourner le moteur.
+
+```sh
+cd web
+npm ci
+npm run dev      # http://localhost:5173
+```
+
+Il faut Node ≥ 22.22.
+
+## Organisation
 
 Le projet a deux parties, reliées par des fichiers JSON :
 
@@ -10,7 +36,7 @@ web/      site React (TypeScript) : lit ces JSON comme une base de données en l
 ```
 
 ```
-engine/data/            données de travail du moteur (dont lnb_stats.json, 46 Mo)
+engine/data/            données de travail du moteur
         │  export
         ▼
 web/public/data/        JSON publiés : leagues.json, <ligue>/roster.json, <ligue>/teams.json
@@ -23,38 +49,50 @@ Le format des JSON publiés est le contrat entre les deux parties. Si `engine/sr
 
 ## Moteur (`engine/`)
 
-Python ≥ 3.12, sans dépendance, géré avec [uv](https://docs.astral.sh/uv/). Une seule commande : `basket-engine <commande> [--league e1|e2]`. La ligue par défaut est `e2` (Élite 2) ; `e1` est la Betclic Élite. Les deux ligues reposent **uniquement sur les données LNB**.
+Python ≥ 3.12, sans dépendance, géré avec [uv](https://docs.astral.sh/uv/). Une seule commande : `basket-engine <commande> [--league e1|e2]`. La ligue par défaut est `e2` (Élite 2) ; `e1` est la Betclic Élite.
 
 ```sh
 cd engine
 uv run basket-engine fetch-stats                 # stats LNB match par match (commun aux deux ligues)
 uv run basket-engine fetch-roster  --league e2   # effectifs
 uv run basket-engine fetch-calendar --league e2  # calendrier
-uv run basket-engine compute --league e2         # notes + projections + joueurs sans note, puis export pour le site
+uv run basket-engine compute --league e2         # notes + projections, puis export pour le site
 uv run basket-engine compute --league e1
 ```
 
-- `compute` enchaîne `rate` (notes), `project` (projections) et `unrated` (`data/*joueurs_sans_stats.txt`). `rate` et `project` publient leurs JSON dans `web/public/data/`.
+- `compute` enchaîne `rate` (notes), `project` (projections) et `unrated` (liste des joueurs sans note). `rate` et `project` publient leurs JSON dans `web/public/data/`.
 - Pour republier les JSON sans rien recalculer : `uv run basket-engine export`.
 - Les ligues sont décrites dans `src/basket_engine/league.py`.
-- Rien ne se saisit à la main : les arrivées, départs et pigistes médicaux viennent des dates de licence de l'API LNB (`fetch-roster`), les absences des feuilles de match (3 matchs de suite sans jouer).
-
-Qualité : `uv run ruff check`, `uv run ruff format`, `uv run basket-engine selftest`.
 
 ## Site (`web/`)
 
-React 19, TypeScript 6 strict, Vite, React Router (routage par `#`, pour GitHub Pages), zod. Le lint est ESLint en `strictTypeChecked` + `stylisticTypeChecked`. Node ≥ 22.22.
+React 19, TypeScript strict, Vite, React Router et zod. Le routage se fait par `#`, pour fonctionner sur GitHub Pages sans réécriture d'URL.
+
+| Page        | Adresse         |
+| ----------- | --------------- |
+| Projections | `#/e1`          |
+| Notes       | `#/e1/notes`    |
+| Absences    | `#/e1/absences` |
+| Sources     | `#/e1/sources`  |
+| Méthode     | `#/methode`     |
+
+Remplacer `e1` par `e2` pour l'Élite 2. La page Méthode est commune aux deux ligues.
+
+## Contribuer
+
+Les issues et les pull requests sont les bienvenues. Avant de proposer un changement, vérifier que tout passe :
 
 ```sh
-cd web
-npm ci
-npm run dev      # http://localhost:5173
-npm run check    # types + lint + format + tests
-npm run build    # dist/
+cd engine && uv run ruff check && uv run ruff format --check && uv run basket-engine selftest
+cd web && npm run check && npm run build
 ```
 
-Pages d'une ligue : Projections (`#/e1`, page d'accueil), Notes (`#/e1/notes`), Absences (`#/e1/absences`), Sources (`#/e1/sources`) ; les anciennes adresses (`joueurs`, `donnees`, `absents`) redirigent. La page Méthode, commune aux deux ligues, est à `#/methode` : elle met côte à côte les paramètres propres à chaque ligue. La page Projections garde la journée et l'équipe choisies dans l'adresse (`?j=5&equipe=1874`).
+GitHub Actions lance les mêmes vérifications à chaque push (`.github/workflows/ci.yml`) et publie le site sur GitHub Pages depuis `main`. Le moteur ne tourne pas en CI, parce qu'il interroge l'API LNB pendant plusieurs minutes : on commite les JSON qu'il a publiés.
 
-## Publication
+## Données
 
-GitHub Actions vérifie les deux parties à chaque push (`.github/workflows/ci.yml`). Sur la branche par défaut, il construit le site et le publie sur GitHub Pages. Le moteur ne tourne pas en CI : on commite les JSON qu'il a publiés dans `web/public/data/`.
+Les données viennent de l'API utilisée par le site [lnb.fr](https://www.lnb.fr), qui n'est pas documentée et peut changer sans préavis. Ce projet est indépendant : il n'est ni affilié à la Ligue Nationale de Basket, ni soutenu par elle.
+
+## Licence
+
+Le code est publié sous licence [MIT](LICENSE). Elle ne couvre pas les données de la LNB présentes dans le dépôt.
