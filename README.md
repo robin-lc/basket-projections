@@ -49,7 +49,7 @@ Le format des JSON publiés est le contrat entre les deux parties. Si `engine/sr
 
 ## Moteur (`engine/`)
 
-Python ≥ 3.12, sans dépendance à l'exécution (ruff et pytest pour le développement), géré avec [uv](https://docs.astral.sh/uv/). Une seule commande : `basket-engine <commande> [--league e1|e2]`. La ligue par défaut est `e2` (Élite 2) ; `e1` est la Betclic Élite.
+Python ≥ 3.12, sans dépendance à l'exécution (ruff, pyright et pytest pour le développement), géré avec [uv](https://docs.astral.sh/uv/). Une seule commande : `basket-engine <commande> [--league e1|e2]`. La ligue par défaut est `e2` (Élite 2) ; `e1` est la Betclic Élite.
 
 ```sh
 cd engine
@@ -111,7 +111,7 @@ Remplacer `e1` par `e2` pour l'Élite 2. La page Méthode est commune aux deux l
 Les issues et les pull requests sont les bienvenues. Avant de proposer un changement, vérifier que tout passe :
 
 ```sh
-cd engine && uv run ruff check && uv run ruff format --check && uv run pytest
+cd engine && uv run ruff check && uv run ruff format --check && uv run pyright && uv run pytest
 cd web && npm run check && npm run build
 ```
 

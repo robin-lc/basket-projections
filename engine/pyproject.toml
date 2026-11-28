@@ -10,6 +10,7 @@ basket-engine = "basket_engine.__main__:main"
 
 [dependency-groups]
 dev = [
+    "pyright>=1.1.414",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.14",
@@ -33,6 +34,10 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "src/basket_engine/unrated.py" = ["E501"]  # the report's own text lines
 "tests/*" = ["RUF012"]  # class constants of the test classes: shared read-only data
+
+[tool.pyright]
+include = ["src"]
+pythonVersion = "3.12"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
