@@ -3,6 +3,7 @@
 import json
 import time
 import urllib.request
+from typing import Any
 
 API = "https://api-prod.lnb.fr/"
 
@@ -19,15 +20,19 @@ def token():
     return _token[1]
 
 
-def get(path, body=None):
-    """GET, or POST with a JSON body. Retries network errors 3 times."""
+def get(path, body=None) -> Any:
+    """GET, or POST with a JSON body. Retries network errors twice, after 10 then 20 s."""
     headers = {"device_type": "web", "User-Agent": "Mozilla/5.0", "Content-Type": "application/json", "Authorization": f"Bearer {token()}"}
     data = json.dumps(body).encode() if body is not None else None
-    for attempt in range(3):
+    request = urllib.request.Request(API + path, data, headers)
+    for wait in (10, 20):
         try:
-            with urllib.request.urlopen(urllib.request.Request(API + path, data, headers), timeout=30) as r:
-                return json.load(r)["data"]
+            return _data(request)
         except OSError:
-            if attempt == 2:
-                raise
-            time.sleep(10 * (attempt + 1))
+            time.sleep(wait)
+    return _data(request)
+
+
+def _data(request) -> Any:
+    with urllib.request.urlopen(request, timeout=30) as r:
+        return json.load(r)["data"]

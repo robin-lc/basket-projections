@@ -5,12 +5,12 @@ import json
 from dataclasses import asdict
 from pathlib import Path
 
-from . import league, simulation
+from . import simulation
 from .league import Zones
 from .store import read_json, write_json
 
 # a change of the simulation itself makes every kept result stale
-CODE = hashlib.sha256(b"".join(Path(module.__file__).read_bytes() for module in (simulation, league))).hexdigest()
+CODE = hashlib.sha256(b"".join(Path(__file__).with_name(module).read_bytes() for module in ("simulation.py", "league.py"))).hexdigest()
 
 
 def encode(result):
