@@ -59,6 +59,7 @@ def mini_league_in(directory):
         calendar=directory / "calendar.json",
         teams=directory / "teams.json",
         sans_stats=directory / "unrated.txt",
+        simulations=directory / "simulations.json",
     )
 
 

@@ -6,3 +6,4 @@ dist/
 *.tmp
 .coverage
 .pytest_cache/
+engine/data/*simulations_*.json

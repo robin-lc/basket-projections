@@ -45,6 +45,7 @@ class League:
     calendar: Path
     teams: Path
     sans_stats: Path
+    simulations: Path  # simulations of the last projection, reused while their inputs do not change: never committed
 
     def public(self) -> dict[str, Any]:
         """The fields the front reads (exported to leagues.json)."""
@@ -65,6 +66,7 @@ LEAGUES = {
         calendar=DATA / f"elite1_calendar_{SEASON}.json",
         teams=DATA / f"elite1_teams_{SEASON}.json",
         sans_stats=DATA / "elite1_joueurs_sans_stats.txt",
+        simulations=DATA / f"elite1_simulations_{SEASON}.json",
         # "(Betclic ELITE)", "(BETCLIC Elite)", "(-Betclic ELITE)" but not "(Espoirs ELITE)"
         career_tag=r"(?i)\(-?betclic elite\)",
         # 2025/26 format (LNB press release, 26/09/2025), carried over to 2026/27: 1-6 play-offs, 7-10 play-in,
@@ -91,6 +93,7 @@ LEAGUES = {
         calendar=DATA / f"calendar_{SEASON}.json",
         teams=DATA / f"teams_{SEASON}.json",
         sans_stats=DATA / "joueurs_sans_stats.txt",
+        simulations=DATA / f"simulations_{SEASON}.json",
         # LNB career line of a player signed this season, e.g. "2026-27 | Caen (ELITE 2)"
         career_tag=r"\(ELITE 2\)",
         # 1st promoted, 2-6 play-offs, 7-10 play-in, last 2 relegated

@@ -11,6 +11,7 @@ Season simulation and LNB tie-breaks: simulation.py.
 import datetime
 import math
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 
 from . import export, rating
@@ -22,6 +23,7 @@ from .rating import Context, prepare, rate_players
 from .rotation import OPEN, ROTATION, absences, build_teams, full_name, game_index, licensed_games
 from .season import SEASON
 from .simulation import SIMS, simulate, win_probability
+from .simulation_cache import SimulationCache
 from .store import read_json, write_json
 
 DECISIVE = 5  # most decisive remaining matches kept per team
@@ -102,6 +104,7 @@ class Season:
     cal: dict  # calibrate
     today: str
     sims: int
+    simulate: Callable  # simulation.simulate, or the same through a SimulationCache
 
     @property
     def results(self):
@@ -148,7 +151,7 @@ def snapshot(season: Season, journee, cutoff, latest):
     upcoming = [m for m in schedule if m["journee"] == journee + 1]
     # stakes of every remaining game for the latest snapshot (team sheet), of the next journée only before (too slow)
     track = [(m["home"], m["away"]) for m in (remaining if latest else upcoming)]
-    ranks, wins, stakes = simulate(powers, cal["k"], cal["h"], cal["s"], lg.zones, sims=season.sims, played=played, track=track)
+    ranks, wins, stakes = season.simulate(powers, cal["k"], cal["h"], cal["s"], lg.zones, sims=season.sims, played=played, track=track)
     p_home = lambda m: win_probability(cal["k"] * (powers[m["home"]] - powers[m["away"]]) + cal["h"])
     nxt = [
         {
@@ -256,7 +259,7 @@ def method(ctx: Context, matches):
     }
 
 
-def project(lnb, roster, schedule, league: League, today, sims=SIMS):
+def project(lnb, roster, schedule, league: League, today, sims=SIMS, simulate=simulate):
     """The teams file of the league: one snapshot per journée played (history, journée 0 = before the season), the
     latest being the current projection. `schedule` = the calendar's matches, `today` = ISO date."""
     cal = calibrate(lnb, league.abbrev)
@@ -275,6 +278,7 @@ def project(lnb, roster, schedule, league: League, today, sims=SIMS):
         cal=cal,
         today=today,
         sims=sims,
+        simulate=simulate,
     )
     last = last_journee(matches, schedule)
     history = []
@@ -306,9 +310,16 @@ def project(lnb, roster, schedule, league: League, today, sims=SIMS):
 
 
 def main(league: League):
+    cache = SimulationCache(league.simulations)
     out = project(
-        read_json(LNB_STATS), read_json(league.roster), read_json(league.calendar)["matches"], league, datetime.date.today().isoformat()
+        read_json(LNB_STATS),
+        read_json(league.roster),
+        read_json(league.calendar)["matches"],
+        league,
+        datetime.date.today().isoformat(),
+        simulate=cache.simulate,
     )
+    cache.save()
     write_json(league.teams, out, indent=2)
     latest = out["history"][-1]["teams"]
     for i, t in enumerate(out["teams"], 1):
