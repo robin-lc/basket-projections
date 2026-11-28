@@ -29,6 +29,21 @@ export function ranksAt(file: TeamsFile, j: number): Map<number, number> {
   return new Map(teamsAt(file, j).map((t, i) => [t.id, i + 1]));
 }
 
+export interface TrajectoryPoint {
+  journee: number;
+  rank: number;
+  team: TeamSnapshot;
+}
+
+/** A team at every journée of the history, with its projected rank. */
+export function trajectory(file: TeamsFile, id: number): TrajectoryPoint[] {
+  return file.history.map((_, j) => ({
+    journee: j,
+    rank: ranksAt(file, j).get(id) ?? 0,
+    team: teamSnapshot(snapshotAt(file, j), id),
+  }));
+}
+
 export function zoneLabels(zones: TeamsFile["zones"], labels: League["labels"]): Record<Zone, string> {
   return {
     promotion: zones.promotion === 1 ? labels.promotion_long : `top ${zones.promotion}`,
@@ -71,11 +86,4 @@ export function stakesOf(fixture: Fixture): [number, Stake][] {
   return Object.entries(fixture.stakes)
     .flatMap(([id, s]): [number, Stake][] => (s ? [[Number(id), s]] : []))
     .sort(([, a], [, b]) => Math.abs(b.win - b.loss) - Math.abs(a.win - a.loss));
-}
-
-/** Rank of a team among the teams by remaining schedule difficulty (1 = hardest), null once the season is over. */
-export function scheduleRank(teams: readonly TeamView[], id: number): number | null {
-  const ranked = teams.filter((t) => t.sos !== null).sort((a, b) => (b.sos ?? 0) - (a.sos ?? 0));
-  const i = ranked.findIndex((t) => t.id === id);
-  return i < 0 ? null : i + 1;
 }

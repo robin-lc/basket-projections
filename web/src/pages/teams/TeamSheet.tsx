@@ -1,8 +1,8 @@
-import { Tile } from "../../components/Tile";
 import type { League, TeamsFile, Zone } from "../../data/schema";
-import { dec1, isoToFr, ordinal, pct, signed } from "../../lib/format";
-import { promotionHeader, ratedInRotation, scheduleRank, snapshotAt, teamSnapshot } from "./model";
+import { dec1, isoToFr, pct } from "../../lib/format";
+import { snapshotAt, teamSnapshot } from "./model";
 import type { TeamInfo, TeamView } from "./model";
+import { Evolution } from "./Evolution";
 import { Profile } from "./Profile";
 import styles from "./TeamsPage.module.css";
 
@@ -16,44 +16,6 @@ interface Props {
   byId: (id: number) => TeamInfo;
   zoneLabel: Record<Zone, string>;
   onSelect: (id: number) => void;
-}
-
-function Tiles({ file, league, teams, team }: Pick<Props, "file" | "league" | "teams" | "team">) {
-  const { zones } = file;
-  const rank = teams.indexOf(team) + 1;
-  const wins = Math.round(team.wins);
-  const sosRank = scheduleRank(teams, team.id);
-  return (
-    <div className="tiles">
-      <Tile label="Rang projeté" value={ordinal(rank)} detail={`${wins} V – ${file.games - wins} D attendues`} />
-      <Tile label={promotionHeader(zones, league.labels)} value={pct(team.p_promotion)} detail="de probabilité" />
-      <Tile label="Play-off" value={pct(team.p_playoffs)} detail={`de finir dans le top ${zones.playoffs}`} />
-      <Tile label="Play-in" value={pct(team.p_playin)} detail={`de finir dans le top ${zones.playin}`} />
-      <Tile
-        label={league.labels.relegation}
-        value={pct(team.p_relegation)}
-        detail={`de probabilité (${zones.relegation} derniers)`}
-      />
-      <Tile
-        label="Calendrier restant"
-        value={team.sos === null ? "—" : signed(team.sos)}
-        detail={
-          team.sos === null || sosRank === null
-            ? "saison terminée"
-            : `${sosRank}e plus dur · ${team.left_home}/${team.left} à domicile`
-        }
-      />
-      <Tile
-        label="Données"
-        value={team.complete ? "✓ complètes" : `${ratedInRotation(team)} / ${team.rotation_size}`}
-        detail={
-          team.complete
-            ? "toute la rotation est notée"
-            : `joueurs de la rotation notés : ${team.unrated_rotation} sans note, estimé(s) à la moyenne du poste`
-        }
-      />
-    </div>
-  );
 }
 
 function Roster({ team }: { team: TeamView }) {
@@ -197,7 +159,7 @@ function Decisive({
   );
 }
 
-/** Sheet of the selected team: tiles, roster with projected minutes, profile, decisive games. */
+/** Sheet of the selected team: evolution of its probabilities, roster with projected minutes, profile, decisive games. */
 export function TeamSheet(props: Props) {
   const { file, teams, team, onSelect } = props;
   const sorted = [...file.teams].sort((a, b) => a.name.localeCompare(b.name));
@@ -219,7 +181,8 @@ export function TeamSheet(props: Props) {
           ))}
         </select>
       </div>
-      <Tiles {...props} />
+      <h3>Évolution des probabilités</h3>
+      <Evolution file={file} league={props.league} teamId={team.id} teamName={team.name} journee={props.journee} />
       <div className={styles.grid2}>
         <div>
           <h3>Effectif</h3>
