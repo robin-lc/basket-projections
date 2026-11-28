@@ -198,6 +198,8 @@ const methodSchema = z.object({
   pos_gs40: byKey(z.number()),
   rotation: z.array(z.number().int()),
   decisive: z.number().int(),
+  /** points: a larger win counts as this one in the correction from the results */
+  margin_cap: z.number().int(),
   matches_played: z.number().int(),
 });
 

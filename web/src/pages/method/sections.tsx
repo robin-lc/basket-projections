@@ -24,9 +24,6 @@ export interface Section {
   body: (ctx: Ctx) => ReactNode;
 }
 
-/** points: backtest.MARGIN_CAP of the engine */
-const MARGIN_CAP = 25;
-
 const POSITIONS: Record<string, string> = { 1: "Meneur", 2: "Arrière", 3: "Ailier", 4: "Ailier fort", 5: "Pivot" };
 
 const cleanName = (name: string) => name.replace("France ", "").replace("Elite", "Élite");
@@ -610,7 +607,7 @@ function WinProbability({ leagues }: Ctx) {
   );
 }
 
-function Results({ leagues }: Ctx) {
+function Results({ leagues, shared }: Ctx) {
   return (
     <>
       <p>
@@ -620,9 +617,9 @@ function Results({ leagues }: Ctx) {
       <pre>surprise = écart de points réel − écart de points attendu d'après les joueurs</pre>
       <p>
         L'écart attendu est celui d'<b>avant le match</b>, avec les absents de ce jour-là : une blessure déjà comptée
-        dans la force des joueurs n'est pas comptée une seconde fois. L'écart réel est plafonné à {MARGIN_CAP} points :
-        une victoire plus large n'en dit pas plus. Chaque équipe reçoit alors une <b>correction</b>, celle qui explique
-        le mieux ses surprises compte tenu de ses adversaires, ramenée vers zéro tant qu'elle a peu joué :
+        dans la force des joueurs n'est pas comptée une seconde fois. L'écart réel est plafonné à {shared.margin_cap}{" "}
+        points : une victoire plus large n'en dit pas plus. Chaque équipe reçoit alors une <b>correction</b>, celle qui
+        explique le mieux ses surprises compte tenu de ses adversaires, ramenée vers zéro tant qu'elle a peu joué :
       </p>
       <pre>
         {`correction ≈ surprise moyenne × matchs joués ÷ (matchs joués + N)
@@ -835,7 +832,8 @@ function Indicators({ shared }: Ctx) {
           <td>
             pour un match restant, la zone (1<sup>re</sup> place, play-off, play-in, bas de classement) dont la
             probabilité change le plus selon le résultat : probabilité si défaite → si victoire, mesurée dans les
-            simulations
+            simulations. L'écart compte aussi ce que le résultat révèle de l'équipe : dans les simulations où elle gagne
+            ce match, elle est en moyenne un peu plus forte que prévu pour tous les autres
           </td>
         </tr>
         <tr>
@@ -861,11 +859,12 @@ function Indicators({ shared }: Ctx) {
   );
 }
 
-function Limits() {
+function Limits({ leagues }: Ctx) {
+  const seasons = Math.max(...leagues.map((l) => l.teams.calibration.seasons.length));
   return (
     <ul>
       <li>
-        <b>Calibration sur deux saisons</b> rejouées par ligue, avec des effectifs reconstitués après coup et moins
+        <b>Calibration sur {seasons} saisons</b> rejouées par ligue, avec des effectifs reconstitués après coup et moins
         d'historique que la saison en cours : β, N et la marge d'erreur restent des estimations.
       </li>
       <li>

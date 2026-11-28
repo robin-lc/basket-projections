@@ -320,6 +320,7 @@ def method(ctx: Context, matches):
         "pos_gs40": {p: round(game_score(s), 1) for p, s in sorted(ctx.pos40.items()) if p != "?"},
         "rotation": ROTATION,
         "decisive": DECISIVE,
+        "margin_cap": backtest.MARGIN_CAP,
         "matches_played": len(matches),
     }
 

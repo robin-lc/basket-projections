@@ -4,6 +4,7 @@ from basket_engine.league import ZONES
 from basket_engine.matches import Match, played_matches
 from basket_engine.projection import (
     DECISIVE,
+    Calibration,
     accuracy,
     calibrate,
     cutoffs,
@@ -121,10 +122,23 @@ class TestCalibrate:
 
 
 class TestResultsCorrections:
-    CAL = {"beta": 0.5, "h": 0.4, "s": 5.0, "prior_games": 8}  # home advantage: 2 points
+    CAL: Calibration = {  # home advantage: 0.4 × 5 = 2 points
+        "k": 0.1,
+        "h": 0.4,
+        "s": 5.0,
+        "beta": 0.5,
+        "prior_games": 8,
+        "sigma": 12.0,
+        "home_win": 0.6,
+        "seasons": [2025],
+        "games": 30,
+        "brier": 0.2,
+        "brier_home": 0.24,
+        "held_out": False,
+    }
 
     def corrections(self, done, powers, earlier=()):
-        return results_corrections(self.CAL, done, powers, list(earlier))  # pyright: ignore[reportArgumentType]
+        return results_corrections(self.CAL, done, powers, list(earlier))
 
     def test_no_game_no_correction(self):
         assert self.corrections([], {1: 10.0, 2: 0.0}) == {1: (0.0, 0), 2: (0.0, 0)}
