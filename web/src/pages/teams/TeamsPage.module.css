@@ -15,17 +15,51 @@
 }
 
 /* ---------- journée picker ---------- */
-.journees {
+.head {
   position: sticky;
   top: var(--nav-h);
   z-index: 5;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 8px 24px;
   margin: 0 -16px 8px;
   padding: 10px 16px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
+}
+
+.head h1 {
+  margin: 0;
+}
+
+.journees {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .head {
+    display: contents;
+  }
+
+  .head h1 {
+    margin-bottom: 4px;
+  }
+
+  .journees {
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 5;
+    margin: 0 -16px 8px;
+    padding: 10px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
 }
 
 .journees button {
