@@ -1,6 +1,6 @@
 # basket-projections
 
-[![CI](https://github.com/robin-lc/basket-projections/actions/workflows/ci.yml/badge.svg)](https://github.com/robin-lc/basket-projections/actions/workflows/ci.yml)
+[![CI](https://github.com/robin-lc/basket-projections/actions/workflows/push.yml/badge.svg)](https://github.com/robin-lc/basket-projections/actions/workflows/push.yml)
 
 Notes des joueurs et projections de fin de saison pour la **Betclic Élite** et l'**Élite 2**, calculées uniquement à partir des données publiques de la LNB.
 
@@ -115,13 +115,21 @@ cd engine && uv run ruff check && uv run ruff format --check && uv run pytest
 cd web && npm run check && npm run build
 ```
 
-GitHub Actions lance les mêmes vérifications à chaque push (`.github/workflows/ci.yml`) et publie le site sur GitHub Pages depuis `main`. Le moteur ne tourne pas en CI, parce qu'il interroge l'API LNB pendant plusieurs minutes : on commite les JSON qu'il a publiés.
+GitHub Actions a trois workflows (`.github/workflows/`) :
+
+| Workflow | Quand | Ce qu'il fait |
+| --- | --- | --- |
+| `push.yml` | à chaque push et pull request | les vérifications ci-dessus, sans rien publier |
+| `release.yml` | à chaque version (tag `v*.*.*`) | la release GitHub, puis le site sur GitHub Pages |
+| `data.yml` | le dimanche soir, ou à la main | récupère les données LNB, recalcule les deux ligues, commite les données sur `main` et publie le site |
+
+Le moteur ne tourne que dans `data.yml`, parce qu'il interroge l'API LNB pendant plusieurs minutes : les JSON qu'il publie sont commités.
 
 Les messages de commit suivent les [Conventional Commits](https://www.conventionalcommits.org/fr/). [git-cliff](https://git-cliff.org) en tire le journal des changements (`cliff.toml`).
 
 ## Versions
 
-Le moteur et le site partagent un seul numéro de version, qui suit le code et la méthode. Les mises à jour de données (`chore(data)`) n'en créent pas.
+Le moteur et le site partagent un seul numéro de version, qui suit le code et la méthode. Les mises à jour de données (`chore(data)`) n'en créent pas : elles sont mises en ligne chaque dimanche soir par `data.yml`, qu'on peut aussi lancer à la main (`gh workflow run data.yml`).
 
 - **majeure** : la méthode change au point que les notes ou les projections ne sont plus comparables, ou le format des JSON publiés change ;
 - **mineure** : une nouveauté ;
@@ -133,7 +141,7 @@ scripts/release.sh minor               # aperçu (patch, minor ou major)
 scripts/release.sh minor --execute     # publie la version
 ```
 
-Le script met la version dans `engine/` et `web/`, régénère `CHANGELOG.md`, crée le commit et le tag `v<version>`, puis pousse. Le tag déclenche la publication de la release GitHub (`.github/workflows/release.yml`). Il faut [git-cliff](https://git-cliff.org/docs/installation), uv et npm.
+Le script met la version dans `engine/` et `web/`, régénère `CHANGELOG.md`, crée le commit et le tag `v<version>`, puis pousse. Le tag déclenche la publication de la release GitHub et celle du site (`.github/workflows/release.yml`). Il faut [git-cliff](https://git-cliff.org/docs/installation), uv et npm.
 
 ## Données
 
