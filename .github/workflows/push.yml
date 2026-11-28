@@ -1,5 +1,5 @@
-# engine/ (Python) and web/ (React) are checked on every push; web/ is built and published on the default branch.
-# The engine is not run here: it fetches the LNB API (several minutes of calls). Its published JSON
+# engine/ (Python) and web/ (React) are checked on every push. Nothing is published here: the site is, by release.yml
+# on a new version and by data.yml every Sunday. The engine is not run here either: its published JSON
 # (web/public/data/) is committed, and the front build ships it.
 name: CI
 
@@ -48,21 +48,3 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v5
-        if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
-        with:
-          path: web/dist
-
-  pages:
-    needs: [engine, web]
-    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
