@@ -680,8 +680,8 @@ function Simulation({ leagues, sims }: Ctx) {
         La date d'une journée est celle de son dernier match joué à temps, avant que la journée suivante commence (la J0
         : le jour du premier match joué ; la dernière journée : aujourd'hui) : un match reporté compte à partir de la
         journée où il est joué. Toutes les journées utilisent l'effectif actuel (un joueur parti disparaît de tout
-        l'historique, une recrue datée n'apparaît qu'après son arrivée) et les coefficients de ligue calculés avec
-        toutes les données.
+        l'historique, une recrue datée n'apparaît qu'après son arrivée). Les coefficients de ligue, eux, sont ceux de la
+        date de la journée : ils ignorent les matchs joués ensuite, dans toutes les ligues.
       </p>
     </>
   );
@@ -752,7 +752,7 @@ function Limits() {
       </li>
       <li>
         <b>Coefficients estimés</b> pour les Espoirs ; les coefficients mesurés utilisent aussi les matchs de la saison
-        en cours.
+        en cours, joués jusqu'à la date de la journée projetée.
       </li>
       <li>
         <b>Rotation type</b> identique pour toutes les équipes, attribuée par GS/40 sans tenir compte des postes.

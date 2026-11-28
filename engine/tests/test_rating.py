@@ -1,3 +1,5 @@
+import dataclasses
+
 import pytest
 
 from basket_engine import rating
@@ -9,6 +11,7 @@ from basket_engine.rating import (
     K,
     age_factor,
     calibrate,
+    coefs_at,
     notes,
     position,
     prepare,
@@ -142,6 +145,40 @@ class TestCalibrate:
         out = capsys.readouterr().out
         assert "coef PROA: 0.50 (15 transfers)" in out
         assert "coef ESPA: 0.60 (0 transfers, provisional)" in out
+
+
+class TestCoefsAt:
+    """15 players moved from Betclic Élite to Élite 2 this season: their Élite 2 games are dated 2000-01-01 to 10."""
+
+    @pytest.fixture
+    def ctx(self):
+        builder = LnbBuilder().competition(21, "PROA", SEASON - 1).competition(20, "PROB", SEASON - 1).competition(30, "PROB", SEASON)
+        builder.totals(900, 20, 1, minutes=600, pts=200)  # last season of the rated league: the position means
+        return prepare(movers(builder, rating.CALIB_PAIRS).build(), "PROB")
+
+    def test_without_cutoff_every_game_counts(self, ctx):
+        assert coefs_at(ctx, None) is ctx.coefs
+        assert ctx.coefs["PROA"] == (pytest.approx(0.5), True)
+
+    def test_games_played_after_the_cutoff_are_left_out(self, ctx):
+        assert coefs_at(ctx, "")["PROA"] == (rating.PROVISIONAL["PROA"], False)
+        # 5 of their 10 games: 300 minutes, the least a season needs to count
+        assert coefs_at(ctx, "2000-01-05T20:00:00")["PROA"] == (pytest.approx(0.5), True)
+        assert coefs_at(ctx, "2000-01-04T20:00:00")["PROA"][1] is False
+
+    def test_says_nothing(self, ctx, capsys):
+        capsys.readouterr()
+        coefs_at(ctx, "")
+        assert capsys.readouterr().out == ""
+
+    def test_the_ratings_as_of_a_journee_use_them(self, ctx):
+        team = roster({1: [player(0)]})
+        before, now = rate_players(ctx, team, "")["0"], rate_players(ctx, team, None)["0"]
+        assert before["data"]["cur"] == 0
+        assert now["data"]["cur"] == 600
+        past_only = lambda coef: rate_players(dataclasses.replace(ctx, coefs=ctx.coefs | {"PROA": coef}, cur_games={}), team)["0"]["fill"]
+        assert before["fill"] == past_only((rating.PROVISIONAL["PROA"], False))
+        assert before["fill"] != past_only(ctx.coefs["PROA"])
 
 
 class TestPrepare:

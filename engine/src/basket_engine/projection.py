@@ -132,7 +132,8 @@ def snapshot(season: Season, journee, cutoff, latest):
     # ponytail: an absent player stays out for every remaining game (no return date: he is back when he plays again)
     teams = build_teams(
         season.roster,
-        rate_players(season.ctx, season.roster, cutoff),
+        # the latest one is rated like the roster file (rating.rate): with every game played, in every league
+        rate_players(season.ctx, season.roster, None if latest else cutoff),
         max(day, season.today) if latest else day,
         {team for m in done for team in (m.home, m.away)},  # teams that have played
         absences(season.roster, season.index, cutoff),

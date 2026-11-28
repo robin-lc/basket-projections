@@ -33,15 +33,16 @@ ESPOIRS = ("ESPA", "ESPB")
 
 @dataclass(frozen=True)
 class Context:
-    """Everything the ratings need that does not depend on the journée (prepare)."""
+    """Everything the ratings need, read once for every journée (prepare)."""
 
     ref: str  # LNB code of the rated league, coefficient 1
     comps: dict  # competition id -> {"abbrev", "name", "year"}
     seasons: dict  # player id (str) -> competition id -> totals
-    coefs: dict  # LNB code -> (coefficient, calibrated?)
+    coefs: dict  # LNB code -> (coefficient, calibrated?), with every game played so far
     pos40: dict  # position -> per-40 stats of the position, last season of the rated league
     all40: dict  # the same for a player of unknown position
     cur_games: dict  # player id (str) -> his game logs of the season in the rated league
+    season_games: dict  # player id (str) -> competition id -> his game logs of the season, in every league
 
 
 def sub_scores(s):
@@ -67,7 +68,7 @@ def notes(values):
     return [round(100 * (first[v] + last[v]) / 2 / (n - 1)) if n > 1 else 50 for v in values]
 
 
-def calibrate(seasons_by_player, comps, ref):
+def calibrate(seasons_by_player, comps, ref, report=print):
     """League -> (coef, calibrated?) from players moving between a league and the rated league `ref` in consecutive
     seasons. A league with too few transfers keeps its PROVISIONAL coefficient (relative to Élite 2), brought to the
     scale of `ref` by the Élite 2 coefficient: for Élite 1, ESPA = 0.60 (vs Élite 2) × measured coefficient of Élite 2 (vs Élite 1)."""
@@ -100,7 +101,7 @@ def calibrate(seasons_by_player, comps, ref):
         if league != ref:
             ok = league in measured
             coefs[league] = (measured[league], True) if ok else (prov * scale, False)
-            print(f"coef {league}: {coefs[league][0]:.2f} ({n[league]} transfers{'' if ok else ', provisional'})")
+            report(f"coef {league}: {coefs[league][0]:.2f} ({n[league]} transfers{'' if ok else ', provisional'})")
     return coefs
 
 
@@ -123,7 +124,6 @@ def prepare(lnb, ref):
     """The Context of the ratings of the league `ref` (LNB code)."""
     comps = {int(k): v for k, v in lnb["competitions"].items()}
     seasons = {pid: {s["competition"]: totals(s["games"]) for s in p["seasons"]} for pid, p in lnb["players"].items()}
-    # ponytail: league coefficients are calibrated once on all data, not re-calibrated as of each journée
     coefs = calibrate(seasons, comps, ref)
 
     # Position means: last season of the rated league, minutes-weighted
@@ -152,13 +152,29 @@ def prepare(lnb, ref):
         pos40={pos: per40(t) for pos, t in pos_tot.items() if t["min"]},
         all40=per40({k: sum(t[k] for t in pos_tot.values()) for k in [*STATS, "min"]}),
         cur_games=cur_games,
+        season_games={
+            pid: {s["competition"]: s["games"] for s in p["seasons"] if comps[s["competition"]]["year"] == SEASON}
+            for pid, p in lnb["players"].items()
+        },
     )
+
+
+def coefs_at(ctx, cutoff):
+    """The league coefficients as of `cutoff` (same values as rate_players): the games of the season played later, in
+    any league, are left out of the calibration."""
+    if cutoff is None:
+        return ctx.coefs
+    seasons = {
+        pid: by_comp | {cid: totals([g for g in games if g["match_time_utc"] <= cutoff]) for cid, games in ctx.season_games[pid].items()}
+        for pid, by_comp in ctx.seasons.items()
+    }
+    return calibrate(seasons, ctx.comps, ctx.ref, report=lambda _: None)
 
 
 def rate_players(ctx, roster, cutoff=None):
     """-> {player id (str): {"rating", "gs40", "fill", "data"}} using the current-season games played up to `cutoff`
-    (a match_time_utc string, "" = before the season, None = all games)."""
-    comps, seasons, coefs, pos40 = ctx.comps, ctx.seasons, ctx.coefs, ctx.pos40
+    (a match_time_utc string, "" = before the season, None = all games), for the stats and the league coefficients."""
+    comps, seasons, coefs, pos40 = ctx.comps, ctx.seasons, coefs_at(ctx, cutoff), ctx.pos40
     rated, out = [], {}
     for team in roster["teams"]:
         for pl in team["players"]:
