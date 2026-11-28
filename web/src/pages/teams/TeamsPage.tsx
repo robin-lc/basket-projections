@@ -89,18 +89,6 @@ export function TeamsPage() {
           />
         </section>
 
-        <section className={styles.grid2}>
-          <Fixtures snapshot={snapshotAt(file, journee)} latest={journee === last} team={byId} zoneLabel={zoneLabel} />
-          <div>
-            <h2>Profil des effectifs</h2>
-            <p className="note">
-              Notes moyennes de la rotation, pondérées par les minutes ; pointillés = médiane des équipes. Couleur =
-              force projetée : bleu au-dessus de la moyenne, rouge en dessous, plus foncé quand l'écart est grand.
-            </p>
-            <Scatter teams={teams} selected={selected} onSelect={onSelect} />
-          </div>
-        </section>
-
         {team && (
           <TeamSheet
             file={file}
@@ -113,6 +101,18 @@ export function TeamsPage() {
             onSelect={onSelect}
           />
         )}
+
+        <section className={`${styles.grid2} ${styles.afterSheet}`}>
+          <Fixtures snapshot={snapshotAt(file, journee)} latest={journee === last} team={byId} zoneLabel={zoneLabel} />
+          <div>
+            <h2>Profil des effectifs</h2>
+            <p className="note">
+              Notes moyennes de la rotation, pondérées par les minutes ; pointillés = médiane des équipes. Couleur =
+              force projetée : bleu au-dessus de la moyenne, rouge en dessous, plus foncé quand l'écart est grand.
+            </p>
+            <Scatter teams={teams} selected={selected} onSelect={onSelect} />
+          </div>
+        </section>
       </div>
     </TooltipProvider>
   );
