@@ -2,10 +2,12 @@
 
 from collections import defaultdict
 
+type Stats = dict[str, float]
+
 STATS = ["pts", "fgm", "fga", "ftm", "fta", "orb", "drb", "ast", "stl", "blk", "tov", "pf"]
 
 
-def totals(games):
+def totals(games) -> Stats:
     """Season totals from LNB game logs."""
     t = defaultdict(float)
     for g in games:
@@ -43,5 +45,5 @@ def game_score(s):
     )
 
 
-def per40(t):
+def per40(t) -> Stats:
     return {k: t[k] * 40 / t["min"] for k in STATS}

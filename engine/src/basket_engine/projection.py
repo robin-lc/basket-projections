@@ -13,6 +13,7 @@ import math
 from collections import Counter, defaultdict
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
+from typing import TypedDict
 
 from . import export, rating
 from .boxscore import game_score
@@ -20,7 +21,7 @@ from .league import League
 from .matches import Match, played_matches, team_records
 from .paths import LNB_STATS
 from .rating import Context, prepare, rate_players
-from .rotation import OPEN, ROTATION, absences, build_teams, full_name, game_index, licensed_games
+from .rotation import OPEN, ROTATION, GameIndex, absences, build_teams, full_name, game_index, licensed_games
 from .season import SEASON
 from .simulation import SIMS, simulate, win_probability
 from .simulation_cache import SimulationCache
@@ -30,7 +31,16 @@ DECISIVE = 5  # most decisive remaining matches kept per team
 MIN_GAMES = 10  # games of a past team-season to count in the calibration
 
 
-def calibrate(lnb, ref):
+class Calibration(TypedDict):
+    k: float
+    h: float
+    s: float
+    home_win: float
+    r2: float
+    team_seasons: int
+
+
+def calibrate(lnb, ref) -> Calibration:
     """Game model of the league `ref` (LNB code) from its past seasons: k, h, s (module docstring) and how they fit."""
     past = [int(cid) for cid, c in lnb["competitions"].items() if c["abbrev"] == ref and c["year"] < SEASON]
     records = {cid: team_records(cid, lnb) for cid in past}
@@ -99,9 +109,9 @@ class Season:
     roster: dict
     schedule: list  # the calendar's matches
     matches: list[Match]  # played, with their official journée
-    index: tuple  # rotation.game_index
+    index: GameIndex
     ctx: Context
-    cal: dict  # calibrate
+    cal: Calibration
     today: str
     sims: int
     simulate: Callable  # simulation.simulate, or the same through a SimulationCache
@@ -114,7 +124,7 @@ class Season:
     @property
     def start(self):
         """Date of the first game of the season, "" before it."""
-        return min((d for dates in self.index[0].values() for d in dates), default="")
+        return min((d for dates in self.index.team_games.values() for d in dates), default="")
 
 
 def main_stake(stakes, match, team):

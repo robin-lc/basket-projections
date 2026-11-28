@@ -9,14 +9,15 @@ from collections import Counter, defaultdict
 from typing import NamedTuple
 
 from .boxscore import game_score, totals
+from .ids import TeamId
 
 MIN_LOGS = 3  # logs for a (time, home, away) to be a real match
 
 
 class Match(NamedTuple):
     journee: int
-    home: int  # team id
-    away: int
+    home: TeamId
+    away: TeamId
     margin: int  # home points - away points
     time: str  # match_time_utc of the game logs
 

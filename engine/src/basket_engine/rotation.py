@@ -5,7 +5,9 @@ Team power = team Game Score per game = Σ projected minutes × GS40 / 40 over a
 """
 
 from collections import defaultdict
+from typing import NamedTuple
 
+from .ids import PlayerId, TeamId
 from .matches import game_teams
 from .season import SEASON
 
@@ -18,14 +20,20 @@ def full_name(p):
     return f"{p['first_name']} {p['last_name']}"
 
 
-def game_index(comp_id, lnb, matches=None):
-    """Dates of the competition's games: by team (id) and, with minutes played, by player (id str)."""
+class GameIndex(NamedTuple):
+    """Dates of the competition's games: by team and, with minutes played, by player."""
+
+    team_games: dict[TeamId, set[str]]
+    played: dict[PlayerId, set[str]]
+
+
+def game_index(comp_id, lnb, matches=None) -> GameIndex:
     team_games, played = defaultdict(set), defaultdict(set)
     for pid, team, g in game_teams(comp_id, lnb, matches):
         team_games[team].add(g["match_time_utc"][:10])
         if g.get("min"):
             played[pid].add(g["match_time_utc"][:10])
-    return team_games, played
+    return GameIndex(team_games, played)
 
 
 def licensed_games(player, dates):

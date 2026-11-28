@@ -6,9 +6,11 @@ Run after fetch/roster.py and fetch/stats.py.
 
 from collections import defaultdict
 from dataclasses import dataclass
+from typing import Any, NamedTuple, TypedDict
 
 from . import export
-from .boxscore import STATS, game_score, per40, totals
+from .boxscore import STATS, Stats, game_score, per40, totals
+from .ids import CompetitionId, LeagueCode, PlayerId
 from .league import League
 from .paths import LNB_STATS
 from .season import SEASON
@@ -31,18 +33,32 @@ PROVISIONAL = {"PROB": 1.0, "PROA": 1.3, "ESPA": 0.6, "ESPB": 0.4}
 ESPOIRS = ("ESPA", "ESPB")
 
 
+type GameLog = dict[str, Any]
+
+
+class Competition(TypedDict):
+    abbrev: LeagueCode
+    name: str
+    year: int
+
+
+class Coefficient(NamedTuple):
+    value: float
+    calibrated: bool
+
+
 @dataclass(frozen=True)
 class Context:
     """Everything the ratings need, read once for every journée (prepare)."""
 
-    ref: str  # LNB code of the rated league, coefficient 1
-    comps: dict  # competition id -> {"abbrev", "name", "year"}
-    seasons: dict  # player id (str) -> competition id -> totals
-    coefs: dict  # LNB code -> (coefficient, calibrated?), with every game played so far
-    pos40: dict  # position -> per-40 stats of the position, last season of the rated league
-    all40: dict  # the same for a player of unknown position
-    cur_games: dict  # player id (str) -> his game logs of the season in the rated league
-    season_games: dict  # player id (str) -> competition id -> his game logs of the season, in every league
+    ref: LeagueCode  # the rated league, coefficient 1
+    comps: dict[CompetitionId, Competition]
+    seasons: dict[PlayerId, dict[CompetitionId, Stats]]
+    coefs: dict[LeagueCode, Coefficient]  # with every game played so far
+    pos40: dict[str, Stats]  # by position, last season of the rated league
+    all40: Stats  # the same for a player of unknown position
+    cur_games: dict[PlayerId, list[GameLog]]  # the season in the rated league
+    season_games: dict[PlayerId, dict[CompetitionId, list[GameLog]]]  # the season in every league
 
 
 def sub_scores(s):
@@ -96,12 +112,12 @@ def calibrate(seasons_by_player, comps, ref, report=print):
             measured[league] = sum(w * e for _, e, w in p) / den
     # Élite 2 on the scale of the rated league (1 when it is Élite 2)
     scale = 1.0 if ref == "PROB" else measured.get("PROB", PROVISIONAL["PROB"] / PROVISIONAL[ref])
-    coefs = {ref: (1.0, True)}
+    coefs = {ref: Coefficient(1.0, True)}
     for league, prov in PROVISIONAL.items():
         if league != ref:
             ok = league in measured
-            coefs[league] = (measured[league], True) if ok else (prov * scale, False)
-            report(f"coef {league}: {coefs[league][0]:.2f} ({n[league]} transfers{'' if ok else ', provisional'})")
+            coefs[league] = Coefficient(measured[league], True) if ok else Coefficient(prov * scale, False)
+            report(f"coef {league}: {coefs[league].value:.2f} ({n[league]} transfers{'' if ok else ', provisional'})")
     return coefs
 
 
@@ -182,23 +198,19 @@ def rate_players(ctx, roster, cutoff=None):
             hist = defaultdict(float)
             w_min = min_eff = 0.0
             cur = totals([g for g in ctx.cur_games.get(pid, []) if cutoff is None or g["match_time_utc"] <= cutoff])
-            past = []  # (year, coef, calibrated, totals)
             src = {"lnb": defaultdict(float), "esp": defaultdict(float)}  # raw minutes by source and season, for the data page
             for cid, t in seasons.get(pid, {}).items():
                 c = comps[cid]
                 if c["year"] == SEASON or c["year"] in PAST:  # display only: raw minutes, Espoirs apart from the pro leagues
                     src["esp" if c["abbrev"] in ESPOIRS else "lnb"][c["year"]] += t["min"]
-                if c["year"] in PAST:
-                    past.append((c["year"], *coefs[c["abbrev"]], t))
-            for year, coef, calibrated, t in past:
-                if t["min"] <= 0:
-                    continue
-                w = PAST[year]
-                f = coef * age_factor(pl["birth_date"], year)
-                for k in STATS:
-                    hist[k] += w * t[k] * 40 * f
-                w_min += w * t["min"]
-                min_eff += w / 3 * t["min"] * (1 if calibrated else 0.5)
+                if c["year"] in PAST and t["min"] > 0:
+                    coef, calibrated = coefs[c["abbrev"]]
+                    w = PAST[c["year"]]
+                    f = coef * age_factor(pl["birth_date"], c["year"])
+                    for k in STATS:
+                        hist[k] += w * t[k] * 40 * f
+                    w_min += w * t["min"]
+                    min_eff += w / 3 * t["min"] * (1 if calibrated else 0.5)
             ref = pos40.get(position(pl["position"])) or ctx.all40
             prior = {k: ((hist[k] / w_min) * min_eff + ref[k] * K) / (min_eff + K) if w_min else ref[k] for k in STATS}
             final = {k: (cur[k] * 40 + prior[k] * K) / (cur["min"] + K) for k in STATS}
