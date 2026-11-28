@@ -11,6 +11,7 @@ import json
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+from .league import League
 from .lnb_api import get
 from .paths import LNB_STATS as OUT
 from .season import SEASON
@@ -39,8 +40,9 @@ def save(competitions, players):
     write_text(OUT, json.dumps({"competitions": competitions, "players": players}, ensure_ascii=False))
 
 
-def main():
-    """Resumable: saved after each competition; finished past competitions and fetched careers are skipped."""
+def main(league: League | None = None):
+    """Resumable: saved after each competition; finished past competitions and fetched careers are skipped.
+    With a `league`, only its competition of the current season is refetched: the three others keep the games they had."""
     competitions, players = {}, {}
     pool = ThreadPoolExecutor(WORKERS)
     if OUT.exists():
@@ -50,13 +52,17 @@ def main():
     for year in YEARS:
         for c in call(f"competition/getMainCompetition?year={year}"):
             cid = c["external_id"]
-            if cid in competitions and year != YEARS[-1]:
+            if cid in competitions and (year != YEARS[-1] or (league is not None and cid != league.competition)):
                 continue
             for p in players.values():  # refetch of the current season: drop its old games
                 p["seasons"] = [s for s in p["seasons"] if s["competition"] != cid]
             todo = {}  # pid -> (team, roster entry); a player traded within a competition is fetched once
-            for t in call(f"competition/getCompetitionTeams?competition_external_id={cid}"):
-                for r in call(f"teams/getRoster?team_external_id={t['external_id']}&competition_external_id={cid}"):
+            teams = call(f"competition/getCompetitionTeams?competition_external_id={cid}")
+            rosters = pool.map(
+                lambda t, cid=cid: call(f"teams/getRoster?team_external_id={t['external_id']}&competition_external_id={cid}"), teams
+            )
+            for t, roster in zip(teams, rosters, strict=True):
+                for r in roster:
                     p = r["person"]
                     players.setdefault(
                         p["external_id"],
@@ -84,6 +90,8 @@ def main():
                         "games": strip(g),
                     }
                 )
+                # a competition refetched alone goes back to its place: the file does not depend on what was refetched
+                players[pid]["seasons"].sort(key=lambda s: s["competition"])
             competitions[cid] = {"abbrev": c["competition_abbrev"], "name": c["competition_name"], "year": year}
             save(competitions, players)
             print(f"{year} {c['competition_abbrev']}: {len(players)} players so far", flush=True)

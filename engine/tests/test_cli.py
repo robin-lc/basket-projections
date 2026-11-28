@@ -23,6 +23,12 @@ def test_default_league_is_elite_2(calls):
     assert calls == [("fetch-roster", LEAGUES["e2"])]
 
 
+def test_fetch_stats_is_for_every_league_unless_one_is_given(calls):
+    cli.main(["fetch-stats"])
+    cli.main(["fetch-stats", "--league", "e1"])
+    assert calls == [("fetch-stats", None), ("fetch-stats", LEAGUES["e1"])]
+
+
 def test_compute_is_rate_then_project_then_unrated(calls):
     cli.main(["compute", "--league", "e1"])
     assert calls == [("rate", LEAGUES["e1"]), ("project", LEAGUES["e1"]), ("unrated", LEAGUES["e1"])]
