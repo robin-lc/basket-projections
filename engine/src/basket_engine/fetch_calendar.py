@@ -1,17 +1,15 @@
-"""Dump the schedule of a league (--league e1|e2, every journée, played or not) from the LNB API to its calendar file."""
+"""Dump the schedule of a league (every journée, played or not) from the LNB API to its calendar file."""
 
-from .league import selected
+from .league import League
 from .lnb_api import get
 from .store import write_json
 
-L = selected()
 
-
-def main():
+def main(league: League):
     matches, rnd = [], 1
     while True:
         # ponytail: stops at the first empty journée, the regular season has no gap
-        ms = get("match/getMatchesByCompetitionAndRound", {"competition_external_id": L["competition"], "round_number": rnd})["matches"]
+        ms = get("match/getMatchesByCompetitionAndRound", {"competition_external_id": league.competition, "round_number": rnd})["matches"]
         if not ms:
             break
         for m in ms:
@@ -27,5 +25,5 @@ def main():
                 }
             )
         rnd += 1
-    write_json(L["calendar"], {"matches": matches}, indent=1)
+    write_json(league.calendar, {"matches": matches}, indent=1)
     print(f"{rnd - 1} journées, {len(matches)} matchs")

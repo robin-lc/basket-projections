@@ -1,9 +1,7 @@
 """Client of the (undocumented) LNB API used by lnb.fr."""
 
 import json
-import re
 import time
-import unicodedata
 import urllib.request
 
 API = "https://api-prod.lnb.fr/"
@@ -33,7 +31,3 @@ def get(path, body=None):
             if attempt == 2:
                 raise
             time.sleep(10 * (attempt + 1))
-
-
-def norm(s):
-    return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())

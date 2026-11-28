@@ -1,35 +1,76 @@
-"""The leagues the engine handles. The CLI selects one (`--league e1|e2`) before importing the command modules,
-which read it once at import: `L = selected()`.
+"""The leagues the engine handles. The CLI picks one (`--league e1|e2`) and hands it to the command it runs.
 
 Élite 2 keeps its historical file names (data/elite2_2026.json...).
 """
 
+from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from .paths import DATA
+from .season import SEASON
 
-League = dict[str, Any]
+ZONES = ("promotion", "playoffs", "playin", "relegation")
+
+
+@dataclass(frozen=True)
+class Zones:
+    """Ranks of the standings that matter. The first three are cumulative (top 1, top 6, top 10), the last one counts
+    from the bottom."""
+
+    promotion: int
+    playoffs: int
+    playin: int
+    relegation: int
+
+    def mask(self, rank: int, n: int) -> int:
+        """Bit i set = `rank` (0 = 1st of `n` teams) is in ZONES[i]."""
+        return (rank < self.promotion) | (rank < self.playoffs) << 1 | (rank < self.playin) << 2 | (rank >= n - self.relegation) << 3
+
+
+@dataclass(frozen=True)
+class League:
+    key: str
+    name: str
+    de: str
+    le: str
+    competition_name: str
+    competition: int  # LNB id of the league's competition this season, from competition/getMainCompetition
+    abbrev: str  # LNB API code of the league (PROB = Élite 2, ex-Pro B)
+    career_tag: str  # regex of the league in the LNB career line of a player signed this season
+    zones: Zones
+    labels: dict[str, str]
+    # working files of the engine
+    roster: Path
+    calendar: Path
+    teams: Path
+    sans_stats: Path
+
+    def public(self) -> dict[str, Any]:
+        """The fields the front reads (exported to leagues.json)."""
+        return {"key": self.key, "name": self.name, "de": self.de, "le": self.le, "labels": self.labels}
+
 
 # in this order on the site: the first one is its home page
 LEAGUES = {
-    "e1": {
-        "key": "e1",
-        "name": "Betclic Élite",
-        "de": "de Betclic Élite",
-        "le": "la Betclic Élite",
-        "competition_name": "Betclic ÉLITE",
-        "competition": 317,  # Betclic ÉLITE 2026/2027
-        "abbrev": "PROA",
-        "roster": DATA / "elite1_2026.json",
-        "calendar": DATA / "elite1_calendar_2026.json",
-        "teams": DATA / "elite1_teams_2026.json",
-        "sans_stats": DATA / "elite1_joueurs_sans_stats.txt",
+    "e1": League(
+        key="e1",
+        name="Betclic Élite",
+        de="de Betclic Élite",
+        le="la Betclic Élite",
+        competition_name="Betclic ÉLITE",
+        competition=317,  # Betclic ÉLITE 2026/2027
+        abbrev="PROA",
+        roster=DATA / f"elite1_{SEASON}.json",
+        calendar=DATA / f"elite1_calendar_{SEASON}.json",
+        teams=DATA / f"elite1_teams_{SEASON}.json",
+        sans_stats=DATA / "elite1_joueurs_sans_stats.txt",
         # "(Betclic ELITE)", "(BETCLIC Elite)", "(-Betclic ELITE)" but not "(Espoirs ELITE)"
-        "career_tag": r"(?i)\(-?betclic elite\)",
+        career_tag=r"(?i)\(-?betclic elite\)",
         # 2025/26 format (LNB press release, 26/09/2025), carried over to 2026/27: 1-6 play-offs, 7-10 play-in,
         # 15th plays the Élite 2 promotion play-offs to keep its place, 16th relegated
-        "zones": {"promotion": 1, "playoffs": 6, "playin": 10, "relegation": 2},
-        "labels": {
+        zones=Zones(promotion=1, playoffs=6, playin=10, relegation=2),
+        labels={
             "promotion": "1er",
             "promotion_long": "1re place",
             "relegation": "Barrage/relég.",
@@ -37,24 +78,24 @@ LEAGUES = {
             "promotion_note": "1er de la saison régulière",
             "relegation_note": "le 15e joue les play-offs d'accession contre des clubs d'Élite 2, le 16e descend",
         },
-    },
-    "e2": {
-        "key": "e2",
-        "name": "Élite 2",
-        "de": "d'Élite 2",
-        "le": "l'Élite 2",
-        "competition_name": "ÉLITE 2",
-        "competition": 318,  # ÉLITE 2 2026/2027, from competition/getMainCompetition
-        "abbrev": "PROB",  # LNB API code of the league (PROB = Élite 2, ex-Pro B)
-        "roster": DATA / "elite2_2026.json",
-        "calendar": DATA / "calendar_2026.json",
-        "teams": DATA / "teams_2026.json",
-        "sans_stats": DATA / "joueurs_sans_stats.txt",
+    ),
+    "e2": League(
+        key="e2",
+        name="Élite 2",
+        de="d'Élite 2",
+        le="l'Élite 2",
+        competition_name="ÉLITE 2",
+        competition=318,  # ÉLITE 2 2026/2027
+        abbrev="PROB",
+        roster=DATA / f"elite2_{SEASON}.json",
+        calendar=DATA / f"calendar_{SEASON}.json",
+        teams=DATA / f"teams_{SEASON}.json",
+        sans_stats=DATA / "joueurs_sans_stats.txt",
         # LNB career line of a player signed this season, e.g. "2026-27 | Caen (ELITE 2)"
-        "career_tag": r"\(ELITE 2\)",
-        # 1st promoted, 2-6 play-offs, 7-10 play-in, last 2 relegated. Probabilities are cumulative: top 6, top 10
-        "zones": {"promotion": 1, "playoffs": 6, "playin": 10, "relegation": 2},
-        "labels": {
+        career_tag=r"\(ELITE 2\)",
+        # 1st promoted, 2-6 play-offs, 7-10 play-in, last 2 relegated
+        zones=Zones(promotion=1, playoffs=6, playin=10, relegation=2),
+        labels={
             "promotion": "1er",
             "promotion_long": "1re place",
             "relegation": "Relégation",
@@ -62,22 +103,5 @@ LEAGUES = {
             "promotion_note": "montée directe en Betclic Élite",
             "relegation_note": "relégués en NM1",
         },
-    },
+    ),
 }
-
-# league fields the front reads (exported to leagues.json)
-PUBLIC = ("key", "name", "de", "le", "labels")
-
-_selected: League | None = None
-
-
-def select(key: str) -> League:
-    global _selected
-    _selected = LEAGUES[key]
-    return _selected
-
-
-def selected() -> League:
-    if _selected is None:
-        raise RuntimeError("no league selected: run the engine through its CLI (python -m basket_engine ... --league e1|e2)")
-    return _selected

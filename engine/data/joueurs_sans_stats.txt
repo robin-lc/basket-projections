@@ -1,7 +1,7 @@
 Joueurs d'Élite 2 2026/2027 sans note
 =====================================
 19 joueurs sur 274, dont 2 dans la rotation de leur équipe [rotation].
-Seuil : 100 minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; Espoirs comptés à moitié) + saison en cours.
+Seuil : 100 minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; ligues au coefficient provisoire comptées à moitié) + saison en cours.
 Ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.
 
 1. Aucune minute LNB ces 3 dernières saisons (19 joueurs)

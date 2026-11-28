@@ -1,4 +1,4 @@
-"""Dump raw LNB game logs + careers for every player of the LNB competitions (2023/24 → 2026/27) to lnb_stats.json.
+"""Dump raw LNB game logs + careers for every player of the LNB competitions (the season and the three before) to lnb_stats.json.
 
 Competitions: Betclic ÉLITE, ÉLITE 2, Espoirs ÉLITE, Espoirs ÉLITE 2.
 Per player and competition: every game as returned by altrstats/getPersonSeasonAdvanced (logos stripped).
@@ -12,11 +12,11 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from .lnb_api import get
-from .paths import DATA
+from .paths import LNB_STATS as OUT
+from .season import SEASON
 from .store import read_json, write_text
 
-YEARS = [2023, 2024, 2025, 2026]  # last one = current season, always refetched to add its games
-OUT = DATA / "lnb_stats.json"
+YEARS = [SEASON - 3, SEASON - 2, SEASON - 1, SEASON]  # last one = current season, always refetched to add its games
 DELAY = 0.3  # s between calls, per worker
 WORKERS = 4  # parallel calls, ~4 req/s in total
 
@@ -74,7 +74,7 @@ def main():
                 lambda pid, cid=cid: call("altrstats/getPersonSeasonAdvanced", {"competition_external_id": cid, "person_external_id": pid}),
                 todo,
             )
-            for (pid, (t, r)), g in zip(todo.items(), games, strict=False):
+            for (pid, (t, r)), g in zip(todo.items(), games, strict=True):
                 players[pid]["seasons"].append(
                     {
                         "competition": cid,
@@ -92,7 +92,7 @@ def main():
     for i in range(0, len(todo), 200):
         chunk = todo[i : i + 200]
         careers = pool.map(lambda pid: call("altrstats/getPersonCareer", {"person_external_id": pid}), chunk)
-        for pid, career in zip(chunk, careers, strict=False):
+        for pid, career in zip(chunk, careers, strict=True):
             players[pid]["career"] = career
         save(competitions, players)
         print(f"careers {i + len(chunk)}/{len(todo)}", flush=True)

@@ -1,22 +1,26 @@
-"""Dump the teams + rosters of a league (--league e1|e2) from the LNB API to its roster file (elite2_2026.json...).
+"""Dump the teams + rosters of a league from the LNB API to its roster file (elite2_2026.json...).
 
 Nothing is entered by hand: the official rosters, completed by the players licensed in a team but not on its roster yet,
 each with the dates of his licence (arrival "since", departure "until") read from the LNB API."""
 
 import re
+import unicodedata
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-from .league import selected
-from .lnb_api import get, norm
-from .paths import DATA
-from .rating import game_teams
+from . import season
+from .league import League
+from .lnb_api import get
+from .matches import game_teams
+from .paths import LNB_STATS
 from .store import read_json, write_json
 
-L = selected()
-
-SEASON_END = "2027-06-30"  # end date of a full-season licence
 WORKERS = 4
+
+
+def norm(s):
+    """A club name without accents, case, spaces or punctuation, to compare the roster's with the career lines'."""
+    return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())
 
 
 def licence(pid, team_id):
@@ -25,8 +29,8 @@ def licence(pid, team_id):
     return (d.get("from_date"), d.get("to_date")) if isinstance(d, dict) else (None, None)
 
 
-def career_players(teams, lnb):
-    """Players whose LNB career says "2026-27 <team> (ELITE 2)" (L["career_tag"]) but who are not on the official
+def career_players(teams, lnb, career_tag):
+    """Players whose LNB career says "2026-27 <team> (ELITE 2)" (`career_tag`, League.career_tag) but who are not on the official
     roster yet (licence pending...): candidates, kept only if they have a licence in that team (main)."""
     on_roster = {p["id"] for t in teams for p in t["players"]}
     by_name = {norm(t["name"]): t for t in teams}
@@ -34,7 +38,7 @@ def career_players(teams, lnb):
         if int(pid) in on_roster:
             continue
         for c in p.get("career") or []:
-            if not (c["year"].endswith("27") and re.search(L["career_tag"], c["title"])):
+            if not (c["year"].endswith(season.SHORT_END) and re.search(career_tag, c["title"])):
                 continue
             club = norm(c["title"].split(" puis ")[-1].split(" (")[0])
             team = next((t for k, t in by_name.items() if k.startswith(club) or club.startswith(k)), None)
@@ -56,10 +60,10 @@ def career_players(teams, lnb):
                 )
 
 
-def game_dates(lnb):
-    """(LNB id str, team id) -> sorted dates of the games he played in the league this season for that team."""
+def game_dates(comp_id, lnb):
+    """(LNB id str, team id) -> sorted dates of the games he played in the competition for that team."""
     out = defaultdict(list)
-    for pid, team, g in game_teams(L["competition"], lnb) if lnb["players"] else []:
+    for pid, team, g in game_teams(comp_id, lnb):
         if g.get("min"):
             out[pid, team].append(g["match_time_utc"][:10])
     return {k: sorted(v) for k, v in out.items()}
@@ -74,7 +78,7 @@ def dated(player, team, dates, games, season_start):
     played = games.get((str(player["id"]), team["id"]), [])
     if played and (not start or played[0] < start):
         start = played[0]
-    if end and (end < (start or "") or end >= SEASON_END):  # inconsistent (before the arrival) or full season
+    if end and (end < (start or "") or end >= season.END):  # inconsistent (before the arrival) or full season
         end = None
     if end and played and played[-1] > end:
         end = played[-1]
@@ -87,10 +91,10 @@ def dated(player, team, dates, games, season_start):
     return player
 
 
-def main():
+def main(league: League):
     teams = []
-    for t in get(f"competition/getCompetitionTeams?competition_external_id={L['competition']}"):
-        roster = get(f"teams/getRoster?team_external_id={t['external_id']}&competition_external_id={L['competition']}")
+    for t in get(f"competition/getCompetitionTeams?competition_external_id={league.competition}"):
+        roster = get(f"teams/getRoster?team_external_id={t['external_id']}&competition_external_id={league.competition}")
         teams.append(
             {
                 "id": t["external_id"],
@@ -112,12 +116,12 @@ def main():
             }
         )
 
-    lnb = read_json(DATA / "lnb_stats.json") if (DATA / "lnb_stats.json").exists() else {"players": {}}
-    candidates = list(career_players(teams, lnb))
+    lnb = read_json(LNB_STATS) if LNB_STATS.exists() else {"players": {}}
+    candidates = list(career_players(teams, lnb, league.career_tag))
     pairs = [(t, p) for t in teams for p in t["players"]] + candidates
     with ThreadPoolExecutor(WORKERS) as pool:  # one call per player: ~4 per second
         dates = list(pool.map(lambda tp: licence(tp[1]["id"], tp[0]["id"]), pairs))
-    games = game_dates(lnb)
+    games = game_dates(league.competition, lnb)
     for (team, player), d in zip(candidates, dates[len(pairs) - len(candidates) :], strict=True):
         if d[0]:  # licensed in that team: not on the official roster yet
             team["players"].append(player)
@@ -127,5 +131,5 @@ def main():
         dated(player, team, d, games, season_start)
     left = [f"{p['first_name']} {p['last_name']} ({t['name']}, {p['until']})" for t in teams for p in t["players"] if p.get("until")]
     print(f"licences terminées ou courtes : {len(left)}")
-    write_json(L["roster"], {"season": "2026/2027", "competition": L["competition_name"], "teams": teams}, indent=2)
+    write_json(league.roster, {"season": season.LABEL, "competition": league.competition_name, "teams": teams}, indent=2)
     print(f"{len(teams)} teams, {sum(len(t['players']) for t in teams)} players")

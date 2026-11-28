@@ -10,14 +10,14 @@ import type { SortState, SortValue } from "../../lib/sort";
 import { uniqueSorted } from "../../lib/text";
 import styles from "./DataPage.module.css";
 
-const ROTATION = 10; // same as projection.py: 10 players share the minutes
+const ROTATION = 10; // same as rotation.py: 10 players share the minutes
 const YEARS = [2026, 2025, 2024, 2023] as const;
 const STATUSES = ["Noté", "Pas assez de minutes", "Aucune donnée"] as const;
 type Status = (typeof STATUSES)[number];
 
 interface Player extends RosterPlayer {
   team: string;
-  /** rank in the team's rotation (~ projection.py), null outside of it */
+  /** rank in the team's rotation (~ rotation.py), null outside of it */
   rot: number | null;
   status: Status;
 }
@@ -138,7 +138,7 @@ export function DataPage() {
   const players = useMemo(
     () =>
       roster.teams.flatMap((t) => {
-        // ~ projection.py: rated players first by GS40, then the others who played this season (absents unknown here)
+        // ~ rotation.py: rated players first by GS40, then the others who played this season (absents unknown here)
         const top = t.players
           .filter((p) => p.rating !== null || p.data.cur > 0)
           .sort((a, b) => Number(!a.rating) - Number(!b.rating) || b.fill - a.fill)
