@@ -133,12 +133,12 @@
           "stakes": {
             "1883": {
               "zone": "playin",
-              "win": 0.185,
-              "loss": 0.102
+              "win": 0.184,
+              "loss": 0.103
             },
             "1881": {
               "zone": "playin",
-              "win": 0.47,
+              "win": 0.468,
               "loss": 0.35
             }
           }
@@ -152,13 +152,13 @@
           "stakes": {
             "1884": {
               "zone": "playin",
-              "win": 0.227,
+              "win": 0.226,
               "loss": 0.141
             },
             "1891": {
               "zone": "playoffs",
               "win": 0.785,
-              "loss": 0.669
+              "loss": 0.67
             }
           }
         },
@@ -196,7 +196,7 @@
             "1893": {
               "zone": "relegation",
               "win": 0.23,
-              "loss": 0.35
+              "loss": 0.349
             }
           }
         },
@@ -209,12 +209,12 @@
           "stakes": {
             "1877": {
               "zone": "playoffs",
-              "win": 0.751,
+              "win": 0.75,
               "loss": 0.633
             },
             "1874": {
               "zone": "playin",
-              "win": 0.274,
+              "win": 0.273,
               "loss": 0.186
             }
           }
@@ -229,7 +229,7 @@
             "1879": {
               "zone": "playoffs",
               "win": 0.394,
-              "loss": 0.274
+              "loss": 0.273
             },
             "1876": {
               "zone": "promotion",
@@ -242,7 +242,7 @@
           "home": 1889,
           "away": 1885,
           "time": "2026-09-25T18:00:00.000Z",
-          "p_home": 0.581,
+          "p_home": 0.58,
           "home_won": false,
           "stakes": {
             "1889": {
@@ -252,8 +252,8 @@
             },
             "1885": {
               "zone": "playin",
-              "win": 0.721,
-              "loss": 0.601
+              "win": 0.723,
+              "loss": 0.603
             }
           }
         },
@@ -285,8 +285,8 @@
           "stakes": {
             "1875": {
               "zone": "playin",
-              "win": 0.28,
-              "loss": 0.202
+              "win": 0.281,
+              "loss": 0.203
             },
             "1886": {
               "zone": "promotion",
@@ -304,13 +304,13 @@
           "stakes": {
             "1887": {
               "zone": "promotion",
-              "win": 0.742,
-              "loss": 0.62
+              "win": 0.743,
+              "loss": 0.621
             },
             "1878": {
               "zone": "playoffs",
               "win": 0.396,
-              "loss": 0.274
+              "loss": 0.273
             }
           }
         }
@@ -662,8 +662,8 @@
           "losses": 22.2,
           "p_promotion": 0.0,
           "p_playoffs": 0.031,
-          "p_playin": 0.2063,
-          "p_relegation": 0.1327
+          "p_playin": 0.206,
+          "p_relegation": 0.1329
         },
         "1875": {
           "power": 56.04,
@@ -697,8 +697,8 @@
             {
               "name": "Zeljko Sakic",
               "position": "5 - Pivot",
-              "gs40": 13.44,
-              "fill": 13.44,
+              "gs40": 13.45,
+              "fill": 13.45,
               "minutes": 31,
               "rating": {
                 "global": 88,
@@ -949,9 +949,9 @@
           "wins": 16.0,
           "losses": 22.0,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0377,
-          "p_playin": 0.2258,
-          "p_relegation": 0.1152
+          "p_playoffs": 0.0375,
+          "p_playin": 0.2263,
+          "p_relegation": 0.1151
         },
         "1876": {
           "power": 69.2,
@@ -1332,8 +1332,8 @@
           "real_losses": 0,
           "wins": 27.0,
           "losses": 11.0,
-          "p_promotion": 0.1361,
-          "p_playoffs": 0.9776,
+          "p_promotion": 0.1357,
+          "p_playoffs": 0.9775,
           "p_playin": 0.9993,
           "p_relegation": 0.0
         },
@@ -1690,7 +1690,7 @@
             "attaque": 58,
             "defense_reb": 58
           },
-          "power_rel": 4.37,
+          "power_rel": 4.36,
           "sos": -0.23,
           "left": 38,
           "left_home": 19,
@@ -1699,7 +1699,7 @@
           "wins": 22.9,
           "losses": 15.1,
           "p_promotion": 0.0082,
-          "p_playoffs": 0.7236,
+          "p_playoffs": 0.7232,
           "p_playin": 0.9467,
           "p_relegation": 0.0003
         },
@@ -2031,8 +2031,8 @@
           "wins": 19.7,
           "losses": 18.3,
           "p_promotion": 0.0005,
-          "p_playoffs": 0.2921,
-          "p_playin": 0.6992,
+          "p_playoffs": 0.2915,
+          "p_playin": 0.6994,
           "p_relegation": 0.0088
         },
         "1879": {
@@ -2041,8 +2041,8 @@
             {
               "name": "Olivier Cortale",
               "position": "5 - Pivot",
-              "gs40": 13.58,
-              "fill": 13.58,
+              "gs40": 13.59,
+              "fill": 13.59,
               "minutes": 33,
               "rating": {
                 "global": 89,
@@ -2328,9 +2328,9 @@
           "wins": 20.0,
           "losses": 18.0,
           "p_promotion": 0.0007,
-          "p_playoffs": 0.3196,
-          "p_playin": 0.7286,
-          "p_relegation": 0.0065
+          "p_playoffs": 0.3195,
+          "p_playin": 0.7285,
+          "p_relegation": 0.0064
         },
         "1880": {
           "power": 52.93,
@@ -2424,7 +2424,7 @@
                 "tir": 52,
                 "creation": 75,
                 "rebond": 20,
-                "defense": 67,
+                "defense": 66,
                 "minutes_2026": 0,
                 "fiabilite": 0.5,
                 "provisoire": true
@@ -2643,7 +2643,7 @@
           "losses": 24.7,
           "p_promotion": 0.0,
           "p_playoffs": 0.0037,
-          "p_playin": 0.0505,
+          "p_playin": 0.0502,
           "p_relegation": 0.4048
         },
         "1930": {
@@ -2912,7 +2912,7 @@
             "attaque": 54,
             "defense_reb": 50
           },
-          "power_rel": -3.58,
+          "power_rel": -3.59,
           "sos": 0.19,
           "left": 38,
           "left_home": 19,
@@ -2921,9 +2921,9 @@
           "wins": 16.0,
           "losses": 22.0,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0357,
-          "p_playin": 0.2243,
-          "p_relegation": 0.1173
+          "p_playoffs": 0.0356,
+          "p_playin": 0.2239,
+          "p_relegation": 0.1172
         },
         "1881": {
           "power": 57.8,
@@ -3270,9 +3270,9 @@
           "wins": 17.5,
           "losses": 20.5,
           "p_promotion": 0.0001,
-          "p_playoffs": 0.0969,
-          "p_playin": 0.406,
-          "p_relegation": 0.0419
+          "p_playoffs": 0.0966,
+          "p_playin": 0.4053,
+          "p_relegation": 0.042
         },
         "1882": {
           "power": 59.89,
@@ -3332,8 +3332,8 @@
             {
               "name": "Axel Julien",
               "position": "1 - Meneur",
-              "gs40": 12.41,
-              "fill": 12.41,
+              "gs40": 12.42,
+              "fill": 12.42,
               "minutes": 29,
               "rating": {
                 "global": 78,
@@ -3566,8 +3566,8 @@
           "wins": 19.3,
           "losses": 18.7,
           "p_promotion": 0.0006,
-          "p_playoffs": 0.2485,
-          "p_playin": 0.6533,
+          "p_playoffs": 0.2483,
+          "p_playin": 0.6537,
           "p_relegation": 0.0125
         },
         "1883": {
@@ -3914,7 +3914,7 @@
           "wins": 15.1,
           "losses": 22.9,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0194,
+          "p_playoffs": 0.0193,
           "p_playin": 0.1461,
           "p_relegation": 0.1852
         },
@@ -4150,17 +4150,17 @@
           "losses": 22.6,
           "p_promotion": 0.0,
           "p_playoffs": 0.022,
-          "p_playin": 0.1732,
-          "p_relegation": 0.1652
+          "p_playin": 0.173,
+          "p_relegation": 0.1653
         },
         "1885": {
-          "power": 59.86,
+          "power": 59.88,
           "players": [
             {
               "name": "Tom Digbeu",
               "position": "2 - Arrière",
-              "gs40": 14.62,
-              "fill": 14.62,
+              "gs40": 14.63,
+              "fill": 14.63,
               "minutes": 33,
               "rating": {
                 "global": 94,
@@ -4185,15 +4185,15 @@
             {
               "name": "Clifton Moore",
               "position": "5 - Pivot",
-              "gs40": 14.0,
-              "fill": 14.0,
+              "gs40": 14.01,
+              "fill": 14.01,
               "minutes": 31,
               "rating": {
                 "global": 91,
                 "tir": 85,
                 "creation": 6,
                 "rebond": 93,
-                "defense": 66,
+                "defense": 67,
                 "minutes_2026": 0,
                 "fiabilite": 0.77,
                 "provisoire": false
@@ -4237,8 +4237,8 @@
             {
               "name": "Giovan Oniangue",
               "position": "3/4 - Ailier/Ailier fort",
-              "gs40": 9.0,
-              "fill": 9.0,
+              "gs40": 9.01,
+              "fill": 9.01,
               "minutes": 27,
               "rating": {
                 "global": 23,
@@ -4409,7 +4409,7 @@
             "attaque": 58,
             "defense_reb": 60
           },
-          "power_rel": 0.21,
+          "power_rel": 0.23,
           "sos": -0.01,
           "left": 38,
           "left_home": 19,
@@ -4418,9 +4418,9 @@
           "wins": 19.3,
           "losses": 18.7,
           "p_promotion": 0.0006,
-          "p_playoffs": 0.2403,
-          "p_playin": 0.6512,
-          "p_relegation": 0.0113
+          "p_playoffs": 0.2426,
+          "p_playin": 0.6529,
+          "p_relegation": 0.0111
         },
         "1886": {
           "power": 68.82,
@@ -4758,19 +4758,19 @@
           "real_losses": 0,
           "wins": 26.8,
           "losses": 11.2,
-          "p_promotion": 0.1202,
-          "p_playoffs": 0.9707,
+          "p_promotion": 0.12,
+          "p_playoffs": 0.9705,
           "p_playin": 0.9976,
           "p_relegation": 0.0
         },
         "1887": {
-          "power": 74.53,
+          "power": 74.54,
           "players": [
             {
               "name": "Jonathan Jeanne",
               "position": "5 - Pivot",
-              "gs40": 17.81,
-              "fill": 17.81,
+              "gs40": 17.82,
+              "fill": 17.82,
               "minutes": 33,
               "rating": {
                 "global": 100,
@@ -4977,8 +4977,8 @@
             {
               "name": "Jean-Baptiste Maille",
               "position": "1 - Meneur",
-              "gs40": 11.54,
-              "fill": 11.54,
+              "gs40": 11.55,
+              "fill": 11.55,
               "minutes": 6,
               "rating": {
                 "global": 61,
@@ -5107,7 +5107,7 @@
           "real_losses": 0,
           "wins": 30.6,
           "losses": 7.4,
-          "p_promotion": 0.7238,
+          "p_promotion": 0.7244,
           "p_playoffs": 0.9997,
           "p_playin": 1.0,
           "p_relegation": 0.0
@@ -5440,8 +5440,8 @@
           "losses": 24.2,
           "p_promotion": 0.0,
           "p_playoffs": 0.0078,
-          "p_playin": 0.07,
-          "p_relegation": 0.3293
+          "p_playin": 0.0697,
+          "p_relegation": 0.3294
         },
         "1889": {
           "power": 59.3,
@@ -5479,7 +5479,7 @@
               "fill": 12.4,
               "minutes": 31,
               "rating": {
-                "global": 78,
+                "global": 77,
                 "tir": 75,
                 "creation": 43,
                 "rebond": 69,
@@ -5744,8 +5744,8 @@
           "wins": 18.8,
           "losses": 19.2,
           "p_promotion": 0.0,
-          "p_playoffs": 0.1959,
-          "p_playin": 0.5945,
+          "p_playoffs": 0.1952,
+          "p_playin": 0.5946,
           "p_relegation": 0.02
         },
         "1890": {
@@ -6006,17 +6006,17 @@
           "losses": 22.4,
           "p_promotion": 0.0,
           "p_playoffs": 0.0281,
-          "p_playin": 0.1909,
+          "p_playin": 0.1904,
           "p_relegation": 0.1432
         },
         "1891": {
-          "power": 64.28,
+          "power": 64.29,
           "players": [
             {
               "name": "Jubrile Belo",
               "position": "5 - Pivot",
-              "gs40": 14.67,
-              "fill": 14.67,
+              "gs40": 14.68,
+              "fill": 14.68,
               "minutes": 33,
               "rating": {
                 "global": 95,
@@ -6123,7 +6123,7 @@
               "fill": 12.4,
               "minutes": 25,
               "rating": {
-                "global": 77,
+                "global": 78,
                 "tir": 46,
                 "creation": 26,
                 "rebond": 95,
@@ -6249,8 +6249,8 @@
             {
               "name": "Robin Ducoté",
               "position": "2/3 - Arrière/Ailier",
-              "gs40": 9.63,
-              "fill": 9.63,
+              "gs40": 9.64,
+              "fill": 9.64,
               "minutes": 4,
               "rating": {
                 "global": 31,
@@ -6389,8 +6389,8 @@
           "wins": 23.1,
           "losses": 14.9,
           "p_promotion": 0.0092,
-          "p_playoffs": 0.7408,
-          "p_playin": 0.9541,
+          "p_playoffs": 0.7415,
+          "p_playin": 0.9542,
           "p_relegation": 0.0003
         },
         "1893": {
@@ -6668,7 +6668,7 @@
             "attaque": 56,
             "defense_reb": 41
           },
-          "power_rel": -5.84,
+          "power_rel": -5.85,
           "sos": 0.31,
           "left": 38,
           "left_home": 19,
@@ -6678,7 +6678,7 @@
           "losses": 24.0,
           "p_promotion": 0.0,
           "p_playoffs": 0.0089,
-          "p_playin": 0.0824,
+          "p_playin": 0.0822,
           "p_relegation": 0.3055
         }
       }
@@ -6691,13 +6691,13 @@
           "home": 1882,
           "away": 1883,
           "time": "2026-10-02T18:00:00.000Z",
-          "p_home": 0.698,
+          "p_home": 0.699,
           "home_won": true,
           "stakes": {
             "1882": {
               "zone": "playin",
-              "win": 0.704,
-              "loss": 0.589
+              "win": 0.705,
+              "loss": 0.59
             },
             "1883": {
               "zone": "playin",
@@ -6720,7 +6720,7 @@
             },
             "1889": {
               "zone": "playin",
-              "win": 0.427,
+              "win": 0.426,
               "loss": 0.309
             }
           }
@@ -6734,13 +6734,13 @@
           "stakes": {
             "1880": {
               "zone": "playin",
-              "win": 0.332,
+              "win": 0.331,
               "loss": 0.225
             },
             "1930": {
               "zone": "relegation",
               "win": 0.171,
-              "loss": 0.275
+              "loss": 0.276
             }
           }
         },
@@ -6753,13 +6753,13 @@
           "stakes": {
             "1885": {
               "zone": "playin",
-              "win": 0.694,
+              "win": 0.696,
               "loss": 0.568
             },
             "1893": {
               "zone": "relegation",
-              "win": 0.258,
-              "loss": 0.339
+              "win": 0.259,
+              "loss": 0.34
             }
           }
         },
@@ -6796,7 +6796,7 @@
             },
             "1879": {
               "zone": "playoffs",
-              "win": 0.47,
+              "win": 0.472,
               "loss": 0.336
             }
           }
@@ -6805,18 +6805,18 @@
           "home": 1891,
           "away": 1877,
           "time": "2026-10-02T18:30:00.000Z",
-          "p_home": 0.605,
+          "p_home": 0.606,
           "home_won": false,
           "stakes": {
             "1891": {
               "zone": "playoffs",
-              "win": 0.729,
+              "win": 0.728,
               "loss": 0.603
             },
             "1877": {
               "zone": "playoffs",
-              "win": 0.803,
-              "loss": 0.677
+              "win": 0.802,
+              "loss": 0.676
             }
           }
         },
@@ -6829,12 +6829,12 @@
           "stakes": {
             "1881": {
               "zone": "playin",
-              "win": 0.459,
+              "win": 0.458,
               "loss": 0.343
             },
             "1875": {
               "zone": "playin",
-              "win": 0.315,
+              "win": 0.314,
               "loss": 0.195
             }
           }
@@ -6854,7 +6854,7 @@
             "1888": {
               "zone": "relegation",
               "win": 0.356,
-              "loss": 0.508
+              "loss": 0.509
             }
           }
         },
@@ -6862,17 +6862,17 @@
           "home": 1887,
           "away": 1890,
           "time": "2026-10-03T18:00:00.000Z",
-          "p_home": 0.886,
+          "p_home": 0.887,
           "home_won": true,
           "stakes": {
             "1887": {
               "zone": "promotion",
-              "win": 0.73,
+              "win": 0.731,
               "loss": 0.623
             },
             "1890": {
               "zone": "playin",
-              "win": 0.231,
+              "win": 0.23,
               "loss": 0.162
             }
           }
@@ -7215,7 +7215,7 @@
             "attaque": 59,
             "defense_reb": 57
           },
-          "power_rel": -3.68,
+          "power_rel": -3.69,
           "sos": 0.08,
           "left": 37,
           "left_home": 19,
@@ -7225,17 +7225,17 @@
           "losses": 22.4,
           "p_promotion": 0.0,
           "p_playoffs": 0.0268,
-          "p_playin": 0.1707,
-          "p_relegation": 0.1603
+          "p_playin": 0.1704,
+          "p_relegation": 0.1602
         },
         "1875": {
-          "power": 55.78,
+          "power": 55.79,
           "players": [
             {
               "name": "Zeljko Sakic",
               "position": "5 - Pivot",
-              "gs40": 13.74,
-              "fill": 13.74,
+              "gs40": 13.75,
+              "fill": 13.75,
               "minutes": 33,
               "rating": {
                 "global": 89,
@@ -7529,7 +7529,7 @@
             "attaque": 52,
             "defense_reb": 54
           },
-          "power_rel": -3.8,
+          "power_rel": -3.79,
           "sos": -0.0,
           "left": 37,
           "left_home": 18,
@@ -7539,8 +7539,8 @@
           "losses": 21.6,
           "p_promotion": 0.0001,
           "p_playoffs": 0.0421,
-          "p_playin": 0.2346,
-          "p_relegation": 0.1108
+          "p_playin": 0.2347,
+          "p_relegation": 0.1101
         },
         "1876": {
           "power": 68.21,
@@ -7921,7 +7921,7 @@
           "real_losses": 1,
           "wins": 25.8,
           "losses": 12.2,
-          "p_promotion": 0.1406,
+          "p_promotion": 0.1402,
           "p_playoffs": 0.94,
           "p_playin": 0.9957,
           "p_relegation": 0.0
@@ -8287,9 +8287,9 @@
           "real_losses": 0,
           "wins": 23.1,
           "losses": 14.9,
-          "p_promotion": 0.0267,
-          "p_playoffs": 0.7261,
-          "p_playin": 0.9437,
+          "p_promotion": 0.0266,
+          "p_playoffs": 0.7256,
+          "p_playin": 0.9435,
           "p_relegation": 0.0003
         },
         "1878": {
@@ -8620,12 +8620,12 @@
           "wins": 20.9,
           "losses": 17.1,
           "p_promotion": 0.0046,
-          "p_playoffs": 0.4274,
-          "p_playin": 0.8009,
-          "p_relegation": 0.004
+          "p_playoffs": 0.4267,
+          "p_playin": 0.8005,
+          "p_relegation": 0.0041
         },
         "1879": {
-          "power": 60.68,
+          "power": 60.69,
           "players": [
             {
               "name": "Olivier Cortale",
@@ -8786,8 +8786,8 @@
             {
               "name": "Maxime Sconard",
               "position": "1/2 - Meneur/Arrière",
-              "gs40": 10.81,
-              "fill": 10.81,
+              "gs40": 10.82,
+              "fill": 10.82,
               "minutes": 15,
               "rating": {
                 "global": 52,
@@ -8917,9 +8917,9 @@
           "wins": 20.7,
           "losses": 17.3,
           "p_promotion": 0.0034,
-          "p_playoffs": 0.3904,
-          "p_playin": 0.781,
-          "p_relegation": 0.0064
+          "p_playoffs": 0.3916,
+          "p_playin": 0.7811,
+          "p_relegation": 0.006
         },
         "1880": {
           "power": 56.48,
@@ -8987,7 +8987,7 @@
                 "tir": 69,
                 "creation": 78,
                 "rebond": 33,
-                "defense": 36,
+                "defense": 35,
                 "minutes_2026": 28,
                 "fiabilite": 0.81,
                 "provisoire": false
@@ -9057,8 +9057,8 @@
             {
               "name": "Landry Djedje",
               "position": "5 - Pivot",
-              "gs40": 11.01,
-              "fill": 11.01,
+              "gs40": 11.02,
+              "fill": 11.02,
               "minutes": 20,
               "rating": {
                 "global": 55,
@@ -9231,18 +9231,18 @@
             "attaque": 54,
             "defense_reb": 48
           },
-          "power_rel": -3.1,
+          "power_rel": -3.09,
           "sos": 0.34,
           "left": 37,
           "left_home": 19,
           "real_wins": 1,
           "real_losses": 0,
-          "wins": 16.9,
-          "losses": 21.1,
+          "wins": 16.8,
+          "losses": 21.2,
           "p_promotion": 0.0002,
-          "p_playoffs": 0.0578,
-          "p_playin": 0.2907,
-          "p_relegation": 0.0804
+          "p_playoffs": 0.0576,
+          "p_playin": 0.2902,
+          "p_relegation": 0.08
         },
         "1930": {
           "power": 55.4,
@@ -9510,7 +9510,7 @@
             "attaque": 54,
             "defense_reb": 47
           },
-          "power_rel": -4.17,
+          "power_rel": -4.18,
           "sos": 0.22,
           "left": 37,
           "left_home": 18,
@@ -9519,9 +9519,9 @@
           "wins": 14.9,
           "losses": 23.1,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0139,
-          "p_playin": 0.1136,
-          "p_relegation": 0.2353
+          "p_playoffs": 0.0138,
+          "p_playin": 0.1135,
+          "p_relegation": 0.2352
         },
         "1881": {
           "power": 58.72,
@@ -9868,12 +9868,12 @@
           "wins": 17.8,
           "losses": 20.2,
           "p_promotion": 0.0002,
-          "p_playoffs": 0.1133,
-          "p_playin": 0.4206,
-          "p_relegation": 0.0423
+          "p_playoffs": 0.1131,
+          "p_playin": 0.4202,
+          "p_relegation": 0.0422
         },
         "1882": {
-          "power": 59.71,
+          "power": 59.72,
           "players": [
             {
               "name": "John Roberson",
@@ -9930,8 +9930,8 @@
             {
               "name": "Axel Julien",
               "position": "1 - Meneur",
-              "gs40": 12.41,
-              "fill": 12.41,
+              "gs40": 12.42,
+              "fill": 12.42,
               "minutes": 29,
               "rating": {
                 "global": 77,
@@ -10164,8 +10164,8 @@
           "wins": 19.7,
           "losses": 18.3,
           "p_promotion": 0.0027,
-          "p_playoffs": 0.2674,
-          "p_playin": 0.6689,
+          "p_playoffs": 0.2675,
+          "p_playin": 0.67,
           "p_relegation": 0.0108
         },
         "1883": {
@@ -10286,7 +10286,7 @@
                 "tir": 70,
                 "creation": 49,
                 "rebond": 17,
-                "defense": 52,
+                "defense": 51,
                 "minutes_2026": 9,
                 "fiabilite": 0.73,
                 "provisoire": false
@@ -10312,7 +10312,7 @@
                 "tir": 50,
                 "creation": 68,
                 "rebond": 42,
-                "defense": 35,
+                "defense": 36,
                 "minutes_2026": 21,
                 "fiabilite": 0.82,
                 "provisoire": false
@@ -10503,7 +10503,7 @@
             "attaque": 52,
             "defense_reb": 54
           },
-          "power_rel": -4.57,
+          "power_rel": -4.58,
           "sos": 0.27,
           "left": 37,
           "left_home": 18,
@@ -10512,9 +10512,9 @@
           "wins": 15.6,
           "losses": 22.4,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0243,
-          "p_playin": 0.1641,
-          "p_relegation": 0.1713
+          "p_playoffs": 0.0241,
+          "p_playin": 0.1639,
+          "p_relegation": 0.1712
         },
         "1884": {
           "power": 55.6,
@@ -10748,17 +10748,17 @@
           "losses": 21.8,
           "p_promotion": 0.0001,
           "p_playoffs": 0.039,
-          "p_playin": 0.2278,
-          "p_relegation": 0.1268
+          "p_playin": 0.2275,
+          "p_relegation": 0.1271
         },
         "1885": {
-          "power": 59.49,
+          "power": 59.51,
           "players": [
             {
               "name": "Clifton Moore",
               "position": "5 - Pivot",
-              "gs40": 14.91,
-              "fill": 14.91,
+              "gs40": 14.92,
+              "fill": 14.92,
               "minutes": 33,
               "rating": {
                 "global": 95,
@@ -10783,8 +10783,8 @@
             {
               "name": "Tom Digbeu",
               "position": "2 - Arrière",
-              "gs40": 14.85,
-              "fill": 14.85,
+              "gs40": 14.86,
+              "fill": 14.86,
               "minutes": 31,
               "rating": {
                 "global": 94,
@@ -10835,13 +10835,13 @@
             {
               "name": "Giovan Oniangue",
               "position": "3/4 - Ailier/Ailier fort",
-              "gs40": 7.39,
-              "fill": 7.39,
+              "gs40": 7.4,
+              "fill": 7.4,
               "minutes": 27,
               "rating": {
                 "global": 6,
                 "tir": 20,
-                "creation": 26,
+                "creation": 27,
                 "rebond": 39,
                 "defense": 56,
                 "minutes_2026": 30,
@@ -11007,7 +11007,7 @@
             "attaque": 53,
             "defense_reb": 61
           },
-          "power_rel": -0.09,
+          "power_rel": -0.07,
           "sos": 0.05,
           "left": 37,
           "left_home": 19,
@@ -11016,9 +11016,9 @@
           "wins": 19.6,
           "losses": 18.4,
           "p_promotion": 0.0011,
-          "p_playoffs": 0.2603,
-          "p_playin": 0.6599,
-          "p_relegation": 0.0134
+          "p_playoffs": 0.261,
+          "p_playin": 0.6612,
+          "p_relegation": 0.0132
         },
         "1886": {
           "power": 67.17,
@@ -11356,19 +11356,19 @@
           "real_losses": 1,
           "wins": 24.9,
           "losses": 13.1,
-          "p_promotion": 0.0819,
-          "p_playoffs": 0.8871,
+          "p_promotion": 0.0815,
+          "p_playoffs": 0.8875,
           "p_playin": 0.9879,
           "p_relegation": 0.0
         },
         "1887": {
-          "power": 73.57,
+          "power": 73.58,
           "players": [
             {
               "name": "Jonathan Jeanne",
               "position": "5 - Pivot",
-              "gs40": 18.91,
-              "fill": 18.91,
+              "gs40": 18.92,
+              "fill": 18.92,
               "minutes": 33,
               "rating": {
                 "global": 100,
@@ -11705,8 +11705,8 @@
           "real_losses": 1,
           "wins": 29.3,
           "losses": 8.7,
-          "p_promotion": 0.7185,
-          "p_playoffs": 0.9989,
+          "p_promotion": 0.7194,
+          "p_playoffs": 0.9988,
           "p_playin": 1.0,
           "p_relegation": 0.0
         },
@@ -12038,8 +12038,8 @@
           "losses": 25.0,
           "p_promotion": 0.0,
           "p_playoffs": 0.0019,
-          "p_playin": 0.0328,
-          "p_relegation": 0.487
+          "p_playin": 0.0329,
+          "p_relegation": 0.4877
         },
         "1889": {
           "power": 58.01,
@@ -12351,9 +12351,9 @@
           "wins": 17.2,
           "losses": 20.8,
           "p_promotion": 0.0002,
-          "p_playoffs": 0.0709,
-          "p_playin": 0.3347,
-          "p_relegation": 0.0684
+          "p_playoffs": 0.071,
+          "p_playin": 0.3342,
+          "p_relegation": 0.0685
         },
         "1890": {
           "power": 56.4,
@@ -12604,7 +12604,7 @@
             "defense_reb": 51
           },
           "power_rel": -3.17,
-          "sos": 0.34,
+          "sos": 0.35,
           "left": 37,
           "left_home": 18,
           "real_wins": 0,
@@ -12612,18 +12612,18 @@
           "wins": 15.6,
           "losses": 22.4,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0253,
-          "p_playin": 0.1699,
-          "p_relegation": 0.1642
+          "p_playoffs": 0.0252,
+          "p_playin": 0.1696,
+          "p_relegation": 0.1646
         },
         "1891": {
-          "power": 64.41,
+          "power": 64.42,
           "players": [
             {
               "name": "Jubrile Belo",
               "position": "5 - Pivot",
-              "gs40": 14.64,
-              "fill": 14.64,
+              "gs40": 14.65,
+              "fill": 14.65,
               "minutes": 33,
               "rating": {
                 "global": 93,
@@ -12882,15 +12882,15 @@
             {
               "name": "Robin Ducoté",
               "position": "2/3 - Arrière/Ailier",
-              "gs40": 8.77,
-              "fill": 8.77,
+              "gs40": 8.78,
+              "fill": 8.78,
               "minutes": 0,
               "rating": {
                 "global": 23,
                 "tir": 66,
                 "creation": 43,
                 "rebond": 12,
-                "defense": 51,
+                "defense": 52,
                 "minutes_2026": 24,
                 "fiabilite": 0.81,
                 "provisoire": false
@@ -12996,8 +12996,8 @@
           "wins": 22.7,
           "losses": 15.3,
           "p_promotion": 0.0197,
-          "p_playoffs": 0.6793,
-          "p_playin": 0.9291,
+          "p_playoffs": 0.6789,
+          "p_playin": 0.9297,
           "p_relegation": 0.001
         },
         "1893": {
@@ -13275,7 +13275,7 @@
             "attaque": 55,
             "defense_reb": 37
           },
-          "power_rel": -6.41,
+          "power_rel": -6.42,
           "sos": 0.43,
           "left": 37,
           "left_home": 19,
@@ -13285,8 +13285,8 @@
           "losses": 23.8,
           "p_promotion": 0.0,
           "p_playoffs": 0.0078,
-          "p_playin": 0.0734,
-          "p_relegation": 0.3173
+          "p_playin": 0.0733,
+          "p_relegation": 0.3178
         }
       }
     },
@@ -13298,18 +13298,18 @@
           "home": 1879,
           "away": 1885,
           "time": "2026-10-09T18:00:00.000Z",
-          "p_home": 0.588,
+          "p_home": 0.587,
           "home_won": true,
           "stakes": {
             "1879": {
               "zone": "playoffs",
-              "win": 0.449,
-              "loss": 0.308
+              "win": 0.448,
+              "loss": 0.307
             },
             "1885": {
               "zone": "playoffs",
-              "win": 0.445,
-              "loss": 0.305
+              "win": 0.45,
+              "loss": 0.307
             }
           }
         },
@@ -13323,12 +13323,12 @@
             "1878": {
               "zone": "playin",
               "win": 0.571,
-              "loss": 0.429
+              "loss": 0.428
             },
             "1874": {
               "zone": "playin",
               "win": 0.427,
-              "loss": 0.282
+              "loss": 0.283
             }
           }
         },
@@ -13336,17 +13336,17 @@
           "home": 1877,
           "away": 1882,
           "time": "2026-10-09T18:00:00.000Z",
-          "p_home": 0.703,
+          "p_home": 0.702,
           "home_won": true,
           "stakes": {
             "1877": {
               "zone": "playoffs",
               "win": 0.904,
-              "loss": 0.813
+              "loss": 0.812
             },
             "1882": {
               "zone": "playoffs",
-              "win": 0.459,
+              "win": 0.461,
               "loss": 0.313
             }
           }
@@ -13360,13 +13360,13 @@
           "stakes": {
             "1883": {
               "zone": "playin",
-              "win": 0.21,
+              "win": 0.209,
               "loss": 0.127
             },
             "1891": {
               "zone": "playoffs",
               "win": 0.706,
-              "loss": 0.59
+              "loss": 0.588
             }
           }
         },
@@ -13403,8 +13403,8 @@
             },
             "1886": {
               "zone": "playoffs",
-              "win": 0.876,
-              "loss": 0.785
+              "win": 0.877,
+              "loss": 0.784
             }
           }
         },
@@ -13437,12 +13437,12 @@
             "1875": {
               "zone": "relegation",
               "win": 0.184,
-              "loss": 0.282
+              "loss": 0.281
             },
             "1887": {
               "zone": "promotion",
               "win": 0.758,
-              "loss": 0.644
+              "loss": 0.645
             }
           }
         },
@@ -13461,7 +13461,7 @@
             "1880": {
               "zone": "playin",
               "win": 0.36,
-              "loss": 0.265
+              "loss": 0.264
             }
           }
         },
@@ -13474,13 +13474,13 @@
           "stakes": {
             "1889": {
               "zone": "playin",
-              "win": 0.214,
+              "win": 0.213,
               "loss": 0.129
             },
             "1881": {
               "zone": "playin",
               "win": 0.68,
-              "loss": 0.549
+              "loss": 0.548
             }
           }
         }
@@ -13552,7 +13552,7 @@
                 "tir": 68,
                 "creation": 94,
                 "rebond": 25,
-                "defense": 71,
+                "defense": 70,
                 "minutes_2026": 39,
                 "fiabilite": 0.5,
                 "provisoire": true
@@ -13883,12 +13883,12 @@
           "wins": 17.1,
           "losses": 20.9,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0655,
+          "p_playoffs": 0.0654,
           "p_playin": 0.3362,
-          "p_relegation": 0.0595
+          "p_relegation": 0.0598
         },
         "1875": {
-          "power": 54.59,
+          "power": 54.6,
           "players": [
             {
               "name": "Romain Parmentelot",
@@ -13919,8 +13919,8 @@
             {
               "name": "Zeljko Sakic",
               "position": "5 - Pivot",
-              "gs40": 12.8,
-              "fill": 12.8,
+              "gs40": 12.81,
+              "fill": 12.81,
               "minutes": 31,
               "rating": {
                 "global": 81,
@@ -14198,8 +14198,8 @@
           "losses": 23.5,
           "p_promotion": 0.0,
           "p_playoffs": 0.0067,
-          "p_playin": 0.0767,
-          "p_relegation": 0.2653
+          "p_playin": 0.077,
+          "p_relegation": 0.2646
         },
         "1876": {
           "power": 68.4,
@@ -14581,7 +14581,7 @@
           "wins": 25.5,
           "losses": 12.5,
           "p_promotion": 0.1013,
-          "p_playoffs": 0.92,
+          "p_playoffs": 0.9198,
           "p_playin": 0.9926,
           "p_relegation": 0.0
         },
@@ -14804,7 +14804,7 @@
               "minutes": 6,
               "rating": {
                 "global": 26,
-                "tir": 19,
+                "tir": 18,
                 "creation": 56,
                 "rebond": 64,
                 "defense": 32,
@@ -14946,9 +14946,9 @@
           "real_losses": 0,
           "wins": 24.8,
           "losses": 13.2,
-          "p_promotion": 0.0711,
-          "p_playoffs": 0.8773,
-          "p_playin": 0.986,
+          "p_promotion": 0.0713,
+          "p_playoffs": 0.8769,
+          "p_playin": 0.9859,
           "p_relegation": 0.0
         },
         "1878": {
@@ -15279,9 +15279,9 @@
           "wins": 18.6,
           "losses": 19.4,
           "p_promotion": 0.0006,
-          "p_playoffs": 0.1409,
-          "p_playin": 0.5179,
-          "p_relegation": 0.0207
+          "p_playoffs": 0.1406,
+          "p_playin": 0.5178,
+          "p_relegation": 0.0208
         },
         "1879": {
           "power": 61.02,
@@ -15567,7 +15567,7 @@
             "attaque": 53,
             "defense_reb": 62
           },
-          "power_rel": 0.65,
+          "power_rel": 0.64,
           "sos": -0.23,
           "left": 36,
           "left_home": 18,
@@ -15575,10 +15575,10 @@
           "real_losses": 0,
           "wins": 20.8,
           "losses": 17.2,
-          "p_promotion": 0.004,
-          "p_playoffs": 0.3914,
+          "p_promotion": 0.0039,
+          "p_playoffs": 0.3902,
           "p_playin": 0.8021,
-          "p_relegation": 0.0033
+          "p_relegation": 0.0034
         },
         "1880": {
           "power": 56.94,
@@ -15899,9 +15899,9 @@
           "wins": 17.0,
           "losses": 21.0,
           "p_promotion": 0.0001,
-          "p_playoffs": 0.0603,
-          "p_playin": 0.3105,
-          "p_relegation": 0.0585
+          "p_playoffs": 0.0597,
+          "p_playin": 0.3101,
+          "p_relegation": 0.0586
         },
         "1930": {
           "power": 57.88,
@@ -16204,9 +16204,9 @@
           "wins": 16.0,
           "losses": 22.0,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0307,
-          "p_playin": 0.2021,
-          "p_relegation": 0.1209
+          "p_playoffs": 0.0309,
+          "p_playin": 0.2018,
+          "p_relegation": 0.1207
         },
         "1881": {
           "power": 60.73,
@@ -16561,7 +16561,7 @@
             "attaque": 55,
             "defense_reb": 61
           },
-          "power_rel": 0.37,
+          "power_rel": 0.36,
           "sos": 0.26,
           "left": 36,
           "left_home": 18,
@@ -16570,12 +16570,12 @@
           "wins": 19.2,
           "losses": 18.8,
           "p_promotion": 0.0008,
-          "p_playoffs": 0.2024,
-          "p_playin": 0.614,
+          "p_playoffs": 0.202,
+          "p_playin": 0.6133,
           "p_relegation": 0.0131
         },
         "1882": {
-          "power": 61.16,
+          "power": 61.17,
           "players": [
             {
               "name": "John Roberson",
@@ -16632,8 +16632,8 @@
             {
               "name": "Axel Julien",
               "position": "1 - Meneur",
-              "gs40": 12.41,
-              "fill": 12.41,
+              "gs40": 12.42,
+              "fill": 12.42,
               "minutes": 29,
               "rating": {
                 "global": 76,
@@ -16714,7 +16714,7 @@
               "fill": 7.53,
               "minutes": 20,
               "rating": {
-                "global": 9,
+                "global": 8,
                 "tir": 4,
                 "creation": 73,
                 "rebond": 66,
@@ -16857,7 +16857,7 @@
             "attaque": 58,
             "defense_reb": 45
           },
-          "power_rel": 0.79,
+          "power_rel": 0.8,
           "sos": 0.14,
           "left": 36,
           "left_home": 18,
@@ -16866,9 +16866,9 @@
           "wins": 20.6,
           "losses": 17.4,
           "p_promotion": 0.0028,
-          "p_playoffs": 0.3558,
-          "p_playin": 0.7742,
-          "p_relegation": 0.0042
+          "p_playoffs": 0.3565,
+          "p_playin": 0.7747,
+          "p_relegation": 0.0041
         },
         "1883": {
           "power": 56.09,
@@ -17006,8 +17006,8 @@
             {
               "name": "Lucas Hergott",
               "position": "2/3 - Arrière/Ailier",
-              "gs40": 9.85,
-              "fill": 9.85,
+              "gs40": 9.86,
+              "fill": 9.86,
               "minutes": 20,
               "rating": {
                 "global": 37,
@@ -17214,9 +17214,9 @@
           "wins": 15.5,
           "losses": 22.5,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0156,
-          "p_playin": 0.1569,
-          "p_relegation": 0.1523
+          "p_playoffs": 0.0153,
+          "p_playin": 0.1565,
+          "p_relegation": 0.1526
         },
         "1884": {
           "power": 55.93,
@@ -17440,7 +17440,7 @@
             "attaque": 38,
             "defense_reb": 68
           },
-          "power_rel": -4.44,
+          "power_rel": -4.45,
           "sos": 0.16,
           "left": 36,
           "left_home": 18,
@@ -17449,18 +17449,18 @@
           "wins": 15.5,
           "losses": 22.5,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0197,
-          "p_playin": 0.1552,
-          "p_relegation": 0.1684
+          "p_playoffs": 0.0194,
+          "p_playin": 0.155,
+          "p_relegation": 0.1683
         },
         "1885": {
-          "power": 61.27,
+          "power": 61.3,
           "players": [
             {
               "name": "Tom Digbeu",
               "position": "2 - Arrière",
-              "gs40": 15.42,
-              "fill": 15.42,
+              "gs40": 15.43,
+              "fill": 15.43,
               "minutes": 33,
               "rating": {
                 "global": 96,
@@ -17485,15 +17485,15 @@
             {
               "name": "Clifton Moore",
               "position": "5 - Pivot",
-              "gs40": 14.56,
-              "fill": 14.56,
+              "gs40": 14.57,
+              "fill": 14.57,
               "minutes": 31,
               "rating": {
                 "global": 92,
                 "tir": 84,
                 "creation": 6,
                 "rebond": 94,
-                "defense": 70,
+                "defense": 71,
                 "minutes_2026": 56,
                 "fiabilite": 0.81,
                 "provisoire": false
@@ -17537,12 +17537,12 @@
             {
               "name": "Giovan Oniangue",
               "position": "3/4 - Ailier/Ailier fort",
-              "gs40": 7.59,
-              "fill": 7.59,
+              "gs40": 7.6,
+              "fill": 7.6,
               "minutes": 27,
               "rating": {
                 "global": 10,
-                "tir": 18,
+                "tir": 19,
                 "creation": 16,
                 "rebond": 44,
                 "defense": 69,
@@ -17702,14 +17702,14 @@
           "complete": false,
           "profile": {
             "global": 63,
-            "tir": 58,
+            "tir": 59,
             "creation": 47,
             "rebond": 54,
-            "defense": 72,
+            "defense": 73,
             "attaque": 53,
             "defense_reb": 63
           },
-          "power_rel": 0.9,
+          "power_rel": 0.92,
           "sos": 0.21,
           "left": 36,
           "left_home": 18,
@@ -17717,10 +17717,10 @@
           "real_losses": 0,
           "wins": 20.6,
           "losses": 17.4,
-          "p_promotion": 0.0035,
-          "p_playoffs": 0.3619,
-          "p_playin": 0.7822,
-          "p_relegation": 0.0056
+          "p_promotion": 0.0036,
+          "p_playoffs": 0.3656,
+          "p_playin": 0.784,
+          "p_relegation": 0.0054
         },
         "1886": {
           "power": 67.15,
@@ -18058,9 +18058,9 @@
           "real_losses": 1,
           "wins": 24.4,
           "losses": 13.6,
-          "p_promotion": 0.0615,
-          "p_playoffs": 0.8476,
-          "p_playin": 0.9822,
+          "p_promotion": 0.0614,
+          "p_playoffs": 0.8475,
+          "p_playin": 0.9824,
           "p_relegation": 0.0
         },
         "1887": {
@@ -18303,8 +18303,8 @@
             {
               "name": "Jean-Baptiste Maille",
               "position": "1 - Meneur",
-              "gs40": 11.07,
-              "fill": 11.07,
+              "gs40": 11.08,
+              "fill": 11.08,
               "minutes": 4,
               "rating": {
                 "global": 56,
@@ -18433,7 +18433,7 @@
           "real_losses": 1,
           "wins": 29.5,
           "losses": 8.5,
-          "p_promotion": 0.7389,
+          "p_promotion": 0.7388,
           "p_playoffs": 0.9983,
           "p_playin": 1.0,
           "p_relegation": 0.0
@@ -18767,7 +18767,7 @@
           "p_promotion": 0.0,
           "p_playoffs": 0.0031,
           "p_playin": 0.0454,
-          "p_relegation": 0.3877
+          "p_relegation": 0.3879
         },
         "1889": {
           "power": 57.31,
@@ -19088,9 +19088,9 @@
           "wins": 15.7,
           "losses": 22.3,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0238,
-          "p_playin": 0.1719,
-          "p_relegation": 0.1509
+          "p_playoffs": 0.0239,
+          "p_playin": 0.1715,
+          "p_relegation": 0.1512
         },
         "1890": {
           "power": 56.16,
@@ -19350,8 +19350,8 @@
           "losses": 23.4,
           "p_promotion": 0.0,
           "p_playoffs": 0.0101,
-          "p_playin": 0.1034,
-          "p_relegation": 0.2497
+          "p_playin": 0.1035,
+          "p_relegation": 0.2499
         },
         "1891": {
           "power": 65.98,
@@ -19619,8 +19619,8 @@
             {
               "name": "Robin Ducoté",
               "position": "2/3 - Arrière/Ailier",
-              "gs40": 9.34,
-              "fill": 9.34,
+              "gs40": 9.35,
+              "fill": 9.35,
               "minutes": 0,
               "rating": {
                 "global": 32,
@@ -19733,8 +19733,8 @@
           "wins": 22.7,
           "losses": 15.3,
           "p_promotion": 0.0154,
-          "p_playoffs": 0.6641,
-          "p_playin": 0.934,
+          "p_playoffs": 0.6634,
+          "p_playin": 0.9338,
           "p_relegation": 0.0005
         },
         "1893": {
@@ -20021,9 +20021,9 @@
           "wins": 13.9,
           "losses": 24.1,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0048,
-          "p_playin": 0.0565,
-          "p_relegation": 0.3394
+          "p_playoffs": 0.0047,
+          "p_playin": 0.0564,
+          "p_relegation": 0.3391
         }
       }
     },
@@ -20040,8 +20040,8 @@
           "stakes": {
             "1879": {
               "zone": "playoffs",
-              "win": 0.527,
-              "loss": 0.397
+              "win": 0.526,
+              "loss": 0.396
             },
             "1874": {
               "zone": "relegation",
@@ -20065,7 +20065,7 @@
             "1890": {
               "zone": "playin",
               "win": 0.229,
-              "loss": 0.145
+              "loss": 0.144
             }
           }
         },
@@ -20154,8 +20154,8 @@
           "stakes": {
             "1891": {
               "zone": "playoffs",
-              "win": 0.699,
-              "loss": 0.581
+              "win": 0.7,
+              "loss": 0.582
             },
             "1880": {
               "zone": "playin",
@@ -20192,13 +20192,13 @@
           "stakes": {
             "1885": {
               "zone": "playin",
-              "win": 0.727,
-              "loss": 0.599
+              "win": 0.728,
+              "loss": 0.601
             },
             "1881": {
               "zone": "playin",
               "win": 0.312,
-              "loss": 0.21
+              "loss": 0.209
             }
           }
         },
@@ -20463,8 +20463,8 @@
             {
               "name": "Christopher Ebunangombe",
               "position": "1 - Meneur",
-              "gs40": 8.04,
-              "fill": 8.04,
+              "gs40": 8.05,
+              "fill": 8.05,
               "minutes": 4,
               "rating": {
                 "global": 16,
@@ -20622,7 +20622,7 @@
           "p_promotion": 0.0,
           "p_playoffs": 0.0183,
           "p_playin": 0.1186,
-          "p_relegation": 0.2407
+          "p_relegation": 0.2406
         },
         "1875": {
           "power": 55.19,
@@ -20935,8 +20935,8 @@
           "losses": 22.4,
           "p_promotion": 0.0,
           "p_playoffs": 0.0228,
-          "p_playin": 0.1379,
-          "p_relegation": 0.2082
+          "p_playin": 0.1377,
+          "p_relegation": 0.2083
         },
         "1876": {
           "power": 67.59,
@@ -21317,8 +21317,8 @@
           "real_losses": 2,
           "wins": 24.3,
           "losses": 13.7,
-          "p_promotion": 0.1328,
-          "p_playoffs": 0.8515,
+          "p_promotion": 0.1326,
+          "p_playoffs": 0.8514,
           "p_playin": 0.9786,
           "p_relegation": 0.0001
         },
@@ -21685,7 +21685,7 @@
           "losses": 13.3,
           "p_promotion": 0.1574,
           "p_playoffs": 0.8709,
-          "p_playin": 0.9798,
+          "p_playin": 0.9799,
           "p_relegation": 0.0002
         },
         "1878": {
@@ -22007,7 +22007,7 @@
             "attaque": 59,
             "defense_reb": 52
           },
-          "power_rel": 0.27,
+          "power_rel": 0.26,
           "sos": -0.25,
           "left": 35,
           "left_home": 17,
@@ -22015,9 +22015,9 @@
           "real_losses": 1,
           "wins": 19.8,
           "losses": 18.2,
-          "p_promotion": 0.0068,
-          "p_playoffs": 0.2746,
-          "p_playin": 0.6624,
+          "p_promotion": 0.0067,
+          "p_playoffs": 0.2745,
+          "p_playin": 0.6625,
           "p_relegation": 0.0139
         },
         "1879": {
@@ -22312,9 +22312,9 @@
           "real_losses": 0,
           "wins": 21.3,
           "losses": 16.7,
-          "p_promotion": 0.0204,
-          "p_playoffs": 0.4891,
-          "p_playin": 0.8332,
+          "p_promotion": 0.0203,
+          "p_playoffs": 0.4882,
+          "p_playin": 0.8331,
           "p_relegation": 0.0035
         },
         "1880": {
@@ -22636,8 +22636,8 @@
           "wins": 18.5,
           "losses": 19.5,
           "p_promotion": 0.0013,
-          "p_playoffs": 0.1416,
-          "p_playin": 0.4836,
+          "p_playoffs": 0.1415,
+          "p_playin": 0.4834,
           "p_relegation": 0.0326
         },
         "1930": {
@@ -22941,9 +22941,9 @@
           "wins": 15.9,
           "losses": 22.1,
           "p_promotion": 0.0001,
-          "p_playoffs": 0.0283,
-          "p_playin": 0.1676,
-          "p_relegation": 0.1685
+          "p_playoffs": 0.0282,
+          "p_playin": 0.1675,
+          "p_relegation": 0.1683
         },
         "1881": {
           "power": 58.16,
@@ -23304,11 +23304,11 @@
           "left_home": 18,
           "real_wins": 1,
           "real_losses": 2,
-          "wins": 16.6,
-          "losses": 21.4,
+          "wins": 16.5,
+          "losses": 21.5,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0469,
-          "p_playin": 0.2448,
+          "p_playoffs": 0.0466,
+          "p_playin": 0.2444,
           "p_relegation": 0.1173
         },
         "1882": {
@@ -23532,8 +23532,8 @@
             {
               "name": "Axel Julien",
               "position": "1 - Meneur",
-              "gs40": 12.41,
-              "fill": 12.41,
+              "gs40": 12.42,
+              "fill": 12.42,
               "minutes": 0,
               "rating": {
                 "global": 77,
@@ -23603,8 +23603,8 @@
           "wins": 20.9,
           "losses": 17.1,
           "p_promotion": 0.013,
-          "p_playoffs": 0.4178,
-          "p_playin": 0.7929,
+          "p_playoffs": 0.4176,
+          "p_playin": 0.7932,
           "p_relegation": 0.0058
         },
         "1883": {
@@ -23952,8 +23952,8 @@
           "losses": 22.8,
           "p_promotion": 0.0,
           "p_playoffs": 0.0153,
-          "p_playin": 0.1218,
-          "p_relegation": 0.2396
+          "p_playin": 0.1217,
+          "p_relegation": 0.2395
         },
         "1884": {
           "power": 57.41,
@@ -24204,11 +24204,11 @@
           "losses": 21.1,
           "p_promotion": 0.0002,
           "p_playoffs": 0.0605,
-          "p_playin": 0.2876,
+          "p_playin": 0.2875,
           "p_relegation": 0.1017
         },
         "1885": {
-          "power": 60.92,
+          "power": 60.93,
           "players": [
             {
               "name": "Tom Digbeu",
@@ -24239,8 +24239,8 @@
             {
               "name": "Clifton Moore",
               "position": "5 - Pivot",
-              "gs40": 14.82,
-              "fill": 14.82,
+              "gs40": 14.83,
+              "fill": 14.83,
               "minutes": 31,
               "rating": {
                 "global": 92,
@@ -24291,8 +24291,8 @@
             {
               "name": "Giovan Oniangue",
               "position": "3/4 - Ailier/Ailier fort",
-              "gs40": 7.64,
-              "fill": 7.64,
+              "gs40": 7.65,
+              "fill": 7.65,
               "minutes": 27,
               "rating": {
                 "global": 10,
@@ -24463,7 +24463,7 @@
             "attaque": 52,
             "defense_reb": 63
           },
-          "power_rel": 0.54,
+          "power_rel": 0.55,
           "sos": 0.18,
           "left": 35,
           "left_home": 18,
@@ -24472,8 +24472,8 @@
           "wins": 19.9,
           "losses": 18.1,
           "p_promotion": 0.0071,
-          "p_playoffs": 0.2878,
-          "p_playin": 0.6834,
+          "p_playoffs": 0.2889,
+          "p_playin": 0.6845,
           "p_relegation": 0.0113
         },
         "1886": {
@@ -24812,9 +24812,9 @@
           "real_losses": 2,
           "wins": 22.9,
           "losses": 15.1,
-          "p_promotion": 0.0577,
-          "p_playoffs": 0.7188,
-          "p_playin": 0.9336,
+          "p_promotion": 0.0578,
+          "p_playoffs": 0.7185,
+          "p_playin": 0.9337,
           "p_relegation": 0.0003
         },
         "1887": {
@@ -25009,7 +25009,7 @@
               "fill": 11.09,
               "minutes": 10,
               "rating": {
-                "global": 58,
+                "global": 57,
                 "tir": 32,
                 "creation": 31,
                 "rebond": 80,
@@ -25035,7 +25035,7 @@
               "fill": 11.09,
               "minutes": 6,
               "rating": {
-                "global": 57,
+                "global": 58,
                 "tir": 8,
                 "creation": 99,
                 "rebond": 69,
@@ -25187,8 +25187,8 @@
           "real_losses": 2,
           "wins": 27.3,
           "losses": 10.7,
-          "p_promotion": 0.5591,
-          "p_playoffs": 0.9843,
+          "p_promotion": 0.5592,
+          "p_playoffs": 0.9842,
           "p_playin": 0.999,
           "p_relegation": 0.0
         },
@@ -25519,8 +25519,8 @@
           "wins": 16.4,
           "losses": 21.6,
           "p_promotion": 0.0002,
-          "p_playoffs": 0.0389,
-          "p_playin": 0.2238,
+          "p_playoffs": 0.0388,
+          "p_playin": 0.2237,
           "p_relegation": 0.1307
         },
         "1889": {
@@ -25843,8 +25843,8 @@
           "losses": 21.8,
           "p_promotion": 0.0003,
           "p_playoffs": 0.0324,
-          "p_playin": 0.2091,
-          "p_relegation": 0.1423
+          "p_playin": 0.209,
+          "p_relegation": 0.1424
         },
         "1890": {
           "power": 56.76,
@@ -26103,18 +26103,18 @@
           "wins": 15.7,
           "losses": 22.3,
           "p_promotion": 0.0001,
-          "p_playoffs": 0.0265,
-          "p_playin": 0.163,
+          "p_playoffs": 0.0264,
+          "p_playin": 0.1628,
           "p_relegation": 0.1921
         },
         "1891": {
-          "power": 65.35,
+          "power": 65.36,
           "players": [
             {
               "name": "Jubrile Belo",
               "position": "5 - Pivot",
-              "gs40": 16.33,
-              "fill": 16.33,
+              "gs40": 16.34,
+              "fill": 16.34,
               "minutes": 33,
               "rating": {
                 "global": 98,
@@ -26321,8 +26321,8 @@
             {
               "name": "Robin Ducoté",
               "position": "2/3 - Arrière/Ailier",
-              "gs40": 9.02,
-              "fill": 9.02,
+              "gs40": 9.03,
+              "fill": 9.03,
               "minutes": 6,
               "rating": {
                 "global": 28,
@@ -26478,7 +26478,7 @@
             "attaque": 59,
             "defense_reb": 61
           },
-          "power_rel": 4.97,
+          "power_rel": 4.98,
           "sos": -0.23,
           "left": 35,
           "left_home": 18,
@@ -26486,9 +26486,9 @@
           "real_losses": 2,
           "wins": 22.6,
           "losses": 15.4,
-          "p_promotion": 0.0435,
-          "p_playoffs": 0.6684,
-          "p_playin": 0.9257,
+          "p_promotion": 0.0437,
+          "p_playoffs": 0.6698,
+          "p_playin": 0.9256,
           "p_relegation": 0.0003
         },
         "1893": {
@@ -26775,9 +26775,9 @@
           "wins": 14.0,
           "losses": 24.0,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0053,
+          "p_playoffs": 0.0052,
           "p_playin": 0.0536,
-          "p_relegation": 0.3909
+          "p_relegation": 0.3911
         }
       }
     },
@@ -26794,13 +26794,13 @@
           "stakes": {
             "1877": {
               "zone": "playoffs",
-              "win": 0.805,
+              "win": 0.804,
               "loss": 0.69
             },
             "1889": {
               "zone": "playin",
-              "win": 0.694,
-              "loss": 0.531
+              "win": 0.693,
+              "loss": 0.53
             }
           }
         },
@@ -26813,12 +26813,12 @@
           "stakes": {
             "1880": {
               "zone": "playin",
-              "win": 0.39,
-              "loss": 0.251
+              "win": 0.391,
+              "loss": 0.25
             },
             "1886": {
               "zone": "playoffs",
-              "win": 0.551,
+              "win": 0.55,
               "loss": 0.411
             }
           }
@@ -26833,7 +26833,7 @@
             "1882": {
               "zone": "playin",
               "win": 0.49,
-              "loss": 0.353
+              "loss": 0.352
             },
             "1884": {
               "zone": "relegation",
@@ -26870,13 +26870,13 @@
           "stakes": {
             "1887": {
               "zone": "promotion",
-              "win": 0.597,
+              "win": 0.598,
               "loss": 0.356
             },
             "1876": {
               "zone": "promotion",
-              "win": 0.444,
-              "loss": 0.232
+              "win": 0.443,
+              "loss": 0.231
             }
           }
         },
@@ -26927,13 +26927,13 @@
           "stakes": {
             "1875": {
               "zone": "playin",
-              "win": 0.263,
-              "loss": 0.18
+              "win": 0.265,
+              "loss": 0.182
             },
             "1879": {
               "zone": "playoffs",
-              "win": 0.5,
-              "loss": 0.371
+              "win": 0.501,
+              "loss": 0.372
             }
           }
         },
@@ -26941,18 +26941,18 @@
           "home": 1881,
           "away": 1891,
           "time": "2026-10-20T18:30:00.000Z",
-          "p_home": 0.463,
+          "p_home": 0.462,
           "home_won": false,
           "stakes": {
             "1881": {
               "zone": "playin",
-              "win": 0.392,
+              "win": 0.391,
               "loss": 0.283
             },
             "1891": {
               "zone": "playoffs",
-              "win": 0.761,
-              "loss": 0.647
+              "win": 0.762,
+              "loss": 0.648
             }
           }
         },
@@ -27374,12 +27374,12 @@
           "wins": 13.3,
           "losses": 24.7,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0031,
+          "p_playoffs": 0.0032,
           "p_playin": 0.0308,
-          "p_relegation": 0.5355
+          "p_relegation": 0.5354
         },
         "1875": {
-          "power": 58.9,
+          "power": 58.91,
           "players": [
             {
               "name": "Romain Parmentelot",
@@ -27436,8 +27436,8 @@
             {
               "name": "Zeljko Sakic",
               "position": "5 - Pivot",
-              "gs40": 12.46,
-              "fill": 12.46,
+              "gs40": 12.47,
+              "fill": 12.47,
               "minutes": 29,
               "rating": {
                 "global": 73,
@@ -27697,7 +27697,7 @@
             "attaque": 58,
             "defense_reb": 53
           },
-          "power_rel": -3.42,
+          "power_rel": -3.41,
           "sos": -0.1,
           "left": 34,
           "left_home": 17,
@@ -27706,9 +27706,9 @@
           "wins": 16.5,
           "losses": 21.5,
           "p_promotion": 0.0001,
-          "p_playoffs": 0.0512,
-          "p_playin": 0.2238,
-          "p_relegation": 0.1426
+          "p_playoffs": 0.0514,
+          "p_playin": 0.2252,
+          "p_relegation": 0.1421
         },
         "1876": {
           "power": 71.26,
@@ -27742,8 +27742,8 @@
             {
               "name": "Lois Grasshoff",
               "position": "3 - Ailier",
-              "gs40": 15.38,
-              "fill": 15.38,
+              "gs40": 15.39,
+              "fill": 15.39,
               "minutes": 31,
               "rating": {
                 "global": 96,
@@ -28098,7 +28098,7 @@
           "real_losses": 2,
           "wins": 25.8,
           "losses": 12.2,
-          "p_promotion": 0.309,
+          "p_promotion": 0.3086,
           "p_playoffs": 0.9584,
           "p_playin": 0.9951,
           "p_relegation": 0.0001
@@ -28464,9 +28464,9 @@
           "real_losses": 1,
           "wins": 23.2,
           "losses": 14.8,
-          "p_promotion": 0.0756,
-          "p_playoffs": 0.7686,
-          "p_playin": 0.9418,
+          "p_promotion": 0.0754,
+          "p_playoffs": 0.7683,
+          "p_playin": 0.942,
           "p_relegation": 0.001
         },
         "1878": {
@@ -28788,7 +28788,7 @@
             "attaque": 57,
             "defense_reb": 50
           },
-          "power_rel": -2.15,
+          "power_rel": -2.16,
           "sos": 0.1,
           "left": 34,
           "left_home": 17,
@@ -28797,18 +28797,18 @@
           "wins": 17.3,
           "losses": 20.7,
           "p_promotion": 0.0007,
-          "p_playoffs": 0.084,
-          "p_playin": 0.3113,
-          "p_relegation": 0.0878
+          "p_playoffs": 0.0838,
+          "p_playin": 0.311,
+          "p_relegation": 0.0877
         },
         "1879": {
-          "power": 62.08,
+          "power": 62.09,
           "players": [
             {
               "name": "Olivier Cortale",
               "position": "5 - Pivot",
-              "gs40": 15.36,
-              "fill": 15.36,
+              "gs40": 15.37,
+              "fill": 15.37,
               "minutes": 33,
               "rating": {
                 "global": 95,
@@ -29085,7 +29085,7 @@
             "attaque": 53,
             "defense_reb": 65
           },
-          "power_rel": -0.24,
+          "power_rel": -0.23,
           "sos": -0.04,
           "left": 34,
           "left_home": 16,
@@ -29093,9 +29093,9 @@
           "real_losses": 0,
           "wins": 20.7,
           "losses": 17.3,
-          "p_promotion": 0.0129,
-          "p_playoffs": 0.4327,
-          "p_playin": 0.7627,
+          "p_promotion": 0.0126,
+          "p_playoffs": 0.4337,
+          "p_playin": 0.763,
           "p_relegation": 0.0074
         },
         "1880": {
@@ -29346,7 +29346,7 @@
                 "tir": 12,
                 "creation": 65,
                 "rebond": 2,
-                "defense": 9,
+                "defense": 8,
                 "minutes_2026": 1,
                 "fiabilite": 0.69,
                 "provisoire": false
@@ -29417,7 +29417,7 @@
             "attaque": 59,
             "defense_reb": 46
           },
-          "power_rel": -3.59,
+          "power_rel": -3.6,
           "sos": 0.32,
           "left": 34,
           "left_home": 18,
@@ -29426,9 +29426,9 @@
           "wins": 17.2,
           "losses": 20.8,
           "p_promotion": 0.0002,
-          "p_playoffs": 0.0847,
-          "p_playin": 0.3128,
-          "p_relegation": 0.0913
+          "p_playoffs": 0.0851,
+          "p_playin": 0.3126,
+          "p_relegation": 0.0914
         },
         "1930": {
           "power": 60.01,
@@ -29783,9 +29783,9 @@
           "wins": 15.8,
           "losses": 22.2,
           "p_promotion": 0.0001,
-          "p_playoffs": 0.0314,
-          "p_playin": 0.1625,
-          "p_relegation": 0.194
+          "p_playoffs": 0.0312,
+          "p_playin": 0.1623,
+          "p_relegation": 0.1943
         },
         "1881": {
           "power": 61.37,
@@ -30158,9 +30158,9 @@
           "wins": 17.4,
           "losses": 20.6,
           "p_promotion": 0.0005,
-          "p_playoffs": 0.0921,
-          "p_playin": 0.3333,
-          "p_relegation": 0.0791
+          "p_playoffs": 0.0914,
+          "p_playin": 0.333,
+          "p_relegation": 0.0792
         },
         "1882": {
           "power": 60.78,
@@ -30383,8 +30383,8 @@
             {
               "name": "Axel Julien",
               "position": "1 - Meneur",
-              "gs40": 12.41,
-              "fill": 12.41,
+              "gs40": 12.42,
+              "fill": 12.42,
               "minutes": 0,
               "rating": {
                 "global": 72,
@@ -30454,9 +30454,9 @@
           "wins": 18.2,
           "losses": 19.8,
           "p_promotion": 0.0006,
-          "p_playoffs": 0.1465,
+          "p_playoffs": 0.1466,
           "p_playin": 0.4414,
-          "p_relegation": 0.0506
+          "p_relegation": 0.0505
         },
         "1883": {
           "power": 64.2,
@@ -30828,7 +30828,7 @@
             "attaque": 63,
             "defense_reb": 63
           },
-          "power_rel": 1.88,
+          "power_rel": 1.87,
           "sos": -0.43,
           "left": 34,
           "left_home": 17,
@@ -30836,10 +30836,10 @@
           "real_losses": 3,
           "wins": 19.8,
           "losses": 18.2,
-          "p_promotion": 0.0056,
-          "p_playoffs": 0.3168,
-          "p_playin": 0.6681,
-          "p_relegation": 0.0146
+          "p_promotion": 0.0055,
+          "p_playoffs": 0.316,
+          "p_playin": 0.6678,
+          "p_relegation": 0.0147
         },
         "1884": {
           "power": 58.49,
@@ -31099,11 +31099,11 @@
           "losses": 22.3,
           "p_promotion": 0.0001,
           "p_playoffs": 0.0271,
-          "p_playin": 0.1498,
+          "p_playin": 0.1494,
           "p_relegation": 0.211
         },
         "1885": {
-          "power": 63.42,
+          "power": 63.43,
           "players": [
             {
               "name": "Kezza Giffa",
@@ -31134,8 +31134,8 @@
             {
               "name": "Clifton Moore",
               "position": "5 - Pivot",
-              "gs40": 15.18,
-              "fill": 15.18,
+              "gs40": 15.19,
+              "fill": 15.19,
               "minutes": 31,
               "rating": {
                 "global": 94,
@@ -31160,8 +31160,8 @@
             {
               "name": "Tom Digbeu",
               "position": "2 - Arrière",
-              "gs40": 14.92,
-              "fill": 14.92,
+              "gs40": 14.93,
+              "fill": 14.93,
               "minutes": 29,
               "rating": {
                 "global": 93,
@@ -31367,7 +31367,7 @@
             "attaque": 62,
             "defense_reb": 60
           },
-          "power_rel": 1.1,
+          "power_rel": 1.11,
           "sos": 0.04,
           "left": 34,
           "left_home": 17,
@@ -31375,10 +31375,10 @@
           "real_losses": 1,
           "wins": 20.8,
           "losses": 17.2,
-          "p_promotion": 0.0132,
+          "p_promotion": 0.0133,
           "p_playoffs": 0.4492,
-          "p_playin": 0.7808,
-          "p_relegation": 0.0088
+          "p_playin": 0.7818,
+          "p_relegation": 0.0087
         },
         "1886": {
           "power": 65.09,
@@ -31716,13 +31716,13 @@
           "real_losses": 2,
           "wins": 21.0,
           "losses": 17.0,
-          "p_promotion": 0.0158,
-          "p_playoffs": 0.4888,
-          "p_playin": 0.8049,
+          "p_promotion": 0.0156,
+          "p_playoffs": 0.4886,
+          "p_playin": 0.8047,
           "p_relegation": 0.0043
         },
         "1887": {
-          "power": 72.9,
+          "power": 72.91,
           "players": [
             {
               "name": "Jonathan Jeanne",
@@ -31857,8 +31857,8 @@
             {
               "name": "Jean-Baptiste Maille",
               "position": "1 - Meneur",
-              "gs40": 10.8,
-              "fill": 10.8,
+              "gs40": 10.81,
+              "fill": 10.81,
               "minutes": 20,
               "rating": {
                 "global": 52,
@@ -32083,7 +32083,7 @@
             "attaque": 63,
             "defense_reb": 65
           },
-          "power_rel": 10.58,
+          "power_rel": 10.59,
           "sos": -0.29,
           "left": 34,
           "left_home": 17,
@@ -32091,8 +32091,8 @@
           "real_losses": 2,
           "wins": 26.9,
           "losses": 11.1,
-          "p_promotion": 0.5087,
-          "p_playoffs": 0.9796,
+          "p_promotion": 0.5098,
+          "p_playoffs": 0.9797,
           "p_playin": 0.997,
           "p_relegation": 0.0
         },
@@ -32432,9 +32432,9 @@
           "wins": 16.2,
           "losses": 21.8,
           "p_promotion": 0.0001,
-          "p_playoffs": 0.0412,
+          "p_playoffs": 0.0411,
           "p_playin": 0.1969,
-          "p_relegation": 0.1655
+          "p_relegation": 0.1653
         },
         "1889": {
           "power": 62.54,
@@ -32773,8 +32773,8 @@
           "wins": 19.2,
           "losses": 18.8,
           "p_promotion": 0.0043,
-          "p_playoffs": 0.2432,
-          "p_playin": 0.5824,
+          "p_playoffs": 0.2431,
+          "p_playin": 0.5813,
           "p_relegation": 0.0221
         },
         "1890": {
@@ -33089,16 +33089,16 @@
           "p_promotion": 0.0001,
           "p_playoffs": 0.0206,
           "p_playin": 0.1116,
-          "p_relegation": 0.2796
+          "p_relegation": 0.2799
         },
         "1891": {
-          "power": 66.8,
+          "power": 66.81,
           "players": [
             {
               "name": "Jubrile Belo",
               "position": "5 - Pivot",
-              "gs40": 15.13,
-              "fill": 15.13,
+              "gs40": 15.14,
+              "fill": 15.14,
               "minutes": 33,
               "rating": {
                 "global": 94,
@@ -33209,7 +33209,7 @@
                 "tir": 90,
                 "creation": 86,
                 "rebond": 1,
-                "defense": 8,
+                "defense": 9,
                 "minutes_2026": 123,
                 "fiabilite": 0.92,
                 "provisoire": false
@@ -33357,8 +33357,8 @@
             {
               "name": "Robin Ducoté",
               "position": "2/3 - Arrière/Ailier",
-              "gs40": 9.08,
-              "fill": 9.08,
+              "gs40": 9.09,
+              "fill": 9.09,
               "minutes": 0,
               "rating": {
                 "global": 27,
@@ -33480,8 +33480,8 @@
           "wins": 22.6,
           "losses": 15.4,
           "p_promotion": 0.0519,
-          "p_playoffs": 0.7087,
-          "p_playin": 0.9171,
+          "p_playoffs": 0.7097,
+          "p_playin": 0.9173,
           "p_relegation": 0.0008
         },
         "1893": {
@@ -33757,7 +33757,7 @@
                 "tir": 47,
                 "creation": 91,
                 "rebond": 33,
-                "defense": 66,
+                "defense": 65,
                 "minutes_2026": 13,
                 "fiabilite": 0.71,
                 "provisoire": false
@@ -33794,9 +33794,9 @@
           "wins": 17.0,
           "losses": 21.0,
           "p_promotion": 0.0005,
-          "p_playoffs": 0.0721,
-          "p_playin": 0.2759,
-          "p_relegation": 0.1039
+          "p_playoffs": 0.0718,
+          "p_playin": 0.2758,
+          "p_relegation": 0.1041
         }
       }
     },
@@ -33814,12 +33814,12 @@
             "1877": {
               "zone": "playoffs",
               "win": 0.743,
-              "loss": 0.617
+              "loss": 0.618
             },
             "1888": {
               "zone": "playin",
-              "win": 0.679,
-              "loss": 0.545
+              "win": 0.678,
+              "loss": 0.544
             }
           }
         },
@@ -33837,7 +33837,7 @@
             },
             "1880": {
               "zone": "playin",
-              "win": 0.459,
+              "win": 0.458,
               "loss": 0.326
             }
           }
@@ -33852,12 +33852,12 @@
             "1874": {
               "zone": "relegation",
               "win": 0.191,
-              "loss": 0.307
+              "loss": 0.308
             },
             "1890": {
               "zone": "relegation",
               "win": 0.198,
-              "loss": 0.339
+              "loss": 0.34
             }
           }
         },
@@ -33884,18 +33884,18 @@
           "home": 1885,
           "away": 1887,
           "time": "2026-10-23T18:30:00.000Z",
-          "p_home": 0.405,
+          "p_home": 0.406,
           "home_won": false,
           "stakes": {
             "1885": {
               "zone": "playin",
               "win": 0.719,
-              "loss": 0.604
+              "loss": 0.605
             },
             "1887": {
               "zone": "promotion",
               "win": 0.236,
-              "loss": 0.148
+              "loss": 0.147
             }
           }
         },
@@ -33903,17 +33903,17 @@
           "home": 1891,
           "away": 1878,
           "time": "2026-10-23T18:30:00.000Z",
-          "p_home": 0.694,
+          "p_home": 0.695,
           "home_won": false,
           "stakes": {
             "1891": {
               "zone": "playoffs",
               "win": 0.695,
-              "loss": 0.562
+              "loss": 0.563
             },
             "1878": {
               "zone": "playin",
-              "win": 0.56,
+              "win": 0.559,
               "loss": 0.441
             }
           }
@@ -33928,12 +33928,12 @@
             "1893": {
               "zone": "playin",
               "win": 0.228,
-              "loss": 0.143
+              "loss": 0.142
             },
             "1882": {
               "zone": "playin",
               "win": 0.652,
-              "loss": 0.517
+              "loss": 0.518
             }
           }
         },
@@ -33951,8 +33951,8 @@
             },
             "1879": {
               "zone": "playoffs",
-              "win": 0.597,
-              "loss": 0.434
+              "win": 0.598,
+              "loss": 0.436
             }
           }
         },
@@ -33966,12 +33966,12 @@
             "1889": {
               "zone": "playin",
               "win": 0.573,
-              "loss": 0.447
+              "loss": 0.446
             },
             "1930": {
               "zone": "relegation",
-              "win": 0.514,
-              "loss": 0.656
+              "win": 0.515,
+              "loss": 0.657
             }
           }
         },
@@ -33984,13 +33984,13 @@
           "stakes": {
             "1876": {
               "zone": "promotion",
-              "win": 0.587,
-              "loss": 0.458
+              "win": 0.586,
+              "loss": 0.457
             },
             "1875": {
               "zone": "playin",
               "win": 0.229,
-              "loss": 0.153
+              "loss": 0.154
             }
           }
         }
@@ -34262,15 +34262,15 @@
             {
               "name": "Christopher Ebunangombe",
               "position": "1 - Meneur",
-              "gs40": 8.0,
-              "fill": 8.0,
+              "gs40": 8.01,
+              "fill": 8.01,
               "minutes": 0,
               "rating": {
                 "global": 12,
                 "tir": 26,
                 "creation": 64,
                 "rebond": 14,
-                "defense": 57,
+                "defense": 58,
                 "minutes_2026": 126,
                 "fiabilite": 0.83,
                 "provisoire": false
@@ -34412,11 +34412,11 @@
           "losses": 22.6,
           "p_promotion": 0.0002,
           "p_playoffs": 0.0182,
-          "p_playin": 0.1131,
-          "p_relegation": 0.2373
+          "p_playin": 0.1129,
+          "p_relegation": 0.2375
         },
         "1875": {
-          "power": 58.8,
+          "power": 58.81,
           "players": [
             {
               "name": "Romain Parmentelot",
@@ -34473,11 +34473,11 @@
             {
               "name": "Zeljko Sakic",
               "position": "5 - Pivot",
-              "gs40": 12.44,
-              "fill": 12.44,
+              "gs40": 12.45,
+              "fill": 12.45,
               "minutes": 29,
               "rating": {
-                "global": 70,
+                "global": 71,
                 "tir": 85,
                 "creation": 39,
                 "rebond": 67,
@@ -34734,7 +34734,7 @@
             "attaque": 57,
             "defense_reb": 53
           },
-          "power_rel": -4.42,
+          "power_rel": -4.41,
           "sos": 0.1,
           "left": 33,
           "left_home": 16,
@@ -34743,9 +34743,9 @@
           "wins": 16.1,
           "losses": 21.9,
           "p_promotion": 0.0003,
-          "p_playoffs": 0.0354,
-          "p_playin": 0.1652,
-          "p_relegation": 0.1692
+          "p_playoffs": 0.0356,
+          "p_playin": 0.1658,
+          "p_relegation": 0.1686
         },
         "1876": {
           "power": 72.43,
@@ -35127,7 +35127,7 @@
             "attaque": 66,
             "defense_reb": 64
           },
-          "power_rel": 9.21,
+          "power_rel": 9.2,
           "sos": -0.7,
           "left": 33,
           "left_home": 17,
@@ -35135,7 +35135,7 @@
           "real_losses": 2,
           "wins": 26.7,
           "losses": 11.3,
-          "p_promotion": 0.5665,
+          "p_promotion": 0.566,
           "p_playoffs": 0.9765,
           "p_playin": 0.9976,
           "p_relegation": 0.0
@@ -35520,8 +35520,8 @@
           "wins": 22.7,
           "losses": 15.3,
           "p_promotion": 0.065,
-          "p_playoffs": 0.7048,
-          "p_playin": 0.9172,
+          "p_playoffs": 0.705,
+          "p_playin": 0.9171,
           "p_relegation": 0.0004
         },
         "1878": {
@@ -35768,7 +35768,7 @@
               "fill": 8.22,
               "minutes": 4,
               "rating": {
-                "global": 15,
+                "global": 14,
                 "tir": 21,
                 "creation": 72,
                 "rebond": 11,
@@ -35852,7 +35852,7 @@
             "attaque": 60,
             "defense_reb": 52
           },
-          "power_rel": -0.9,
+          "power_rel": -0.91,
           "sos": -0.02,
           "left": 33,
           "left_home": 16,
@@ -35861,18 +35861,18 @@
           "wins": 18.7,
           "losses": 19.3,
           "p_promotion": 0.0028,
-          "p_playoffs": 0.1733,
-          "p_playin": 0.4761,
-          "p_relegation": 0.0273
+          "p_playoffs": 0.1727,
+          "p_playin": 0.4762,
+          "p_relegation": 0.0272
         },
         "1879": {
-          "power": 64.39,
+          "power": 64.4,
           "players": [
             {
               "name": "Olivier Cortale",
               "position": "5 - Pivot",
-              "gs40": 15.7,
-              "fill": 15.7,
+              "gs40": 15.71,
+              "fill": 15.71,
               "minutes": 33,
               "rating": {
                 "global": 95,
@@ -36176,8 +36176,8 @@
           "wins": 21.4,
           "losses": 16.6,
           "p_promotion": 0.0287,
-          "p_playoffs": 0.516,
-          "p_playin": 0.8226,
+          "p_playoffs": 0.5173,
+          "p_playin": 0.8227,
           "p_relegation": 0.003
         },
         "1880": {
@@ -36517,8 +36517,8 @@
           "wins": 17.9,
           "losses": 20.1,
           "p_promotion": 0.0014,
-          "p_playoffs": 0.1114,
-          "p_playin": 0.3725,
+          "p_playoffs": 0.1112,
+          "p_playin": 0.3719,
           "p_relegation": 0.0513
         },
         "1930": {
@@ -36884,8 +36884,8 @@
           "losses": 25.3,
           "p_promotion": 0.0,
           "p_playoffs": 0.0015,
-          "p_playin": 0.0167,
-          "p_relegation": 0.6139
+          "p_playin": 0.0166,
+          "p_relegation": 0.6143
         },
         "1881": {
           "power": 61.17,
@@ -36901,7 +36901,7 @@
                 "tir": 79,
                 "creation": 88,
                 "rebond": 19,
-                "defense": 58,
+                "defense": 57,
                 "minutes_2026": 142,
                 "fiabilite": 0.36,
                 "provisoire": true
@@ -37259,11 +37259,11 @@
           "losses": 22.0,
           "p_promotion": 0.0002,
           "p_playoffs": 0.0294,
-          "p_playin": 0.153,
+          "p_playin": 0.1529,
           "p_relegation": 0.1692
         },
         "1882": {
-          "power": 63.09,
+          "power": 63.1,
           "players": [
             {
               "name": "John Roberson",
@@ -37346,8 +37346,8 @@
             {
               "name": "Axel Julien",
               "position": "1 - Meneur",
-              "gs40": 12.35,
-              "fill": 12.35,
+              "gs40": 12.36,
+              "fill": 12.36,
               "minutes": 27,
               "rating": {
                 "global": 69,
@@ -37562,10 +37562,10 @@
           "real_losses": 2,
           "wins": 19.4,
           "losses": 18.6,
-          "p_promotion": 0.0063,
-          "p_playoffs": 0.234,
-          "p_playin": 0.5797,
-          "p_relegation": 0.0182
+          "p_promotion": 0.0064,
+          "p_playoffs": 0.2343,
+          "p_playin": 0.5804,
+          "p_relegation": 0.0181
         },
         "1883": {
           "power": 63.49,
@@ -37937,7 +37937,7 @@
             "attaque": 62,
             "defense_reb": 62
           },
-          "power_rel": 0.27,
+          "power_rel": 0.26,
           "sos": -0.19,
           "left": 33,
           "left_home": 17,
@@ -37946,8 +37946,8 @@
           "wins": 18.0,
           "losses": 20.0,
           "p_promotion": 0.0013,
-          "p_playoffs": 0.1214,
-          "p_playin": 0.3926,
+          "p_playoffs": 0.1208,
+          "p_playin": 0.3923,
           "p_relegation": 0.0527
         },
         "1884": {
@@ -38225,12 +38225,12 @@
           "wins": 15.9,
           "losses": 22.1,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0314,
-          "p_playin": 0.1514,
-          "p_relegation": 0.1801
+          "p_playoffs": 0.0315,
+          "p_playin": 0.1512,
+          "p_relegation": 0.18
         },
         "1885": {
-          "power": 63.86,
+          "power": 63.87,
           "players": [
             {
               "name": "Kezza Giffa",
@@ -38261,8 +38261,8 @@
             {
               "name": "Clifton Moore",
               "position": "5 - Pivot",
-              "gs40": 15.41,
-              "fill": 15.41,
+              "gs40": 15.42,
+              "fill": 15.42,
               "minutes": 31,
               "rating": {
                 "global": 94,
@@ -38356,11 +38356,11 @@
             {
               "name": "Giovan Oniangue",
               "position": "3/4 - Ailier/Ailier fort",
-              "gs40": 8.21,
-              "fill": 8.21,
+              "gs40": 8.22,
+              "fill": 8.22,
               "minutes": 20,
               "rating": {
-                "global": 14,
+                "global": 15,
                 "tir": 20,
                 "creation": 32,
                 "rebond": 47,
@@ -38511,7 +38511,7 @@
             "attaque": 64,
             "defense_reb": 60
           },
-          "power_rel": 0.64,
+          "power_rel": 0.65,
           "sos": 0.22,
           "left": 33,
           "left_home": 17,
@@ -38520,9 +38520,9 @@
           "wins": 19.9,
           "losses": 18.1,
           "p_promotion": 0.0086,
-          "p_playoffs": 0.3119,
-          "p_playin": 0.6497,
-          "p_relegation": 0.0133
+          "p_playoffs": 0.3121,
+          "p_playin": 0.6504,
+          "p_relegation": 0.0132
         },
         "1886": {
           "power": 67.01,
@@ -38852,7 +38852,7 @@
             "attaque": 64,
             "defense_reb": 54
           },
-          "power_rel": 3.79,
+          "power_rel": 3.78,
           "sos": 0.15,
           "left": 33,
           "left_home": 17,
@@ -38860,9 +38860,9 @@
           "real_losses": 2,
           "wins": 22.3,
           "losses": 15.7,
-          "p_promotion": 0.0533,
-          "p_playoffs": 0.6528,
-          "p_playin": 0.8975,
+          "p_promotion": 0.0535,
+          "p_playoffs": 0.6524,
+          "p_playin": 0.8976,
           "p_relegation": 0.0015
         },
         "1887": {
@@ -39235,9 +39235,9 @@
           "real_losses": 3,
           "wins": 24.9,
           "losses": 13.1,
-          "p_promotion": 0.2014,
-          "p_playoffs": 0.9113,
-          "p_playin": 0.9876,
+          "p_promotion": 0.2011,
+          "p_playoffs": 0.9112,
+          "p_playin": 0.9875,
           "p_relegation": 0.0
         },
         "1888": {
@@ -39585,7 +39585,7 @@
             "attaque": 61,
             "defense_reb": 57
           },
-          "power_rel": -0.26,
+          "power_rel": -0.27,
           "sos": -0.11,
           "left": 33,
           "left_home": 16,
@@ -39593,10 +39593,10 @@
           "real_losses": 2,
           "wins": 19.4,
           "losses": 18.6,
-          "p_promotion": 0.0048,
-          "p_playoffs": 0.2517,
-          "p_playin": 0.5858,
-          "p_relegation": 0.019
+          "p_promotion": 0.0049,
+          "p_playoffs": 0.2511,
+          "p_playin": 0.5854,
+          "p_relegation": 0.0191
         },
         "1889": {
           "power": 62.38,
@@ -39934,9 +39934,9 @@
           "real_losses": 2,
           "wins": 19.0,
           "losses": 19.0,
-          "p_promotion": 0.0045,
-          "p_playoffs": 0.205,
-          "p_playin": 0.5355,
+          "p_promotion": 0.0046,
+          "p_playoffs": 0.2048,
+          "p_playin": 0.5354,
           "p_relegation": 0.0238
         },
         "1890": {
@@ -40275,18 +40275,18 @@
           "wins": 15.1,
           "losses": 22.9,
           "p_promotion": 0.0001,
-          "p_playoffs": 0.0159,
-          "p_playin": 0.097,
-          "p_relegation": 0.2833
+          "p_playoffs": 0.0158,
+          "p_playin": 0.0971,
+          "p_relegation": 0.2834
         },
         "1891": {
-          "power": 66.84,
+          "power": 66.85,
           "players": [
             {
               "name": "Jubrile Belo",
               "position": "5 - Pivot",
-              "gs40": 15.49,
-              "fill": 15.49,
+              "gs40": 15.5,
+              "fill": 15.5,
               "minutes": 33,
               "rating": {
                 "global": 94,
@@ -40337,8 +40337,8 @@
             {
               "name": "Abdoulaye Loum",
               "position": "5 - Pivot",
-              "gs40": 13.97,
-              "fill": 13.97,
+              "gs40": 13.98,
+              "fill": 13.98,
               "minutes": 29,
               "rating": {
                 "global": 85,
@@ -40519,8 +40519,8 @@
             {
               "name": "Robin Ducoté",
               "position": "2/3 - Arrière/Ailier",
-              "gs40": 9.01,
-              "fill": 9.01,
+              "gs40": 9.02,
+              "fill": 9.02,
               "minutes": 4,
               "rating": {
                 "global": 23,
@@ -40659,7 +40659,7 @@
             "attaque": 63,
             "defense_reb": 60
           },
-          "power_rel": 3.61,
+          "power_rel": 3.63,
           "sos": -0.14,
           "left": 33,
           "left_home": 17,
@@ -40667,9 +40667,9 @@
           "real_losses": 2,
           "wins": 22.4,
           "losses": 15.6,
-          "p_promotion": 0.0544,
-          "p_playoffs": 0.6553,
-          "p_playin": 0.9006,
+          "p_promotion": 0.0547,
+          "p_playoffs": 0.6558,
+          "p_playin": 0.9009,
           "p_relegation": 0.0009
         },
         "1893": {
@@ -40734,7 +40734,7 @@
               "fill": 12.44,
               "minutes": 29,
               "rating": {
-                "global": 71,
+                "global": 70,
                 "tir": 81,
                 "creation": 80,
                 "rebond": 6,
@@ -40992,8 +40992,8 @@
           "losses": 21.6,
           "p_promotion": 0.0002,
           "p_playoffs": 0.0428,
-          "p_playin": 0.1886,
-          "p_relegation": 0.1356
+          "p_playin": 0.1881,
+          "p_relegation": 0.1358
         }
       }
     },
@@ -41010,13 +41010,13 @@
           "stakes": {
             "1880": {
               "zone": "playin",
-              "win": 0.519,
+              "win": 0.518,
               "loss": 0.386
             },
             "1884": {
               "zone": "playin",
               "win": 0.388,
-              "loss": 0.244
+              "loss": 0.243
             }
           }
         },
@@ -41068,7 +41068,7 @@
             "1890": {
               "zone": "relegation",
               "win": 0.43,
-              "loss": 0.538
+              "loss": 0.539
             },
             "1882": {
               "zone": "playin",
@@ -41087,12 +41087,12 @@
             "1875": {
               "zone": "playin",
               "win": 0.337,
-              "loss": 0.22
+              "loss": 0.221
             },
             "1877": {
               "zone": "playoffs",
               "win": 0.574,
-              "loss": 0.424
+              "loss": 0.423
             }
           }
         },
@@ -41110,8 +41110,8 @@
             },
             "1891": {
               "zone": "playoffs",
-              "win": 0.556,
-              "loss": 0.427
+              "win": 0.557,
+              "loss": 0.428
             }
           }
         },
@@ -41130,7 +41130,7 @@
             "1874": {
               "zone": "relegation",
               "win": 0.129,
-              "loss": 0.253
+              "loss": 0.254
             }
           }
         },
@@ -41144,7 +41144,7 @@
             "1888": {
               "zone": "playin",
               "win": 0.522,
-              "loss": 0.383
+              "loss": 0.382
             },
             "1883": {
               "zone": "playin",
@@ -41609,11 +41609,11 @@
           "losses": 22.6,
           "p_promotion": 0.0001,
           "p_playoffs": 0.0176,
-          "p_playin": 0.0948,
-          "p_relegation": 0.2099
+          "p_playin": 0.0949,
+          "p_relegation": 0.2102
         },
         "1875": {
-          "power": 59.94,
+          "power": 59.95,
           "players": [
             {
               "name": "Romain Parmentelot",
@@ -41670,8 +41670,8 @@
             {
               "name": "Zeljko Sakic",
               "position": "5 - Pivot",
-              "gs40": 13.24,
-              "fill": 13.24,
+              "gs40": 13.25,
+              "fill": 13.25,
               "minutes": 29,
               "rating": {
                 "global": 79,
@@ -41940,9 +41940,9 @@
           "wins": 17.4,
           "losses": 20.6,
           "p_promotion": 0.001,
-          "p_playoffs": 0.0854,
-          "p_playin": 0.2691,
-          "p_relegation": 0.069
+          "p_playoffs": 0.0858,
+          "p_playin": 0.2695,
+          "p_relegation": 0.0685
         },
         "1876": {
           "power": 72.84,
@@ -42333,7 +42333,7 @@
           "wins": 25.7,
           "losses": 12.3,
           "p_promotion": 0.4439,
-          "p_playoffs": 0.9527,
+          "p_playoffs": 0.9526,
           "p_playin": 0.9927,
           "p_relegation": 0.0
         },
@@ -42717,8 +42717,8 @@
           "wins": 21.3,
           "losses": 16.7,
           "p_promotion": 0.0343,
-          "p_playoffs": 0.5108,
-          "p_playin": 0.7928,
+          "p_playoffs": 0.5109,
+          "p_playin": 0.7927,
           "p_relegation": 0.0033
         },
         "1878": {
@@ -42991,7 +42991,7 @@
               "fill": 7.53,
               "minutes": 0,
               "rating": {
-                "global": 7,
+                "global": 6,
                 "tir": 5,
                 "creation": 3,
                 "rebond": 71,
@@ -43084,9 +43084,9 @@
           "wins": 19.5,
           "losses": 18.5,
           "p_promotion": 0.009,
-          "p_playoffs": 0.2514,
+          "p_playoffs": 0.2508,
           "p_playin": 0.5627,
-          "p_relegation": 0.0149
+          "p_relegation": 0.015
         },
         "1879": {
           "power": 65.66,
@@ -43450,9 +43450,9 @@
           "real_losses": 1,
           "wins": 22.5,
           "losses": 15.5,
-          "p_promotion": 0.0763,
-          "p_playoffs": 0.6737,
-          "p_playin": 0.8966,
+          "p_promotion": 0.0762,
+          "p_playoffs": 0.6738,
+          "p_playin": 0.8967,
           "p_relegation": 0.0003
         },
         "1880": {
@@ -43792,8 +43792,8 @@
           "wins": 18.7,
           "losses": 19.3,
           "p_promotion": 0.004,
-          "p_playoffs": 0.1719,
-          "p_playin": 0.457,
+          "p_playoffs": 0.1717,
+          "p_playin": 0.4567,
           "p_relegation": 0.024
         },
         "1930": {
@@ -44159,8 +44159,8 @@
           "losses": 26.6,
           "p_promotion": 0.0,
           "p_playoffs": 0.0001,
-          "p_playin": 0.0022,
-          "p_relegation": 0.7865
+          "p_playin": 0.0023,
+          "p_relegation": 0.7864
         },
         "1881": {
           "power": 61.48,
@@ -44535,7 +44535,7 @@
           "p_promotion": 0.0001,
           "p_playoffs": 0.0197,
           "p_playin": 0.1076,
-          "p_relegation": 0.1948
+          "p_relegation": 0.1947
         },
         "1882": {
           "power": 63.51,
@@ -44621,8 +44621,8 @@
             {
               "name": "Axel Julien",
               "position": "1 - Meneur",
-              "gs40": 12.35,
-              "fill": 12.35,
+              "gs40": 12.36,
+              "fill": 12.36,
               "minutes": 27,
               "rating": {
                 "global": 69,
@@ -44838,7 +44838,7 @@
             "attaque": 58,
             "defense_reb": 50
           },
-          "power_rel": -0.24,
+          "power_rel": -0.23,
           "sos": -0.17,
           "left": 32,
           "left_home": 16,
@@ -44847,8 +44847,8 @@
           "wins": 19.0,
           "losses": 19.0,
           "p_promotion": 0.0048,
-          "p_playoffs": 0.2033,
-          "p_playin": 0.4953,
+          "p_playoffs": 0.2027,
+          "p_playin": 0.4952,
           "p_relegation": 0.0194
         },
         "1883": {
@@ -45265,8 +45265,8 @@
           "wins": 18.0,
           "losses": 20.0,
           "p_promotion": 0.0018,
-          "p_playoffs": 0.124,
-          "p_playin": 0.3676,
+          "p_playoffs": 0.1239,
+          "p_playin": 0.3675,
           "p_relegation": 0.0415
         },
         "1884": {
@@ -45563,11 +45563,11 @@
           "losses": 20.3,
           "p_promotion": 0.0019,
           "p_playoffs": 0.0981,
-          "p_playin": 0.3112,
+          "p_playin": 0.3107,
           "p_relegation": 0.0549
         },
         "1885": {
-          "power": 64.3,
+          "power": 64.31,
           "players": [
             {
               "name": "Kezza Giffa",
@@ -45598,12 +45598,12 @@
             {
               "name": "Clifton Moore",
               "position": "5 - Pivot",
-              "gs40": 15.64,
-              "fill": 15.64,
+              "gs40": 15.65,
+              "fill": 15.65,
               "minutes": 31,
               "rating": {
                 "global": 94,
-                "tir": 85,
+                "tir": 86,
                 "creation": 7,
                 "rebond": 95,
                 "defense": 79,
@@ -45624,8 +45624,8 @@
             {
               "name": "Tom Digbeu",
               "position": "2 - Arrière",
-              "gs40": 14.22,
-              "fill": 14.22,
+              "gs40": 14.23,
+              "fill": 14.23,
               "minutes": 29,
               "rating": {
                 "global": 87,
@@ -45719,8 +45719,8 @@
             {
               "name": "Giovan Oniangue",
               "position": "3/4 - Ailier/Ailier fort",
-              "gs40": 8.24,
-              "fill": 8.24,
+              "gs40": 8.25,
+              "fill": 8.25,
               "minutes": 15,
               "rating": {
                 "global": 14,
@@ -45857,7 +45857,7 @@
             "attaque": 63,
             "defense_reb": 58
           },
-          "power_rel": 0.55,
+          "power_rel": 0.57,
           "sos": -0.09,
           "left": 32,
           "left_home": 16,
@@ -45866,9 +45866,9 @@
           "wins": 19.5,
           "losses": 18.5,
           "p_promotion": 0.0064,
-          "p_playoffs": 0.2575,
-          "p_playin": 0.5803,
-          "p_relegation": 0.0142
+          "p_playoffs": 0.2582,
+          "p_playin": 0.5809,
+          "p_relegation": 0.0141
         },
         "1886": {
           "power": 67.27,
@@ -45907,7 +45907,7 @@
               "minutes": 31,
               "rating": {
                 "global": 95,
-                "tir": 86,
+                "tir": 85,
                 "creation": 72,
                 "rebond": 71,
                 "defense": 95,
@@ -46206,9 +46206,9 @@
           "real_losses": 2,
           "wins": 22.3,
           "losses": 15.7,
-          "p_promotion": 0.0672,
-          "p_playoffs": 0.655,
-          "p_playin": 0.8844,
+          "p_promotion": 0.0673,
+          "p_playoffs": 0.6547,
+          "p_playin": 0.8842,
           "p_relegation": 0.001
         },
         "1887": {
@@ -46399,8 +46399,8 @@
             {
               "name": "Jean-Baptiste Maille",
               "position": "1 - Meneur",
-              "gs40": 10.87,
-              "fill": 10.87,
+              "gs40": 10.88,
+              "fill": 10.88,
               "minutes": 10,
               "rating": {
                 "global": 49,
@@ -46581,9 +46581,9 @@
           "real_losses": 3,
           "wins": 25.3,
           "losses": 12.7,
-          "p_promotion": 0.3054,
+          "p_promotion": 0.3053,
           "p_playoffs": 0.9369,
-          "p_playin": 0.9896,
+          "p_playin": 0.9895,
           "p_relegation": 0.0
         },
         "1888": {
@@ -46939,9 +46939,9 @@
           "real_losses": 2,
           "wins": 18.7,
           "losses": 19.3,
-          "p_promotion": 0.0032,
+          "p_promotion": 0.0031,
           "p_playoffs": 0.1785,
-          "p_playin": 0.455,
+          "p_playin": 0.4547,
           "p_relegation": 0.0225
         },
         "1889": {
@@ -47272,7 +47272,7 @@
             "attaque": 53,
             "defense_reb": 63
           },
-          "power_rel": -1.59,
+          "power_rel": -1.6,
           "sos": 0.16,
           "left": 32,
           "left_home": 16,
@@ -47281,8 +47281,8 @@
           "wins": 18.8,
           "losses": 19.2,
           "p_promotion": 0.0044,
-          "p_playoffs": 0.1785,
-          "p_playin": 0.4711,
+          "p_playoffs": 0.1783,
+          "p_playin": 0.4708,
           "p_relegation": 0.0249
         },
         "1890": {
@@ -47403,7 +47403,7 @@
                 "tir": 34,
                 "creation": 72,
                 "rebond": 75,
-                "defense": 31,
+                "defense": 32,
                 "minutes_2026": 22,
                 "fiabilite": 0.77,
                 "provisoire": false
@@ -47507,7 +47507,7 @@
                 "tir": 9,
                 "creation": 29,
                 "rebond": 34,
-                "defense": 32,
+                "defense": 31,
                 "minutes_2026": 75,
                 "fiabilite": 0.79,
                 "provisoire": false
@@ -47612,7 +47612,7 @@
             "attaque": 56,
             "defense_reb": 54
           },
-          "power_rel": -6.62,
+          "power_rel": -6.63,
           "sos": -0.13,
           "left": 32,
           "left_home": 16,
@@ -47622,11 +47622,11 @@
           "losses": 24.6,
           "p_promotion": 0.0,
           "p_playoffs": 0.0025,
-          "p_playin": 0.0238,
-          "p_relegation": 0.4901
+          "p_playin": 0.0237,
+          "p_relegation": 0.4905
         },
         "1891": {
-          "power": 66.81,
+          "power": 66.82,
           "players": [
             {
               "name": "Jubrile Belo",
@@ -47735,8 +47735,8 @@
             {
               "name": "Timothé Vergiat",
               "position": "2 - Arrière",
-              "gs40": 12.62,
-              "fill": 12.62,
+              "gs40": 12.63,
+              "fill": 12.63,
               "minutes": 25,
               "rating": {
                 "global": 72,
@@ -48013,9 +48013,9 @@
           "real_losses": 3,
           "wins": 21.3,
           "losses": 16.7,
-          "p_promotion": 0.0318,
-          "p_playoffs": 0.5114,
-          "p_playin": 0.7998,
+          "p_promotion": 0.032,
+          "p_playoffs": 0.5124,
+          "p_playin": 0.8003,
           "p_relegation": 0.0029
         },
         "1893": {
@@ -48309,7 +48309,7 @@
                 "tir": 45,
                 "creation": 90,
                 "rebond": 32,
-                "defense": 65,
+                "defense": 64,
                 "minutes_2026": 13,
                 "fiabilite": 0.71,
                 "provisoire": false
@@ -48346,8 +48346,8 @@
           "wins": 18.7,
           "losses": 19.3,
           "p_promotion": 0.0044,
-          "p_playoffs": 0.171,
-          "p_playin": 0.4464,
+          "p_playoffs": 0.1708,
+          "p_playin": 0.4467,
           "p_relegation": 0.0259
         }
       }
@@ -48366,7 +48366,7 @@
             "1877": {
               "zone": "playin",
               "win": 0.682,
-              "loss": 0.54
+              "loss": 0.541
             },
             "1881": {
               "zone": "relegation",
@@ -48422,8 +48422,8 @@
           "stakes": {
             "1882": {
               "zone": "playoffs",
-              "win": 0.567,
-              "loss": 0.446
+              "win": 0.568,
+              "loss": 0.447
             },
             "1874": {
               "zone": "relegation",
@@ -48442,12 +48442,12 @@
             "1884": {
               "zone": "playin",
               "win": 0.662,
-              "loss": 0.529
+              "loss": 0.528
             },
             "1887": {
               "zone": "promotion",
               "win": 0.496,
-              "loss": 0.381
+              "loss": 0.382
             }
           }
         },
@@ -48461,7 +48461,7 @@
             "1886": {
               "zone": "playoffs",
               "win": 0.466,
-              "loss": 0.341
+              "loss": 0.34
             },
             "1893": {
               "zone": "playin",
@@ -48485,7 +48485,7 @@
             "1875": {
               "zone": "playin",
               "win": 0.644,
-              "loss": 0.494
+              "loss": 0.495
             }
           }
         },
@@ -48498,7 +48498,7 @@
           "stakes": {
             "1885": {
               "zone": "playin",
-              "win": 0.651,
+              "win": 0.652,
               "loss": 0.518
             },
             "1930": {
@@ -48522,8 +48522,8 @@
             },
             "1890": {
               "zone": "relegation",
-              "win": 0.269,
-              "loss": 0.379
+              "win": 0.268,
+              "loss": 0.378
             }
           }
         },
@@ -48536,8 +48536,8 @@
           "stakes": {
             "1889": {
               "zone": "playin",
-              "win": 0.439,
-              "loss": 0.317
+              "win": 0.438,
+              "loss": 0.316
             },
             "1876": {
               "zone": "promotion",
@@ -48963,12 +48963,12 @@
           "wins": 13.7,
           "losses": 24.3,
           "p_promotion": 0.0001,
-          "p_playoffs": 0.0035,
-          "p_playin": 0.0308,
-          "p_relegation": 0.4698
+          "p_playoffs": 0.0034,
+          "p_playin": 0.0307,
+          "p_relegation": 0.4699
         },
         "1875": {
-          "power": 62.17,
+          "power": 62.18,
           "players": [
             {
               "name": "Romain Parmentelot",
@@ -49025,8 +49025,8 @@
             {
               "name": "Zeljko Sakic",
               "position": "5 - Pivot",
-              "gs40": 13.47,
-              "fill": 13.47,
+              "gs40": 13.48,
+              "fill": 13.48,
               "minutes": 29,
               "rating": {
                 "global": 79,
@@ -49286,7 +49286,7 @@
             "attaque": 61,
             "defense_reb": 50
           },
-          "power_rel": -2.25,
+          "power_rel": -2.24,
           "sos": -0.49,
           "left": 31,
           "left_home": 15,
@@ -49295,9 +49295,9 @@
           "wins": 19.2,
           "losses": 18.8,
           "p_promotion": 0.0036,
-          "p_playoffs": 0.2372,
-          "p_playin": 0.5498,
-          "p_relegation": 0.0207
+          "p_playoffs": 0.2382,
+          "p_playin": 0.5504,
+          "p_relegation": 0.0205
         },
         "1876": {
           "power": 73.78,
@@ -49687,7 +49687,7 @@
           "real_losses": 3,
           "wins": 26.1,
           "losses": 11.9,
-          "p_promotion": 0.392,
+          "p_promotion": 0.3915,
           "p_playoffs": 0.9709,
           "p_playin": 0.9974,
           "p_relegation": 0.0
@@ -50071,8 +50071,8 @@
           "real_losses": 4,
           "wins": 19.8,
           "losses": 18.2,
-          "p_promotion": 0.0067,
-          "p_playoffs": 0.3239,
+          "p_promotion": 0.0066,
+          "p_playoffs": 0.3235,
           "p_playin": 0.6374,
           "p_relegation": 0.0099
         },
@@ -50439,8 +50439,8 @@
           "wins": 19.4,
           "losses": 18.6,
           "p_promotion": 0.0033,
-          "p_playoffs": 0.2521,
-          "p_playin": 0.5847,
+          "p_playoffs": 0.2519,
+          "p_playin": 0.5845,
           "p_relegation": 0.0158
         },
         "1879": {
@@ -50831,9 +50831,9 @@
           "real_losses": 1,
           "wins": 23.6,
           "losses": 14.4,
-          "p_promotion": 0.0979,
+          "p_promotion": 0.0978,
           "p_playoffs": 0.8263,
-          "p_playin": 0.9562,
+          "p_playin": 0.9561,
           "p_relegation": 0.0005
         },
         "1880": {
@@ -51164,7 +51164,7 @@
             "attaque": 56,
             "defense_reb": 49
           },
-          "power_rel": -2.5,
+          "power_rel": -2.51,
           "sos": 0.36,
           "left": 31,
           "left_home": 16,
@@ -51173,8 +51173,8 @@
           "wins": 17.7,
           "losses": 20.3,
           "p_promotion": 0.0009,
-          "p_playoffs": 0.0969,
-          "p_playin": 0.33,
+          "p_playoffs": 0.0967,
+          "p_playin": 0.3296,
           "p_relegation": 0.0536
         },
         "1930": {
@@ -51550,7 +51550,7 @@
           "p_promotion": 0.0001,
           "p_playoffs": 0.0039,
           "p_playin": 0.0277,
-          "p_relegation": 0.4508
+          "p_relegation": 0.451
         },
         "1881": {
           "power": 62.41,
@@ -51924,11 +51924,11 @@
           "losses": 22.1,
           "p_promotion": 0.0,
           "p_playoffs": 0.0292,
-          "p_playin": 0.1448,
-          "p_relegation": 0.1635
+          "p_playin": 0.145,
+          "p_relegation": 0.1636
         },
         "1882": {
-          "power": 66.8,
+          "power": 66.81,
           "players": [
             {
               "name": "John Roberson",
@@ -52011,8 +52011,8 @@
             {
               "name": "Axel Julien",
               "position": "1 - Meneur",
-              "gs40": 12.35,
-              "fill": 12.35,
+              "gs40": 12.36,
+              "fill": 12.36,
               "minutes": 27,
               "rating": {
                 "global": 69,
@@ -52245,7 +52245,7 @@
             "attaque": 62,
             "defense_reb": 49
           },
-          "power_rel": 2.37,
+          "power_rel": 2.38,
           "sos": -0.16,
           "left": 31,
           "left_home": 16,
@@ -52253,9 +52253,9 @@
           "real_losses": 3,
           "wins": 21.4,
           "losses": 16.6,
-          "p_promotion": 0.017,
-          "p_playoffs": 0.541,
-          "p_playin": 0.8244,
+          "p_promotion": 0.0172,
+          "p_playoffs": 0.5421,
+          "p_playin": 0.8258,
           "p_relegation": 0.002
         },
         "1883": {
@@ -52682,7 +52682,7 @@
           "losses": 23.2,
           "p_promotion": 0.0001,
           "p_playoffs": 0.0092,
-          "p_playin": 0.073,
+          "p_playin": 0.0729,
           "p_relegation": 0.2869
         },
         "1884": {
@@ -52987,12 +52987,12 @@
           "wins": 19.3,
           "losses": 18.7,
           "p_promotion": 0.0035,
-          "p_playoffs": 0.2498,
-          "p_playin": 0.5793,
-          "p_relegation": 0.0156
+          "p_playoffs": 0.2495,
+          "p_playin": 0.5785,
+          "p_relegation": 0.0157
         },
         "1885": {
-          "power": 65.65,
+          "power": 65.66,
           "players": [
             {
               "name": "Kezza Giffa",
@@ -53023,8 +53023,8 @@
             {
               "name": "Clifton Moore",
               "position": "5 - Pivot",
-              "gs40": 16.21,
-              "fill": 16.21,
+              "gs40": 16.22,
+              "fill": 16.22,
               "minutes": 31,
               "rating": {
                 "global": 97,
@@ -53170,8 +53170,8 @@
             {
               "name": "Giovan Oniangue",
               "position": "3/4 - Ailier/Ailier fort",
-              "gs40": 7.92,
-              "fill": 7.92,
+              "gs40": 7.93,
+              "fill": 7.93,
               "minutes": 10,
               "rating": {
                 "global": 12,
@@ -53300,8 +53300,8 @@
           "wins": 19.6,
           "losses": 18.4,
           "p_promotion": 0.0032,
-          "p_playoffs": 0.2825,
-          "p_playin": 0.6143,
+          "p_playoffs": 0.2832,
+          "p_playin": 0.615,
           "p_relegation": 0.0142
         },
         "1886": {
@@ -53641,18 +53641,18 @@
           "wins": 20.7,
           "losses": 17.3,
           "p_promotion": 0.0099,
-          "p_playoffs": 0.4257,
-          "p_playin": 0.7595,
+          "p_playoffs": 0.425,
+          "p_playin": 0.7592,
           "p_relegation": 0.0044
         },
         "1887": {
-          "power": 74.82,
+          "power": 74.83,
           "players": [
             {
               "name": "Jonathan Jeanne",
               "position": "5 - Pivot",
-              "gs40": 19.04,
-              "fill": 19.04,
+              "gs40": 19.05,
+              "fill": 19.05,
               "minutes": 33,
               "rating": {
                 "global": 100,
@@ -53837,7 +53837,7 @@
               "fill": 11.1,
               "minutes": 10,
               "rating": {
-                "global": 53,
+                "global": 54,
                 "tir": 5,
                 "creation": 100,
                 "rebond": 72,
@@ -54008,16 +54008,16 @@
             "defense_reb": 69
           },
           "power_rel": 10.4,
-          "sos": -0.73,
+          "sos": -0.74,
           "left": 31,
           "left_home": 15,
           "real_wins": 4,
           "real_losses": 3,
           "wins": 26.8,
           "losses": 11.2,
-          "p_promotion": 0.4527,
-          "p_playoffs": 0.9853,
-          "p_playin": 0.9983,
+          "p_promotion": 0.4532,
+          "p_playoffs": 0.9854,
+          "p_playin": 0.9984,
           "p_relegation": 0.0
         },
         "1888": {
@@ -54365,7 +54365,7 @@
             "attaque": 62,
             "defense_reb": 54
           },
-          "power_rel": -1.03,
+          "power_rel": -1.04,
           "sos": 0.01,
           "left": 31,
           "left_home": 15,
@@ -54374,9 +54374,9 @@
           "wins": 19.7,
           "losses": 18.3,
           "p_promotion": 0.0054,
-          "p_playoffs": 0.3084,
-          "p_playin": 0.6189,
-          "p_relegation": 0.0115
+          "p_playoffs": 0.3079,
+          "p_playin": 0.6186,
+          "p_relegation": 0.0116
         },
         "1889": {
           "power": 61.66,
@@ -54706,7 +54706,7 @@
             "attaque": 52,
             "defense_reb": 61
           },
-          "power_rel": -2.76,
+          "power_rel": -2.77,
           "sos": -0.15,
           "left": 31,
           "left_home": 16,
@@ -54715,9 +54715,9 @@
           "wins": 17.8,
           "losses": 20.2,
           "p_promotion": 0.0005,
-          "p_playoffs": 0.1118,
-          "p_playin": 0.3535,
-          "p_relegation": 0.0489
+          "p_playoffs": 0.1116,
+          "p_playin": 0.3531,
+          "p_relegation": 0.049
         },
         "1890": {
           "power": 60.03,
@@ -54833,7 +54833,7 @@
               "fill": 11.1,
               "minutes": 25,
               "rating": {
-                "global": 54,
+                "global": 53,
                 "tir": 53,
                 "creation": 73,
                 "rebond": 47,
@@ -55066,7 +55066,7 @@
           "p_promotion": 0.0,
           "p_playoffs": 0.0093,
           "p_playin": 0.0574,
-          "p_relegation": 0.3476
+          "p_relegation": 0.3472
         },
         "1891": {
           "power": 65.6,
@@ -55334,8 +55334,8 @@
             {
               "name": "Robin Ducoté",
               "position": "2/3 - Arrière/Ailier",
-              "gs40": 7.55,
-              "fill": 7.55,
+              "gs40": 7.56,
+              "fill": 7.56,
               "minutes": 0,
               "rating": {
                 "global": 7,
@@ -55457,8 +55457,8 @@
           "wins": 19.3,
           "losses": 18.7,
           "p_promotion": 0.0027,
-          "p_playoffs": 0.2443,
-          "p_playin": 0.5653,
+          "p_playoffs": 0.2441,
+          "p_playin": 0.5652,
           "p_relegation": 0.0144
         },
         "1893": {
@@ -55789,9 +55789,9 @@
           "wins": 17.4,
           "losses": 20.6,
           "p_promotion": 0.0004,
-          "p_playoffs": 0.0888,
-          "p_playin": 0.2973,
-          "p_relegation": 0.0699
+          "p_playoffs": 0.0887,
+          "p_playin": 0.2971,
+          "p_relegation": 0.0698
         }
       }
     },
@@ -55808,7 +55808,7 @@
           "stakes": {
             "1879": {
               "zone": "playoffs",
-              "win": 0.669,
+              "win": 0.668,
               "loss": 0.523
             },
             "1877": {
@@ -55871,7 +55871,7 @@
             "1885": {
               "zone": "playin",
               "win": 0.752,
-              "loss": 0.609
+              "loss": 0.61
             }
           }
         },
@@ -55884,7 +55884,7 @@
           "stakes": {
             "1874": {
               "zone": "relegation",
-              "win": 0.162,
+              "win": 0.161,
               "loss": 0.263
             },
             "1886": {
@@ -55908,7 +55908,7 @@
             },
             "1888": {
               "zone": "playoffs",
-              "win": 0.515,
+              "win": 0.516,
               "loss": 0.389
             }
           }
@@ -55941,12 +55941,12 @@
           "stakes": {
             "1891": {
               "zone": "playin",
-              "win": 0.687,
-              "loss": 0.576
+              "win": 0.688,
+              "loss": 0.577
             },
             "1876": {
               "zone": "promotion",
-              "win": 0.384,
+              "win": 0.385,
               "loss": 0.264
             }
           }
@@ -56432,9 +56432,9 @@
           "wins": 15.8,
           "losses": 22.2,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0278,
-          "p_playin": 0.1306,
-          "p_relegation": 0.218
+          "p_playoffs": 0.0277,
+          "p_playin": 0.1307,
+          "p_relegation": 0.2179
         },
         "1875": {
           "power": 65.25,
@@ -56773,8 +56773,8 @@
           "wins": 21.8,
           "losses": 16.2,
           "p_promotion": 0.0318,
-          "p_playoffs": 0.6043,
-          "p_playin": 0.86,
+          "p_playoffs": 0.604,
+          "p_playin": 0.8597,
           "p_relegation": 0.0017
         },
         "1876": {
@@ -57567,7 +57567,7 @@
           "wins": 15.6,
           "losses": 22.4,
           "p_promotion": 0.0001,
-          "p_playoffs": 0.0229,
+          "p_playoffs": 0.0228,
           "p_playin": 0.1204,
           "p_relegation": 0.2362
         },
@@ -57815,7 +57815,7 @@
               "fill": 9.37,
               "minutes": 4,
               "rating": {
-                "global": 27,
+                "global": 26,
                 "tir": 29,
                 "creation": 74,
                 "rebond": 15,
@@ -57934,9 +57934,9 @@
           "wins": 17.6,
           "losses": 20.4,
           "p_promotion": 0.0004,
-          "p_playoffs": 0.0938,
-          "p_playin": 0.3266,
-          "p_relegation": 0.0738
+          "p_playoffs": 0.0937,
+          "p_playin": 0.3265,
+          "p_relegation": 0.0739
         },
         "1879": {
           "power": 65.59,
@@ -58178,8 +58178,8 @@
             {
               "name": "Maxime Sconard",
               "position": "1/2 - Meneur/Arrière",
-              "gs40": 9.61,
-              "fill": 9.61,
+              "gs40": 9.62,
+              "fill": 9.62,
               "minutes": 4,
               "rating": {
                 "global": 30,
@@ -58327,8 +58327,8 @@
           "wins": 21.8,
           "losses": 16.2,
           "p_promotion": 0.0312,
-          "p_playoffs": 0.6227,
-          "p_playin": 0.8754,
+          "p_playoffs": 0.6225,
+          "p_playin": 0.8753,
           "p_relegation": 0.0018
         },
         "1880": {
@@ -58668,8 +58668,8 @@
           "wins": 18.7,
           "losses": 19.3,
           "p_promotion": 0.0015,
-          "p_playoffs": 0.1858,
-          "p_playin": 0.4825,
+          "p_playoffs": 0.1857,
+          "p_playin": 0.4822,
           "p_relegation": 0.0263
         },
         "1930": {
@@ -59053,8 +59053,8 @@
           "losses": 23.9,
           "p_promotion": 0.0,
           "p_playoffs": 0.0049,
-          "p_playin": 0.0382,
-          "p_relegation": 0.4201
+          "p_playin": 0.0379,
+          "p_relegation": 0.4203
         },
         "1881": {
           "power": 61.97,
@@ -59429,7 +59429,7 @@
           "p_promotion": 0.0001,
           "p_playoffs": 0.0343,
           "p_playin": 0.1597,
-          "p_relegation": 0.1604
+          "p_relegation": 0.1605
         },
         "1882": {
           "power": 67.86,
@@ -59688,8 +59688,8 @@
             {
               "name": "Axel Julien",
               "position": "1 - Meneur",
-              "gs40": 12.35,
-              "fill": 12.35,
+              "gs40": 12.36,
+              "fill": 12.36,
               "minutes": 0,
               "rating": {
                 "global": 69,
@@ -59776,8 +59776,8 @@
           "wins": 21.1,
           "losses": 16.9,
           "p_promotion": 0.0125,
-          "p_playoffs": 0.5234,
-          "p_playin": 0.8124,
+          "p_playoffs": 0.523,
+          "p_playin": 0.8122,
           "p_relegation": 0.0034
         },
         "1883": {
@@ -60203,9 +60203,9 @@
           "wins": 15.8,
           "losses": 22.2,
           "p_promotion": 0.0001,
-          "p_playoffs": 0.0271,
+          "p_playoffs": 0.0273,
           "p_playin": 0.134,
-          "p_relegation": 0.1989
+          "p_relegation": 0.1987
         },
         "1884": {
           "power": 65.89,
@@ -60510,11 +60510,11 @@
           "losses": 19.2,
           "p_promotion": 0.0024,
           "p_playoffs": 0.2009,
-          "p_playin": 0.514,
+          "p_playin": 0.5139,
           "p_relegation": 0.0314
         },
         "1885": {
-          "power": 66.02,
+          "power": 66.03,
           "players": [
             {
               "name": "Kezza Giffa",
@@ -60545,8 +60545,8 @@
             {
               "name": "Clifton Moore",
               "position": "5 - Pivot",
-              "gs40": 16.34,
-              "fill": 16.34,
+              "gs40": 16.35,
+              "fill": 16.35,
               "minutes": 31,
               "rating": {
                 "global": 96,
@@ -60699,7 +60699,7 @@
                 "global": 18,
                 "tir": 29,
                 "creation": 44,
-                "rebond": 41,
+                "rebond": 42,
                 "defense": 44,
                 "minutes_2026": 256,
                 "fiabilite": 0.93,
@@ -60813,7 +60813,7 @@
             "attaque": 60,
             "defense_reb": 59
           },
-          "power_rel": 1.38,
+          "power_rel": 1.39,
           "sos": 0.2,
           "left": 30,
           "left_home": 15,
@@ -60822,9 +60822,9 @@
           "wins": 19.9,
           "losses": 18.1,
           "p_promotion": 0.0049,
-          "p_playoffs": 0.3382,
-          "p_playin": 0.668,
-          "p_relegation": 0.0117
+          "p_playoffs": 0.3384,
+          "p_playin": 0.6688,
+          "p_relegation": 0.0116
         },
         "1886": {
           "power": 66.0,
@@ -61163,8 +61163,8 @@
           "wins": 19.8,
           "losses": 18.2,
           "p_promotion": 0.0069,
-          "p_playoffs": 0.3234,
-          "p_playin": 0.6578,
+          "p_playoffs": 0.3233,
+          "p_playin": 0.6576,
           "p_relegation": 0.0109
         },
         "1887": {
@@ -61906,7 +61906,7 @@
           "losses": 17.2,
           "p_promotion": 0.0125,
           "p_playoffs": 0.4591,
-          "p_playin": 0.771,
+          "p_playin": 0.7711,
           "p_relegation": 0.0063
         },
         "1889": {
@@ -62247,7 +62247,7 @@
           "losses": 19.1,
           "p_promotion": 0.0023,
           "p_playoffs": 0.2022,
-          "p_playin": 0.5129,
+          "p_playin": 0.5125,
           "p_relegation": 0.0252
         },
         "1890": {
@@ -62341,7 +62341,7 @@
                 "global": 63,
                 "tir": 68,
                 "creation": 50,
-                "rebond": 42,
+                "rebond": 41,
                 "defense": 23,
                 "minutes_2026": 212,
                 "fiabilite": 0.46,
@@ -62416,7 +62416,7 @@
               "fill": 9.37,
               "minutes": 15,
               "rating": {
-                "global": 26,
+                "global": 27,
                 "tir": 23,
                 "creation": 69,
                 "rebond": 75,
@@ -62600,13 +62600,13 @@
           "p_relegation": 0.4663
         },
         "1891": {
-          "power": 66.07,
+          "power": 66.08,
           "players": [
             {
               "name": "Jubrile Belo",
               "position": "5 - Pivot",
-              "gs40": 16.24,
-              "fill": 16.24,
+              "gs40": 16.25,
+              "fill": 16.25,
               "minutes": 33,
               "rating": {
                 "global": 95,
@@ -62891,8 +62891,8 @@
             {
               "name": "Robin Ducoté",
               "position": "2/3 - Arrière/Ailier",
-              "gs40": 7.61,
-              "fill": 7.61,
+              "gs40": 7.62,
+              "fill": 7.62,
               "minutes": 0,
               "rating": {
                 "global": 7,
@@ -62979,7 +62979,7 @@
             "attaque": 59,
             "defense_reb": 62
           },
-          "power_rel": 1.43,
+          "power_rel": 1.44,
           "sos": 0.59,
           "left": 30,
           "left_home": 15,
@@ -62988,8 +62988,8 @@
           "wins": 19.6,
           "losses": 18.4,
           "p_promotion": 0.0037,
-          "p_playoffs": 0.2932,
-          "p_playin": 0.6208,
+          "p_playoffs": 0.294,
+          "p_playin": 0.6217,
           "p_relegation": 0.0169
         },
         "1893": {
@@ -63283,7 +63283,7 @@
                 "tir": 43,
                 "creation": 92,
                 "rebond": 31,
-                "defense": 66,
+                "defense": 65,
                 "minutes_2026": 13,
                 "fiabilite": 0.71,
                 "provisoire": false
@@ -63320,8 +63320,8 @@
           "wins": 17.2,
           "losses": 20.8,
           "p_promotion": 0.0001,
-          "p_playoffs": 0.0808,
-          "p_playin": 0.2832,
+          "p_playoffs": 0.081,
+          "p_playin": 0.2833,
           "p_relegation": 0.0907
         }
       }
@@ -63339,7 +63339,7 @@
           "stakes": {
             "1876": {
               "zone": "promotion",
-              "win": 0.425,
+              "win": 0.424,
               "loss": 0.305
             },
             "1881": {
@@ -63353,17 +63353,17 @@
           "home": 1877,
           "away": 1885,
           "time": "2026-11-17T19:00:00.000Z",
-          "p_home": 0.506,
+          "p_home": 0.505,
           "home_won": true,
           "stakes": {
             "1877": {
               "zone": "playin",
               "win": 0.24,
-              "loss": 0.141
+              "loss": 0.142
             },
             "1885": {
               "zone": "playoffs",
-              "win": 0.459,
+              "win": 0.46,
               "loss": 0.336
             }
           }
@@ -63377,7 +63377,7 @@
           "stakes": {
             "1880": {
               "zone": "playin",
-              "win": 0.358,
+              "win": 0.357,
               "loss": 0.215
             },
             "1879": {
@@ -63396,7 +63396,7 @@
           "stakes": {
             "1882": {
               "zone": "playoffs",
-              "win": 0.784,
+              "win": 0.783,
               "loss": 0.638
             },
             "1886": {
@@ -63415,13 +63415,13 @@
           "stakes": {
             "1887": {
               "zone": "promotion",
-              "win": 0.555,
-              "loss": 0.432
+              "win": 0.556,
+              "loss": 0.434
             },
             "1874": {
               "zone": "relegation",
               "win": 0.177,
-              "loss": 0.249
+              "loss": 0.25
             }
           }
         },
@@ -63434,12 +63434,12 @@
           "stakes": {
             "1888": {
               "zone": "playoffs",
-              "win": 0.419,
-              "loss": 0.26
+              "win": 0.418,
+              "loss": 0.261
             },
             "1889": {
               "zone": "playoffs",
-              "win": 0.467,
+              "win": 0.466,
               "loss": 0.308
             }
           }
@@ -63453,12 +63453,12 @@
           "stakes": {
             "1878": {
               "zone": "playin",
-              "win": 0.392,
-              "loss": 0.241
+              "win": 0.391,
+              "loss": 0.242
             },
             "1883": {
               "zone": "playin",
-              "win": 0.276,
+              "win": 0.275,
               "loss": 0.157
             }
           }
@@ -63473,7 +63473,7 @@
             "1890": {
               "zone": "playin",
               "win": 0.444,
-              "loss": 0.317
+              "loss": 0.318
             },
             "1930": {
               "zone": "relegation",
@@ -63491,8 +63491,8 @@
           "stakes": {
             "1875": {
               "zone": "playoffs",
-              "win": 0.478,
-              "loss": 0.338
+              "win": 0.479,
+              "loss": 0.339
             },
             "1884": {
               "zone": "playin",
@@ -63511,12 +63511,12 @@
             "1893": {
               "zone": "playin",
               "win": 0.311,
-              "loss": 0.199
+              "loss": 0.198
             },
             "1891": {
               "zone": "playin",
-              "win": 0.534,
-              "loss": 0.376
+              "win": 0.535,
+              "loss": 0.377
             }
           }
         }
@@ -63766,7 +63766,7 @@
               "fill": 8.87,
               "minutes": 4,
               "rating": {
-                "global": 22,
+                "global": 21,
                 "tir": 13,
                 "creation": 60,
                 "rebond": 62,
@@ -63963,12 +63963,12 @@
           "wins": 15.8,
           "losses": 22.2,
           "p_promotion": 0.0001,
-          "p_playoffs": 0.0307,
-          "p_playin": 0.1375,
-          "p_relegation": 0.2389
+          "p_playoffs": 0.0308,
+          "p_playin": 0.1371,
+          "p_relegation": 0.2391
         },
         "1875": {
-          "power": 64.4,
+          "power": 64.41,
           "players": [
             {
               "name": "Romain Parmentelot",
@@ -64051,8 +64051,8 @@
             {
               "name": "Zeljko Sakic",
               "position": "5 - Pivot",
-              "gs40": 13.56,
-              "fill": 13.56,
+              "gs40": 13.57,
+              "fill": 13.57,
               "minutes": 27,
               "rating": {
                 "global": 78,
@@ -64295,7 +64295,7 @@
             "attaque": 62,
             "defense_reb": 54
           },
-          "power_rel": -0.82,
+          "power_rel": -0.81,
           "sos": -0.33,
           "left": 29,
           "left_home": 15,
@@ -64304,8 +64304,8 @@
           "wins": 20.3,
           "losses": 17.7,
           "p_promotion": 0.0064,
-          "p_playoffs": 0.419,
-          "p_playin": 0.7271,
+          "p_playoffs": 0.4201,
+          "p_playin": 0.7278,
           "p_relegation": 0.0097
         },
         "1876": {
@@ -64696,9 +64696,9 @@
           "real_losses": 4,
           "wins": 26.4,
           "losses": 11.6,
-          "p_promotion": 0.4033,
+          "p_promotion": 0.4026,
           "p_playoffs": 0.9852,
-          "p_playin": 0.9985,
+          "p_playin": 0.9986,
           "p_relegation": 0.0
         },
         "1877": {
@@ -65115,9 +65115,9 @@
           "wins": 16.4,
           "losses": 21.6,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0473,
-          "p_playin": 0.1911,
-          "p_relegation": 0.1624
+          "p_playoffs": 0.0475,
+          "p_playin": 0.1909,
+          "p_relegation": 0.1623
         },
         "1878": {
           "power": 61.31,
@@ -65482,9 +65482,9 @@
           "wins": 17.6,
           "losses": 20.4,
           "p_promotion": 0.0008,
-          "p_playoffs": 0.1045,
+          "p_playoffs": 0.1042,
           "p_playin": 0.3237,
-          "p_relegation": 0.0795
+          "p_relegation": 0.0797
         },
         "1879": {
           "power": 65.05,
@@ -65874,9 +65874,9 @@
           "real_losses": 3,
           "wins": 20.3,
           "losses": 17.7,
-          "p_promotion": 0.0061,
-          "p_playoffs": 0.4368,
-          "p_playin": 0.7422,
+          "p_promotion": 0.006,
+          "p_playoffs": 0.4365,
+          "p_playin": 0.7419,
           "p_relegation": 0.0087
         },
         "1880": {
@@ -66242,8 +66242,8 @@
           "wins": 17.2,
           "losses": 20.8,
           "p_promotion": 0.0004,
-          "p_playoffs": 0.0846,
-          "p_playin": 0.2888,
+          "p_playoffs": 0.0844,
+          "p_playin": 0.2885,
           "p_relegation": 0.094
         },
         "1930": {
@@ -66627,8 +66627,8 @@
           "losses": 25.3,
           "p_promotion": 0.0,
           "p_playoffs": 0.0022,
-          "p_playin": 0.0158,
-          "p_relegation": 0.683
+          "p_playin": 0.0157,
+          "p_relegation": 0.6829
         },
         "1881": {
           "power": 63.34,
@@ -67036,9 +67036,9 @@
           "wins": 16.2,
           "losses": 21.8,
           "p_promotion": 0.0001,
-          "p_playoffs": 0.0399,
-          "p_playin": 0.1839,
-          "p_relegation": 0.1755
+          "p_playoffs": 0.0397,
+          "p_playin": 0.184,
+          "p_relegation": 0.1756
         },
         "1882": {
           "power": 69.42,
@@ -67297,8 +67297,8 @@
             {
               "name": "Axel Julien",
               "position": "1 - Meneur",
-              "gs40": 12.35,
-              "fill": 12.35,
+              "gs40": 12.36,
+              "fill": 12.36,
               "minutes": 0,
               "rating": {
                 "global": 67,
@@ -67384,9 +67384,9 @@
           "real_losses": 4,
           "wins": 22.4,
           "losses": 15.6,
-          "p_promotion": 0.026,
-          "p_playoffs": 0.7329,
-          "p_playin": 0.9247,
+          "p_promotion": 0.0261,
+          "p_playoffs": 0.7326,
+          "p_playin": 0.9245,
           "p_relegation": 0.0007
         },
         "1883": {
@@ -67803,7 +67803,7 @@
             "attaque": 59,
             "defense_reb": 56
           },
-          "power_rel": -1.65,
+          "power_rel": -1.66,
           "sos": -0.2,
           "left": 29,
           "left_home": 14,
@@ -67813,7 +67813,7 @@
           "losses": 21.5,
           "p_promotion": 0.0,
           "p_playoffs": 0.0577,
-          "p_playin": 0.2106,
+          "p_playin": 0.2102,
           "p_relegation": 0.1631
         },
         "1884": {
@@ -68119,11 +68119,11 @@
           "losses": 20.9,
           "p_promotion": 0.0001,
           "p_playoffs": 0.0812,
-          "p_playin": 0.2867,
+          "p_playin": 0.2868,
           "p_relegation": 0.1019
         },
         "1885": {
-          "power": 66.09,
+          "power": 66.1,
           "players": [
             {
               "name": "Kezza Giffa",
@@ -68180,8 +68180,8 @@
             {
               "name": "Tom Digbeu",
               "position": "2 - Arrière",
-              "gs40": 14.43,
-              "fill": 14.43,
+              "gs40": 14.44,
+              "fill": 14.44,
               "minutes": 29,
               "rating": {
                 "global": 85,
@@ -68301,8 +68301,8 @@
             {
               "name": "Lahaou Konaté",
               "position": "3 - Ailier",
-              "gs40": 9.19,
-              "fill": 9.19,
+              "gs40": 9.2,
+              "fill": 9.2,
               "minutes": 10,
               "rating": {
                 "global": 25,
@@ -68327,11 +68327,11 @@
             {
               "name": "Giovan Oniangue",
               "position": "3/4 - Ailier/Ailier fort",
-              "gs40": 8.87,
-              "fill": 8.87,
+              "gs40": 8.88,
+              "fill": 8.88,
               "minutes": 6,
               "rating": {
-                "global": 21,
+                "global": 22,
                 "tir": 32,
                 "creation": 48,
                 "rebond": 38,
@@ -68465,7 +68465,7 @@
             "attaque": 60,
             "defense_reb": 59
           },
-          "power_rel": 0.87,
+          "power_rel": 0.88,
           "sos": 0.26,
           "left": 29,
           "left_home": 15,
@@ -68474,8 +68474,8 @@
           "wins": 20.1,
           "losses": 17.9,
           "p_promotion": 0.0042,
-          "p_playoffs": 0.397,
-          "p_playin": 0.7102,
+          "p_playoffs": 0.3974,
+          "p_playin": 0.711,
           "p_relegation": 0.01
         },
         "1886": {
@@ -68815,12 +68815,12 @@
           "wins": 20.6,
           "losses": 17.4,
           "p_promotion": 0.0082,
-          "p_playoffs": 0.4688,
-          "p_playin": 0.7715,
+          "p_playoffs": 0.4685,
+          "p_playin": 0.771,
           "p_relegation": 0.0053
         },
         "1887": {
-          "power": 75.33,
+          "power": 75.34,
           "players": [
             {
               "name": "Jonathan Jeanne",
@@ -69059,8 +69059,8 @@
             {
               "name": "Jean-Baptiste Maille",
               "position": "1 - Meneur",
-              "gs40": 10.88,
-              "fill": 10.88,
+              "gs40": 10.89,
+              "fill": 10.89,
               "minutes": 4,
               "rating": {
                 "global": 48,
@@ -69189,7 +69189,7 @@
           "real_losses": 3,
           "wins": 27.4,
           "losses": 10.6,
-          "p_promotion": 0.5376,
+          "p_promotion": 0.5383,
           "p_playoffs": 0.9957,
           "p_playin": 0.9993,
           "p_relegation": 0.0
@@ -69557,8 +69557,8 @@
           "wins": 19.9,
           "losses": 18.1,
           "p_promotion": 0.0032,
-          "p_playoffs": 0.3614,
-          "p_playin": 0.6797,
+          "p_playoffs": 0.3612,
+          "p_playin": 0.6796,
           "p_relegation": 0.0143
         },
         "1889": {
@@ -69889,7 +69889,7 @@
             "attaque": 55,
             "defense_reb": 60
           },
-          "power_rel": -1.23,
+          "power_rel": -1.24,
           "sos": -0.26,
           "left": 29,
           "left_home": 15,
@@ -69898,9 +69898,9 @@
           "wins": 20.0,
           "losses": 18.0,
           "p_promotion": 0.0023,
-          "p_playoffs": 0.3655,
-          "p_playin": 0.6919,
-          "p_relegation": 0.0119
+          "p_playoffs": 0.3652,
+          "p_playin": 0.6918,
+          "p_relegation": 0.012
         },
         "1890": {
           "power": 65.42,
@@ -70256,18 +70256,18 @@
           "wins": 18.0,
           "losses": 20.0,
           "p_promotion": 0.0003,
-          "p_playoffs": 0.1491,
-          "p_playin": 0.4077,
+          "p_playoffs": 0.149,
+          "p_playin": 0.4079,
           "p_relegation": 0.0652
         },
         "1891": {
-          "power": 65.16,
+          "power": 65.17,
           "players": [
             {
               "name": "Jubrile Belo",
               "position": "5 - Pivot",
-              "gs40": 15.25,
-              "fill": 15.25,
+              "gs40": 15.26,
+              "fill": 15.26,
               "minutes": 33,
               "rating": {
                 "global": 91,
@@ -70640,18 +70640,18 @@
             "attaque": 59,
             "defense_reb": 60
           },
-          "power_rel": -0.06,
+          "power_rel": -0.05,
           "sos": 0.31,
           "left": 29,
           "left_home": 14,
           "real_wins": 4,
           "real_losses": 5,
-          "wins": 18.2,
-          "losses": 19.8,
+          "wins": 18.3,
+          "losses": 19.7,
           "p_promotion": 0.0009,
-          "p_playoffs": 0.1663,
-          "p_playin": 0.4523,
-          "p_relegation": 0.0487
+          "p_playoffs": 0.1665,
+          "p_playin": 0.453,
+          "p_relegation": 0.0485
         },
         "1893": {
           "power": 62.63,
@@ -70998,9 +70998,9 @@
           "wins": 16.9,
           "losses": 21.1,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0742,
-          "p_playin": 0.2568,
-          "p_relegation": 0.1272
+          "p_playoffs": 0.0744,
+          "p_playin": 0.2567,
+          "p_relegation": 0.127
         }
       }
     },
@@ -71036,13 +71036,13 @@
           "stakes": {
             "1874": {
               "zone": "relegation",
-              "win": 0.204,
+              "win": 0.203,
               "loss": 0.323
             },
             "1876": {
               "zone": "promotion",
               "win": 0.463,
-              "loss": 0.304
+              "loss": 0.303
             }
           }
         },
@@ -71055,13 +71055,13 @@
           "stakes": {
             "1886": {
               "zone": "playoffs",
-              "win": 0.658,
+              "win": 0.657,
               "loss": 0.522
             },
             "1891": {
               "zone": "playin",
               "win": 0.282,
-              "loss": 0.169
+              "loss": 0.168
             }
           }
         },
@@ -71074,13 +71074,13 @@
           "stakes": {
             "1887": {
               "zone": "promotion",
-              "win": 0.553,
+              "win": 0.554,
               "loss": 0.416
             },
             "1888": {
               "zone": "playin",
-              "win": 0.618,
-              "loss": 0.493
+              "win": 0.617,
+              "loss": 0.492
             }
           }
         },
@@ -71094,11 +71094,11 @@
             "1875": {
               "zone": "playoffs",
               "win": 0.565,
-              "loss": 0.409
+              "loss": 0.408
             },
             "1880": {
               "zone": "playin",
-              "win": 0.572,
+              "win": 0.571,
               "loss": 0.411
             }
           }
@@ -71113,7 +71113,7 @@
             "1877": {
               "zone": "playin",
               "win": 0.281,
-              "loss": 0.18
+              "loss": 0.179
             },
             "1883": {
               "zone": "playin",
@@ -71137,7 +71137,7 @@
             "1878": {
               "zone": "playin",
               "win": 0.54,
-              "loss": 0.398
+              "loss": 0.399
             }
           }
         },
@@ -71155,8 +71155,8 @@
             },
             "1879": {
               "zone": "playin",
-              "win": 0.666,
-              "loss": 0.527
+              "win": 0.667,
+              "loss": 0.528
             }
           }
         },
@@ -71175,7 +71175,7 @@
             "1882": {
               "zone": "playoffs",
               "win": 0.674,
-              "loss": 0.516
+              "loss": 0.515
             }
           }
         },
@@ -71188,8 +71188,8 @@
           "stakes": {
             "1885": {
               "zone": "playin",
-              "win": 0.723,
-              "loss": 0.568
+              "win": 0.724,
+              "loss": 0.57
             },
             "1890": {
               "zone": "playoffs",
@@ -71642,8 +71642,8 @@
           "losses": 22.8,
           "p_promotion": 0.0001,
           "p_playoffs": 0.0168,
-          "p_playin": 0.0906,
-          "p_relegation": 0.2933
+          "p_playin": 0.0902,
+          "p_relegation": 0.2932
         },
         "1875": {
           "power": 65.09,
@@ -71982,8 +71982,8 @@
           "wins": 21.0,
           "losses": 17.0,
           "p_promotion": 0.0093,
-          "p_playoffs": 0.5091,
-          "p_playin": 0.8112,
+          "p_playoffs": 0.5088,
+          "p_playin": 0.8111,
           "p_relegation": 0.0037
         },
         "1876": {
@@ -72374,7 +72374,7 @@
           "real_losses": 4,
           "wins": 26.8,
           "losses": 11.2,
-          "p_promotion": 0.4237,
+          "p_promotion": 0.4233,
           "p_playoffs": 0.9912,
           "p_playin": 0.9995,
           "p_relegation": 0.0
@@ -72793,12 +72793,12 @@
           "wins": 16.8,
           "losses": 21.2,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0555,
-          "p_playin": 0.2361,
+          "p_playoffs": 0.0553,
+          "p_playin": 0.236,
           "p_relegation": 0.1176
         },
         "1878": {
-          "power": 62.31,
+          "power": 62.32,
           "players": [
             {
               "name": "Djordje Milosevic",
@@ -72881,8 +72881,8 @@
             {
               "name": "Alexandre Bouzidi",
               "position": "1 - Meneur",
-              "gs40": 11.93,
-              "fill": 11.93,
+              "gs40": 11.94,
+              "fill": 11.94,
               "minutes": 27,
               "rating": {
                 "global": 63,
@@ -73151,8 +73151,8 @@
             "attaque": 60,
             "defense_reb": 53
           },
-          "power_rel": -3.23,
-          "sos": 0.54,
+          "power_rel": -3.22,
+          "sos": 0.53,
           "left": 28,
           "left_home": 13,
           "real_wins": 7,
@@ -73160,18 +73160,18 @@
           "wins": 18.4,
           "losses": 19.6,
           "p_promotion": 0.0007,
-          "p_playoffs": 0.1607,
-          "p_playin": 0.4566,
-          "p_relegation": 0.032
+          "p_playoffs": 0.1613,
+          "p_playin": 0.4577,
+          "p_relegation": 0.0318
         },
         "1879": {
-          "power": 64.37,
+          "power": 64.38,
           "players": [
             {
               "name": "Olivier Cortale",
               "position": "5 - Pivot",
-              "gs40": 16.93,
-              "fill": 16.93,
+              "gs40": 16.94,
+              "fill": 16.94,
               "minutes": 33,
               "rating": {
                 "global": 97,
@@ -73544,7 +73544,7 @@
             "attaque": 58,
             "defense_reb": 54
           },
-          "power_rel": -1.17,
+          "power_rel": -1.16,
           "sos": 0.13,
           "left": 28,
           "left_home": 14,
@@ -73553,9 +73553,9 @@
           "wins": 19.3,
           "losses": 18.7,
           "p_promotion": 0.0014,
-          "p_playoffs": 0.2637,
-          "p_playin": 0.5949,
-          "p_relegation": 0.0188
+          "p_playoffs": 0.2646,
+          "p_playin": 0.5961,
+          "p_relegation": 0.0187
         },
         "1880": {
           "power": 63.21,
@@ -73675,7 +73675,7 @@
                 "tir": 51,
                 "creation": 14,
                 "rebond": 94,
-                "defense": 42,
+                "defense": 41,
                 "minutes_2026": 185,
                 "fiabilite": 0.81,
                 "provisoire": false
@@ -73907,7 +73907,7 @@
             "tir": 67,
             "creation": 48,
             "rebond": 58,
-            "defense": 37,
+            "defense": 36,
             "attaque": 57,
             "defense_reb": 47
           },
@@ -73920,8 +73920,8 @@
           "wins": 18.4,
           "losses": 19.6,
           "p_promotion": 0.0002,
-          "p_playoffs": 0.1716,
-          "p_playin": 0.4688,
+          "p_playoffs": 0.171,
+          "p_playin": 0.4684,
           "p_relegation": 0.032
         },
         "1930": {
@@ -74305,8 +74305,8 @@
           "losses": 24.9,
           "p_promotion": 0.0,
           "p_playoffs": 0.0018,
-          "p_playin": 0.0157,
-          "p_relegation": 0.5921
+          "p_playin": 0.0159,
+          "p_relegation": 0.5925
         },
         "1881": {
           "power": 61.89,
@@ -74715,11 +74715,11 @@
           "losses": 23.2,
           "p_promotion": 0.0,
           "p_playoffs": 0.012,
-          "p_playin": 0.0788,
+          "p_playin": 0.0789,
           "p_relegation": 0.3222
         },
         "1882": {
-          "power": 69.25,
+          "power": 69.26,
           "players": [
             {
               "name": "John Roberson",
@@ -74828,15 +74828,15 @@
             {
               "name": "Axel Julien",
               "position": "1 - Meneur",
-              "gs40": 11.95,
-              "fill": 11.95,
+              "gs40": 11.96,
+              "fill": 11.96,
               "minutes": 25,
               "rating": {
                 "global": 64,
                 "tir": 46,
                 "creation": 99,
                 "rebond": 16,
-                "defense": 41,
+                "defense": 42,
                 "minutes_2026": 38,
                 "fiabilite": 0.86,
                 "provisoire": false
@@ -75063,7 +75063,7 @@
           "wins": 21.4,
           "losses": 16.6,
           "p_promotion": 0.0097,
-          "p_playoffs": 0.5931,
+          "p_playoffs": 0.5928,
           "p_playin": 0.8663,
           "p_relegation": 0.0018
         },
@@ -75491,8 +75491,8 @@
           "losses": 22.1,
           "p_promotion": 0.0,
           "p_playoffs": 0.0315,
-          "p_playin": 0.1547,
-          "p_relegation": 0.1913
+          "p_playin": 0.1545,
+          "p_relegation": 0.1914
         },
         "1884": {
           "power": 65.47,
@@ -75814,11 +75814,11 @@
           "losses": 21.1,
           "p_promotion": 0.0002,
           "p_playoffs": 0.0599,
-          "p_playin": 0.2548,
-          "p_relegation": 0.1011
+          "p_playin": 0.2544,
+          "p_relegation": 0.101
         },
         "1885": {
-          "power": 66.52,
+          "power": 66.54,
           "players": [
             {
               "name": "Kezza Giffa",
@@ -75849,8 +75849,8 @@
             {
               "name": "Clifton Moore",
               "position": "5 - Pivot",
-              "gs40": 15.67,
-              "fill": 15.67,
+              "gs40": 15.68,
+              "fill": 15.68,
               "minutes": 31,
               "rating": {
                 "global": 93,
@@ -75875,8 +75875,8 @@
             {
               "name": "Tom Digbeu",
               "position": "2 - Arrière",
-              "gs40": 15.49,
-              "fill": 15.49,
+              "gs40": 15.5,
+              "fill": 15.5,
               "minutes": 29,
               "rating": {
                 "global": 92,
@@ -75996,8 +75996,8 @@
             {
               "name": "Giovan Oniangue",
               "position": "3/4 - Ailier/Ailier fort",
-              "gs40": 9.15,
-              "fill": 9.15,
+              "gs40": 9.16,
+              "fill": 9.16,
               "minutes": 10,
               "rating": {
                 "global": 25,
@@ -76048,8 +76048,8 @@
             {
               "name": "Lahaou Konaté",
               "position": "3 - Ailier",
-              "gs40": 9.0,
-              "fill": 9.0,
+              "gs40": 9.01,
+              "fill": 9.01,
               "minutes": 4,
               "rating": {
                 "global": 22,
@@ -76169,7 +76169,7 @@
             "attaque": 60,
             "defense_reb": 59
           },
-          "power_rel": 0.99,
+          "power_rel": 1.0,
           "sos": 0.38,
           "left": 28,
           "left_home": 15,
@@ -76178,9 +76178,9 @@
           "wins": 19.7,
           "losses": 18.3,
           "p_promotion": 0.0024,
-          "p_playoffs": 0.3299,
-          "p_playin": 0.6573,
-          "p_relegation": 0.0099
+          "p_playoffs": 0.331,
+          "p_playin": 0.6592,
+          "p_relegation": 0.0098
         },
         "1886": {
           "power": 68.01,
@@ -76518,9 +76518,9 @@
           "real_losses": 4,
           "wins": 21.6,
           "losses": 16.4,
-          "p_promotion": 0.0141,
-          "p_playoffs": 0.616,
-          "p_playin": 0.8751,
+          "p_promotion": 0.014,
+          "p_playoffs": 0.6153,
+          "p_playin": 0.8746,
           "p_relegation": 0.0013
         },
         "1887": {
@@ -76685,8 +76685,8 @@
             {
               "name": "Jean-Baptiste Maille",
               "position": "1 - Meneur",
-              "gs40": 12.63,
-              "fill": 12.63,
+              "gs40": 12.64,
+              "fill": 12.64,
               "minutes": 15,
               "rating": {
                 "global": 70,
@@ -76840,7 +76840,7 @@
                 "tir": 25,
                 "creation": 47,
                 "rebond": 22,
-                "defense": 23,
+                "defense": 22,
                 "minutes_2026": 1,
                 "fiabilite": 0.44,
                 "provisoire": true
@@ -76893,7 +76893,7 @@
           "real_losses": 3,
           "wins": 27.7,
           "losses": 10.3,
-          "p_promotion": 0.5261,
+          "p_promotion": 0.5266,
           "p_playoffs": 0.9973,
           "p_playin": 0.9998,
           "p_relegation": 0.0
@@ -77261,9 +77261,9 @@
           "wins": 18.7,
           "losses": 19.3,
           "p_promotion": 0.0008,
-          "p_playoffs": 0.2027,
-          "p_playin": 0.5174,
-          "p_relegation": 0.026
+          "p_playoffs": 0.2024,
+          "p_playin": 0.5168,
+          "p_relegation": 0.0259
         },
         "1889": {
           "power": 65.8,
@@ -77602,8 +77602,8 @@
           "wins": 21.7,
           "losses": 16.3,
           "p_promotion": 0.0102,
-          "p_playoffs": 0.6122,
-          "p_playin": 0.872,
+          "p_playoffs": 0.6121,
+          "p_playin": 0.8719,
           "p_relegation": 0.0009
         },
         "1890": {
@@ -77960,9 +77960,9 @@
           "wins": 19.2,
           "losses": 18.8,
           "p_promotion": 0.0011,
-          "p_playoffs": 0.2597,
-          "p_playin": 0.5919,
-          "p_relegation": 0.0194
+          "p_playoffs": 0.2599,
+          "p_playin": 0.5911,
+          "p_relegation": 0.0193
         },
         "1891": {
           "power": 63.46,
@@ -78048,8 +78048,8 @@
             {
               "name": "Abdoulaye Loum",
               "position": "5 - Pivot",
-              "gs40": 13.63,
-              "fill": 13.63,
+              "gs40": 13.64,
+              "fill": 13.64,
               "minutes": 27,
               "rating": {
                 "global": 78,
@@ -78230,8 +78230,8 @@
             {
               "name": "Robin Ducoté",
               "position": "2/3 - Arrière/Ailier",
-              "gs40": 7.48,
-              "fill": 7.48,
+              "gs40": 7.49,
+              "fill": 7.49,
               "minutes": 0,
               "rating": {
                 "global": 7,
@@ -78353,9 +78353,9 @@
           "wins": 16.5,
           "losses": 21.5,
           "p_promotion": 0.0,
-          "p_playoffs": 0.0498,
-          "p_playin": 0.2042,
-          "p_relegation": 0.1332
+          "p_playoffs": 0.0495,
+          "p_playin": 0.2035,
+          "p_relegation": 0.1334
         },
         "1893": {
           "power": 62.18,
@@ -78449,7 +78449,7 @@
                 "tir": 78,
                 "creation": 82,
                 "rebond": 8,
-                "defense": 22,
+                "defense": 23,
                 "minutes_2026": 266,
                 "fiabilite": 0.9,
                 "provisoire": false
@@ -78689,11 +78689,11 @@
             "tir": 58,
             "creation": 55,
             "rebond": 59,
-            "defense": 37,
+            "defense": 38,
             "attaque": 56,
             "defense_reb": 48
           },
-          "power_rel": -3.35,
+          "power_rel": -3.36,
           "sos": -0.09,
           "left": 28,
           "left_home": 14,
@@ -78703,8 +78703,8 @@
           "losses": 21.0,
           "p_promotion": 0.0,
           "p_playoffs": 0.0655,
-          "p_playin": 0.2543,
-          "p_relegation": 0.1034
+          "p_playin": 0.2541,
+          "p_relegation": 0.1035
         }
       }
     },
