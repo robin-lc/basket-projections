@@ -261,10 +261,13 @@ def build_teams(roster, info, day="9999", started=None, absent=None, season_star
         first = lambda x: bool(x[1]["rating"]) or (x[0].get("since", "") > season_start and x[1]["data"]["cur"] > 0)
         key = lambda x, off, youth=youth, first=first: (off(x), not first(x), youth(x), -x[1]["fill"])
         order = sorted(ps, key=lambda x: key(x, off))
-        # the players who would play if nobody were absent: the absences that matter (Absences page)
-        available = lambda x, idle=idle, gone=gone: idle(x) or gone(x[0])
-        candidates = sorted((x for x in ps if not available(x)), key=lambda x: key(x, available))
-        would_play = {p["id"] for p, _ in candidates[: len(ROTATION)]}
+        # the players in the rotation, and the absent ones who would be in it if they came back alone (the other
+        # absent players staying out): the absences that change the projection (Absences page)
+        playing = [x for x in order if not off(x)]
+        rank = lambda x, key=key: key(x, lambda _: False)[1:]
+        would_play = {
+            x[0]["id"] for x in ps if not (idle(x) or gone(x[0])) and sum(rank(y) < rank(x) for y in playing if y is not x) < len(ROTATION)
+        }
         rotation = [
             {
                 "name": f"{p['first_name']} {p['last_name']}",

@@ -536,9 +536,10 @@ function Strength({ shared }: Ctx) {
         </li>
         <li>
           La page <b>Absences</b> garde l'historique de la saison : chaque absence qui a changé la projection d'au moins
-          une journée (le joueur aurait fait partie de la rotation), avec sa date de début (3<sup>e</sup> match manqué),
-          sa date de retour (premier match rejoué) ou son statut en cours. Les absences des joueurs qui ne seraient pas
-          entrés dans la rotation (fin de banc, espoirs) ne changent rien à la projection et n'y figurent pas.
+          une journée (le joueur aurait fait partie de la rotation, les autres absents restant absents), avec sa date de
+          début (3<sup>e</sup> match manqué), sa date de retour (premier match rejoué) ou son statut en cours. Les
+          absences des joueurs qui ne seraient pas entrés dans la rotation (fin de banc, espoirs) ne changent rien à la
+          projection et n'y figurent pas.
         </li>
         <li>
           Les joueurs <b>partis</b> (licence terminée, voir « Données utilisées ») ne reçoivent plus de minutes ; les
