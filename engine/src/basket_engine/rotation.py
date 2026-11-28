@@ -61,7 +61,7 @@ def absences(roster, index, cutoff):
     return out
 
 
-def team_rotation(team, info, day, played, absent, season_start):
+def team_rotation(team, info, day, played, absent, season_start, season=SEASON):
     """The players of `team` (roster entry) as of `day`, in the order they get the ROTATION minutes. See build_teams."""
     players = [(p, info[str(p["id"])]) for p in team["players"] if p.get("since", "") <= day]
 
@@ -81,8 +81,8 @@ def team_rotation(team, info, day, played, absent, season_start):
         return (
             not i["rating"]
             and not i["data"]["cur"]
-            and any(i["data"]["esp"].get(y) for y in (SEASON - 1, SEASON))
-            and not i["data"]["lnb"].get(SEASON - 1)
+            and any(i["data"]["esp"].get(y) for y in (season - 1, season))
+            and not i["data"]["lnb"].get(season - 1)
         )
 
     def off(p, i):
@@ -119,7 +119,7 @@ def team_rotation(team, info, day, played, absent, season_start):
             "until": p.get("until"),
             "gone": gone(p),
             "joker": bool(p.get("joker")),
-            "espoir": bool(i["data"]["esp"].get(SEASON)),  # played Espoirs this season
+            "espoir": bool(i["data"]["esp"].get(season)),  # played Espoirs this season
         }
         for (p, i), m in zip(order, ROTATION + [0] * len(order), strict=False)
     ]
@@ -144,7 +144,7 @@ def team_profile(rotation):
     }
 
 
-def build_teams(roster, info, day=OPEN, started=None, absent=None, season_start=""):
+def build_teams(roster, info, day=OPEN, started=None, absent=None, season_start="", season=SEASON):
     """Team strength from the players' ratings `info` (rating.rate_players). Rated players take the rotation minutes
     first (by GS40); unrated players, whose GS40 is mostly their position mean, only fill the remaining slots, the
     likely Espoirs last. Exception: a player who arrived after `season_start` and has already played in the league
@@ -156,7 +156,7 @@ def build_teams(roster, info, day=OPEN, started=None, absent=None, season_start=
     season ("until": medical joker, short contract, departure) counts until its end, then the player is listed as gone."""
     teams = []
     for t in roster["teams"]:
-        rotation = team_rotation(t, info, day, started is None or t["id"] in started, absent or {}, season_start)
+        rotation = team_rotation(t, info, day, started is None or t["id"] in started, absent or {}, season_start, season)
         playing = [p for p in rotation if p["minutes"]]
         mins = sum(p["minutes"] for p in rotation)  # < 200 only when the roster has fewer than 10 players
         # data gap = players of the rotation (minutes > 0) without a rating, estimated at their position mean

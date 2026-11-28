@@ -16,7 +16,7 @@ from .paths import LNB_STATS
 from .season import SEASON
 from .store import read_json, write_json
 
-PAST = {SEASON - 1: 3, SEASON - 2: 2, SEASON - 3: 1}  # season -> weight
+WEIGHTS = (3, 2, 1)  # of the last season, the one before, and the one before that
 K = 250  # minutes, prior weight; a rating under K minutes (kept + season) is "provisoire"
 RATED_MIN = 100  # minutes (kept + season) for a GS40 and a rating (rotation.py still fills with `fill`)
 AGE_YOUNG, AGE_OLD, AGE_UP, AGE_DOWN = 25, 31, 1.05, 0.95
@@ -31,6 +31,14 @@ LNB_LEAGUES = {  # LNB API codes (PROB = Élite 2, ex-Pro B) -> names on the Mé
 # when enough players move between the league and the rated one
 PROVISIONAL = {"PROB": 1.0, "PROA": 1.3, "ESPA": 0.6, "ESPB": 0.4}
 ESPOIRS = ("ESPA", "ESPB")
+
+
+def past_weights(season):
+    """Past season -> weight, for the ratings of `season`."""
+    return {season - 1 - i: w for i, w in enumerate(WEIGHTS)}
+
+
+PAST = past_weights(SEASON)
 
 
 type GameLog = dict[str, Any]
@@ -52,6 +60,7 @@ class Context:
     """Everything the ratings need, read once for every journée (prepare)."""
 
     ref: LeagueCode  # the rated league, coefficient 1
+    season: int  # the rated season
     comps: dict[CompetitionId, Competition]
     seasons: dict[PlayerId, dict[CompetitionId, Stats]]
     coefs: dict[LeagueCode, Coefficient]  # with every game played so far
@@ -121,12 +130,12 @@ def calibrate(seasons_by_player, comps, ref, report=print):
     return coefs
 
 
-def age_factor(birth_date, season):
-    """Progression from `season` to SEASON: ×1.05 per year under 25, ×0.95 per year over 31."""
+def age_factor(birth_date, year, season=SEASON):
+    """Progression from the season `year` to `season`: ×1.05 per year under 25, ×0.95 per year over 31."""
     if not birth_date:
         return 1.0
     f = 1.0
-    for y in range(season, SEASON):
+    for y in range(year, season):
         age = y - int(birth_date[:4])
         f *= AGE_UP if age < AGE_YOUNG else AGE_DOWN if age > AGE_OLD else 1.0
     return f
@@ -136,8 +145,8 @@ def position(p):
     return (p or "")[:1] if (p or "")[:1].isdigit() else "?"
 
 
-def prepare(lnb, ref):
-    """The Context of the ratings of the league `ref` (LNB code)."""
+def prepare(lnb, ref, season=SEASON):
+    """The Context of the ratings of the league `ref` (LNB code) for `season`."""
     comps = {int(k): v for k, v in lnb["competitions"].items()}
     seasons = {pid: {s["competition"]: totals(s["games"]) for s in p["seasons"]} for pid, p in lnb["players"].items()}
     coefs = calibrate(seasons, comps, ref)
@@ -147,7 +156,7 @@ def prepare(lnb, ref):
     for pid, p in lnb["players"].items():
         for s in p["seasons"]:
             c = comps[s["competition"]]
-            if c["abbrev"] == ref and c["year"] == SEASON - 1:
+            if c["abbrev"] == ref and c["year"] == season - 1:
                 t = seasons[pid][s["competition"]]
                 for k in [*STATS, "min"]:
                     pos_tot[position(s["position"])][k] += t[k]
@@ -155,13 +164,14 @@ def prepare(lnb, ref):
         pid: [
             g
             for s in p["seasons"]
-            if comps[s["competition"]]["year"] == SEASON and comps[s["competition"]]["abbrev"] == ref
+            if comps[s["competition"]]["year"] == season and comps[s["competition"]]["abbrev"] == ref
             for g in s["games"]
         ]
         for pid, p in lnb["players"].items()
     }
     return Context(
         ref=ref,
+        season=season,
         comps=comps,
         seasons=seasons,
         coefs=coefs,
@@ -169,7 +179,7 @@ def prepare(lnb, ref):
         all40=per40({k: sum(t[k] for t in pos_tot.values()) for k in [*STATS, "min"]}),
         cur_games=cur_games,
         season_games={
-            pid: {s["competition"]: s["games"] for s in p["seasons"] if comps[s["competition"]]["year"] == SEASON}
+            pid: {s["competition"]: s["games"] for s in p["seasons"] if comps[s["competition"]]["year"] == season}
             for pid, p in lnb["players"].items()
         },
     )
@@ -191,6 +201,7 @@ def rate_players(ctx, roster, cutoff=None):
     """-> {player id (str): {"rating", "gs40", "fill", "data"}} using the current-season games played up to `cutoff`
     (a match_time_utc string, "" = before the season, None = all games), for the stats and the league coefficients."""
     comps, seasons, coefs, pos40 = ctx.comps, ctx.seasons, coefs_at(ctx, cutoff), ctx.pos40
+    past = past_weights(ctx.season)
     rated, out = [], {}
     for team in roster["teams"]:
         for pl in team["players"]:
@@ -201,16 +212,16 @@ def rate_players(ctx, roster, cutoff=None):
             src = {"lnb": defaultdict(float), "esp": defaultdict(float)}  # raw minutes by source and season, for the data page
             for cid, t in seasons.get(pid, {}).items():
                 c = comps[cid]
-                if c["year"] == SEASON or c["year"] in PAST:  # display only: raw minutes, Espoirs apart from the pro leagues
+                if c["year"] == ctx.season or c["year"] in past:  # display only: raw minutes, Espoirs apart from the pro leagues
                     src["esp" if c["abbrev"] in ESPOIRS else "lnb"][c["year"]] += t["min"]
-                if c["year"] in PAST and t["min"] > 0:
+                if c["year"] in past and t["min"] > 0:
                     coef, calibrated = coefs[c["abbrev"]]
-                    w = PAST[c["year"]]
-                    f = coef * age_factor(pl["birth_date"], c["year"])
+                    w = past[c["year"]]
+                    f = coef * age_factor(pl["birth_date"], c["year"], ctx.season)
                     for k in STATS:
                         hist[k] += w * t[k] * 40 * f
                     w_min += w * t["min"]
-                    min_eff += w / 3 * t["min"] * (1 if calibrated else 0.5)
+                    min_eff += w / WEIGHTS[0] * t["min"] * (1 if calibrated else 0.5)
             ref = pos40.get(position(pl["position"])) or ctx.all40
             prior = {k: ((hist[k] / w_min) * min_eff + ref[k] * K) / (min_eff + K) if w_min else ref[k] for k in STATS}
             final = {k: (cur[k] * 40 + prior[k] * K) / (cur["min"] + K) for k in STATS}

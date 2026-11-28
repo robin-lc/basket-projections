@@ -40,9 +40,9 @@ class Calibration(TypedDict):
     team_seasons: int
 
 
-def calibrate(lnb, ref) -> Calibration:
+def calibrate(lnb, ref, season=SEASON) -> Calibration:
     """Game model of the league `ref` (LNB code) from its past seasons: k, h, s (module docstring) and how they fit."""
-    past = [int(cid) for cid, c in lnb["competitions"].items() if c["abbrev"] == ref and c["year"] < SEASON]
+    past = [int(cid) for cid, c in lnb["competitions"].items() if c["abbrev"] == ref and c["year"] < season]
     records = {cid: team_records(cid, lnb) for cid in past}
     xs, ys, home_n, home_w = [], [], 0, 0
     for rec in records.values():
