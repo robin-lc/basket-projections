@@ -159,7 +159,7 @@ function Decisive({
   );
 }
 
-/** Sheet of the selected team: evolution of its probabilities, roster with projected minutes, profile, decisive games. */
+/** Sheet of the selected team: probable final standing over the journées, roster with projected minutes, profile, decisive games. */
 export function TeamSheet(props: Props) {
   const { file, teams, team, onSelect } = props;
   const sorted = [...file.teams].sort((a, b) => a.name.localeCompare(b.name));
@@ -181,7 +181,7 @@ export function TeamSheet(props: Props) {
           ))}
         </select>
       </div>
-      <h3>Évolution des probabilités</h3>
+      <h3>Classement final probable, journée après journée</h3>
       <Evolution file={file} league={props.league} teamId={team.id} teamName={team.name} journee={props.journee} />
       <div className={styles.grid2}>
         <div>

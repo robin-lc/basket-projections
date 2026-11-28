@@ -44,6 +44,32 @@ export function trajectory(file: TeamsFile, id: number): TrajectoryPoint[] {
   }));
 }
 
+/** End-of-season outcomes that do not overlap, best first: together they cover every rank. */
+export const OUTCOMES = ["promotion", "playoffs", "playin", "middle", "relegation"] as const;
+export type Outcome = (typeof OUTCOMES)[number];
+
+/** Probability of each outcome; the zone probabilities are cumulative (1st ⊂ play-off ⊂ play-in). */
+export function outcomeProbabilities(t: TeamSnapshot): Record<Outcome, number> {
+  return {
+    promotion: t.p_promotion,
+    playoffs: Math.max(0, t.p_playoffs - t.p_promotion),
+    playin: Math.max(0, t.p_playin - t.p_playoffs),
+    middle: Math.max(0, 1 - t.p_playin - t.p_relegation),
+    relegation: t.p_relegation,
+  };
+}
+
+/** First and last rank of each outcome, in a league of `n` teams. */
+export function outcomeRanks(zones: TeamsFile["zones"], n: number): Record<Outcome, [number, number]> {
+  return {
+    promotion: [1, zones.promotion],
+    playoffs: [zones.promotion + 1, zones.playoffs],
+    playin: [zones.playoffs + 1, zones.playin],
+    middle: [zones.playin + 1, n - zones.relegation],
+    relegation: [n - zones.relegation + 1, n],
+  };
+}
+
 export function zoneLabels(zones: TeamsFile["zones"], labels: League["labels"]): Record<Zone, string> {
   return {
     promotion: zones.promotion === 1 ? labels.promotion_long : `top ${zones.promotion}`,

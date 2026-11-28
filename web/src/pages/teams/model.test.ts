@@ -1,7 +1,16 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { teamsFileSchema } from "../../data/schema";
-import { journeeLabel, ranksAt, stakesOf, teamsAt, trajectory } from "./model";
+import {
+  OUTCOMES,
+  journeeLabel,
+  outcomeProbabilities,
+  outcomeRanks,
+  ranksAt,
+  stakesOf,
+  teamsAt,
+  trajectory,
+} from "./model";
 
 const file = teamsFileSchema.parse(
   JSON.parse(readFileSync(new URL("../../../public/data/e1/teams.json", import.meta.url), "utf8")),
@@ -21,6 +30,21 @@ describe("teams model", () => {
     const points = trajectory(file, id);
     expect(points.map((p) => p.journee)).toEqual(file.history.map((_, j) => j));
     expect(points.at(-1)?.rank).toBe(ranksAt(file, last).get(id));
+  });
+
+  it("splits the zone probabilities into outcomes covering every rank", () => {
+    for (const t of teamsAt(file, last)) {
+      const p = outcomeProbabilities(t);
+      expect(OUTCOMES.reduce((sum, o) => sum + p[o], 0)).toBeCloseTo(1, 6);
+    }
+    const ranks = outcomeRanks(file.zones, file.teams.length);
+    expect(ranks.promotion[0]).toBe(1);
+    expect(ranks.relegation[1]).toBe(file.teams.length);
+    for (let i = 1; i < OUTCOMES.length; i++) {
+      const prev = OUTCOMES[i - 1];
+      const cur = OUTCOMES[i];
+      if (prev && cur) expect(ranks[cur][0]).toBe(ranks[prev][1] + 1);
+    }
   });
 
   it("labels the journées", () => {
