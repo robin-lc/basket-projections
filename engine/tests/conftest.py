@@ -1,0 +1,105 @@
+"""Shared fixtures: the "mini" league (tests/data/mini, built by tests/data/build_mini.py) and the golden files."""
+
+import copy
+import dataclasses
+import json
+from pathlib import Path
+
+import pytest
+
+from basket_engine import rating
+from basket_engine.league import LEAGUES, Zones
+from basket_engine.projection import project
+
+TESTS = Path(__file__).parent
+MINI = TESTS / "data" / "mini"
+GOLDEN = TESTS / "golden"
+MINI_TODAY = "2026-10-20"  # the day the mini league is looked at: after its journée 4
+
+
+def pytest_addoption(parser):
+    parser.addoption("--update-golden", action="store_true", help="rewrite tests/golden from the current outputs instead of comparing")
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="session")
+def _mini():
+    return {name: load(MINI / f"{name}.json") for name in ("lnb_stats", "roster", "calendar")}
+
+
+@pytest.fixture
+def mini_lnb(_mini):
+    """lnb_stats.json of the mini league. Shared between the tests: the engine only reads it."""
+    return _mini["lnb_stats"]
+
+
+@pytest.fixture
+def mini_roster(_mini):
+    """Roster of the mini league as fetched (not rated). A copy: rating writes into it."""
+    return copy.deepcopy(_mini["roster"])
+
+
+@pytest.fixture
+def mini_schedule(_mini):
+    return _mini["calendar"]["matches"]
+
+
+def mini_league_in(directory):
+    """The mini league: Élite 2's rules on 6 teams, its working files in `directory`."""
+    return dataclasses.replace(
+        LEAGUES["e2"],
+        key="mini",
+        competition_name="MINI",
+        competition=30,
+        zones=Zones(promotion=1, playoffs=2, playin=4, relegation=1),
+        roster=directory / "roster.json",
+        calendar=directory / "calendar.json",
+        teams=directory / "teams.json",
+        sans_stats=directory / "unrated.txt",
+    )
+
+
+@pytest.fixture
+def mini_league(tmp_path):
+    """The mini league, its working files in the test's temporary directory."""
+    return mini_league_in(tmp_path)
+
+
+@pytest.fixture(scope="session")
+def _mini_outputs(_mini):
+    lg = mini_league_in(Path("unused"))  # computed in memory
+    rated = rating.rate(_mini["lnb_stats"], copy.deepcopy(_mini["roster"]), lg.abbrev)
+    teams = project(_mini["lnb_stats"], copy.deepcopy(_mini["roster"]), _mini["calendar"]["matches"], lg, MINI_TODAY)
+    # as read back from their files: JSON turns the integer keys (team ids, seasons) into strings
+    return json.loads(json.dumps(rated)), json.loads(json.dumps(teams))
+
+
+@pytest.fixture
+def mini_rated(_mini_outputs):
+    """The rated roster of the mini league, as read from its file. Computed once: do not modify."""
+    return _mini_outputs[0]
+
+
+@pytest.fixture
+def mini_projection(_mini_outputs):
+    """The teams file of the mini league as of MINI_TODAY, as read from its file. Computed once: do not modify."""
+    return _mini_outputs[1]
+
+
+@pytest.fixture
+def golden(request):
+    """check(name, value): compares `value` (JSON-like, or the text of a .txt) with tests/golden/<name>, as text: key
+    order and number types count. With `owner=True` (test_golden.py), --update-golden rewrites the file instead."""
+
+    def check(name, value, owner=False):
+        path = GOLDEN / name
+        text = value if path.suffix == ".txt" else json.dumps(value, ensure_ascii=False, indent=2)
+        if owner and request.config.getoption("--update-golden"):
+            path.write_text(text, encoding="utf-8")
+            return
+        assert text == path.read_text(encoding="utf-8"), f"{name} differs: see tests/README.md"
+
+    return check

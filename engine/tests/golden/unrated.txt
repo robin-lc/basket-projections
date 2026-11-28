@@ -1,0 +1,39 @@
+Joueurs d'Élite 2 2026/2027 sans note
+=====================================
+10 joueurs sur 49, dont 1 dans la rotation de leur équipe [rotation].
+Seuil : 100 minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; ligues au coefficient provisoire comptées à moitié) + saison en cours.
+Ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.
+
+1. Aucune minute LNB ces 3 dernières saisons (7 joueurs)
+--------------------------------------------------
+
+Alpha
+  - Inconnu Alpha (États-Unis) — dernier club : Club étranger (LEB Oro) (2024-26)
+
+Bravo
+  - Inconnu Bravo (France) — dernier club : Club étranger (LEB Oro) (2024-26)
+
+Charlie
+  - Inconnu Charlie (France) — dernier club : Club étranger (LEB Oro) (2024-26)
+  - Joker Charlie (France) [rotation] — dernier club : Club étranger (G League) (2025-26)
+
+Delta
+  - Inconnu Delta (États-Unis) — dernier club : Club étranger (LEB Oro) (2024-26)
+
+Echo
+  - Inconnu Echo (France) — dernier club : Club étranger (LEB Oro) (2024-26)
+
+Foxtrot
+  - Inconnu Foxtrot (France) — dernier club : Club étranger (LEB Oro) (2024-26)
+
+2. Quelques minutes LNB (3 joueurs)
+------------------------------
+
+Bravo
+  - Espoir Bravo (États-Unis) — 50 min retenues sur 100 — Espoirs Élite 2 2025/2026 : 100 min
+
+Delta
+  - Espoir Delta (France) — 50 min retenues sur 100 — Espoirs Élite 2 2025/2026 : 100 min
+
+Foxtrot
+  - Espoir Foxtrot (France) — 50 min retenues sur 100 — Espoirs Élite 2 2025/2026 : 100 min

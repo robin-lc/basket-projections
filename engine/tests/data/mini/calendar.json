@@ -1,0 +1,244 @@
+{
+ "matches": [
+  {
+   "journee": 1,
+   "time": "2026-09-25T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 106,
+   "away": 101,
+   "venue": "Salle Foxtrot"
+  },
+  {
+   "journee": 1,
+   "time": "2026-09-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 102,
+   "away": 105,
+   "venue": "Salle Bravo"
+  },
+  {
+   "journee": 1,
+   "time": "2026-09-25T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 104,
+   "away": 103,
+   "venue": "Salle Delta"
+  },
+  {
+   "journee": 2,
+   "time": "2026-10-02T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 101,
+   "away": 102,
+   "venue": "Salle Alpha"
+  },
+  {
+   "journee": 2,
+   "time": "2026-10-02T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 106,
+   "away": 103,
+   "venue": "Salle Foxtrot"
+  },
+  {
+   "journee": 2,
+   "time": "2026-10-02T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 104,
+   "away": 105,
+   "venue": "Salle Delta"
+  },
+  {
+   "journee": 3,
+   "time": "2026-10-09T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 103,
+   "away": 101,
+   "venue": "Salle Charlie"
+  },
+  {
+   "journee": 3,
+   "time": "2026-10-09T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 104,
+   "away": 102,
+   "venue": "Salle Delta"
+  },
+  {
+   "journee": 3,
+   "time": "2026-10-18T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 106,
+   "away": 105,
+   "venue": "Salle Foxtrot"
+  },
+  {
+   "journee": 4,
+   "time": "2026-10-16T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 101,
+   "away": 104,
+   "venue": "Salle Alpha"
+  },
+  {
+   "journee": 4,
+   "time": "2026-10-16T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 103,
+   "away": 105,
+   "venue": "Salle Charlie"
+  },
+  {
+   "journee": 4,
+   "time": "2026-10-16T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 106,
+   "away": 102,
+   "venue": "Salle Foxtrot"
+  },
+  {
+   "journee": 5,
+   "time": "2026-10-23T17:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 105,
+   "away": 101,
+   "venue": "Salle Echo"
+  },
+  {
+   "journee": 5,
+   "time": "2026-10-23T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 106,
+   "away": 104,
+   "venue": "Salle Foxtrot"
+  },
+  {
+   "journee": 5,
+   "time": "2026-10-23T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 103,
+   "away": 102,
+   "venue": "Salle Charlie"
+  },
+  {
+   "journee": 6,
+   "time": "2026-10-19T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 101,
+   "away": 106,
+   "venue": "Salle Alpha"
+  },
+  {
+   "journee": 6,
+   "time": "2026-10-30T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 105,
+   "away": 102,
+   "venue": "Salle Echo"
+  },
+  {
+   "journee": 6,
+   "time": "2026-10-30T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 103,
+   "away": 104,
+   "venue": "Salle Charlie"
+  },
+  {
+   "journee": 7,
+   "time": "2026-11-06T17:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 102,
+   "away": 101,
+   "venue": "Salle Bravo"
+  },
+  {
+   "journee": 7,
+   "time": "2026-11-06T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 103,
+   "away": 106,
+   "venue": "Salle Charlie"
+  },
+  {
+   "journee": 7,
+   "time": "2026-11-06T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 105,
+   "away": 104,
+   "venue": "Salle Echo"
+  },
+  {
+   "journee": 8,
+   "time": "2026-11-13T17:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 101,
+   "away": 103,
+   "venue": "Salle Alpha"
+  },
+  {
+   "journee": 8,
+   "time": "2026-11-13T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 102,
+   "away": 104,
+   "venue": "Salle Bravo"
+  },
+  {
+   "journee": 8,
+   "time": "2026-11-13T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 105,
+   "away": 106,
+   "venue": "Salle Echo"
+  },
+  {
+   "journee": 9,
+   "time": "2026-11-20T17:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 104,
+   "away": 101,
+   "venue": "Salle Delta"
+  },
+  {
+   "journee": 9,
+   "time": "2026-11-20T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 105,
+   "away": 103,
+   "venue": "Salle Echo"
+  },
+  {
+   "journee": 9,
+   "time": "2026-11-20T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 102,
+   "away": 106,
+   "venue": "Salle Bravo"
+  },
+  {
+   "journee": 10,
+   "time": "2026-11-27T17:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 101,
+   "away": 105,
+   "venue": "Salle Alpha"
+  },
+  {
+   "journee": 10,
+   "time": "2026-11-27T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 104,
+   "away": 106,
+   "venue": "Salle Delta"
+  },
+  {
+   "journee": 10,
+   "time": "2026-11-27T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 102,
+   "away": 103,
+   "venue": "Salle Bravo"
+  }
+ ]
+}

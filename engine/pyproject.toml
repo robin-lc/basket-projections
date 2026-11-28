@@ -9,7 +9,11 @@ dependencies = []
 basket-engine = "basket_engine.__main__:main"
 
 [dependency-groups]
-dev = ["ruff>=0.14"]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.14",
+]
 
 [build-system]
 requires = ["uv_build>=0.9,<0.12"]
@@ -28,3 +32,18 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "src/basket_engine/unrated.py" = ["E501"]  # the report's own text lines
+"tests/*" = ["RUF012"]  # class constants of the test classes: shared read-only data
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "--import-mode=importlib"]
+xfail_strict = true
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+source = ["basket_engine"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

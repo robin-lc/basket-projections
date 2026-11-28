@@ -1,0 +1,590 @@
+{
+ "season": "2026/2027",
+ "competition": "MINI",
+ "teams": [
+  {
+   "id": 101,
+   "name": "Alpha",
+   "code": "ALP",
+   "players": [
+    {
+     "id": 10100,
+     "first_name": "Joueur0",
+     "last_name": "Alpha",
+     "number": "4",
+     "position": "2 - Arrière",
+     "birth_date": "2001-01-15",
+     "height_cm": 200,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10101,
+     "first_name": "Joueur1",
+     "last_name": "Alpha",
+     "number": "5",
+     "position": "3 - Ailier",
+     "birth_date": "1992-02-15",
+     "height_cm": 201,
+     "nationality": "États-Unis",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10102,
+     "first_name": "Joueur2",
+     "last_name": "Alpha",
+     "number": "6",
+     "position": "4 - Ailier fort",
+     "birth_date": "1999-03-15",
+     "height_cm": 202,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10103,
+     "first_name": "Joueur3",
+     "last_name": "Alpha",
+     "number": "7",
+     "position": "5 - Pivot",
+     "birth_date": "1990-04-15",
+     "height_cm": 203,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10104,
+     "first_name": "Joueur4",
+     "last_name": "Alpha",
+     "number": "8",
+     "position": "1 - Meneur",
+     "birth_date": "1997-05-15",
+     "height_cm": 204,
+     "nationality": "États-Unis",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10105,
+     "first_name": "Joueur5",
+     "last_name": "Alpha",
+     "number": "9",
+     "position": "2 - Arrière",
+     "birth_date": "2004-06-15",
+     "height_cm": 205,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10106,
+     "first_name": "Espoir",
+     "last_name": "Alpha",
+     "number": "30",
+     "position": "2 - Arrière",
+     "birth_date": "2007-05-05",
+     "height_cm": 206,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10107,
+     "first_name": "Inconnu",
+     "last_name": "Alpha",
+     "number": "40",
+     "position": null,
+     "birth_date": null,
+     "height_cm": 207,
+     "nationality": "États-Unis",
+     "since": "2026-08-15"
+    }
+   ]
+  },
+  {
+   "id": 102,
+   "name": "Bravo",
+   "code": "BRA",
+   "players": [
+    {
+     "id": 10200,
+     "first_name": "Joueur0",
+     "last_name": "Bravo",
+     "number": "4",
+     "position": "3 - Ailier",
+     "birth_date": "1997-01-15",
+     "height_cm": 180,
+     "nationality": "États-Unis",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10201,
+     "first_name": "Joueur1",
+     "last_name": "Bravo",
+     "number": "5",
+     "position": "4 - Ailier fort",
+     "birth_date": "2004-02-15",
+     "height_cm": 181,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10202,
+     "first_name": "Joueur2",
+     "last_name": "Bravo",
+     "number": "6",
+     "position": "5 - Pivot",
+     "birth_date": "1995-03-15",
+     "height_cm": 182,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10203,
+     "first_name": "Joueur3",
+     "last_name": "Bravo",
+     "number": "7",
+     "position": "1 - Meneur",
+     "birth_date": "2002-04-15",
+     "height_cm": 183,
+     "nationality": "États-Unis",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10204,
+     "first_name": "Joueur4",
+     "last_name": "Bravo",
+     "number": "8",
+     "position": "2 - Arrière",
+     "birth_date": "1993-05-15",
+     "height_cm": 184,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10205,
+     "first_name": "Joueur5",
+     "last_name": "Bravo",
+     "number": "9",
+     "position": "3 - Ailier",
+     "birth_date": "2000-06-15",
+     "height_cm": 185,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10206,
+     "first_name": "Espoir",
+     "last_name": "Bravo",
+     "number": "30",
+     "position": "2 - Arrière",
+     "birth_date": "2007-05-05",
+     "height_cm": 186,
+     "nationality": "États-Unis",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10207,
+     "first_name": "Inconnu",
+     "last_name": "Bravo",
+     "number": "40",
+     "position": "4 - Ailier fort",
+     "birth_date": null,
+     "height_cm": 187,
+     "nationality": "France",
+     "since": "2026-08-15"
+    }
+   ]
+  },
+  {
+   "id": 103,
+   "name": "Charlie",
+   "code": "CHA",
+   "players": [
+    {
+     "id": 10300,
+     "first_name": "Joueur0",
+     "last_name": "Charlie",
+     "number": "4",
+     "position": "4 - Ailier fort",
+     "birth_date": "1993-01-15",
+     "height_cm": 190,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10301,
+     "first_name": "Joueur1",
+     "last_name": "Charlie",
+     "number": "5",
+     "position": "5 - Pivot",
+     "birth_date": "2000-02-15",
+     "height_cm": 191,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10302,
+     "first_name": "Joueur2",
+     "last_name": "Charlie",
+     "number": "6",
+     "position": "1 - Meneur",
+     "birth_date": "1991-03-15",
+     "height_cm": 192,
+     "nationality": "États-Unis",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10303,
+     "first_name": "Joueur3",
+     "last_name": "Charlie",
+     "number": "7",
+     "position": "2 - Arrière",
+     "birth_date": "1998-04-15",
+     "height_cm": 193,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10304,
+     "first_name": "Joueur4",
+     "last_name": "Charlie",
+     "number": "8",
+     "position": "3 - Ailier",
+     "birth_date": "1989-05-15",
+     "height_cm": 194,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10305,
+     "first_name": "Joueur5",
+     "last_name": "Charlie",
+     "number": "9",
+     "position": "4 - Ailier fort",
+     "birth_date": "1996-06-15",
+     "height_cm": 195,
+     "nationality": "États-Unis",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10306,
+     "first_name": "Espoir",
+     "last_name": "Charlie",
+     "number": "30",
+     "position": "2 - Arrière",
+     "birth_date": "2007-05-05",
+     "height_cm": 196,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10307,
+     "first_name": "Inconnu",
+     "last_name": "Charlie",
+     "number": "40",
+     "position": null,
+     "birth_date": null,
+     "height_cm": 197,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10360,
+     "first_name": "Joker",
+     "last_name": "Charlie",
+     "number": "99",
+     "position": "5 - Pivot",
+     "birth_date": "1995-09-09",
+     "height_cm": 190,
+     "nationality": "France",
+     "since": "2026-10-06",
+     "until": "2026-11-30",
+     "joker": true
+    }
+   ]
+  },
+  {
+   "id": 104,
+   "name": "Delta",
+   "code": "DEL",
+   "players": [
+    {
+     "id": 10400,
+     "first_name": "Joueur0",
+     "last_name": "Delta",
+     "number": "4",
+     "position": "5 - Pivot",
+     "birth_date": "1989-01-15",
+     "height_cm": 200,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10401,
+     "first_name": "Joueur1",
+     "last_name": "Delta",
+     "number": "5",
+     "position": "1 - Meneur",
+     "birth_date": "1996-02-15",
+     "height_cm": 201,
+     "nationality": "États-Unis",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10402,
+     "first_name": "Joueur2",
+     "last_name": "Delta",
+     "number": "6",
+     "position": "2 - Arrière",
+     "birth_date": "2003-03-15",
+     "height_cm": 202,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10403,
+     "first_name": "Joueur3",
+     "last_name": "Delta",
+     "number": "7",
+     "position": "3 - Ailier",
+     "birth_date": "1994-04-15",
+     "height_cm": 203,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10404,
+     "first_name": "Joueur4",
+     "last_name": "Delta",
+     "number": "8",
+     "position": "4 - Ailier fort",
+     "birth_date": "2001-05-15",
+     "height_cm": 204,
+     "nationality": "États-Unis",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10405,
+     "first_name": "Joueur5",
+     "last_name": "Delta",
+     "number": "9",
+     "position": "5 - Pivot",
+     "birth_date": "1992-06-15",
+     "height_cm": 205,
+     "nationality": "France",
+     "since": "2026-08-15",
+     "until": "2026-10-05"
+    },
+    {
+     "id": 10406,
+     "first_name": "Espoir",
+     "last_name": "Delta",
+     "number": "30",
+     "position": "2 - Arrière",
+     "birth_date": "2007-05-05",
+     "height_cm": 206,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10407,
+     "first_name": "Inconnu",
+     "last_name": "Delta",
+     "number": "40",
+     "position": "4 - Ailier fort",
+     "birth_date": null,
+     "height_cm": 207,
+     "nationality": "États-Unis",
+     "since": "2026-08-15"
+    }
+   ]
+  },
+  {
+   "id": 105,
+   "name": "Echo",
+   "code": "ECH",
+   "players": [
+    {
+     "id": 10500,
+     "first_name": "Joueur0",
+     "last_name": "Echo",
+     "number": "4",
+     "position": "1 - Meneur",
+     "birth_date": "2001-01-15",
+     "height_cm": 180,
+     "nationality": "États-Unis",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10501,
+     "first_name": "Joueur1",
+     "last_name": "Echo",
+     "number": "5",
+     "position": "2 - Arrière",
+     "birth_date": "1992-02-15",
+     "height_cm": 181,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10502,
+     "first_name": "Joueur2",
+     "last_name": "Echo",
+     "number": "6",
+     "position": "3 - Ailier",
+     "birth_date": "1999-03-15",
+     "height_cm": 182,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10504,
+     "first_name": "Joueur4",
+     "last_name": "Echo",
+     "number": "8",
+     "position": "5 - Pivot",
+     "birth_date": "1997-05-15",
+     "height_cm": 184,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10505,
+     "first_name": "Joueur5",
+     "last_name": "Echo",
+     "number": "9",
+     "position": "1 - Meneur",
+     "birth_date": "2004-06-15",
+     "height_cm": 185,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10506,
+     "first_name": "Espoir",
+     "last_name": "Echo",
+     "number": "30",
+     "position": "2 - Arrière",
+     "birth_date": "2007-05-05",
+     "height_cm": 186,
+     "nationality": "États-Unis",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10507,
+     "first_name": "Inconnu",
+     "last_name": "Echo",
+     "number": "40",
+     "position": null,
+     "birth_date": null,
+     "height_cm": 187,
+     "nationality": "France",
+     "since": "2026-08-15"
+    }
+   ]
+  },
+  {
+   "id": 106,
+   "name": "Foxtrot",
+   "code": "FOX",
+   "players": [
+    {
+     "id": 10600,
+     "first_name": "Joueur0",
+     "last_name": "Foxtrot",
+     "number": "4",
+     "position": "2 - Arrière",
+     "birth_date": "1997-01-15",
+     "height_cm": 190,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10601,
+     "first_name": "Joueur1",
+     "last_name": "Foxtrot",
+     "number": "5",
+     "position": "3 - Ailier",
+     "birth_date": "2004-02-15",
+     "height_cm": 191,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10602,
+     "first_name": "Joueur2",
+     "last_name": "Foxtrot",
+     "number": "6",
+     "position": "4 - Ailier fort",
+     "birth_date": "1995-03-15",
+     "height_cm": 192,
+     "nationality": "États-Unis",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10603,
+     "first_name": "Joueur3",
+     "last_name": "Foxtrot",
+     "number": "7",
+     "position": "5 - Pivot",
+     "birth_date": "2002-04-15",
+     "height_cm": 193,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10604,
+     "first_name": "Joueur4",
+     "last_name": "Foxtrot",
+     "number": "8",
+     "position": "1 - Meneur",
+     "birth_date": "1993-05-15",
+     "height_cm": 194,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10605,
+     "first_name": "Joueur5",
+     "last_name": "Foxtrot",
+     "number": "9",
+     "position": "2 - Arrière",
+     "birth_date": "2000-06-15",
+     "height_cm": 195,
+     "nationality": "États-Unis",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10606,
+     "first_name": "Espoir",
+     "last_name": "Foxtrot",
+     "number": "30",
+     "position": "2 - Arrière",
+     "birth_date": "2007-05-05",
+     "height_cm": 196,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10607,
+     "first_name": "Inconnu",
+     "last_name": "Foxtrot",
+     "number": "40",
+     "position": "4 - Ailier fort",
+     "birth_date": null,
+     "height_cm": 197,
+     "nationality": "France",
+     "since": "2026-08-15"
+    },
+    {
+     "id": 10503,
+     "first_name": "Joueur3",
+     "last_name": "Echo",
+     "number": "7",
+     "position": "4 - Ailier fort",
+     "birth_date": "1990-04-15",
+     "height_cm": 183,
+     "nationality": "États-Unis",
+     "since": "2026-10-06"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1542 @@
+{
+  "season": "2026/2027",
+  "competition": "MINI",
+  "teams": [
+    {
+      "id": 101,
+      "name": "Alpha",
+      "code": "ALP",
+      "players": [
+        {
+          "id": 10100,
+          "first_name": "Joueur0",
+          "last_name": "Alpha",
+          "number": "4",
+          "position": "2 - Arrière",
+          "birth_date": "2001-01-15",
+          "height_cm": 200,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 100,
+            "tir": 100,
+            "creation": 82,
+            "rebond": 100,
+            "defense": 89,
+            "minutes_2026": 40,
+            "fiabilite": 0.76,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 395,
+              "2025": 378,
+              "2026": 40
+            },
+            "esp": {},
+            "eff": 642,
+            "cur": 40
+          },
+          "gs40": 20.67,
+          "fill": 20.67
+        },
+        {
+          "id": 10101,
+          "first_name": "Joueur1",
+          "last_name": "Alpha",
+          "number": "5",
+          "position": "3 - Ailier",
+          "birth_date": "1992-02-15",
+          "height_cm": 201,
+          "nationality": "États-Unis",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 89,
+            "tir": 87,
+            "creation": 84,
+            "rebond": 76,
+            "defense": 55,
+            "minutes_2026": 219,
+            "fiabilite": 0.84,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 372,
+              "2025": 356,
+              "2026": 219
+            },
+            "esp": {},
+            "eff": 604,
+            "cur": 219
+          },
+          "gs40": 15.95,
+          "fill": 15.95
+        },
+        {
+          "id": 10102,
+          "first_name": "Joueur2",
+          "last_name": "Alpha",
+          "number": "6",
+          "position": "4 - Ailier fort",
+          "birth_date": "1999-03-15",
+          "height_cm": 202,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 74,
+            "tir": 61,
+            "creation": 100,
+            "rebond": 95,
+            "defense": 97,
+            "minutes_2026": 206,
+            "fiabilite": 0.81,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 349,
+              "2025": 480,
+              "2026": 206
+            },
+            "esp": {},
+            "eff": 473,
+            "cur": 206
+          },
+          "gs40": 14.54,
+          "fill": 14.54
+        },
+        {
+          "id": 10103,
+          "first_name": "Joueur3",
+          "last_name": "Alpha",
+          "number": "7",
+          "position": "5 - Pivot",
+          "birth_date": "1990-04-15",
+          "height_cm": 203,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 95,
+            "tir": 95,
+            "creation": 97,
+            "rebond": 71,
+            "defense": 53,
+            "minutes_2026": 193,
+            "fiabilite": 0.82,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 326,
+              "2025": 334,
+              "2026": 193
+            },
+            "esp": {},
+            "eff": 551,
+            "cur": 193
+          },
+          "gs40": 18.55,
+          "fill": 18.55
+        },
+        {
+          "id": 10104,
+          "first_name": "Joueur4",
+          "last_name": "Alpha",
+          "number": "8",
+          "position": "1 - Meneur",
+          "birth_date": "1997-05-15",
+          "height_cm": 204,
+          "nationality": "États-Unis",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 53,
+            "tir": 53,
+            "creation": 50,
+            "rebond": 47,
+            "defense": 24,
+            "minutes_2026": 180,
+            "fiabilite": 0.81,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 302,
+              "2025": 312,
+              "2026": 180
+            },
+            "esp": {},
+            "eff": 513,
+            "cur": 180
+          },
+          "gs40": 12.14,
+          "fill": 12.14
+        },
+        {
+          "id": 10105,
+          "first_name": "Joueur5",
+          "last_name": "Alpha",
+          "number": "9",
+          "position": "2 - Arrière",
+          "birth_date": "2004-06-15",
+          "height_cm": 205,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 34,
+            "tir": 45,
+            "creation": 0,
+            "rebond": 50,
+            "defense": 26,
+            "minutes_2026": 164,
+            "fiabilite": 0.71,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2025": 268,
+              "2026": 164
+            },
+            "esp": {},
+            "eff": 268,
+            "cur": 164
+          },
+          "gs40": 10.21,
+          "fill": 10.21
+        },
+        {
+          "id": 10106,
+          "first_name": "Espoir",
+          "last_name": "Alpha",
+          "number": "30",
+          "position": "2 - Arrière",
+          "birth_date": "2007-05-05",
+          "height_cm": 206,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 18,
+            "tir": 18,
+            "creation": 11,
+            "rebond": 8,
+            "defense": 8,
+            "minutes_2026": 0,
+            "fiabilite": 0.47,
+            "provisoire": true
+          },
+          "data": {
+            "lnb": {},
+            "esp": {
+              "2025": 450,
+              "2026": 84
+            },
+            "eff": 225,
+            "cur": 0
+          },
+          "gs40": 9.08,
+          "fill": 9.08
+        },
+        {
+          "id": 10107,
+          "first_name": "Inconnu",
+          "last_name": "Alpha",
+          "number": "40",
+          "position": null,
+          "birth_date": null,
+          "height_cm": 207,
+          "nationality": "États-Unis",
+          "since": "2026-08-15",
+          "rating": null,
+          "data": {
+            "lnb": {},
+            "esp": {},
+            "eff": 0,
+            "cur": 0
+          },
+          "gs40": null,
+          "fill": 12.42
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "name": "Bravo",
+      "code": "BRA",
+      "players": [
+        {
+          "id": 10200,
+          "first_name": "Joueur0",
+          "last_name": "Bravo",
+          "number": "4",
+          "position": "3 - Ailier",
+          "birth_date": "1997-01-15",
+          "height_cm": 180,
+          "nationality": "États-Unis",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 71,
+            "tir": 63,
+            "creation": 55,
+            "rebond": 92,
+            "defense": 82,
+            "minutes_2026": 173,
+            "fiabilite": 0.83,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 372,
+              "2025": 372,
+              "2026": 173
+            },
+            "esp": {},
+            "eff": 620,
+            "cur": 173
+          },
+          "gs40": 14.41,
+          "fill": 14.41
+        },
+        {
+          "id": 10201,
+          "first_name": "Joueur1",
+          "last_name": "Bravo",
+          "number": "5",
+          "position": "4 - Ailier fort",
+          "birth_date": "2004-02-15",
+          "height_cm": 181,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 97,
+            "tir": 97,
+            "creation": 89,
+            "rebond": 97,
+            "defense": 100,
+            "minutes_2026": 40,
+            "fiabilite": 0.76,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 395,
+              "2025": 395,
+              "2026": 40
+            },
+            "esp": {},
+            "eff": 659,
+            "cur": 40
+          },
+          "gs40": 20.05,
+          "fill": 20.05
+        },
+        {
+          "id": 10202,
+          "first_name": "Joueur2",
+          "last_name": "Bravo",
+          "number": "6",
+          "position": "5 - Pivot",
+          "birth_date": "1995-03-15",
+          "height_cm": 182,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 61,
+            "tir": 71,
+            "creation": 47,
+            "rebond": 79,
+            "defense": 92,
+            "minutes_2026": 163,
+            "fiabilite": 0.79,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 349,
+              "2025": 480,
+              "2026": 163
+            },
+            "esp": {},
+            "eff": 473,
+            "cur": 163
+          },
+          "gs40": 13.95,
+          "fill": 13.95
+        },
+        {
+          "id": 10203,
+          "first_name": "Joueur3",
+          "last_name": "Bravo",
+          "number": "7",
+          "position": "1 - Meneur",
+          "birth_date": "2002-04-15",
+          "height_cm": 183,
+          "nationality": "États-Unis",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 39,
+            "tir": 42,
+            "creation": 87,
+            "rebond": 21,
+            "defense": 47,
+            "minutes_2026": 153,
+            "fiabilite": 0.81,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 326,
+              "2025": 349,
+              "2026": 153
+            },
+            "esp": {},
+            "eff": 566,
+            "cur": 153
+          },
+          "gs40": 11.1,
+          "fill": 11.1
+        },
+        {
+          "id": 10204,
+          "first_name": "Joueur4",
+          "last_name": "Bravo",
+          "number": "8",
+          "position": "2 - Arrière",
+          "birth_date": "1993-05-15",
+          "height_cm": 184,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 26,
+            "tir": 32,
+            "creation": 61,
+            "rebond": 18,
+            "defense": 5,
+            "minutes_2026": 142,
+            "fiabilite": 0.79,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 302,
+              "2025": 326,
+              "2026": 142
+            },
+            "esp": {},
+            "eff": 527,
+            "cur": 142
+          },
+          "gs40": 9.74,
+          "fill": 9.74
+        },
+        {
+          "id": 10205,
+          "first_name": "Joueur5",
+          "last_name": "Bravo",
+          "number": "9",
+          "position": "3 - Ailier",
+          "birth_date": "2000-06-15",
+          "height_cm": 185,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 11,
+            "tir": 0,
+            "creation": 53,
+            "rebond": 29,
+            "defense": 34,
+            "minutes_2026": 130,
+            "fiabilite": 0.67,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2025": 256,
+              "2026": 130
+            },
+            "esp": {},
+            "eff": 256,
+            "cur": 130
+          },
+          "gs40": 8.36,
+          "fill": 8.36
+        },
+        {
+          "id": 10206,
+          "first_name": "Espoir",
+          "last_name": "Bravo",
+          "number": "30",
+          "position": "2 - Arrière",
+          "birth_date": "2007-05-05",
+          "height_cm": 186,
+          "nationality": "États-Unis",
+          "since": "2026-08-15",
+          "rating": null,
+          "data": {
+            "lnb": {},
+            "esp": {
+              "2025": 100,
+              "2026": 84
+            },
+            "eff": 50,
+            "cur": 0
+          },
+          "gs40": null,
+          "fill": 12.61
+        },
+        {
+          "id": 10207,
+          "first_name": "Inconnu",
+          "last_name": "Bravo",
+          "number": "40",
+          "position": "4 - Ailier fort",
+          "birth_date": null,
+          "height_cm": 187,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": null,
+          "data": {
+            "lnb": {},
+            "esp": {},
+            "eff": 0,
+            "cur": 0
+          },
+          "gs40": null,
+          "fill": 12.58
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "name": "Charlie",
+      "code": "CHA",
+      "players": [
+        {
+          "id": 10300,
+          "first_name": "Joueur0",
+          "last_name": "Charlie",
+          "number": "4",
+          "position": "4 - Ailier fort",
+          "birth_date": "1993-01-15",
+          "height_cm": 190,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 66,
+            "tir": 68,
+            "creation": 45,
+            "rebond": 84,
+            "defense": 95,
+            "minutes_2026": 151,
+            "fiabilite": 0.83,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 395,
+              "2025": 379,
+              "2026": 151
+            },
+            "esp": {},
+            "eff": 642,
+            "cur": 151
+          },
+          "gs40": 14.08,
+          "fill": 14.08
+        },
+        {
+          "id": 10301,
+          "first_name": "Joueur1",
+          "last_name": "Charlie",
+          "number": "5",
+          "position": "5 - Pivot",
+          "birth_date": "2000-02-15",
+          "height_cm": 191,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 92,
+            "tir": 92,
+            "creation": 95,
+            "rebond": 87,
+            "defense": 74,
+            "minutes_2026": 142,
+            "fiabilite": 0.81,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 372,
+              "2025": 356,
+              "2026": 142
+            },
+            "esp": {},
+            "eff": 604,
+            "cur": 142
+          },
+          "gs40": 17.09,
+          "fill": 17.09
+        },
+        {
+          "id": 10302,
+          "first_name": "Joueur2",
+          "last_name": "Charlie",
+          "number": "6",
+          "position": "1 - Meneur",
+          "birth_date": "1991-03-15",
+          "height_cm": 192,
+          "nationality": "États-Unis",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 79,
+            "tir": 79,
+            "creation": 68,
+            "rebond": 74,
+            "defense": 68,
+            "minutes_2026": 129,
+            "fiabilite": 0.77,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 349,
+              "2025": 480,
+              "2026": 129
+            },
+            "esp": {},
+            "eff": 473,
+            "cur": 129
+          },
+          "gs40": 15.04,
+          "fill": 15.04
+        },
+        {
+          "id": 10303,
+          "first_name": "Joueur3",
+          "last_name": "Charlie",
+          "number": "7",
+          "position": "2 - Arrière",
+          "birth_date": "1998-04-15",
+          "height_cm": 193,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 63,
+            "tir": 66,
+            "creation": 32,
+            "rebond": 63,
+            "defense": 76,
+            "minutes_2026": 120,
+            "fiabilite": 0.79,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 326,
+              "2025": 323,
+              "2026": 120
+            },
+            "esp": {},
+            "eff": 540,
+            "cur": 120
+          },
+          "gs40": 14.04,
+          "fill": 14.04
+        },
+        {
+          "id": 10304,
+          "first_name": "Joueur4",
+          "last_name": "Charlie",
+          "number": "8",
+          "position": "3 - Ailier",
+          "birth_date": "1989-05-15",
+          "height_cm": 194,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 45,
+            "tir": 37,
+            "creation": 66,
+            "rebond": 42,
+            "defense": 13,
+            "minutes_2026": 107,
+            "fiabilite": 0.77,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 302,
+              "2025": 301,
+              "2026": 107
+            },
+            "esp": {},
+            "eff": 503,
+            "cur": 107
+          },
+          "gs40": 11.28,
+          "fill": 11.28
+        },
+        {
+          "id": 10305,
+          "first_name": "Joueur5",
+          "last_name": "Charlie",
+          "number": "9",
+          "position": "4 - Ailier fort",
+          "birth_date": "1996-06-15",
+          "height_cm": 195,
+          "nationality": "États-Unis",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 5,
+            "tir": 5,
+            "creation": 16,
+            "rebond": 39,
+            "defense": 84,
+            "minutes_2026": 85,
+            "fiabilite": 0.6,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2025": 213,
+              "2026": 85
+            },
+            "esp": {},
+            "eff": 213,
+            "cur": 85
+          },
+          "gs40": 8.19,
+          "fill": 8.19
+        },
+        {
+          "id": 10306,
+          "first_name": "Espoir",
+          "last_name": "Charlie",
+          "number": "30",
+          "position": "2 - Arrière",
+          "birth_date": "2007-05-05",
+          "height_cm": 196,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 16,
+            "tir": 26,
+            "creation": 5,
+            "rebond": 16,
+            "defense": 3,
+            "minutes_2026": 0,
+            "fiabilite": 0.47,
+            "provisoire": true
+          },
+          "data": {
+            "lnb": {},
+            "esp": {
+              "2025": 450,
+              "2026": 84
+            },
+            "eff": 225,
+            "cur": 0
+          },
+          "gs40": 9.08,
+          "fill": 9.08
+        },
+        {
+          "id": 10307,
+          "first_name": "Inconnu",
+          "last_name": "Charlie",
+          "number": "40",
+          "position": null,
+          "birth_date": null,
+          "height_cm": 197,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": null,
+          "data": {
+            "lnb": {},
+            "esp": {},
+            "eff": 0,
+            "cur": 0
+          },
+          "gs40": null,
+          "fill": 12.42
+        },
+        {
+          "id": 10360,
+          "first_name": "Joker",
+          "last_name": "Charlie",
+          "number": "99",
+          "position": "5 - Pivot",
+          "birth_date": "1995-09-09",
+          "height_cm": 190,
+          "nationality": "France",
+          "since": "2026-10-06",
+          "until": "2026-11-30",
+          "joker": true,
+          "rating": null,
+          "data": {
+            "lnb": {
+              "2026": 64
+            },
+            "esp": {},
+            "eff": 0,
+            "cur": 64
+          },
+          "gs40": null,
+          "fill": 13.94
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "name": "Delta",
+      "code": "DEL",
+      "players": [
+        {
+          "id": 10400,
+          "first_name": "Joueur0",
+          "last_name": "Delta",
+          "number": "4",
+          "position": "5 - Pivot",
+          "birth_date": "1989-01-15",
+          "height_cm": 200,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 68,
+            "tir": 76,
+            "creation": 76,
+            "rebond": 45,
+            "defense": 66,
+            "minutes_2026": 170,
+            "fiabilite": 0.84,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 395,
+              "2025": 395,
+              "2026": 170
+            },
+            "esp": {},
+            "eff": 659,
+            "cur": 170
+          },
+          "gs40": 14.37,
+          "fill": 14.37
+        },
+        {
+          "id": 10401,
+          "first_name": "Joueur1",
+          "last_name": "Delta",
+          "number": "5",
+          "position": "1 - Meneur",
+          "birth_date": "1996-02-15",
+          "height_cm": 201,
+          "nationality": "États-Unis",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 58,
+            "tir": 58,
+            "creation": 74,
+            "rebond": 66,
+            "defense": 87,
+            "minutes_2026": 160,
+            "fiabilite": 0.82,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 372,
+              "2025": 372,
+              "2026": 160
+            },
+            "esp": {},
+            "eff": 620,
+            "cur": 160
+          },
+          "gs40": 12.89,
+          "fill": 12.89
+        },
+        {
+          "id": 10402,
+          "first_name": "Joueur2",
+          "last_name": "Delta",
+          "number": "6",
+          "position": "2 - Arrière",
+          "birth_date": "2003-03-15",
+          "height_cm": 202,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 76,
+            "tir": 74,
+            "creation": 58,
+            "rebond": 82,
+            "defense": 58,
+            "minutes_2026": 150,
+            "fiabilite": 0.78,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 349,
+              "2025": 480,
+              "2026": 150
+            },
+            "esp": {},
+            "eff": 473,
+            "cur": 150
+          },
+          "gs40": 14.78,
+          "fill": 14.78
+        },
+        {
+          "id": 10403,
+          "first_name": "Joueur3",
+          "last_name": "Delta",
+          "number": "7",
+          "position": "3 - Ailier",
+          "birth_date": "1994-04-15",
+          "height_cm": 203,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 42,
+            "tir": 34,
+            "creation": 63,
+            "rebond": 32,
+            "defense": 32,
+            "minutes_2026": 140,
+            "fiabilite": 0.8,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 326,
+              "2025": 349,
+              "2026": 140
+            },
+            "esp": {},
+            "eff": 566,
+            "cur": 140
+          },
+          "gs40": 11.22,
+          "fill": 11.22
+        },
+        {
+          "id": 10404,
+          "first_name": "Joueur4",
+          "last_name": "Delta",
+          "number": "8",
+          "position": "4 - Ailier fort",
+          "birth_date": "2001-05-15",
+          "height_cm": 204,
+          "nationality": "États-Unis",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 24,
+            "tir": 16,
+            "creation": 39,
+            "rebond": 24,
+            "defense": 63,
+            "minutes_2026": 130,
+            "fiabilite": 0.79,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 302,
+              "2025": 326,
+              "2026": 130
+            },
+            "esp": {},
+            "eff": 527,
+            "cur": 130
+          },
+          "gs40": 9.68,
+          "fill": 9.68
+        },
+        {
+          "id": 10405,
+          "first_name": "Joueur5",
+          "last_name": "Delta",
+          "number": "9",
+          "position": "5 - Pivot",
+          "birth_date": "1992-06-15",
+          "height_cm": 205,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "until": "2026-10-05",
+          "rating": {
+            "global": 3,
+            "tir": 13,
+            "creation": 26,
+            "rebond": 13,
+            "defense": 21,
+            "minutes_2026": 51,
+            "fiabilite": 0.62,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2025": 302,
+              "2026": 51
+            },
+            "esp": {},
+            "eff": 302,
+            "cur": 51
+          },
+          "gs40": 8.11,
+          "fill": 8.11
+        },
+        {
+          "id": 10406,
+          "first_name": "Espoir",
+          "last_name": "Delta",
+          "number": "30",
+          "position": "2 - Arrière",
+          "birth_date": "2007-05-05",
+          "height_cm": 206,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": null,
+          "data": {
+            "lnb": {},
+            "esp": {
+              "2025": 100,
+              "2026": 84
+            },
+            "eff": 50,
+            "cur": 0
+          },
+          "gs40": null,
+          "fill": 12.64
+        },
+        {
+          "id": 10407,
+          "first_name": "Inconnu",
+          "last_name": "Delta",
+          "number": "40",
+          "position": "4 - Ailier fort",
+          "birth_date": null,
+          "height_cm": 207,
+          "nationality": "États-Unis",
+          "since": "2026-08-15",
+          "rating": null,
+          "data": {
+            "lnb": {},
+            "esp": {},
+            "eff": 0,
+            "cur": 0
+          },
+          "gs40": null,
+          "fill": 12.58
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "name": "Echo",
+      "code": "ECH",
+      "players": [
+        {
+          "id": 10500,
+          "first_name": "Joueur0",
+          "last_name": "Echo",
+          "number": "4",
+          "position": "1 - Meneur",
+          "birth_date": "2001-01-15",
+          "height_cm": 180,
+          "nationality": "États-Unis",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 82,
+            "tir": 82,
+            "creation": 79,
+            "rebond": 61,
+            "defense": 61,
+            "minutes_2026": 170,
+            "fiabilite": 0.84,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 395,
+              "2025": 395,
+              "2026": 170
+            },
+            "esp": {},
+            "eff": 659,
+            "cur": 170
+          },
+          "gs40": 15.42,
+          "fill": 15.42
+        },
+        {
+          "id": 10501,
+          "first_name": "Joueur1",
+          "last_name": "Echo",
+          "number": "5",
+          "position": "2 - Arrière",
+          "birth_date": "1992-02-15",
+          "height_cm": 181,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 87,
+            "tir": 89,
+            "creation": 92,
+            "rebond": 53,
+            "defense": 50,
+            "minutes_2026": 160,
+            "fiabilite": 0.82,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 372,
+              "2025": 372,
+              "2026": 160
+            },
+            "esp": {},
+            "eff": 620,
+            "cur": 160
+          },
+          "gs40": 15.93,
+          "fill": 15.93
+        },
+        {
+          "id": 10502,
+          "first_name": "Joueur2",
+          "last_name": "Echo",
+          "number": "6",
+          "position": "3 - Ailier",
+          "birth_date": "1999-03-15",
+          "height_cm": 182,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 55,
+            "tir": 47,
+            "creation": 71,
+            "rebond": 55,
+            "defense": 39,
+            "minutes_2026": 150,
+            "fiabilite": 0.78,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 349,
+              "2025": 480,
+              "2026": 150
+            },
+            "esp": {},
+            "eff": 473,
+            "cur": 150
+          },
+          "gs40": 12.54,
+          "fill": 12.54
+        },
+        {
+          "id": 10504,
+          "first_name": "Joueur4",
+          "last_name": "Echo",
+          "number": "8",
+          "position": "5 - Pivot",
+          "birth_date": "1997-05-15",
+          "height_cm": 184,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 0,
+            "tir": 3,
+            "creation": 24,
+            "rebond": 34,
+            "defense": 11,
+            "minutes_2026": 135,
+            "fiabilite": 0.79,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 302,
+              "2025": 326,
+              "2026": 135
+            },
+            "esp": {},
+            "eff": 527,
+            "cur": 135
+          },
+          "gs40": 7.8,
+          "fill": 7.8
+        },
+        {
+          "id": 10505,
+          "first_name": "Joueur5",
+          "last_name": "Echo",
+          "number": "9",
+          "position": "1 - Meneur",
+          "birth_date": "2004-06-15",
+          "height_cm": 185,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 13,
+            "tir": 21,
+            "creation": 21,
+            "rebond": 0,
+            "defense": 18,
+            "minutes_2026": 120,
+            "fiabilite": 0.67,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2025": 256,
+              "2026": 120
+            },
+            "esp": {},
+            "eff": 256,
+            "cur": 120
+          },
+          "gs40": 8.77,
+          "fill": 8.77
+        },
+        {
+          "id": 10506,
+          "first_name": "Espoir",
+          "last_name": "Echo",
+          "number": "30",
+          "position": "2 - Arrière",
+          "birth_date": "2007-05-05",
+          "height_cm": 186,
+          "nationality": "États-Unis",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 8,
+            "tir": 11,
+            "creation": 3,
+            "rebond": 5,
+            "defense": 0,
+            "minutes_2026": 0,
+            "fiabilite": 0.47,
+            "provisoire": true
+          },
+          "data": {
+            "lnb": {},
+            "esp": {
+              "2025": 450,
+              "2026": 84
+            },
+            "eff": 225,
+            "cur": 0
+          },
+          "gs40": 8.24,
+          "fill": 8.24
+        },
+        {
+          "id": 10507,
+          "first_name": "Inconnu",
+          "last_name": "Echo",
+          "number": "40",
+          "position": null,
+          "birth_date": null,
+          "height_cm": 187,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": null,
+          "data": {
+            "lnb": {},
+            "esp": {},
+            "eff": 0,
+            "cur": 0
+          },
+          "gs40": null,
+          "fill": 12.42
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "name": "Foxtrot",
+      "code": "FOX",
+      "players": [
+        {
+          "id": 10600,
+          "first_name": "Joueur0",
+          "last_name": "Foxtrot",
+          "number": "4",
+          "position": "2 - Arrière",
+          "birth_date": "1997-01-15",
+          "height_cm": 190,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 84,
+            "tir": 84,
+            "creation": 37,
+            "rebond": 89,
+            "defense": 71,
+            "minutes_2026": 188,
+            "fiabilite": 0.84,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 395,
+              "2025": 395,
+              "2026": 188
+            },
+            "esp": {},
+            "eff": 659,
+            "cur": 188
+          },
+          "gs40": 15.44,
+          "fill": 15.44
+        },
+        {
+          "id": 10601,
+          "first_name": "Joueur1",
+          "last_name": "Foxtrot",
+          "number": "5",
+          "position": "3 - Ailier",
+          "birth_date": "2004-02-15",
+          "height_cm": 191,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 50,
+            "tir": 50,
+            "creation": 8,
+            "rebond": 58,
+            "defense": 29,
+            "minutes_2026": 177,
+            "fiabilite": 0.83,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 372,
+              "2025": 372,
+              "2026": 177
+            },
+            "esp": {},
+            "eff": 620,
+            "cur": 177
+          },
+          "gs40": 11.64,
+          "fill": 11.64
+        },
+        {
+          "id": 10602,
+          "first_name": "Joueur2",
+          "last_name": "Foxtrot",
+          "number": "6",
+          "position": "4 - Ailier fort",
+          "birth_date": "1995-03-15",
+          "height_cm": 192,
+          "nationality": "États-Unis",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 37,
+            "tir": 39,
+            "creation": 34,
+            "rebond": 26,
+            "defense": 45,
+            "minutes_2026": 159,
+            "fiabilite": 0.79,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 349,
+              "2025": 480,
+              "2026": 159
+            },
+            "esp": {},
+            "eff": 473,
+            "cur": 159
+          },
+          "gs40": 10.28,
+          "fill": 10.28
+        },
+        {
+          "id": 10603,
+          "first_name": "Joueur3",
+          "last_name": "Foxtrot",
+          "number": "7",
+          "position": "5 - Pivot",
+          "birth_date": "2002-04-15",
+          "height_cm": 193,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 29,
+            "tir": 24,
+            "creation": 29,
+            "rebond": 68,
+            "defense": 79,
+            "minutes_2026": 148,
+            "fiabilite": 0.81,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 326,
+              "2025": 349,
+              "2026": 148
+            },
+            "esp": {},
+            "eff": 566,
+            "cur": 148
+          },
+          "gs40": 9.74,
+          "fill": 9.74
+        },
+        {
+          "id": 10604,
+          "first_name": "Joueur4",
+          "last_name": "Foxtrot",
+          "number": "8",
+          "position": "1 - Meneur",
+          "birth_date": "1993-05-15",
+          "height_cm": 194,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 21,
+            "tir": 8,
+            "creation": 42,
+            "rebond": 3,
+            "defense": 37,
+            "minutes_2026": 131,
+            "fiabilite": 0.79,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 302,
+              "2025": 326,
+              "2026": 131
+            },
+            "esp": {},
+            "eff": 527,
+            "cur": 131
+          },
+          "gs40": 9.58,
+          "fill": 9.58
+        },
+        {
+          "id": 10605,
+          "first_name": "Joueur5",
+          "last_name": "Foxtrot",
+          "number": "9",
+          "position": "2 - Arrière",
+          "birth_date": "2000-06-15",
+          "height_cm": 195,
+          "nationality": "États-Unis",
+          "since": "2026-08-15",
+          "rating": {
+            "global": 32,
+            "tir": 29,
+            "creation": 18,
+            "rebond": 11,
+            "defense": 42,
+            "minutes_2026": 102,
+            "fiabilite": 0.68,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2025": 302,
+              "2026": 102
+            },
+            "esp": {},
+            "eff": 302,
+            "cur": 102
+          },
+          "gs40": 9.78,
+          "fill": 9.78
+        },
+        {
+          "id": 10606,
+          "first_name": "Espoir",
+          "last_name": "Foxtrot",
+          "number": "30",
+          "position": "2 - Arrière",
+          "birth_date": "2007-05-05",
+          "height_cm": 196,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": null,
+          "data": {
+            "lnb": {},
+            "esp": {
+              "2025": 100,
+              "2026": 84
+            },
+            "eff": 50,
+            "cur": 0
+          },
+          "gs40": null,
+          "fill": 12.28
+        },
+        {
+          "id": 10607,
+          "first_name": "Inconnu",
+          "last_name": "Foxtrot",
+          "number": "40",
+          "position": "4 - Ailier fort",
+          "birth_date": null,
+          "height_cm": 197,
+          "nationality": "France",
+          "since": "2026-08-15",
+          "rating": null,
+          "data": {
+            "lnb": {},
+            "esp": {},
+            "eff": 0,
+            "cur": 0
+          },
+          "gs40": null,
+          "fill": 12.58
+        },
+        {
+          "id": 10503,
+          "first_name": "Joueur3",
+          "last_name": "Echo",
+          "number": "7",
+          "position": "4 - Ailier fort",
+          "birth_date": "1990-04-15",
+          "height_cm": 183,
+          "nationality": "États-Unis",
+          "since": "2026-10-06",
+          "rating": {
+            "global": 47,
+            "tir": 55,
+            "creation": 13,
+            "rebond": 37,
+            "defense": 16,
+            "minutes_2026": 161,
+            "fiabilite": 0.81,
+            "provisoire": false
+          },
+          "data": {
+            "lnb": {
+              "2024": 326,
+              "2025": 349,
+              "2026": 161
+            },
+            "esp": {},
+            "eff": 566,
+            "cur": 161
+          },
+          "gs40": 11.59,
+          "fill": 11.59
+        }
+      ]
+    }
+  ],
+  "min_threshold": 100,
+  "provisional_threshold": 250
+}
