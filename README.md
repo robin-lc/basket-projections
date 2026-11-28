@@ -89,6 +89,24 @@ cd web && npm run check && npm run build
 
 GitHub Actions lance les mêmes vérifications à chaque push (`.github/workflows/ci.yml`) et publie le site sur GitHub Pages depuis `main`. Le moteur ne tourne pas en CI, parce qu'il interroge l'API LNB pendant plusieurs minutes : on commite les JSON qu'il a publiés.
 
+Les messages de commit suivent les [Conventional Commits](https://www.conventionalcommits.org/fr/). [git-cliff](https://git-cliff.org) en tire le journal des changements (`cliff.toml`).
+
+## Versions
+
+Le moteur et le site partagent un seul numéro de version, qui suit le code et la méthode. Les mises à jour de données (`chore(data)`) n'en créent pas.
+
+- **majeure** : la méthode change au point que les notes ou les projections ne sont plus comparables, ou le format des JSON publiés change ;
+- **mineure** : une nouveauté ;
+- **correctif** : une correction.
+
+```sh
+git cliff --unreleased                 # ce qui entrerait dans la prochaine version
+scripts/release.sh minor               # aperçu (patch, minor ou major)
+scripts/release.sh minor --execute     # publie la version
+```
+
+Le script met la version dans `engine/` et `web/`, régénère `CHANGELOG.md`, crée le commit et le tag `v<version>`, puis pousse. Le tag déclenche la publication de la release GitHub (`.github/workflows/release.yml`). Il faut [git-cliff](https://git-cliff.org/docs/installation), uv et npm.
+
 ## Données
 
 Les données viennent de l'API utilisée par le site [lnb.fr](https://www.lnb.fr), qui n'est pas documentée et peut changer sans préavis. Ce projet est indépendant : il n'est ni affilié à la Ligue Nationale de Basket, ni soutenu par elle.
