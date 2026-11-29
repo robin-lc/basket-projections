@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import type { LeagueTeams } from "../../data/api";
 import type { Method } from "../../data/schema";
 import { num, pctFr, seasonLong } from "../../lib/format";
+import { Pipeline } from "./Pipeline";
 import { Formula, Formulas, Frac, M, N, O, P, Sqrt, Sum, Sup, T, V } from "./math";
 
 export interface Ctx {
@@ -77,7 +78,7 @@ function PerLeague({ head, rows, leagues }: { head: string; rows: readonly Row[]
   );
 }
 
-function Overview({ leagues }: Ctx) {
+function Overview({ leagues, sims }: Ctx) {
   return (
     <>
       <p>
@@ -86,22 +87,7 @@ function Overview({ leagues }: Ctx) {
         des statistiques individuelles, match par match. La méthode est la même pour toutes les ligues ; seuls les
         paramètres mesurés sur chacune changent.
       </p>
-      <div className="flow">
-        {[
-          "Stats des 3 saisons passées + saison en cours",
-          "conversion au niveau de la ligue",
-          "stats par 40 min estimées",
-          "notes des joueurs",
-          "force des équipes",
-          "correction par les résultats",
-          "simulation de la saison",
-        ].map((step, i) => (
-          <span key={step} className="flowStep">
-            {i > 0 && <i>→</i>}
-            <span>{step}</span>
-          </span>
-        ))}
-      </div>
+      <Pipeline sims={sims} />
       <p>Trois principes guident les calculs :</p>
       <ul>
         <li>

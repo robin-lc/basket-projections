@@ -167,31 +167,96 @@
   color: var(--blue);
 }
 
-.doc :global(.flow) {
+/* ---------- overview diagram (Pipeline.tsx) ---------- */
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 20px 0 24px;
+  border-block: 1px solid var(--border);
+}
+
+.lane {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin: 12px 0;
+  flex-direction: column;
+  padding: 14px 24px 16px 0;
+}
+
+.lane + .lane {
+  padding-inline: 24px 0;
+  border-inline-start: 1px solid var(--border);
+}
+
+.doc .lane h3 {
+  margin: 0;
   font-size: 14px;
 }
 
-.doc :global(.flowStep) {
+.from {
+  margin: 2px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.lane ol {
+  flex: 1;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lane li {
+  position: relative;
   display: flex;
-  gap: 8px;
-  align-items: center;
+  flex-direction: column;
+  padding: 6px 0 6px 28px;
 }
 
-.doc :global(.flowStep) > span {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 4px 10px;
-}
-
-.doc :global(.flowStep) i {
+.stepNumber {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 6px;
   color: var(--muted);
-  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepTitle {
+  align-self: flex-start;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.stepTitle:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+.stepDetail {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.output {
+  margin: 10px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
+  font-style: italic;
+}
+
+@media (max-width: 760px) {
+  .pipeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lane,
+  .lane + .lane {
+    padding-inline: 0;
+    border-inline-start: 0;
+  }
+
+  .lane + .lane {
+    border-top: 1px solid var(--border);
+  }
 }
 
 /* phones: tighter cells, and a table still too wide scrolls on its own rather than the page */
