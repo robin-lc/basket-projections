@@ -2,6 +2,36 @@
 
 All notable changes to this project are listed here.
 
+## 1.4.0 - 2026-11-29
+
+### ⛰️ Features
+
+- _(engine)_ Saisons terminées rejouées avec --season ([6372776](https://github.com/robin-lc/basket-projections/commit/63727760c6a6b4d4ce46b4731ff6df928dc65305))
+- _(web)_ Saisons passées consultables depuis le menu ([308c478](https://github.com/robin-lc/basket-projections/commit/308c478f11b32b6f982565441736ff1db17fce3a))
+- _(web)_ Ligue et saison en tête du menu, saison terminée en pastille ([3384141](https://github.com/robin-lc/basket-projections/commit/33841411c04e26d7ef667224683fe8f5173af809))
+- _(web)_ En-têtes de page compacts, tableaux à la hauteur de la fenêtre ([a4ed410](https://github.com/robin-lc/basket-projections/commit/a4ed4101300d08705814f81c50ce4f52ecba6308))
+- _(web)_ Changements de rang dans le classement Elo ([94d35ca](https://github.com/robin-lc/basket-projections/commit/94d35cab0496010576ff07839ca03b79e77ca388))
+- _(web)_ Lien vers le dépôt GitHub dans le menu ([430729e](https://github.com/robin-lc/basket-projections/commit/430729e0ee97c722b5abe10863d007a5864bfbfa))
+- _(web)_ Fiche équipe titrée par son nom, sans sélecteur ([4985c06](https://github.com/robin-lc/basket-projections/commit/4985c060fbc505fde807adb8dc03b6399231881b))
+- _(web)_ [**breaking**] Une adresse et une page HTML par page, pages par club, sitemap ([ec97aef](https://github.com/robin-lc/basket-projections/commit/ec97aef92c5801cd9f74befbb28e4234fa909516))
+
+### 🐛 Fixes
+
+- _(web)_ Matchs décisifs d'une saison terminée ([1cacfc4](https://github.com/robin-lc/basket-projections/commit/1cacfc40b6f8125d0eaddffae1de9623e80036d3))
+- _(web)_ Sélecteur de journée en curseur, lisible sur une saison entière ([bcd954a](https://github.com/robin-lc/basket-projections/commit/bcd954affd18f31cd25c0aec82f33e71a0044bef))
+- _(web)_ Curseur de journée dessiné à la main, sans défaut en bout de piste ([dbeafb1](https://github.com/robin-lc/basket-projections/commit/dbeafb17438e5b85532901484a35ed642c1f4cbf))
+- _(web)_ Clé unique des joueurs transférés sur la page Sources ([aa01589](https://github.com/robin-lc/basket-projections/commit/aa01589f044a53237d81e7dcd9e4d892d802a5b6))
+
+### 🚜 Refactoring
+
+- [**breaking**] Clé minutes_2026 renommée en minutes_season dans les JSON publiés ([9477fa0](https://github.com/robin-lc/basket-projections/commit/9477fa046b49f2ed0a7757ed843e585a623a85e9))
+- _(engine)_ Feuilles de match stockées par saison sportive ([547b7df](https://github.com/robin-lc/basket-projections/commit/547b7dfe9e6f83bd6ec504da440cec28edb433c3))
+
+### 📚 Documentation
+
+- _(web)_ Saisons passées dans la page Méthode ([269a6ee](https://github.com/robin-lc/basket-projections/commit/269a6ee0af5d9d8d6cd15e278796637f2d831bbf))
+- Saisons passées dans le README et le guide de contribution ([5abc7e7](https://github.com/robin-lc/basket-projections/commit/5abc7e74a274a953daa1beb8b8a8e7eecb544d71))
+- Stockage des feuilles de match par saison ([9ff5ec5](https://github.com/robin-lc/basket-projections/commit/9ff5ec5e8b56d2e5c04bb19fd16a77a0d1557296))
 ## 1.3.0 - 2026-11-29
 
 ### ⛰️ Features
