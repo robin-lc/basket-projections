@@ -1,0 +1,3044 @@
+{
+ "matches": [
+  {
+   "journee": 1,
+   "time": "2024-09-13T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1738,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 1,
+   "time": "2024-09-13T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1746,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 1,
+   "time": "2024-09-13T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1749,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 1,
+   "time": "2024-09-13T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1751,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 1,
+   "time": "2024-09-13T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1775,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 1,
+   "time": "2024-09-13T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1747,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 1,
+   "time": "2024-09-13T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1748,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 1,
+   "time": "2024-09-14T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1741,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 1,
+   "time": "2024-09-14T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1739,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 1,
+   "time": "2024-09-14T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1742,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-20T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1773,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-20T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1750,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-20T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1740,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-20T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1768,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-20T18:15:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1771,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-20T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1743,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-20T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1745,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-20T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1736,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-21T13:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1737,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-22T13:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1744,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 3,
+   "time": "2024-09-27T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1751,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 3,
+   "time": "2024-09-27T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1771,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 3,
+   "time": "2024-09-27T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1744,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 3,
+   "time": "2024-09-27T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1743,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 3,
+   "time": "2024-09-27T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1742,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 3,
+   "time": "2024-09-27T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1746,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 3,
+   "time": "2024-09-27T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1745,
+   "venue": "Reims Arena"
+  },
+  {
+   "journee": 3,
+   "time": "2024-09-27T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1748,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 3,
+   "time": "2024-09-27T18:50:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1739,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 3,
+   "time": "2024-09-28T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1738,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 4,
+   "time": "2024-10-01T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1751,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 4,
+   "time": "2024-10-01T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1740,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 4,
+   "time": "2024-10-01T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1768,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 4,
+   "time": "2024-10-01T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1741,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 4,
+   "time": "2024-10-01T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1750,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 4,
+   "time": "2024-10-01T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1749,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 4,
+   "time": "2024-10-01T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1775,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 4,
+   "time": "2024-10-01T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1747,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 4,
+   "time": "2024-12-03T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1773,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 4,
+   "time": "2024-12-10T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1736,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-04T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1742,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-04T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1744,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-04T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1745,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-04T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1737,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-04T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1749,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-04T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1738,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-04T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1748,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-04T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1746,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-05T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1747,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-05T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1739,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-11T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1773,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-11T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1751,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-11T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1750,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-11T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1743,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-11T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1775,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-11T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1741,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-11T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1737,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-11T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1742,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-12T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1771,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-12T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1745,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 7,
+   "time": "2024-10-18T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1736,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 7,
+   "time": "2024-10-18T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1747,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 7,
+   "time": "2024-10-18T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1768,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 7,
+   "time": "2024-10-18T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1746,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 7,
+   "time": "2024-10-18T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1739,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 7,
+   "time": "2024-10-18T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1741,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 7,
+   "time": "2024-10-18T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1748,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 7,
+   "time": "2024-10-18T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1738,
+   "venue": "Espace Sportif des Sept Arpents"
+  },
+  {
+   "journee": 7,
+   "time": "2024-10-19T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1749,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 7,
+   "time": "2024-10-19T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1740,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 8,
+   "time": "2024-10-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1743,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 8,
+   "time": "2024-10-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1736,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 8,
+   "time": "2024-10-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1775,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 8,
+   "time": "2024-10-25T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1738,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 8,
+   "time": "2024-10-25T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1771,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 8,
+   "time": "2024-10-25T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1773,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 8,
+   "time": "2024-10-25T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1750,
+   "venue": "Reims Arena"
+  },
+  {
+   "journee": 8,
+   "time": "2024-10-25T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1744,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 8,
+   "time": "2024-10-25T18:50:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1740,
+   "venue": "Arena Futuroscope"
+  },
+  {
+   "journee": 8,
+   "time": "2024-10-26T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1768,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 9,
+   "time": "2024-10-29T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1748,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 9,
+   "time": "2024-10-29T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1744,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 9,
+   "time": "2024-10-29T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1746,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 9,
+   "time": "2024-10-29T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1750,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 9,
+   "time": "2024-10-29T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1742,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 9,
+   "time": "2024-10-29T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1737,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 9,
+   "time": "2024-10-29T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1743,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 9,
+   "time": "2024-10-29T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1741,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 9,
+   "time": "2024-10-29T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1745,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 9,
+   "time": "2024-10-29T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1751,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 10,
+   "time": "2024-11-01T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1741,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 10,
+   "time": "2024-11-01T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1740,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 10,
+   "time": "2024-11-01T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1739,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 10,
+   "time": "2024-11-01T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1747,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 10,
+   "time": "2024-11-01T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1775,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 10,
+   "time": "2024-11-01T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1749,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 10,
+   "time": "2024-11-01T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1737,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 10,
+   "time": "2024-11-01T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1736,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 10,
+   "time": "2024-11-01T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1768,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 10,
+   "time": "2024-11-02T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1751,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 11,
+   "time": "2024-11-05T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1742,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 11,
+   "time": "2024-11-05T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1736,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 11,
+   "time": "2024-11-05T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1773,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 11,
+   "time": "2024-11-05T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1771,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 11,
+   "time": "2024-11-05T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1746,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 11,
+   "time": "2024-11-05T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1743,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 11,
+   "time": "2024-11-05T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1738,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 11,
+   "time": "2024-11-05T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1739,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 11,
+   "time": "2024-12-03T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1748,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 11,
+   "time": "2024-12-10T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1744,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 12,
+   "time": "2024-11-08T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1737,
+   "venue": "Le Phare"
+  },
+  {
+   "journee": 12,
+   "time": "2024-11-08T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1749,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 12,
+   "time": "2024-11-08T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1751,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 12,
+   "time": "2024-11-08T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1747,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 12,
+   "time": "2024-11-08T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1745,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 12,
+   "time": "2024-11-08T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1742,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 12,
+   "time": "2024-11-08T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1746,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 12,
+   "time": "2024-11-08T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1740,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 12,
+   "time": "2024-11-08T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1775,
+   "venue": "Reims Arena"
+  },
+  {
+   "journee": 12,
+   "time": "2024-11-09T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1750,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 13,
+   "time": "2024-11-15T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1771,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 13,
+   "time": "2024-11-15T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1740,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 13,
+   "time": "2024-11-15T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1748,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 13,
+   "time": "2024-11-15T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1741,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 13,
+   "time": "2024-11-15T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1743,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 13,
+   "time": "2024-11-15T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1768,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 13,
+   "time": "2024-11-15T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1744,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 13,
+   "time": "2024-11-15T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1739,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 13,
+   "time": "2024-11-15T19:50:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1745,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 13,
+   "time": "2024-11-16T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1736,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 14,
+   "time": "2024-11-29T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1749,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 14,
+   "time": "2024-11-29T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1773,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 14,
+   "time": "2024-11-29T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1747,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 14,
+   "time": "2024-11-29T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1737,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 14,
+   "time": "2024-11-29T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1738,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 14,
+   "time": "2024-11-29T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1750,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 14,
+   "time": "2024-11-29T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1775,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 14,
+   "time": "2024-11-30T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1742,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 14,
+   "time": "2024-11-30T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1746,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 14,
+   "time": "2024-11-30T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1751,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 15,
+   "time": "2024-12-06T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1771,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 15,
+   "time": "2024-12-06T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1749,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 15,
+   "time": "2024-12-06T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1744,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 15,
+   "time": "2024-12-06T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1748,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 15,
+   "time": "2024-12-06T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1740,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 15,
+   "time": "2024-12-06T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1768,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 15,
+   "time": "2024-12-06T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1736,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 15,
+   "time": "2024-12-06T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1745,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 15,
+   "time": "2024-12-06T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1739,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 15,
+   "time": "2024-12-06T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1741,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 16,
+   "time": "2024-12-10T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1738,
+   "venue": "Reims Arena"
+  },
+  {
+   "journee": 16,
+   "time": "2024-12-13T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1743,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 16,
+   "time": "2024-12-13T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1773,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 16,
+   "time": "2024-12-13T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1737,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 16,
+   "time": "2024-12-13T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1739,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 16,
+   "time": "2024-12-13T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1747,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 16,
+   "time": "2024-12-13T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1746,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 16,
+   "time": "2024-12-14T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1740,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 16,
+   "time": "2024-12-14T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1771,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 16,
+   "time": "2024-12-15T15:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1768,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 17,
+   "time": "2024-12-20T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1742,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 17,
+   "time": "2024-12-20T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1745,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 17,
+   "time": "2024-12-20T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1748,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 17,
+   "time": "2024-12-20T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1773,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 17,
+   "time": "2024-12-20T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1775,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 17,
+   "time": "2024-12-20T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1751,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 17,
+   "time": "2024-12-20T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1736,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 17,
+   "time": "2024-12-20T19:50:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1750,
+   "venue": "Arena Futuroscope"
+  },
+  {
+   "journee": 17,
+   "time": "2024-12-21T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1741,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 17,
+   "time": "2024-12-21T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1749,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 18,
+   "time": "2024-12-27T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1739,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 18,
+   "time": "2024-12-27T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1737,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 18,
+   "time": "2024-12-27T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1768,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 18,
+   "time": "2024-12-27T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1743,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 18,
+   "time": "2024-12-27T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1771,
+   "venue": "Palais des Sports de Marseille"
+  },
+  {
+   "journee": 18,
+   "time": "2024-12-27T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1744,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 18,
+   "time": "2024-12-27T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1746,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 18,
+   "time": "2024-12-27T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1738,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 18,
+   "time": "2024-12-27T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1747,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 18,
+   "time": "2024-12-27T19:50:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1740,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 19,
+   "time": "2025-01-10T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1745,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 19,
+   "time": "2025-01-10T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1750,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 19,
+   "time": "2025-01-10T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1743,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 19,
+   "time": "2025-01-10T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1742,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 19,
+   "time": "2025-01-10T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1749,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 19,
+   "time": "2025-01-10T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1773,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 19,
+   "time": "2025-01-10T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1741,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 19,
+   "time": "2025-01-11T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1751,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 19,
+   "time": "2025-01-11T19:50:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1736,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 19,
+   "time": "2025-01-12T15:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1775,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 20,
+   "time": "2025-01-14T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1773,
+   "venue": "Reims Arena"
+  },
+  {
+   "journee": 20,
+   "time": "2025-01-17T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1736,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 20,
+   "time": "2025-01-17T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1744,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 20,
+   "time": "2025-01-17T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1768,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 20,
+   "time": "2025-01-17T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1771,
+   "venue": "Arena Futuroscope"
+  },
+  {
+   "journee": 20,
+   "time": "2025-01-17T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1747,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 20,
+   "time": "2025-01-17T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1740,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 20,
+   "time": "2025-01-17T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1737,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 20,
+   "time": "2025-01-18T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1738,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 20,
+   "time": "2025-01-19T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1748,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 21,
+   "time": "2025-01-24T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1739,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 21,
+   "time": "2025-01-24T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1750,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 21,
+   "time": "2025-01-24T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1740,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 21,
+   "time": "2025-01-24T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1751,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 21,
+   "time": "2025-01-24T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1747,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 21,
+   "time": "2025-01-24T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1775,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 21,
+   "time": "2025-01-24T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1743,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 21,
+   "time": "2025-01-24T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1745,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 21,
+   "time": "2025-01-24T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1746,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 21,
+   "time": "2025-01-25T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1741,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 22,
+   "time": "2025-01-29T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1741,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 22,
+   "time": "2025-01-31T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1744,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 22,
+   "time": "2025-01-31T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1749,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 22,
+   "time": "2025-01-31T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1737,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 22,
+   "time": "2025-01-31T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1773,
+   "venue": "Espace Sportif des Sept Arpents"
+  },
+  {
+   "journee": 22,
+   "time": "2025-01-31T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1750,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 22,
+   "time": "2025-01-31T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1742,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 22,
+   "time": "2025-02-01T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1748,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 22,
+   "time": "2025-02-01T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1771,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 22,
+   "time": "2025-02-01T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1738,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 23,
+   "time": "2025-02-04T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1749,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 23,
+   "time": "2025-02-04T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1744,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 23,
+   "time": "2025-02-04T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1736,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 23,
+   "time": "2025-02-04T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1742,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 23,
+   "time": "2025-02-04T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1737,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 23,
+   "time": "2025-02-04T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1768,
+   "venue": "Reims Arena"
+  },
+  {
+   "journee": 23,
+   "time": "2025-02-04T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1746,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 23,
+   "time": "2025-02-04T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1775,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 23,
+   "time": "2025-02-04T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1751,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 23,
+   "time": "2025-02-04T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1743,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 24,
+   "time": "2025-02-07T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1747,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 24,
+   "time": "2025-02-07T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1743,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 24,
+   "time": "2025-02-07T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1768,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 24,
+   "time": "2025-02-07T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1748,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 24,
+   "time": "2025-02-07T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1745,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 24,
+   "time": "2025-02-07T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1739,
+   "venue": "Le Phare"
+  },
+  {
+   "journee": 24,
+   "time": "2025-02-07T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1750,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 24,
+   "time": "2025-02-08T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1740,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 24,
+   "time": "2025-02-08T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1773,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 24,
+   "time": "2025-02-09T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1741,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 25,
+   "time": "2025-02-28T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1749,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 25,
+   "time": "2025-02-28T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1738,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 25,
+   "time": "2025-02-28T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1742,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 25,
+   "time": "2025-02-28T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1744,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 25,
+   "time": "2025-02-28T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1751,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 25,
+   "time": "2025-02-28T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1736,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 25,
+   "time": "2025-02-28T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1737,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 25,
+   "time": "2025-02-28T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1771,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 25,
+   "time": "2025-03-01T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1775,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 25,
+   "time": "2025-03-01T19:50:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1746,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 26,
+   "time": "2025-03-06T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1738,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 26,
+   "time": "2025-03-07T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1750,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 26,
+   "time": "2025-03-07T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1745,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 26,
+   "time": "2025-03-07T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1751,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 26,
+   "time": "2025-03-07T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1746,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 26,
+   "time": "2025-03-07T19:15:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1773,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 26,
+   "time": "2025-03-07T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1768,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 26,
+   "time": "2025-03-07T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1740,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 26,
+   "time": "2025-03-08T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1743,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 26,
+   "time": "2025-04-28T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1748,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 27,
+   "time": "2025-03-11T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1749,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 27,
+   "time": "2025-03-11T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1773,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 27,
+   "time": "2025-03-11T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1741,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 27,
+   "time": "2025-03-11T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1740,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 27,
+   "time": "2025-03-11T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1736,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 27,
+   "time": "2025-03-11T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1747,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 27,
+   "time": "2025-03-11T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1744,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 27,
+   "time": "2025-03-11T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1739,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 27,
+   "time": "2025-03-18T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1742,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 27,
+   "time": "2025-03-18T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1771,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 28,
+   "time": "2025-03-14T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1739,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 28,
+   "time": "2025-03-14T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1742,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 28,
+   "time": "2025-03-14T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1741,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 28,
+   "time": "2025-03-14T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1768,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 28,
+   "time": "2025-03-14T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1775,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 28,
+   "time": "2025-03-14T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1745,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 28,
+   "time": "2025-03-14T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1750,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 28,
+   "time": "2025-03-14T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1751,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 28,
+   "time": "2025-03-15T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1737,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 28,
+   "time": "2025-03-15T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1738,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 29,
+   "time": "2025-03-21T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1751,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 29,
+   "time": "2025-03-21T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1744,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 29,
+   "time": "2025-03-21T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1750,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 29,
+   "time": "2025-03-21T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1748,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 29,
+   "time": "2025-03-21T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1771,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 29,
+   "time": "2025-03-21T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1736,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 29,
+   "time": "2025-03-22T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1749,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 29,
+   "time": "2025-03-22T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1747,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 29,
+   "time": "2025-03-22T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1743,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 29,
+   "time": "2025-03-23T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1746,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 30,
+   "time": "2025-03-28T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1741,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 30,
+   "time": "2025-03-28T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1775,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 30,
+   "time": "2025-03-28T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1773,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 30,
+   "time": "2025-03-28T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1737,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 30,
+   "time": "2025-03-28T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1738,
+   "venue": "Arena Futuroscope"
+  },
+  {
+   "journee": 30,
+   "time": "2025-03-28T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1739,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 30,
+   "time": "2025-03-28T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1740,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 30,
+   "time": "2025-03-28T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1742,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 30,
+   "time": "2025-03-28T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1768,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 30,
+   "time": "2025-03-29T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1745,
+   "venue": "Palais des Sports de Marseille"
+  },
+  {
+   "journee": 31,
+   "time": "2025-04-04T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1768,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 31,
+   "time": "2025-04-04T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1746,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 31,
+   "time": "2025-04-04T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1747,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 31,
+   "time": "2025-04-04T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1775,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 31,
+   "time": "2025-04-04T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1744,
+   "venue": "Halle Olympique"
+  },
+  {
+   "journee": 31,
+   "time": "2025-04-04T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1740,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 31,
+   "time": "2025-04-04T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1771,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 31,
+   "time": "2025-04-04T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1743,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 31,
+   "time": "2025-04-05T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1736,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 31,
+   "time": "2025-04-05T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1749,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 32,
+   "time": "2025-04-08T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1737,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 32,
+   "time": "2025-04-08T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1751,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 32,
+   "time": "2025-04-08T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1748,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 32,
+   "time": "2025-04-08T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1745,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 32,
+   "time": "2025-04-08T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1771,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 32,
+   "time": "2025-04-08T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1773,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 32,
+   "time": "2025-04-08T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1739,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 32,
+   "time": "2025-04-08T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1738,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 32,
+   "time": "2025-04-29T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1741,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 32,
+   "time": "2025-04-29T18:50:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1750,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 33,
+   "time": "2025-04-11T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1745,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 33,
+   "time": "2025-04-11T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1742,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 33,
+   "time": "2025-04-11T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1738,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 33,
+   "time": "2025-04-11T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1748,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 33,
+   "time": "2025-04-11T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1746,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 33,
+   "time": "2025-04-11T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1775,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 33,
+   "time": "2025-04-11T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1744,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 33,
+   "time": "2025-04-12T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1747,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 33,
+   "time": "2025-04-12T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1749,
+   "venue": "Palais des Sports de Marseille"
+  },
+  {
+   "journee": 33,
+   "time": "2025-04-12T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1768,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 34,
+   "time": "2025-04-15T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1771,
+   "venue": "Reims Arena"
+  },
+  {
+   "journee": 34,
+   "time": "2025-04-18T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1743,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 34,
+   "time": "2025-04-18T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1749,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 34,
+   "time": "2025-04-18T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1773,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 34,
+   "time": "2025-04-18T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1740,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 34,
+   "time": "2025-04-18T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1737,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 34,
+   "time": "2025-04-19T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1747,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 34,
+   "time": "2025-04-19T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1739,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 34,
+   "time": "2025-04-19T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1750,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 34,
+   "time": "2025-04-19T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1736,
+   "venue": "Arena Futuroscope"
+  },
+  {
+   "journee": 35,
+   "time": "2025-04-24T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1775,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 35,
+   "time": "2025-04-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1748,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 35,
+   "time": "2025-04-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1736,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 35,
+   "time": "2025-04-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1768,
+   "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 35,
+   "time": "2025-04-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1751,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 35,
+   "time": "2025-04-25T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1737,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 35,
+   "time": "2025-04-25T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1745,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 35,
+   "time": "2025-04-25T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1741,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 35,
+   "time": "2025-04-25T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1738,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 35,
+   "time": "2025-04-27T15:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1742,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 36,
+   "time": "2025-05-02T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1750,
+   "venue": "Complexe Sportif Jean Degros"
+  },
+  {
+   "journee": 36,
+   "time": "2025-05-02T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1744,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 36,
+   "time": "2025-05-02T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1748,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 36,
+   "time": "2025-05-02T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1743,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 36,
+   "time": "2025-05-02T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1739,
+   "venue": "Reims Arena"
+  },
+  {
+   "journee": 36,
+   "time": "2025-05-02T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1771,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 36,
+   "time": "2025-05-03T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1747,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 36,
+   "time": "2025-05-03T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1773,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 36,
+   "time": "2025-05-03T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1775,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 36,
+   "time": "2025-05-03T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1746,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 37,
+   "time": "2025-05-07T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1748,
+   "away": 1751,
+   "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 37,
+   "time": "2025-05-09T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1747,
+   "away": 1771,
+   "venue": "Kindarena"
+  },
+  {
+   "journee": 37,
+   "time": "2025-05-09T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1738,
+   "away": 1741,
+   "venue": "Halle Marlioz"
+  },
+  {
+   "journee": 37,
+   "time": "2025-05-09T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1737,
+   "away": 1742,
+   "venue": "Halle André Vacheresse"
+  },
+  {
+   "journee": 37,
+   "time": "2025-05-09T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1746,
+   "away": 1739,
+   "venue": "Arena Futuroscope"
+  },
+  {
+   "journee": 37,
+   "time": "2025-05-09T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1775,
+   "away": 1749,
+   "venue": "Le Colisée - Chartres"
+  },
+  {
+   "journee": 37,
+   "time": "2025-05-09T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1743,
+   "away": 1744,
+   "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 37,
+   "time": "2025-05-09T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1768,
+   "away": 1773,
+   "venue": "Palais des Sports de Toulon"
+  },
+  {
+   "journee": 37,
+   "time": "2025-05-09T18:50:00.000Z",
+   "status": "COMPLETE",
+   "home": 1750,
+   "away": 1736,
+   "venue": "Palais des Sports de Pau"
+  },
+  {
+   "journee": 37,
+   "time": "2025-05-10T18:10:00.000Z",
+   "status": "COMPLETE",
+   "home": 1745,
+   "away": 1740,
+   "venue": "CO'Met"
+  },
+  {
+   "journee": 38,
+   "time": "2025-05-13T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1751,
+   "away": 1737,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 38,
+   "time": "2025-05-13T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1736,
+   "away": 1748,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 38,
+   "time": "2025-05-13T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1744,
+   "away": 1746,
+   "venue": "La Trocardière"
+  },
+  {
+   "journee": 38,
+   "time": "2025-05-13T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1741,
+   "away": 1743,
+   "venue": "Palais des Sports Pierre de Coubertin"
+  },
+  {
+   "journee": 38,
+   "time": "2025-05-13T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1749,
+   "away": 1768,
+   "venue": "Palais des Sports Pierre Coulon"
+  },
+  {
+   "journee": 38,
+   "time": "2025-05-13T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1740,
+   "away": 1775,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 38,
+   "time": "2025-05-13T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1739,
+   "away": 1750,
+   "venue": "Azur Arena"
+  },
+  {
+   "journee": 38,
+   "time": "2025-05-13T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1771,
+   "away": 1745,
+   "venue": "Palais des Sports de Caen la mer"
+  },
+  {
+   "journee": 38,
+   "time": "2025-05-13T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1773,
+   "away": 1747,
+   "venue": "Centre Omnisports - Salle Jean Fourré"
+  },
+  {
+   "journee": 38,
+   "time": "2025-05-13T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1742,
+   "away": 1738,
+   "venue": "Complexe Sportif Jean Degros"
+  }
+ ]
+}

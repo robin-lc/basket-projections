@@ -1,0 +1,1924 @@
+{
+ "matches": [
+  {
+   "journee": 1,
+   "time": "2024-09-20T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1717,
+   "away": 1713,
+   "venue": "Palais des Sports Pierre Ratte"
+  },
+  {
+   "journee": 1,
+   "time": "2024-09-21T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1710,
+   "away": 1704,
+   "venue": "Le Chaudron"
+  },
+  {
+   "journee": 1,
+   "time": "2024-09-21T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1718,
+   "away": 1705,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 1,
+   "time": "2024-09-21T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1714,
+   "away": 1719,
+   "venue": "Palais des Sports J. Weille-Espace J.J. Eisenbach"
+  },
+  {
+   "journee": 1,
+   "time": "2024-09-22T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1712,
+   "away": 1709,
+   "venue": "Astroballe"
+  },
+  {
+   "journee": 1,
+   "time": "2024-09-22T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1708,
+   "away": 1716,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 1,
+   "time": "2024-09-22T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1711,
+   "away": 1715,
+   "venue": "Palais des Sports de Beaublanc"
+  },
+  {
+   "journee": 1,
+   "time": "2024-12-17T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1706,
+   "away": 1707,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-27T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1719,
+   "away": 1706,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-28T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1709,
+   "away": 1717,
+   "venue": "Antares"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-28T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1715,
+   "away": 1710,
+   "venue": "Palais des Sports Maurice Thorez"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-28T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1705,
+   "away": 1716,
+   "venue": "Le Colisée"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-29T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1708,
+   "away": 1711,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-29T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1713,
+   "away": 1718,
+   "venue": "Salle Gaston Médecin"
+  },
+  {
+   "journee": 2,
+   "time": "2024-09-29T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1704,
+   "away": 1712,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 2,
+   "time": "2024-10-01T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1707,
+   "away": 1714,
+   "venue": "Palais des Sports J.M. Geoffroy"
+  },
+  {
+   "journee": 3,
+   "time": "2024-10-04T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1718,
+   "away": 1709,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 3,
+   "time": "2024-10-05T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1715,
+   "away": 1704,
+   "venue": "Palais des Sports Maurice Thorez"
+  },
+  {
+   "journee": 3,
+   "time": "2024-10-05T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1711,
+   "away": 1707,
+   "venue": "Palais des Sports de Beaublanc"
+  },
+  {
+   "journee": 3,
+   "time": "2024-10-05T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1706,
+   "away": 1708,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 3,
+   "time": "2024-10-05T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1710,
+   "away": 1705,
+   "venue": "Le Chaudron"
+  },
+  {
+   "journee": 3,
+   "time": "2024-10-06T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1717,
+   "away": 1714,
+   "venue": "Palais des Sports Pierre Ratte"
+  },
+  {
+   "journee": 3,
+   "time": "2024-10-06T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1716,
+   "away": 1719,
+   "venue": "Adidas Arena"
+  },
+  {
+   "journee": 3,
+   "time": "2024-10-06T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1712,
+   "away": 1713,
+   "venue": "Astroballe"
+  },
+  {
+   "journee": 4,
+   "time": "2024-10-11T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1706,
+   "away": 1717,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 4,
+   "time": "2024-10-12T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1714,
+   "away": 1705,
+   "venue": "Palais des Sports J. Weille-Espace J.J. Eisenbach"
+  },
+  {
+   "journee": 4,
+   "time": "2024-10-12T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1713,
+   "away": 1719,
+   "venue": "Salle Gaston Médecin"
+  },
+  {
+   "journee": 4,
+   "time": "2024-10-12T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1709,
+   "away": 1715,
+   "venue": "Antares"
+  },
+  {
+   "journee": 4,
+   "time": "2024-10-12T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1704,
+   "away": 1711,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 4,
+   "time": "2024-10-13T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1708,
+   "away": 1718,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 4,
+   "time": "2024-10-13T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1712,
+   "away": 1710,
+   "venue": "Astroballe"
+  },
+  {
+   "journee": 4,
+   "time": "2024-10-13T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1707,
+   "away": 1716,
+   "venue": "Palais des Sports J.M. Geoffroy"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-18T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1710,
+   "away": 1708,
+   "venue": "Le Chaudron"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-19T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1719,
+   "away": 1717,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-19T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1704,
+   "away": 1707,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-19T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1711,
+   "away": 1709,
+   "venue": "Palais des Sports de Beaublanc"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-19T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1718,
+   "away": 1714,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-20T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1713,
+   "away": 1706,
+   "venue": "Salle Gaston Médecin"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-20T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1705,
+   "away": 1712,
+   "venue": "Le Colisée"
+  },
+  {
+   "journee": 5,
+   "time": "2024-10-20T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1716,
+   "away": 1715,
+   "venue": "Accor Arena"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1718,
+   "away": 1711,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-26T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1709,
+   "away": 1710,
+   "venue": "Antares"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-26T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1707,
+   "away": 1719,
+   "venue": "Palais des Sports J.M. Geoffroy"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-26T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1714,
+   "away": 1713,
+   "venue": "Palais des Sports J. Weille-Espace J.J. Eisenbach"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-26T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1706,
+   "away": 1716,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-27T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1708,
+   "away": 1704,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-27T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1715,
+   "away": 1705,
+   "venue": "Palais des Sports Maurice Thorez"
+  },
+  {
+   "journee": 6,
+   "time": "2024-10-27T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1717,
+   "away": 1712,
+   "venue": "Palais des Sports Pierre Ratte"
+  },
+  {
+   "journee": 7,
+   "time": "2024-11-01T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1711,
+   "away": 1705,
+   "venue": "Palais des Sports de Beaublanc"
+  },
+  {
+   "journee": 7,
+   "time": "2024-11-01T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1710,
+   "away": 1719,
+   "venue": "Le Chaudron"
+  },
+  {
+   "journee": 7,
+   "time": "2024-11-02T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1704,
+   "away": 1718,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 7,
+   "time": "2024-11-02T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1709,
+   "away": 1707,
+   "venue": "Antares"
+  },
+  {
+   "journee": 7,
+   "time": "2024-11-02T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1715,
+   "away": 1717,
+   "venue": "Palais des Sports Maurice Thorez"
+  },
+  {
+   "journee": 7,
+   "time": "2024-11-03T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1712,
+   "away": 1706,
+   "venue": "Astroballe"
+  },
+  {
+   "journee": 7,
+   "time": "2024-11-03T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1708,
+   "away": 1713,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 7,
+   "time": "2024-11-03T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1716,
+   "away": 1714,
+   "venue": "Adidas Arena"
+  },
+  {
+   "journee": 8,
+   "time": "2024-11-08T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1718,
+   "away": 1710,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 8,
+   "time": "2024-11-09T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1705,
+   "away": 1709,
+   "venue": "Le Colisée"
+  },
+  {
+   "journee": 8,
+   "time": "2024-11-09T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1711,
+   "away": 1706,
+   "venue": "Palais des Sports de Beaublanc"
+  },
+  {
+   "journee": 8,
+   "time": "2024-11-09T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1714,
+   "away": 1708,
+   "venue": "Palais des Sports J. Weille-Espace J.J. Eisenbach"
+  },
+  {
+   "journee": 8,
+   "time": "2024-11-09T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1719,
+   "away": 1704,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 8,
+   "time": "2024-11-10T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1717,
+   "away": 1716,
+   "venue": "Palais des Sports Pierre Ratte"
+  },
+  {
+   "journee": 8,
+   "time": "2024-11-10T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1713,
+   "away": 1707,
+   "venue": "Salle Gaston Médecin"
+  },
+  {
+   "journee": 8,
+   "time": "2024-11-10T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1712,
+   "away": 1715,
+   "venue": "Astroballe"
+  },
+  {
+   "journee": 9,
+   "time": "2024-11-15T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1719,
+   "away": 1715,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 9,
+   "time": "2024-11-16T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1705,
+   "away": 1704,
+   "venue": "Le Colisée"
+  },
+  {
+   "journee": 9,
+   "time": "2024-11-16T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1714,
+   "away": 1711,
+   "venue": "Palais des Sports J. Weille-Espace J.J. Eisenbach"
+  },
+  {
+   "journee": 9,
+   "time": "2024-11-16T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1706,
+   "away": 1710,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 9,
+   "time": "2024-11-16T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1707,
+   "away": 1717,
+   "venue": "Palais des Sports J.M. Geoffroy"
+  },
+  {
+   "journee": 9,
+   "time": "2024-11-17T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1708,
+   "away": 1712,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 9,
+   "time": "2024-11-17T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1713,
+   "away": 1709,
+   "venue": "Salle Gaston Médecin"
+  },
+  {
+   "journee": 9,
+   "time": "2024-11-17T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1716,
+   "away": 1718,
+   "venue": "Adidas Arena"
+  },
+  {
+   "journee": 10,
+   "time": "2024-11-29T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1717,
+   "away": 1708,
+   "venue": "Palais des Sports Pierre Ratte"
+  },
+  {
+   "journee": 10,
+   "time": "2024-11-30T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1706,
+   "away": 1705,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 10,
+   "time": "2024-11-30T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1711,
+   "away": 1719,
+   "venue": "Palais des Sports de Beaublanc"
+  },
+  {
+   "journee": 10,
+   "time": "2024-11-30T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1715,
+   "away": 1707,
+   "venue": "Palais des Sports Maurice Thorez"
+  },
+  {
+   "journee": 10,
+   "time": "2024-11-30T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1710,
+   "away": 1716,
+   "venue": "Le Chaudron"
+  },
+  {
+   "journee": 10,
+   "time": "2024-12-01T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1709,
+   "away": 1714,
+   "venue": "Antares"
+  },
+  {
+   "journee": 10,
+   "time": "2024-12-01T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1718,
+   "away": 1712,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 10,
+   "time": "2024-12-01T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1704,
+   "away": 1713,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 11,
+   "time": "2024-12-07T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1705,
+   "away": 1717,
+   "venue": "Le Colisée"
+  },
+  {
+   "journee": 11,
+   "time": "2024-12-07T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1715,
+   "away": 1714,
+   "venue": "Palais des Sports Maurice Thorez"
+  },
+  {
+   "journee": 11,
+   "time": "2024-12-07T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1710,
+   "away": 1707,
+   "venue": "Le Chaudron"
+  },
+  {
+   "journee": 11,
+   "time": "2024-12-07T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1704,
+   "away": 1709,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 11,
+   "time": "2024-12-07T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1718,
+   "away": 1706,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 11,
+   "time": "2024-12-08T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1712,
+   "away": 1711,
+   "venue": "Astroballe"
+  },
+  {
+   "journee": 11,
+   "time": "2024-12-08T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1719,
+   "away": 1708,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 11,
+   "time": "2024-12-08T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1716,
+   "away": 1713,
+   "venue": "Adidas Arena"
+  },
+  {
+   "journee": 12,
+   "time": "2024-12-13T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1719,
+   "away": 1718,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 12,
+   "time": "2024-12-14T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1717,
+   "away": 1711,
+   "venue": "Palais des Sports Pierre Ratte"
+  },
+  {
+   "journee": 12,
+   "time": "2024-12-14T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1707,
+   "away": 1705,
+   "venue": "Palais des Sports J.M. Geoffroy"
+  },
+  {
+   "journee": 12,
+   "time": "2024-12-14T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1706,
+   "away": 1704,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 12,
+   "time": "2024-12-14T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1713,
+   "away": 1710,
+   "venue": "Salle Gaston Médecin"
+  },
+  {
+   "journee": 12,
+   "time": "2024-12-15T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1708,
+   "away": 1715,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 12,
+   "time": "2024-12-15T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1709,
+   "away": 1716,
+   "venue": "Antares"
+  },
+  {
+   "journee": 12,
+   "time": "2024-12-15T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1714,
+   "away": 1712,
+   "venue": "Palais des Sports J. Weille-Espace J.J. Eisenbach"
+  },
+  {
+   "journee": 13,
+   "time": "2024-12-20T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1707,
+   "away": 1718,
+   "venue": "Palais des Sports J.M. Geoffroy"
+  },
+  {
+   "journee": 13,
+   "time": "2024-12-21T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1717,
+   "away": 1710,
+   "venue": "Palais des Sports Pierre Ratte"
+  },
+  {
+   "journee": 13,
+   "time": "2024-12-21T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1715,
+   "away": 1706,
+   "venue": "Palais des Sports Maurice Thorez"
+  },
+  {
+   "journee": 13,
+   "time": "2024-12-21T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1711,
+   "away": 1713,
+   "venue": "Palais des Sports de Beaublanc"
+  },
+  {
+   "journee": 13,
+   "time": "2024-12-21T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1709,
+   "away": 1719,
+   "venue": "Antares"
+  },
+  {
+   "journee": 13,
+   "time": "2024-12-22T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1705,
+   "away": 1708,
+   "venue": "Le Colisée"
+  },
+  {
+   "journee": 13,
+   "time": "2024-12-22T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1712,
+   "away": 1716,
+   "venue": "LDLC Arena"
+  },
+  {
+   "journee": 13,
+   "time": "2024-12-22T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1714,
+   "away": 1704,
+   "venue": "Palais des Sports J. Weille-Espace J.J. Eisenbach"
+  },
+  {
+   "journee": 14,
+   "time": "2024-12-23T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1716,
+   "away": 1711,
+   "venue": "Adidas Arena"
+  },
+  {
+   "journee": 14,
+   "time": "2024-12-26T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1718,
+   "away": 1715,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 14,
+   "time": "2024-12-27T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1706,
+   "away": 1709,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 14,
+   "time": "2024-12-27T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1710,
+   "away": 1714,
+   "venue": "Le Chaudron"
+  },
+  {
+   "journee": 14,
+   "time": "2024-12-27T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1708,
+   "away": 1707,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 14,
+   "time": "2024-12-27T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1704,
+   "away": 1717,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 14,
+   "time": "2025-01-05T15:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1719,
+   "away": 1712,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 14,
+   "time": "2025-01-05T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1713,
+   "away": 1705,
+   "venue": "Salle Gaston Médecin"
+  },
+  {
+   "journee": 15,
+   "time": "2025-01-10T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1709,
+   "away": 1708,
+   "venue": "Antares"
+  },
+  {
+   "journee": 15,
+   "time": "2025-01-11T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1717,
+   "away": 1718,
+   "venue": "Palais des Sports Pierre Ratte"
+  },
+  {
+   "journee": 15,
+   "time": "2025-01-11T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1714,
+   "away": 1706,
+   "venue": "Palais des Sports J. Weille-Espace J.J. Eisenbach"
+  },
+  {
+   "journee": 15,
+   "time": "2025-01-11T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1715,
+   "away": 1713,
+   "venue": "Palais des Sports Maurice Thorez"
+  },
+  {
+   "journee": 15,
+   "time": "2025-01-11T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1705,
+   "away": 1719,
+   "venue": "Le Colisée"
+  },
+  {
+   "journee": 15,
+   "time": "2025-01-12T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1707,
+   "away": 1712,
+   "venue": "Palais des Sports J.M. Geoffroy"
+  },
+  {
+   "journee": 15,
+   "time": "2025-01-12T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1711,
+   "away": 1710,
+   "venue": "Palais des Sports de Beaublanc"
+  },
+  {
+   "journee": 15,
+   "time": "2025-01-12T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1716,
+   "away": 1704,
+   "venue": "Accor Arena"
+  },
+  {
+   "journee": 16,
+   "time": "2025-01-17T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1718,
+   "away": 1704,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 16,
+   "time": "2025-01-18T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1706,
+   "away": 1711,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 16,
+   "time": "2025-01-18T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1717,
+   "away": 1705,
+   "venue": "Palais des Sports Pierre Ratte"
+  },
+  {
+   "journee": 16,
+   "time": "2025-01-18T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1707,
+   "away": 1710,
+   "venue": "Palais des Sports J.M. Geoffroy"
+  },
+  {
+   "journee": 16,
+   "time": "2025-01-18T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1715,
+   "away": 1709,
+   "venue": "Palais des Sports Maurice Thorez"
+  },
+  {
+   "journee": 16,
+   "time": "2025-01-19T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1713,
+   "away": 1714,
+   "venue": "Salle Gaston Médecin"
+  },
+  {
+   "journee": 16,
+   "time": "2025-01-19T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1719,
+   "away": 1716,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 16,
+   "time": "2025-01-19T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1712,
+   "away": 1708,
+   "venue": "Astroballe"
+  },
+  {
+   "journee": 17,
+   "time": "2025-01-24T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1705,
+   "away": 1711,
+   "venue": "Le Colisée"
+  },
+  {
+   "journee": 17,
+   "time": "2025-01-25T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1710,
+   "away": 1717,
+   "venue": "Le Chaudron"
+  },
+  {
+   "journee": 17,
+   "time": "2025-01-25T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1708,
+   "away": 1719,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 17,
+   "time": "2025-01-25T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1714,
+   "away": 1707,
+   "venue": "Palais des Sports J. Weille-Espace J.J. Eisenbach"
+  },
+  {
+   "journee": 17,
+   "time": "2025-01-25T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1704,
+   "away": 1715,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 17,
+   "time": "2025-01-26T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1709,
+   "away": 1713,
+   "venue": "Antares"
+  },
+  {
+   "journee": 17,
+   "time": "2025-01-26T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1712,
+   "away": 1718,
+   "venue": "Astroballe"
+  },
+  {
+   "journee": 17,
+   "time": "2025-01-26T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1716,
+   "away": 1706,
+   "venue": "Adidas Arena"
+  },
+  {
+   "journee": 18,
+   "time": "2025-01-31T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1710,
+   "away": 1709,
+   "venue": "Le Chaudron"
+  },
+  {
+   "journee": 18,
+   "time": "2025-02-01T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1714,
+   "away": 1717,
+   "venue": "Palais des Sports J. Weille-Espace J.J. Eisenbach"
+  },
+  {
+   "journee": 18,
+   "time": "2025-02-01T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1719,
+   "away": 1707,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 18,
+   "time": "2025-02-01T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1715,
+   "away": 1716,
+   "venue": "Palais des Sports Maurice Thorez"
+  },
+  {
+   "journee": 18,
+   "time": "2025-02-01T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1711,
+   "away": 1712,
+   "venue": "Palais des Sports de Beaublanc"
+  },
+  {
+   "journee": 18,
+   "time": "2025-02-02T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1706,
+   "away": 1718,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 18,
+   "time": "2025-02-02T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1704,
+   "away": 1705,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 18,
+   "time": "2025-02-02T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1713,
+   "away": 1708,
+   "venue": "Salle Gaston Médecin"
+  },
+  {
+   "journee": 19,
+   "time": "2025-02-07T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1708,
+   "away": 1706,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 19,
+   "time": "2025-02-08T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1717,
+   "away": 1704,
+   "venue": "Palais des Sports Pierre Ratte"
+  },
+  {
+   "journee": 19,
+   "time": "2025-02-08T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1719,
+   "away": 1710,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 19,
+   "time": "2025-02-08T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1707,
+   "away": 1715,
+   "venue": "Palais des Sports J.M. Geoffroy"
+  },
+  {
+   "journee": 19,
+   "time": "2025-02-08T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1709,
+   "away": 1705,
+   "venue": "Antares"
+  },
+  {
+   "journee": 19,
+   "time": "2025-02-09T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1711,
+   "away": 1714,
+   "venue": "Palais des Sports de Beaublanc"
+  },
+  {
+   "journee": 19,
+   "time": "2025-02-09T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1718,
+   "away": 1713,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 19,
+   "time": "2025-02-09T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1716,
+   "away": 1712,
+   "venue": "Adidas Arena"
+  },
+  {
+   "journee": 20,
+   "time": "2025-02-28T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1710,
+   "away": 1718,
+   "venue": "Le Chaudron"
+  },
+  {
+   "journee": 20,
+   "time": "2025-02-28T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1715,
+   "away": 1708,
+   "venue": "Paris La Défense Arena"
+  },
+  {
+   "journee": 20,
+   "time": "2025-03-01T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1709,
+   "away": 1711,
+   "venue": "Antares"
+  },
+  {
+   "journee": 20,
+   "time": "2025-03-01T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1704,
+   "away": 1714,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 20,
+   "time": "2025-03-01T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1705,
+   "away": 1707,
+   "venue": "Le Colisée"
+  },
+  {
+   "journee": 20,
+   "time": "2025-03-01T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1716,
+   "away": 1717,
+   "venue": "Adidas Arena"
+  },
+  {
+   "journee": 20,
+   "time": "2025-03-02T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1712,
+   "away": 1719,
+   "venue": "Astroballe"
+  },
+  {
+   "journee": 20,
+   "time": "2025-03-02T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1706,
+   "away": 1713,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 21,
+   "time": "2025-03-07T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1714,
+   "away": 1709,
+   "venue": "Palais des Sports J. Weille-Espace J.J. Eisenbach"
+  },
+  {
+   "journee": 21,
+   "time": "2025-03-08T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1718,
+   "away": 1717,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 21,
+   "time": "2025-03-08T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1710,
+   "away": 1711,
+   "venue": "Le Chaudron"
+  },
+  {
+   "journee": 21,
+   "time": "2025-03-08T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1704,
+   "away": 1708,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 21,
+   "time": "2025-03-08T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1707,
+   "away": 1706,
+   "venue": "Palais des Sports J.M. Geoffroy"
+  },
+  {
+   "journee": 21,
+   "time": "2025-03-09T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1715,
+   "away": 1712,
+   "venue": "Palais des Sports Maurice Thorez"
+  },
+  {
+   "journee": 21,
+   "time": "2025-03-09T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1719,
+   "away": 1705,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 21,
+   "time": "2025-03-09T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1713,
+   "away": 1716,
+   "venue": "Salle Gaston Médecin"
+  },
+  {
+   "journee": 22,
+   "time": "2025-03-21T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1718,
+   "away": 1716,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 22,
+   "time": "2025-03-22T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1711,
+   "away": 1704,
+   "venue": "Palais des Sports de Beaublanc"
+  },
+  {
+   "journee": 22,
+   "time": "2025-03-22T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1707,
+   "away": 1709,
+   "venue": "Palais des Sports J.M. Geoffroy"
+  },
+  {
+   "journee": 22,
+   "time": "2025-03-22T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1705,
+   "away": 1710,
+   "venue": "Le Colisée"
+  },
+  {
+   "journee": 22,
+   "time": "2025-03-22T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1706,
+   "away": 1719,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 22,
+   "time": "2025-03-23T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1717,
+   "away": 1715,
+   "venue": "Palais des Sports Pierre Ratte"
+  },
+  {
+   "journee": 22,
+   "time": "2025-03-23T15:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1708,
+   "away": 1714,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 22,
+   "time": "2025-03-23T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1713,
+   "away": 1712,
+   "venue": "Salle Gaston Médecin"
+  },
+  {
+   "journee": 23,
+   "time": "2025-03-28T19:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1715,
+   "away": 1711,
+   "venue": "Palais des Sports Maurice Thorez"
+  },
+  {
+   "journee": 23,
+   "time": "2025-03-29T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1704,
+   "away": 1719,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 23,
+   "time": "2025-03-29T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1714,
+   "away": 1718,
+   "venue": "Palais des Sports J. Weille-Espace J.J. Eisenbach"
+  },
+  {
+   "journee": 23,
+   "time": "2025-03-29T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1717,
+   "away": 1707,
+   "venue": "Palais des Sports Pierre Ratte"
+  },
+  {
+   "journee": 23,
+   "time": "2025-03-29T19:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1709,
+   "away": 1706,
+   "venue": "Antares"
+  },
+  {
+   "journee": 23,
+   "time": "2025-03-30T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1716,
+   "away": 1708,
+   "venue": "Adidas Arena"
+  },
+  {
+   "journee": 23,
+   "time": "2025-03-30T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1710,
+   "away": 1713,
+   "venue": "Le Chaudron"
+  },
+  {
+   "journee": 23,
+   "time": "2025-03-30T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1712,
+   "away": 1705,
+   "venue": "Astroballe"
+  },
+  {
+   "journee": 24,
+   "time": "2025-04-04T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1719,
+   "away": 1714,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 24,
+   "time": "2025-04-05T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1707,
+   "away": 1704,
+   "venue": "Palais des Sports J.M. Geoffroy"
+  },
+  {
+   "journee": 24,
+   "time": "2025-04-05T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1713,
+   "away": 1715,
+   "venue": "Salle Gaston Médecin"
+  },
+  {
+   "journee": 24,
+   "time": "2025-04-05T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1705,
+   "away": 1706,
+   "venue": "Le Colisée"
+  },
+  {
+   "journee": 24,
+   "time": "2025-04-05T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1711,
+   "away": 1718,
+   "venue": "Palais des Sports de Beaublanc"
+  },
+  {
+   "journee": 24,
+   "time": "2025-04-06T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1708,
+   "away": 1710,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 24,
+   "time": "2025-04-06T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1716,
+   "away": 1709,
+   "venue": "Adidas Arena"
+  },
+  {
+   "journee": 24,
+   "time": "2025-04-06T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1712,
+   "away": 1717,
+   "venue": "Astroballe"
+  },
+  {
+   "journee": 25,
+   "time": "2025-04-11T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1719,
+   "away": 1711,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 25,
+   "time": "2025-04-12T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1718,
+   "away": 1707,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 25,
+   "time": "2025-04-12T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1713,
+   "away": 1717,
+   "venue": "Salle Gaston Médecin"
+  },
+  {
+   "journee": 25,
+   "time": "2025-04-12T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1704,
+   "away": 1716,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 25,
+   "time": "2025-04-12T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1706,
+   "away": 1715,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 25,
+   "time": "2025-04-12T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1705,
+   "away": 1714,
+   "venue": "Le Colisée"
+  },
+  {
+   "journee": 25,
+   "time": "2025-04-13T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1708,
+   "away": 1709,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 25,
+   "time": "2025-04-13T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1710,
+   "away": 1712,
+   "venue": "Le Chaudron"
+  },
+  {
+   "journee": 26,
+   "time": "2025-04-18T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1712,
+   "away": 1704,
+   "venue": "LDLC Arena"
+  },
+  {
+   "journee": 26,
+   "time": "2025-04-19T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1709,
+   "away": 1718,
+   "venue": "Antares"
+  },
+  {
+   "journee": 26,
+   "time": "2025-04-19T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1717,
+   "away": 1706,
+   "venue": "Palais des Sports Pierre Ratte"
+  },
+  {
+   "journee": 26,
+   "time": "2025-04-19T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1714,
+   "away": 1710,
+   "venue": "Palais des Sports J. Weille-Espace J.J. Eisenbach"
+  },
+  {
+   "journee": 26,
+   "time": "2025-04-19T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1715,
+   "away": 1719,
+   "venue": "Palais des Sports Maurice Thorez"
+  },
+  {
+   "journee": 26,
+   "time": "2025-04-20T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1707,
+   "away": 1713,
+   "venue": "Palais des Sports J.M. Geoffroy"
+  },
+  {
+   "journee": 26,
+   "time": "2025-04-20T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1716,
+   "away": 1705,
+   "venue": "Adidas Arena"
+  },
+  {
+   "journee": 26,
+   "time": "2025-04-20T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1711,
+   "away": 1708,
+   "venue": "Palais des Sports de Beaublanc"
+  },
+  {
+   "journee": 27,
+   "time": "2025-04-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1712,
+   "away": 1714,
+   "venue": "Astroballe"
+  },
+  {
+   "journee": 27,
+   "time": "2025-04-25T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1718,
+   "away": 1719,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 27,
+   "time": "2025-04-27T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1713,
+   "away": 1711,
+   "venue": "Salle Gaston Médecin"
+  },
+  {
+   "journee": 27,
+   "time": "2025-04-27T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1705,
+   "away": 1715,
+   "venue": "Le Colisée"
+  },
+  {
+   "journee": 27,
+   "time": "2025-04-27T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1710,
+   "away": 1706,
+   "venue": "Le Chaudron"
+  },
+  {
+   "journee": 27,
+   "time": "2025-04-27T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1708,
+   "away": 1717,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 27,
+   "time": "2025-04-29T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1709,
+   "away": 1704,
+   "venue": "Antares"
+  },
+  {
+   "journee": 27,
+   "time": "2025-05-13T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1716,
+   "away": 1707,
+   "venue": "Adidas Arena"
+  },
+  {
+   "journee": 28,
+   "time": "2025-05-02T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1714,
+   "away": 1715,
+   "venue": "Palais des Sports J. Weille-Espace J.J. Eisenbach"
+  },
+  {
+   "journee": 28,
+   "time": "2025-05-03T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1705,
+   "away": 1718,
+   "venue": "Le Colisée"
+  },
+  {
+   "journee": 28,
+   "time": "2025-05-03T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1717,
+   "away": 1709,
+   "venue": "Palais des Sports Pierre Ratte"
+  },
+  {
+   "journee": 28,
+   "time": "2025-05-03T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1707,
+   "away": 1708,
+   "venue": "Palais des Sports J.M. Geoffroy"
+  },
+  {
+   "journee": 28,
+   "time": "2025-05-03T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1704,
+   "away": 1710,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 28,
+   "time": "2025-05-04T14:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1711,
+   "away": 1716,
+   "venue": "Palais des Sports de Beaublanc"
+  },
+  {
+   "journee": 28,
+   "time": "2025-05-04T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1706,
+   "away": 1712,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 28,
+   "time": "2025-05-13T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1719,
+   "away": 1713,
+   "venue": "Salle Gaston Neveur"
+  },
+  {
+   "journee": 29,
+   "time": "2025-05-09T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1717,
+   "away": 1719,
+   "venue": "Palais des Sports Pierre Ratte"
+  },
+  {
+   "journee": 29,
+   "time": "2025-05-10T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1707,
+   "away": 1711,
+   "venue": "Palais des Sports J.M. Geoffroy"
+  },
+  {
+   "journee": 29,
+   "time": "2025-05-10T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1706,
+   "away": 1714,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 29,
+   "time": "2025-05-10T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1716,
+   "away": 1710,
+   "venue": "Adidas Arena"
+  },
+  {
+   "journee": 29,
+   "time": "2025-05-10T18:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1708,
+   "away": 1705,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 29,
+   "time": "2025-05-11T14:30:00.000Z",
+   "status": "COMPLETE",
+   "home": 1715,
+   "away": 1718,
+   "venue": "Palais des Sports Maurice Thorez"
+  },
+  {
+   "journee": 29,
+   "time": "2025-05-11T17:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1713,
+   "away": 1704,
+   "venue": "Salle Gaston Médecin"
+  },
+  {
+   "journee": 29,
+   "time": "2025-05-12T18:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1709,
+   "away": 1712,
+   "venue": "Antares"
+  },
+  {
+   "journee": 30,
+   "time": "2025-05-17T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1704,
+   "away": 1706,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 30,
+   "time": "2025-05-17T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1718,
+   "away": 1708,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 30,
+   "time": "2025-05-17T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1710,
+   "away": 1715,
+   "venue": "Le Chaudron"
+  },
+  {
+   "journee": 30,
+   "time": "2025-05-17T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1705,
+   "away": 1713,
+   "venue": "Le Colisée"
+  },
+  {
+   "journee": 30,
+   "time": "2025-05-17T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1712,
+   "away": 1707,
+   "venue": "Astroballe"
+  },
+  {
+   "journee": 30,
+   "time": "2025-05-17T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1711,
+   "away": 1717,
+   "venue": "Palais des Sports de Beaublanc"
+  },
+  {
+   "journee": 30,
+   "time": "2025-05-17T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1714,
+   "away": 1716,
+   "venue": "Palais des Sports J. Weille-Espace J.J. Eisenbach"
+  },
+  {
+   "journee": 30,
+   "time": "2025-05-17T16:00:00.000Z",
+   "status": "COMPLETE",
+   "home": 1719,
+   "away": 1709,
+   "venue": "Salle Gaston Neveur"
+  }
+ ]
+}
