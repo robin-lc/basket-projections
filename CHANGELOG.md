@@ -2,6 +2,23 @@
 
 All notable changes to this project are listed here.
 
+## 1.3.0 - 2026-11-29
+
+### ⛰️ Features
+
+- _(engine)_ Classement Elo des équipes à partir des seuls résultats ([3af14e5](https://github.com/robin-lc/basket-projections/commit/3af14e5cbcdd564673d45a2c4fb12b6056991d76))
+- _(web)_ Page Elo comparée aux projections ([43d55a2](https://github.com/robin-lc/basket-projections/commit/43d55a26fab4faf56649ebc94038a33a41724866))
+- _(web)_ Journée conservée d'un onglet à l'autre dans une même ligue ([d94706a](https://github.com/robin-lc/basket-projections/commit/d94706a3f95fe0b9319d986786f8a6ee1986e584))
+- _(web)_ Colonne « Modèle par force » avec l'écart à l'Elo entre parenthèses ([901621e](https://github.com/robin-lc/basket-projections/commit/901621edba9094f6feb7d0c7eeb830473cf9ebf1))
+
+### 📚 Documentation
+
+- _(web)_ Classement Elo dans la page Méthode ([b0089ac](https://github.com/robin-lc/basket-projections/commit/b0089ac513dbb1a23b9ccac9db4b1319eb3efb77))
+- Classement Elo dans le README et le guide de contribution ([1860f8d](https://github.com/robin-lc/basket-projections/commit/1860f8d9b611ce5caa05ada50bc28612773a7354))
+
+### 🤖 CI
+
+- Mise à jour automatique des données du dimanche soir désactivée ([531fcde](https://github.com/robin-lc/basket-projections/commit/531fcde7c888b1eca1ee0cfb505454f2ff5890b4))
 ## 1.2.0 - 2026-11-29
 
 ### ⛰️ Features
