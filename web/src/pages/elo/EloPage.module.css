@@ -52,3 +52,10 @@
   padding-left: 18px;
   color: var(--text-2);
 }
+
+.gap {
+  display: inline-block;
+  min-width: 48px;
+  margin-left: 6px;
+  text-align: right;
+}

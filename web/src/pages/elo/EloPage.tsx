@@ -15,7 +15,7 @@ import { eloSnapshotAt, eloTrajectory, forecastsAt, rowsAt } from "./model";
 import type { EloRow, ForecastPair } from "./model";
 import styles from "./EloPage.module.css";
 
-type Key = "elo" | "record" | "step" | "season" | "model" | "gap";
+type Key = "elo" | "record" | "step" | "season" | "model";
 
 const NEWCOMER = { promoted: "Promu", relegated: "Relégué" } as const;
 
@@ -68,8 +68,11 @@ function Ranking({
             {header("elo", "Elo", "Note Elo : 1500 = moyenne de la ligue")}
             {header("step", "Journée", "Points gagnés ou perdus depuis la journée précédente")}
             {header("season", "Saison", "Points gagnés ou perdus depuis le début de la saison")}
-            {header("model", "Modèle", "Force de l'équipe selon le modèle des projections, convertie en points Elo")}
-            {header("gap", "Écart", "Elo moins modèle : positif quand les résultats disent plus que l'effectif")}
+            {header(
+              "model",
+              "Modèle par force",
+              "Force de l'équipe selon le modèle des projections, convertie en points Elo. Entre parenthèses : son écart à l'Elo",
+            )}
           </tr>
         </thead>
         <tbody>
@@ -94,8 +97,10 @@ function Ranking({
               </td>
               <Change value={row.step} />
               <Change value={row.season} />
-              <td className="num">{rounded(row.model)}</td>
-              <Change value={row.gap} />
+              <td className="num">
+                {rounded(row.model)}
+                <span className={`muted ${styles.gap ?? ""}`}>{`(${signedRound(row.gap)})`}</span>
+              </td>
             </tr>
           ))}
         </tbody>
@@ -284,8 +289,8 @@ export function EloPage() {
         <section>
           <h2>Classement</h2>
           <p className="note">
-            Modèle = la force de l'équipe selon les projections, convertie en points Elo (même écart = mêmes chances de
-            victoire). Écart = Elo moins modèle. Cliquer sur une équipe pour voir sa courbe.
+            Modèle par force = la force de l'équipe selon les projections, convertie en points Elo (même écart = mêmes
+            chances de victoire), avec entre parenthèses son écart à l'Elo. Cliquer sur une équipe pour voir sa courbe.
           </p>
           <Ranking rows={rows} selected={selected?.id ?? 0} onSelect={onSelect} />
         </section>

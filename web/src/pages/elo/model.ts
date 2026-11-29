@@ -35,7 +35,7 @@ export interface EloRow {
   /** since the first game of the season */
   season: number;
   model: number;
-  /** Elo minus model: what the results say that the players' ratings do not, and the other way round */
+  /** model minus Elo: what the players' ratings say that the results do not, and the other way round */
   gap: number;
   wins: number;
   losses: number;
@@ -60,7 +60,7 @@ export function rowsAt(file: TeamsFile, elo: EloFile, j: number): EloRow[] {
         step: before ? rating - ratingOf(before, t.id) : null,
         season: rating - ratingOf(first, t.id),
         model,
-        gap: rating - model,
+        gap: model - rating,
         wins: team.real_wins,
         losses: team.real_losses,
         newcomer: elo.newcomers[String(t.id)] ?? null,
