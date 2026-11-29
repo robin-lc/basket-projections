@@ -40,7 +40,7 @@ flowchart TD
 
     subgraph public["web/public/data/ : JSON publiés et commités"]
         leagues["leagues.json"]
-        published["e1/ et e2/ :<br/>roster.json, teams.json, elo.json"]
+        published["e1/ et e2/ :<br/>roster.json, teams.json, elo.json<br/>+ un dossier par saison terminée"]
     end
 
     pages(["pages du site"])
@@ -84,6 +84,14 @@ uv run basket-engine compute --league e1
 - `fetch-stats --league` ne rafraîchit que la ligue demandée. Les autres ligues et les Espoirs gardent leurs matchs de la dernière récupération complète : en relancer une sans `--league` de temps en temps, elles comptent dans les coefficients de ligue et dans la page Sources.
 - `project` garde ses simulations dans `engine/data/*simulations_*.json` (non commité) : une journée dont rien n'a changé n'est pas simulée à nouveau. Supprimer le fichier suffit à tout recalculer.
 - Pour republier les JSON sans rien recalculer : `uv run basket-engine export`.
+- `--season 2025` rejoue une saison terminée (2025/26) au lieu de la saison en cours : `fetch-calendar` récupère son calendrier, `compute` enchaîne `rate`, `project` et `elo`. Son effectif vient des feuilles de match, il n'y a donc pas de `fetch-roster`. Seules les saisons sur lesquelles le modèle est réglé peuvent l'être (il faut la saison d'avant pour noter les joueurs).
+
+```sh
+uv run basket-engine fetch-calendar --league e1 --season 2025
+uv run basket-engine compute --league e1 --season 2025   # une dizaine de minutes
+```
+
+Les saisons terminées ne sont pas recalculées par `data.yml` : rien de ce qui se joue aujourd'hui ne les change. Les relancer à la main après un changement de méthode, ou quand une saison se termine.
 - Les ligues sont décrites dans `src/basket_engine/league.py`, la saison en cours dans `src/basket_engine/season.py`.
 
 Les modules, du calcul de base aux commandes :
@@ -98,6 +106,7 @@ Les modules, du calcul de base aux commandes :
 | `backtest.py` | saisons passées rejouées journée par journée : modèle de match, correction par les résultats, score de Brier |
 | `projection.py` | une projection par journée |
 | `elo.py` | classement Elo des équipes à partir des seuls résultats, comme point de comparaison des projections |
+| `past.py` | une saison terminée rejouée : mêmes fichiers que la saison en cours, avec ce qu'on savait alors |
 | `simulation_cache.py` | simulations gardées d'une projection à la suivante |
 | `unrated.py`, `export.py` | liste des joueurs sans note, publication des JSON |
 | `fetch/` | récupération des données LNB : `stats.py`, `roster.py` et `calendar.py` (une commande chacun), `lnb_api.py` (client de l'API) |
@@ -127,6 +136,8 @@ React, TypeScript strict, Vite, React Router et zod. Le routage se fait par `#`,
 | Méthode     | `#/methode`     |
 
 Remplacer `e1` par `e2` pour l'Élite 2. La page Méthode est commune aux deux ligues.
+
+Une saison terminée a les mêmes pages sous son année de début, sauf Sources : `#/e1/2025`, `#/e1/2025/elo`... Ses fichiers sont dans `web/public/data/e1/2025/`, et `leagues.json` liste les saisons publiées de chaque ligue.
 
 ## Vérifications et CI
 

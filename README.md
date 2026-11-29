@@ -15,6 +15,8 @@ Qui va finir en play-offs, qui risque de descendre ? Ce projet note chaque joueu
 - **Sources** : la quantité de données derrière chaque note, pour savoir lesquelles sont solides.
 - **Méthode** : le détail des calculs et des paramètres, en français.
 
+Les saisons 2024/25 et 2025/26 se consultent aussi, rejouées journée par journée avec ce qu'on savait à l'époque.
+
 ## Comment ça marche
 
 1. **Noter les joueurs.** Chaque joueur est jugé sur ses feuilles de match des quatre dernières saisons, les plus récentes comptant davantage. Une saison jouée dans une ligue plus forte ou plus faible est ajustée en conséquence. Un joueur qui a peu joué reste proche de la moyenne de son poste, le temps que ses matchs parlent pour lui.
