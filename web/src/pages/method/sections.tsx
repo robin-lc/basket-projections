@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import type { LeagueTeams } from "../../data/api";
 import type { Method } from "../../data/schema";
 import { num, pctFr, seasonLong } from "../../lib/format";
+import { Formula, Formulas, Frac, M, N, O, P, Sqrt, Sum, Sup, T, V } from "./math";
 
 export interface Ctx {
   /** every league with its projections and its Elo ratings, in the order of leagues.json */
@@ -166,7 +167,14 @@ function Sources({ years }: Ctx) {
       </p>
       <p>
         Toutes les stats sont ramenées <b>à 40 minutes</b> (la durée d'un match) :{" "}
-        <code>stat40 = stat ÷ minutes × 40</code>. Cela permet de comparer un titulaire et un remplaçant.
+        <M>
+          <V sub="40">stat</V>
+          <O>=</O>
+          <Frac num={<V>stat</V>} den={<V>minutes</V>} />
+          <O>×</O>
+          <N>40</N>
+        </M>
+        . Cela permet de comparer un titulaire et un remplaçant.
       </p>
     </>
   );
@@ -180,11 +188,53 @@ function GameScore({ leagues }: Ctx) {
         La mesure de référence est le <b>Game Score</b> (John Hollinger), qui résume en un nombre la production d'un
         joueur :
       </p>
-      <pre>
-        {`GS = PTS + 0,4 × tirs réussis − 0,7 × tirs tentés − 0,4 × lancers ratés
-     + 0,7 × rebonds off. + 0,3 × rebonds déf. + interceptions + 0,7 × passes
-     + 0,7 × contres − 0,4 × fautes − balles perdues`}
-      </pre>
+      <Formulas>
+        <Formula lhs={<V>GS</V>}>
+          <V>points</V>
+          <O>+</O>
+          <N>0,4</N>
+          <O>×</O>
+          <V>tirs réussis</V>
+          <O>−</O>
+          <N>0,7</N>
+          <O>×</O>
+          <V>tirs tentés</V>
+        </Formula>
+        <Formula>
+          <O>−</O>
+          <N>0,4</N>
+          <O>×</O>
+          <V>lancers ratés</V>
+          <O>+</O>
+          <N>0,7</N>
+          <O>×</O>
+          <V>rebonds off.</V>
+        </Formula>
+        <Formula>
+          <O>+</O>
+          <N>0,3</N>
+          <O>×</O>
+          <V>rebonds déf.</V>
+          <O>+</O>
+          <V>interceptions</V>
+          <O>+</O>
+          <N>0,7</N>
+          <O>×</O>
+          <V>passes</V>
+        </Formula>
+        <Formula>
+          <O>+</O>
+          <N>0,7</N>
+          <O>×</O>
+          <V>contres</V>
+          <O>−</O>
+          <N>0,4</N>
+          <O>×</O>
+          <V>fautes</V>
+          <O>−</O>
+          <V>balles perdues</V>
+        </Formula>
+      </Formulas>
       <p>
         On l'utilise <b>par 40 minutes</b> (GS/40). À titre de repère, la moyenne de chaque ligue la saison dernière,
         pondérée par les minutes :
@@ -221,7 +271,23 @@ function Leagues({ leagues, shared }: Ctx) {
         Marquer 15 points en Élite 2 ou en Espoirs ne vaut pas 15 points en Betclic Élite. Les stats d'une autre ligue
         LNB sont donc multipliées par un <b>coefficient</b> qui les ramène au niveau de la ligue notée, qui vaut 1 :
       </p>
-      <pre>stat40 en équivalent de la ligue notée = stat40 dans sa ligue × coefficient</pre>
+      <Formula
+        lhs={
+          <>
+            <V sub="40">stat</V>
+            <P>
+              <T>ligue notée</T>
+            </P>
+          </>
+        }
+      >
+        <V sub="40">stat</V>
+        <P>
+          <T>sa ligue</T>
+        </P>
+        <O>×</O>
+        <V>coefficient</V>
+      </Formula>
       <p>Le même coefficient s'applique à toutes les stats de volume : les pourcentages de réussite ne changent pas.</p>
       <h3>Coefficients calculés</h3>
       <p>
@@ -229,10 +295,42 @@ function Leagues({ leagues, shared }: Ctx) {
         {shared.calib.pairs} joueurs, avec {shared.calib.min} minutes ou plus dans chaque ligue), le coefficient est{" "}
         <b>mesuré</b> :
       </p>
-      <pre>
-        {`coef = Σ poids × GS/40 dans la ligue notée  ÷  Σ poids × GS/40 dans l'autre ligue
-poids = le plus petit des deux volumes de minutes`}
-      </pre>
+      <Formula
+        note={
+          <>
+            <M>
+              <V>poids</V>
+            </M>{" "}
+            : le plus petit des deux volumes de minutes du joueur.
+          </>
+        }
+        lhs={<V>coef</V>}
+      >
+        <Frac
+          num={
+            <>
+              <Sum />
+              <V>poids</V>
+              <O>×</O>
+              <V sub="40">GS</V>
+              <P>
+                <T>ligue notée</T>
+              </P>
+            </>
+          }
+          den={
+            <>
+              <Sum />
+              <V>poids</V>
+              <O>×</O>
+              <V sub="40">GS</V>
+              <P>
+                <T>autre ligue</T>
+              </P>
+            </>
+          }
+        />
+      </Formula>
       <p>
         Les passages dans les deux sens comptent (montée et descente). Chaque ligue est sa propre référence : vue de la
         Betclic Élite, l'Élite 2 vaut moins que 1 ; vue de l'Élite 2, la Betclic Élite vaut plus que 1.
@@ -274,7 +372,18 @@ poids = le plus petit des deux volumes de minutes`}
       {bridged.map(({ l, e2 }) => (
         <p key={l.league.key}>
           <Only leagues={[l]} /> l'estimation est ramenée à l'échelle de la ligue par le coefficient mesuré de l'Élite 2
-          (<code>coef = coefficient estimé vs Élite 2 × {num(e2.coef)}</code>) :{" "}
+          (
+          <M>
+            <V>coef</V>
+            <O>=</O>
+            <V>coefficient estimé</V>
+            <P>
+              <T>vs Élite 2</T>
+            </P>
+            <O>×</O>
+            <N>{num(e2.coef)}</N>
+          </M>
+          ) :{" "}
           {l.teams.method.lnb_coefs
             .filter((c) => !c.calibrated)
             .map((c) => `${cleanName(c.name)} : ${num(c.estimate)} × ${num(e2.coef)} = ${num(c.coef)}`)
@@ -310,8 +419,13 @@ function AgeEffect({ shared, years }: Ctx) {
         d'ajustement.
       </p>
       <p>
-        Exemple : la saison {first} d'un joueur de 20 ans est multipliée par {num(A.up)}
-        <sup>{years.length}</sup> ≈ {num(A.up ** years.length)}.
+        Exemple : la saison {first} d'un joueur de 20 ans est multipliée par{" "}
+        <M>
+          <Sup base={<N>{num(A.up)}</N>} exp={<N>{years.length}</N>} />
+          <O>≈</O>
+          <N>{num(A.up ** years.length)}</N>
+        </M>
+        .
       </p>
     </>
   );
@@ -348,11 +462,42 @@ function History({ shared, years }: Ctx) {
         Chaque saison est d'abord convertie (ligue et âge), puis on fait une moyenne pondérée par le poids <b>et</b> les
         minutes jouées :
       </p>
-      <pre>historique40 = Σ (poids × minutes × stat40 convertie) ÷ Σ (poids × minutes)</pre>
+      <Formula lhs={<V sub="40">historique</V>}>
+        <Frac
+          num={
+            <>
+              <Sum />
+              <V>poids</V>
+              <O>×</O>
+              <V>minutes</V>
+              <O>×</O>
+              <V sub="40">stat</V>
+              <P>
+                <T>convertie</T>
+              </P>
+            </>
+          }
+          den={
+            <>
+              <Sum />
+              <V>poids</V>
+              <O>×</O>
+              <V>minutes</V>
+            </>
+          }
+        />
+      </Formula>
       <p>
         On calcule aussi les <b>minutes retenues</b>, qui mesurent combien on peut faire confiance à cet historique :
       </p>
-      <pre>{`minutes retenues = Σ (poids ÷ ${Math.max(...years.map(weight))} × minutes × fiabilité de la ligue)`}</pre>
+      <Formula lhs={<V>minutes retenues</V>}>
+        <Sum />
+        <Frac num={<V>poids</V>} den={<N>{Math.max(...years.map(weight))}</N>} />
+        <O>×</O>
+        <V>minutes</V>
+        <O>×</O>
+        <V>fiabilité de la ligue</V>
+      </Formula>
       <p>
         La fiabilité de la ligue vaut 1 pour la ligue notée et les ligues au coefficient mesuré, ½ pour les ligues au
         coefficient estimé (dont les Espoirs). Un joueur qui a changé de club ou de ligue en cours de saison a une ligne
@@ -373,13 +518,69 @@ function Shrinkage({ shared }: Ctx) {
         mélange se fait en deux temps.
       </p>
       <h3>1. Référence avant la saison</h3>
-      <pre>{`référence40 = (historique40 × minutes retenues + moyenne du poste40 × ${K}) ÷ (minutes retenues + ${K})`}</pre>
+      <Formula lhs={<V sub="40">référence</V>}>
+        <Frac
+          num={
+            <>
+              <V sub="40">historique</V>
+              <O>×</O>
+              <V>minutes retenues</V>
+              <O>+</O>
+              <V sub="40">moyenne du poste</V>
+              <O>×</O>
+              <N>{K}</N>
+            </>
+          }
+          den={
+            <>
+              <V>minutes retenues</V>
+              <O>+</O>
+              <N>{K}</N>
+            </>
+          }
+        />
+      </Formula>
       <p>
         Un joueur sans aucun historique part de la moyenne de son poste. Le poste est le premier chiffre du poste LNB (1
         à 5) ; un joueur sans poste prend la moyenne de toute la ligue.
       </p>
       <h3>2. Saison en cours</h3>
-      <pre>{`stat40 finale = (stat40 ${cur} × minutes ${cur} + référence40 × ${K}) ÷ (minutes ${cur} + ${K})`}</pre>
+      <Formula
+        note={
+          <>
+            <M>
+              <V sub="40">stat</V>
+            </M>{" "}
+            et{" "}
+            <M>
+              <V>minutes</V>
+            </M>{" "}
+            : celles de la saison {cur}.
+          </>
+        }
+        lhs={<V sub="40">stat finale</V>}
+      >
+        <Frac
+          num={
+            <>
+              <V sub="40">stat</V>
+              <O>×</O>
+              <V>minutes</V>
+              <O>+</O>
+              <V sub="40">référence</V>
+              <O>×</O>
+              <N>{K}</N>
+            </>
+          }
+          den={
+            <>
+              <V>minutes</V>
+              <O>+</O>
+              <N>{K}</N>
+            </>
+          }
+        />
+      </Formula>
       <p>
         Au fil des matchs, la saison en cours prend le dessus : à {K} minutes jouées, elle pèse autant que la référence.
       </p>
@@ -416,32 +617,101 @@ function Ratings({ shared }: Ctx) {
             <td>
               <b>Tir</b>
             </td>
-            <td>points × efficacité au tir (TS% = points ÷ (2 × (tirs tentés + 0,44 × lancers tentés)))</td>
+            <td>
+              <M>
+                <V>points</V>
+                <O>×</O>
+                <V>TS%</V>
+              </M>
+              , avec l'efficacité au tir{" "}
+              <M>
+                <V>TS%</V>
+                <O>=</O>
+                <Frac
+                  num={<V>points</V>}
+                  den={
+                    <>
+                      <N>2</N>
+                      <O>×</O>
+                      <P>
+                        <V>tirs tentés</V>
+                        <O>+</O>
+                        <N>0,44</N>
+                        <O>×</O>
+                        <V>lancers tentés</V>
+                      </P>
+                    </>
+                  }
+                />
+              </M>
+            </td>
           </tr>
           <tr>
             <td>
               <b>Création</b>
             </td>
-            <td>passes − 0,5 × balles perdues</td>
+            <td>
+              <M>
+                <V>passes</V>
+                <O>−</O>
+                <N>0,5</N>
+                <O>×</O>
+                <V>balles perdues</V>
+              </M>
+            </td>
           </tr>
           <tr>
             <td>
               <b>Rebond</b>
             </td>
-            <td>0,7 × rebonds offensifs + 0,3 × rebonds défensifs</td>
+            <td>
+              <M>
+                <N>0,7</N>
+                <O>×</O>
+                <V>rebonds offensifs</V>
+                <O>+</O>
+                <N>0,3</N>
+                <O>×</O>
+                <V>rebonds défensifs</V>
+              </M>
+            </td>
           </tr>
           <tr>
             <td>
               <b>Défense</b>
             </td>
-            <td>interceptions + 0,7 × contres</td>
+            <td>
+              <M>
+                <V>interceptions</V>
+                <O>+</O>
+                <N>0,7</N>
+                <O>×</O>
+                <V>contres</V>
+              </M>
+            </td>
           </tr>
         </tbody>
       </table>
       <p>
         Chaque score devient une note de 0 à 100 par <b>classement</b> parmi les joueurs notés de la même ligue :{" "}
-        <code>note = 100 × rang ÷ (nombre de joueurs − 1)</code>, les ex-aequo recevant la moyenne de leurs rangs. 100 =
-        meilleur de la ligue, 50 = joueur médian, 0 = le plus faible. Les notes sont donc réparties uniformément.
+        <M>
+          <V>note</V>
+          <O>=</O>
+          <N>100</N>
+          <O>×</O>
+          <Frac
+            num={<V>rang</V>}
+            den={
+              <>
+                <V>nombre de joueurs</V>
+                <O>−</O>
+                <N>1</N>
+              </>
+            }
+          />
+        </M>
+        , les ex-aequo recevant la moyenne de leurs rangs. 100 = meilleur de la ligue, 50 = joueur médian, 0 = le plus
+        faible. Les notes sont donc réparties uniformément.
       </p>
       <p className="note">
         La note Défense est la plus fragile : les statistiques classiques mesurent mal la défense. Les notes Rebond et
@@ -450,9 +720,15 @@ function Ratings({ shared }: Ctx) {
       <h3>Seuil de notation</h3>
       <p>
         Un joueur a un <b>GS/40 et des notes</b> dès que{" "}
-        <code>{`minutes retenues + minutes ${cur} ≥ ${rated_min}`}</code> (un nouvel arrivant sans historique : 4 ou 5
-        matchs). En dessous, son estimation est presque entièrement la moyenne de son poste : un test sur 2025/26 montre
-        qu'elle ne fait alors pas mieux que cette moyenne.
+        <M>
+          <V>minutes retenues</V>
+          <O>+</O>
+          <V sub={cur}>minutes</V>
+          <O>≥</O>
+          <N>{rated_min}</N>
+        </M>{" "}
+        (un nouvel arrivant sans historique : 4 ou 5 matchs). En dessous, son estimation est presque entièrement la
+        moyenne de son poste : un test sur 2025/26 montre qu'elle ne fait alors pas mieux que cette moyenne.
       </p>
       <p>
         Jusqu'à <b>{K} minutes</b>, la note est <b>provisoire</b> (affichée en gris) : l'estimation se trompe à peu près
@@ -464,7 +740,28 @@ function Ratings({ shared }: Ctx) {
         La fiabilité indique la part des données propres au joueur (historique + saison) dans ses stats finales, le
         reste venant de la moyenne du poste :
       </p>
-      <pre>{`fiabilité = 1 − ${K}² ÷ ((minutes ${cur} + ${K}) × (minutes retenues + ${K}))`}</pre>
+      <Formula lhs={<V>fiabilité</V>}>
+        <N>1</N>
+        <O>−</O>
+        <Frac
+          num={<Sup base={<N>{K}</N>} exp={<N>2</N>} />}
+          den={
+            <>
+              <P>
+                <V sub={cur}>minutes</V>
+                <O>+</O>
+                <N>{K}</N>
+              </P>
+              <O>×</O>
+              <P>
+                <V>minutes retenues</V>
+                <O>+</O>
+                <N>{K}</N>
+              </P>
+            </>
+          }
+        />
+      </Formula>
     </>
   );
 }
@@ -499,7 +796,19 @@ function Strength({ shared }: Ctx) {
           </tr>
         </tbody>
       </table>
-      <pre>force = Σ (minutes × GS/40) ÷ 40</pre>
+      <Formula lhs={<V>force</V>}>
+        <Frac
+          num={
+            <>
+              <Sum />
+              <V>minutes</V>
+              <O>×</O>
+              <V sub="40">GS</V>
+            </>
+          }
+          den={<N>40</N>}
+        />
+      </Formula>
       <p>
         Avec moins de 10 joueurs disponibles, la moyenne des GS/40 (pondérée par les minutes distribuées) est ramenée à
         200 minutes.
@@ -569,13 +878,49 @@ function WinProbability({ leagues }: Ctx) {
         avec les seuls matchs déjà joués, absences connues à cette date, rien de ce qui s'est passé ensuite. On relie
         alors l'écart de force prévu à l'écart de points réel du match :
       </p>
-      <pre>écart de points attendu = β × (force A − force B) ± avantage du terrain</pre>
+      <Formula lhs={<V>écart de points attendu</V>}>
+        <mi>β</mi>
+        <O>×</O>
+        <P>
+          <V>force A</V>
+          <O>−</O>
+          <V>force B</V>
+        </P>
+        <O>±</O>
+        <V>avantage du terrain</V>
+      </Formula>
       <p>Une courbe logistique transforme cet écart attendu en probabilité de victoire :</p>
-      <pre>
-        {"P(A gagne) = 1 ÷ (1 + e"}
-        <sup>−(écart attendu ÷ s)</sup>
-        {")"}
-      </pre>
+      <Formula
+        lhs={
+          <>
+            <mi>P</mi>
+            <P>
+              <T>A gagne</T>
+            </P>
+          </>
+        }
+      >
+        <Frac
+          num={<N>1</N>}
+          den={
+            <>
+              <N>1</N>
+              <O>+</O>
+              <Sup
+                base={<mi>e</mi>}
+                exp={
+                  <>
+                    <O>−</O>
+                    <V>écart attendu</V>
+                    <O>/</O>
+                    <mi>s</mi>
+                  </>
+                }
+              />
+            </>
+          }
+        />
+      </Formula>
       <p>Chaque ligue a ses propres valeurs :</p>
       <PerLeague
         head="Calibration"
@@ -614,17 +959,38 @@ function Results({ leagues, shared }: Ctx) {
         Les notes des joueurs ne voient pas tout : défense collective, complémentarité, coaching. Les{" "}
         <b>résultats de la saison</b> disent ce qui leur échappe. Pour chaque match joué, on mesure la surprise :
       </p>
-      <pre>surprise = écart de points réel − écart de points attendu d'après les joueurs</pre>
+      <Formula lhs={<V>surprise</V>} note="Écart de points du match, l'attendu d'après la force des joueurs.">
+        <V>écart réel</V>
+        <O>−</O>
+        <V>écart attendu</V>
+      </Formula>
       <p>
         L'écart attendu est celui d'<b>avant le match</b>, avec les absents de ce jour-là : une blessure déjà comptée
         dans la force des joueurs n'est pas comptée une seconde fois. L'écart réel est plafonné à {shared.margin_cap}{" "}
         points : une victoire plus large n'en dit pas plus. Chaque équipe reçoit alors une <b>correction</b>, celle qui
         explique le mieux ses surprises compte tenu de ses adversaires, ramenée vers zéro tant qu'elle a peu joué :
       </p>
-      <pre>
-        {`correction ≈ surprise moyenne × matchs joués ÷ (matchs joués + N)
-force de l'équipe = force des joueurs + correction ÷ β`}
-      </pre>
+      <Formulas>
+        <Formula lhs={<V>correction</V>} rel="≈">
+          <V>surprise moyenne</V>
+          <O>×</O>
+          <Frac
+            num={<V>matchs joués</V>}
+            den={
+              <>
+                <V>matchs joués</V>
+                <O>+</O>
+                <mi>N</mi>
+              </>
+            }
+          />
+        </Formula>
+        <Formula lhs={<V>force de l'équipe</V>}>
+          <V>force des joueurs</V>
+          <O>+</O>
+          <Frac num={<V>correction</V>} den={<mi>β</mi>} />
+        </Formula>
+      </Formulas>
       <p>
         N est le nombre de matchs que « vaut » la force des joueurs : après N matchs, les résultats pèsent autant
         qu'elle. C'est la valeur qui donne les meilleurs pronostics sur les saisons rejouées de{" "}
@@ -670,7 +1036,21 @@ function Simulation({ leagues, sims }: Ctx) {
         autour de cette estimation, et la garde pour tous ses matchs restants : une équipe peut être meilleure ou moins
         bonne que prévu sur toute la fin de saison. La marge d'erreur diminue quand les résultats s'accumulent :
       </p>
-      <pre>écart-type de la force = σ ÷ β ÷ √(matchs joués + N)</pre>
+      <Formula lhs={<V>écart-type de la force</V>}>
+        <Frac
+          num={<mi>σ</mi>}
+          den={
+            <>
+              <mi>β</mi>
+              <Sqrt>
+                <V>matchs joués</V>
+                <O>+</O>
+                <mi>N</mi>
+              </Sqrt>
+            </>
+          }
+        />
+      </Formula>
       <PerLeague
         head="Marge d'erreur sur la force (écart-type)"
         leagues={leagues}
@@ -768,10 +1148,46 @@ function Quality({ leagues }: Ctx) {
         Un pronostic se juge avec le <b>score de Brier</b> : l'écart entre la probabilité annoncée et le résultat (1 si
         l'équipe qui reçoit gagne, 0 sinon), au carré, en moyenne sur tous les matchs.
       </p>
-      <pre>
-        {`annoncer 70 % et gagner : (0,7 − 1)² = 0,09
-annoncer 70 % et perdre : (0,7 − 0)² = 0,49`}
-      </pre>
+      <Formulas>
+        <Formula
+          lhs={
+            <>
+              <T>annoncer 70 %, gagner :</T>
+              <Sup
+                base={
+                  <P>
+                    <N>0,7</N>
+                    <O>−</O>
+                    <N>1</N>
+                  </P>
+                }
+                exp={<N>2</N>}
+              />
+            </>
+          }
+        >
+          <N>0,09</N>
+        </Formula>
+        <Formula
+          lhs={
+            <>
+              <T>annoncer 70 %, perdre :</T>
+              <Sup
+                base={
+                  <P>
+                    <N>0,7</N>
+                    <O>−</O>
+                    <N>0</N>
+                  </P>
+                }
+                exp={<N>2</N>}
+              />
+            </>
+          }
+        >
+          <N>0,49</N>
+        </Formula>
+      </Formulas>
       <p>
         Plus le score est bas, mieux c'est : 0 est parfait, 0,25 est celui de qui annonce toujours 50 %. Le repère utile
         est « le terrain seul » : toujours donner à l'équipe qui reçoit son taux de victoires habituel. Un modèle qui ne
@@ -827,18 +1243,99 @@ function Elo({ leagues, shared }: Ctx) {
         reçoit. Après le match, le vainqueur prend des points au perdant, d'autant plus que le résultat était inattendu
         :
       </p>
-      <pre>
-        {"P(A gagne) = 1 ÷ (1 + 10"}
-        <sup>{`−(note A + terrain − note B) ÷ ${scale}`}</sup>
-        {`)
-note A après = note A + K × poids × (résultat − P)        résultat : 1 si A gagne, 0 sinon`}
-      </pre>
+      <Formulas>
+        <Formula
+          lhs={
+            <>
+              <mi>P</mi>
+              <P>
+                <T>A gagne</T>
+              </P>
+            </>
+          }
+        >
+          <Frac
+            num={<N>1</N>}
+            den={
+              <>
+                <N>1</N>
+                <O>+</O>
+                <Sup
+                  base={<N>10</N>}
+                  exp={
+                    <>
+                      <O>−</O>
+                      <P>
+                        <V>note A</V>
+                        <O>+</O>
+                        <V>terrain</V>
+                        <O>−</O>
+                        <V>note B</V>
+                      </P>
+                      <O>/</O>
+                      <N>{scale}</N>
+                    </>
+                  }
+                />
+              </>
+            }
+          />
+        </Formula>
+        <Formula
+          note={
+            <>
+              <M>
+                <V>résultat</V>
+              </M>{" "}
+              : 1 si A gagne, 0 sinon.
+            </>
+          }
+          lhs={<V>note A après</V>}
+        >
+          <V>note A</V>
+          <O>+</O>
+          <mi>K</mi>
+          <O>×</O>
+          <V>poids</V>
+          <O>×</O>
+          <P>
+            <V>résultat</V>
+            <O>−</O>
+            <mi>P</mi>
+          </P>
+        </Formula>
+      </Formulas>
       <p>
         {scale} points d'écart font dix chances de gagner contre une. Quand l'écart au score compte, une victoire large
         pèse plus qu'une victoire courte, jusqu'au plafond de {shared.margin_cap} points déjà utilisé pour la correction
         par les résultats :
       </p>
-      <pre>{`poids = ln(1 + écart de points plafonné) ÷ ln(1 + ${usual})        1 pour une victoire de ${usual} points`}</pre>
+      <Formula note={`Le poids vaut 1 pour une victoire de ${usual} points.`}>
+        <V>poids</V>
+        <O>=</O>
+        <Frac
+          num={
+            <>
+              <mi>ln</mi>
+              <P>
+                <N>1</N>
+                <O>+</O>
+                <V>écart de points plafonné</V>
+              </P>
+            </>
+          }
+          den={
+            <>
+              <mi>ln</mi>
+              <P>
+                <N>1</N>
+                <O>+</O>
+                <N>{usual}</N>
+              </P>
+            </>
+          }
+        />
+      </Formula>
       <p>
         Les notes partent toutes de {start} au début de la première saison disponible et traversent toutes les saisons.
         La LNB change l'identifiant des équipes chaque été : un club est suivi d'une saison à l'autre par son code ou
@@ -910,7 +1407,38 @@ note A après = note A + K × poids × (résultat − P)        résultat : 1 si
           pour qu'un même écart donne les mêmes chances de victoire.
         </li>
       </ul>
-      <pre>{`force en points Elo = ${start} + force relative × k × ${scale} ÷ ln(10)        k = β ÷ s (probabilité de victoire)`}</pre>
+      <Formula
+        note={
+          <>
+            avec{" "}
+            <M>
+              <mi>k</mi>
+              <O>=</O>
+              <mi>β</mi>
+              <O>/</O>
+              <mi>s</mi>
+            </M>
+            , les réglages de la probabilité de victoire.
+          </>
+        }
+        lhs={<V>force en points Elo</V>}
+      >
+        <N>{start}</N>
+        <O>+</O>
+        <V>force relative</V>
+        <O>×</O>
+        <mi>k</mi>
+        <O>×</O>
+        <Frac
+          num={<N>{scale}</N>}
+          den={
+            <>
+              <mi>ln</mi>
+              <N>10</N>
+            </>
+          }
+        />
+      </Formula>
       <p className="note">
         Peu de saisons pour régler tout cela : deux saisons rejouées par ligue, et une poignée de promus. La note de
         départ des promus est le réglage le plus fragile.

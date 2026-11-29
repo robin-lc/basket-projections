@@ -207,3 +207,75 @@
     padding: 5px 6px;
   }
 }
+
+/* ---------- formulas (math.tsx) ---------- */
+.formula,
+.formulas {
+  margin: 12px 0 16px;
+  padding: 14px 18px;
+  overflow-x: auto;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* "lhs =" then the right-hand side, which goes to the next line, indented, when the screen is too narrow */
+.formulaLine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px 0.3em;
+  font-size: 16px;
+}
+
+/* in a group, the lines of one formula or several formulas: left-aligned, one under the other */
+.formulas .formula {
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: none;
+  border: 0;
+}
+
+.formulas .formula + .formula {
+  margin-top: 10px;
+}
+
+.formulas .formulaLine {
+  justify-content: flex-start;
+}
+
+/* a line that goes on from the one above: under its right-hand side */
+.formulas .formula + .formula .formulaLine {
+  padding-left: 2.6em;
+}
+
+.formulaNote {
+  margin: 10px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+/* fractions at full size, also inside a sentence: shrunk, they can no longer be read */
+.doc math {
+  font-size: 1.05em;
+  math-style: normal;
+}
+
+@media (max-width: 600px) {
+  .formula,
+  .formulas {
+    padding: 12px 10px;
+  }
+
+  .formulaLine {
+    justify-content: flex-start;
+    font-size: 13.5px;
+  }
+
+  .formulaLine .rhs,
+  .formulas .formula + .formula .formulaLine {
+    padding-left: 1.2em;
+  }
+}
