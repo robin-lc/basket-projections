@@ -219,9 +219,8 @@ export function Layout() {
       </nav>
       {past && (
         <p className={styles.past}>
-          {`Saison ${seasonLong(season)} terminée, rejouée après coup : `}
-          les effectifs sont reconstitués à partir des feuilles de match (les joueurs qui ont réellement joué) et le
-          modèle est réglé sur les autres saisons. <Link to={`/${shown.key}`}>Saison en cours</Link>
+          <b>{`Saison ${seasonLong(season)} terminée`}</b>, rejouée journée par journée.{" "}
+          <Link to={`/${shown.key}`}>Saison en cours</Link>
         </p>
       )}
       <Outlet />

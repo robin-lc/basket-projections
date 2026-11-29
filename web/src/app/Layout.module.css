@@ -98,9 +98,10 @@
 .past {
   margin: 0 0 16px;
   padding: 8px 12px;
+  border: 1px solid color-mix(in oklab, var(--orange) 35%, var(--surface));
   border-radius: 8px;
-  background: var(--surface-2);
-  color: var(--text-2);
+  background: color-mix(in oklab, var(--orange) 12%, var(--surface));
+  color: var(--text);
   font-size: 13px;
 }
 
