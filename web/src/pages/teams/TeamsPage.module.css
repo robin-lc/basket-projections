@@ -90,13 +90,88 @@
   font-variant-numeric: tabular-nums;
 }
 
-.scale input {
+/* drawn by hand (JourneeBar.tsx): the native track shows a stub past the thumb at the last journée */
+.slider {
+  position: relative;
+  display: flex;
+  align-items: center;
   flex: 1;
   min-width: 120px;
   max-width: 420px;
+  height: 16px;
+}
+
+.slider::before,
+.fill {
+  content: "";
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-start: 0;
+  block-size: 6px;
+  border-radius: 3px;
+}
+
+.slider::before {
+  inset-inline-end: 0;
+  background: var(--track);
+}
+
+.fill {
+  background: var(--blue);
+}
+
+.slider input {
+  position: relative;
+  appearance: none;
+  inline-size: 100%;
+  block-size: 16px;
   margin: 0;
-  accent-color: var(--blue);
+  background: transparent;
   cursor: pointer;
+}
+
+.slider input::-webkit-slider-runnable-track {
+  block-size: 16px;
+  background: transparent;
+}
+
+.slider input::-moz-range-track {
+  block-size: 16px;
+  background: transparent;
+}
+
+.slider input::-webkit-slider-thumb {
+  appearance: none;
+  inline-size: 16px;
+  block-size: 16px;
+  opacity: 0;
+}
+
+.slider input::-moz-range-thumb {
+  inline-size: 16px;
+  block-size: 16px;
+  border: 0;
+  opacity: 0;
+}
+
+.thumb {
+  position: absolute;
+  inset-block-start: 0;
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 2px var(--surface);
+  pointer-events: none;
+}
+
+.slider input:focus {
+  outline: none;
+}
+
+.slider:has(input:focus-visible) .thumb {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
 }
 
 /* as wide as its longest text, so that the slider does not move while it is dragged */
@@ -239,7 +314,7 @@
     flex-basis: 140px;
   }
 
-  .scale input {
+  .slider {
     min-width: 60px;
   }
 

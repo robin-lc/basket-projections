@@ -3,6 +3,9 @@ import type { TeamsFile } from "../../data/schema";
 import { journeeLabel } from "./model";
 import styles from "./TeamsPage.module.css";
 
+/** px: diameter of the slider's thumb, as in TeamsPage.module.css */
+const THUMB = 16;
+
 interface Props {
   file: TeamsFile;
   journee: number;
@@ -15,6 +18,8 @@ interface Props {
  */
 export function JourneeBar({ file, journee, onChange }: Props) {
   const last = file.history.length - 1;
+  // left edge of the thumb, which travels the width of the slider less its own
+  const offset = `(100% - ${THUMB}px) * ${last ? journee / last : 0}`;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -44,18 +49,23 @@ export function JourneeBar({ file, journee, onChange }: Props) {
       </button>
       <span className={styles.scale}>
         <span aria-hidden="true">Avant</span>
-        <input
-          type="range"
-          min={0}
-          max={last}
-          step={1}
-          value={journee}
-          aria-label="Journée de championnat"
-          aria-valuetext={journeeLabel(file, journee)}
-          onChange={(e) => {
-            onChange(Number(e.target.value));
-          }}
-        />
+        <span className={styles.slider}>
+          {/* drawn here, the native thumb is invisible: the part already played, then the thumb at its end */}
+          <span className={styles.fill} style={{ width: `calc(${offset} + ${THUMB / 2}px)` }} aria-hidden="true" />
+          <span className={styles.thumb} style={{ left: `calc(${offset})` }} aria-hidden="true" />
+          <input
+            type="range"
+            min={0}
+            max={last}
+            step={1}
+            value={journee}
+            aria-label="Journée de championnat"
+            aria-valuetext={journeeLabel(file, journee)}
+            onChange={(e) => {
+              onChange(Number(e.target.value));
+            }}
+          />
+        </span>
         <span aria-hidden="true">{`J${last}`}</span>
       </span>
       <button
