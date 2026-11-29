@@ -8,7 +8,7 @@ import type { Method } from "../../data/schema";
 import { num, pctFr, seasonLong } from "../../lib/format";
 
 export interface Ctx {
-  /** every league with its projections, in the order of leagues.json */
+  /** every league with its projections and its Elo ratings, in the order of leagues.json */
   leagues: readonly LeagueTeams[];
   /** the engine constants, the same for every league (checked by schema.test.ts) */
   shared: Method;
@@ -810,6 +810,115 @@ annoncer 70 % et perdre : (0,7 − 0)² = 0,49`}
   );
 }
 
+function Elo({ leagues, shared }: Ctx) {
+  const [first] = leagues;
+  if (!first) return null;
+  const { start, scale, usual_margin: usual } = first.elo;
+  const heldOut = leagues.every((l) => l.elo.backtest.held_out);
+  return (
+    <>
+      <p>
+        La page Elo note les équipes avec leurs <b>seuls résultats</b> : ni joueurs, ni absences, ni transferts. Ce
+        n'est pas ce qui produit les projections, c'est un point de comparaison : si un calcul aussi simple prévoit
+        aussi bien que le modèle, c'est que les notes des joueurs n'apportent pas grand-chose.
+      </p>
+      <p>
+        Chaque équipe a une note, {start} en moyenne. Avant un match, l'écart de notes donne les chances de l'équipe qui
+        reçoit. Après le match, le vainqueur prend des points au perdant, d'autant plus que le résultat était inattendu
+        :
+      </p>
+      <pre>
+        {"P(A gagne) = 1 ÷ (1 + 10"}
+        <sup>{`−(note A + terrain − note B) ÷ ${scale}`}</sup>
+        {`)
+note A après = note A + K × poids × (résultat − P)        résultat : 1 si A gagne, 0 sinon`}
+      </pre>
+      <p>
+        {scale} points d'écart font dix chances de gagner contre une. Quand l'écart au score compte, une victoire large
+        pèse plus qu'une victoire courte, jusqu'au plafond de {shared.margin_cap} points déjà utilisé pour la correction
+        par les résultats :
+      </p>
+      <pre>{`poids = ln(1 + écart de points plafonné) ÷ ln(1 + ${usual})        1 pour une victoire de ${usual} points`}</pre>
+      <p>
+        Les notes partent toutes de {start} au début de la première saison disponible et traversent toutes les saisons.
+        La LNB change l'identifiant des équipes chaque été : un club est suivi d'une saison à l'autre par son code ou
+        son nom. Au début de chaque saison :
+      </p>
+      <ul>
+        <li>
+          <b>un club resté dans la ligue</b> garde une part de son écart à la moyenne, parce que les effectifs changent
+          beaucoup d'une saison à l'autre ;
+        </li>
+        <li>
+          <b>un promu</b> démarre sous la moyenne, à la même note que les autres promus : sa note dans la division d'en
+          dessous n'est pas reprise. Est traité comme promu tout club qui n'était pas dans la ligue la saison d'avant ;
+        </li>
+        <li>
+          <b>un relégué</b> de la ligue du dessus démarre au-dessus de la moyenne ;
+        </li>
+        <li>la moyenne de la ligue est ensuite ramenée à {start}, ce qui décale un peu toutes les notes.</li>
+      </ul>
+      <p>
+        Les réglages sont ceux qui donnent le meilleur score de Brier sur les saisons rejouées, parmi une grille de
+        valeurs, pour chaque ligue :
+      </p>
+      <PerLeague
+        head="Réglages de l'Elo"
+        leagues={leagues}
+        rows={[
+          { key: "first", label: "Première saison", value: (l) => seasonLong(l.elo.first_season) },
+          { key: "k", label: "K (points)", value: (l) => l.elo.params.k },
+          { key: "home", label: "Avantage du terrain (points)", value: (l) => l.elo.params.home },
+          { key: "margin", label: "L'écart au score compte", value: (l) => (l.elo.params.margin ? "oui" : "non") },
+          { key: "carry", label: "Part de l'écart à la moyenne gardée", value: (l) => pctFr(l.elo.params.carry, 0) },
+          { key: "promoted", label: "Promu : points sous la moyenne", value: (l) => l.elo.params.promoted },
+          {
+            key: "relegated",
+            label: "Relégué : points au-dessus de la moyenne",
+            value: (l) => l.elo.params.relegated ?? "—",
+          },
+        ]}
+      />
+      <p>
+        Les deux sont jugés sur <b>les mêmes matchs</b>, avec le score de Brier de la section précédente :
+      </p>
+      <PerLeague
+        head="Score de Brier"
+        leagues={leagues}
+        rows={[
+          { key: "pn", label: "Saisons rejouées : matchs", value: (l) => l.elo.backtest.games },
+          { key: "pe", label: "Saisons rejouées : Elo", value: (l) => num(l.elo.backtest.brier, 3) },
+          { key: "pm", label: "Saisons rejouées : modèle", value: (l) => num(l.teams.calibration.brier, 3) },
+          { key: "cn", label: "Saison en cours : matchs", value: (l) => l.elo.accuracy.games },
+          { key: "ce", label: "Saison en cours : Elo", value: (l) => brierCell(l.elo.accuracy.brier) },
+          { key: "cm", label: "Saison en cours : modèle", value: (l) => brierCell(l.teams.accuracy.brier) },
+        ]}
+      />
+      <ul>
+        <li>
+          <b>Saisons rejouées</b> :{" "}
+          {heldOut
+            ? "comme pour le modèle, chaque saison est pronostiquée avec les réglages qui conviennent aux autres, jamais à elle-même."
+            : "les réglages sont choisis sur ces mêmes matchs, ce qui flatte le score."}
+        </li>
+        <li>
+          <b>Saison en cours</b> : les notes Elo sont arrêtées aux mêmes dates que les projections de chaque journée, et
+          les pronostics portent sur la journée suivante.
+        </li>
+        <li>
+          <b>Colonne Modèle de la page Elo</b> : la force de l'équipe selon les projections, mise sur la même échelle
+          pour qu'un même écart donne les mêmes chances de victoire.
+        </li>
+      </ul>
+      <pre>{`force en points Elo = ${start} + force relative × k × ${scale} ÷ ln(10)        k = β ÷ s (probabilité de victoire)`}</pre>
+      <p className="note">
+        Peu de saisons pour régler tout cela : deux saisons rejouées par ligue, et une poignée de promus. La note de
+        départ des promus est le réglage le plus fragile.
+      </p>
+    </>
+  );
+}
+
 function Indicators({ shared }: Ctx) {
   return (
     <table>
@@ -924,6 +1033,7 @@ export const SECTIONS: readonly Section[] = [
   { id: "resultats", title: "Correction par les résultats", body: Results },
   { id: "simulation", title: "Simulation de la saison", body: Simulation },
   { id: "qualite", title: "Qualité des pronostics", body: Quality },
+  { id: "elo", title: "Classement Elo", body: Elo },
   { id: "equipes", title: "Indicateurs de la page Projections", body: Indicators },
   { id: "limites", title: "Limites connues", body: Limits },
 ];
