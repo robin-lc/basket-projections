@@ -919,6 +919,39 @@ note A après = note A + K × poids × (résultat − P)        résultat : 1 si
   );
 }
 
+function PastSeasons({ leagues }: Ctx) {
+  const [first] = leagues;
+  if (!first) return null;
+  const [, ...finished] = first.league.seasons;
+  if (!finished.length) return <p>Aucune saison terminée n'est publiée pour l'instant.</p>;
+  return (
+    <>
+      <p>
+        Le menu permet de revenir aux saisons terminées ({seasonList(finished)}). Elles sont{" "}
+        <b>rejouées journée par journée</b> avec la méthode d'aujourd'hui et ce qu'on savait alors : rien de ce qui
+        s'est joué après une journée n'entre dans ses notes ni dans ses pronostics. Les notes de la page Notes sont
+        celles du dernier jour de la saison.
+      </p>
+      <p>Deux choses viennent quand même d'après coup :</p>
+      <ul>
+        <li>
+          <b>Les effectifs</b> sont reconstitués à partir des feuilles de match : ce sont les joueurs qui ont réellement
+          joué pour l'équipe, pas les licences de l'époque. Un joueur recruté en cours de saison apparaît à son premier
+          match, un joueur parti disparaît après son dernier.
+        </li>
+        <li>
+          <b>Le modèle de match et les réglages de l'Elo</b> d'une saison terminée sont ceux qui conviennent aux autres
+          saisons terminées, y compris plus récentes. Elle n'est jamais réglée sur elle-même.
+        </li>
+      </ul>
+      <p className="note">
+        Les saisons plus anciennes ne peuvent pas être rejouées : il faut la saison d'avant pour noter les joueurs, et
+        les feuilles de match ne remontent pas plus loin. La page Sources n'existe que pour la saison en cours.
+      </p>
+    </>
+  );
+}
+
 function Indicators({ shared }: Ctx) {
   return (
     <table>
@@ -1035,5 +1068,6 @@ export const SECTIONS: readonly Section[] = [
   { id: "qualite", title: "Qualité des pronostics", body: Quality },
   { id: "elo", title: "Classement Elo", body: Elo },
   { id: "equipes", title: "Indicateurs de la page Projections", body: Indicators },
+  { id: "passe", title: "Saisons passées", body: PastSeasons },
   { id: "limites", title: "Limites connues", body: Limits },
 ];
