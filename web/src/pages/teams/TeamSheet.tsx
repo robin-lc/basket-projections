@@ -121,6 +121,14 @@ function Decisive({
   // decisive games are computed for the latest snapshot only
   const last = file.history.length - 1;
   const games = teamSnapshot(snapshotAt(file, last), team.id).decisive ?? [];
+  if (!games.length) {
+    return (
+      <>
+        <h3>Matchs décisifs</h3>
+        <p className="note">Saison terminée : plus aucun match ne peut changer le classement.</p>
+      </>
+    );
+  }
   return (
     <>
       <h3>Matchs décisifs</h3>
