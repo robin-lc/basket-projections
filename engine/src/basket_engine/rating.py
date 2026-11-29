@@ -1,4 +1,4 @@
-"""Rate the players of a league (method: Méthode page of the site, web/src/pages/method/) from lnb_stats.json, write a
+"""Rate the players of a league (method: Méthode page of the site, web/src/pages/method/) from the game logs (lnb_stats.py), write a
 "rating" field into its roster file (elite2_2026.json...).
 
 Run after fetch/roster.py and fetch/stats.py.
@@ -8,7 +8,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any, NamedTuple, TypedDict
 
-from . import export
+from . import export, lnb_stats
 from .boxscore import STATS, Stats, game_score, per40, totals
 from .ids import CompetitionId, LeagueCode, PlayerId
 from .league import League
@@ -261,7 +261,7 @@ def rate(lnb, roster, ref, season=SEASON):
 
 
 def main(league: League):
-    roster = rate(read_json(LNB_STATS), read_json(league.roster), league.abbrev)
+    roster = rate(lnb_stats.read(LNB_STATS), read_json(league.roster), league.abbrev)
     write_json(league.roster, roster, indent=2)
     players = [p for t in roster["teams"] for p in t["players"]]
     print(f"{sum(1 for p in players if p['rating'])}/{len(players)} players rated")

@@ -6,7 +6,7 @@ game the winner takes points from the loser, the more so as the result was unexp
     P(home wins) = 1 / (1 + 10^−((home rating + home advantage − away rating) / 400))
     rating += K × (result − P)        result: 1 for a win, 0 for a loss
 
-The ratings run through every season of the league in lnb_stats.json. Between two seasons a club keeps a share of its
+The ratings run through every season of the league in the game logs. Between two seasons a club keeps a share of its
 gap to the league mean; a club that was not in the league starts above the mean when it comes down from the league
 above, below it otherwise. The parameters are those that forecast the league's past seasons best (Brier score), the
 same seasons the game model of the projections is fitted on (backtest.backtestable).
@@ -17,7 +17,7 @@ import math
 from collections import defaultdict
 from typing import NamedTuple
 
-from . import backtest, export
+from . import backtest, export, lnb_stats
 from .ids import TeamId
 from .league import League
 from .matches import Match, played_matches
@@ -252,7 +252,7 @@ def ratings_file(lnb, roster, schedule, league: League):
 
 
 def main(league: League):
-    out = ratings_file(read_json(LNB_STATS), read_json(league.roster), read_json(league.calendar)["matches"], league)
+    out = ratings_file(lnb_stats.read(LNB_STATS), read_json(league.roster), read_json(league.calendar)["matches"], league)
     write_json(league.elo, out, indent=2)
     p, test = out["params"], out["backtest"]
     print(

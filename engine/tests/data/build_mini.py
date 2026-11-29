@@ -1,4 +1,4 @@
-"""Builds the "mini" league of the test-suite: tests/data/mini/{lnb_stats,roster,calendar}.json.
+"""Builds the "mini" league of the test-suite: tests/data/mini/{roster,calendar}.json and its game logs in lnb/.
 
 A made-up 6-team league, small enough to read, with every case the engine has rules for: past seasons to calibrate on,
 a player traded during a season (filed under his first team), absences (no log, logs without minutes, a return), a
@@ -12,6 +12,8 @@ import datetime
 import json
 import random
 from pathlib import Path
+
+from basket_engine import lnb_stats
 
 OUT = Path(__file__).parent / "mini"
 TEAMS = {101: "Alpha", 102: "Bravo", 103: "Charlie", 104: "Delta", 105: "Echo", 106: "Foxtrot"}
@@ -69,7 +71,7 @@ def line(skill, minutes):
 
 
 def main():
-    players = {}  # LNB id -> player of lnb_stats.json
+    players = {}  # LNB id -> player of the game logs
     skills = {}
     lineups = {c: {t: [] for t in TEAMS} for c in (10, 20, 30)}  # competition -> team -> [(player id, first journée, last journée, 0 min?)]
     seasons = {}  # (player id, competition) -> season entry
@@ -242,13 +244,12 @@ def main():
     def dump(name, obj, indent: int | None = 1):
         (OUT / name).write_text(json.dumps(obj, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
 
-    dump(
-        "lnb_stats.json",
+    lnb_stats.write(
+        OUT / "lnb",
         {
-            "competitions": {str(c): {"abbrev": a, "name": a, "year": y} for c, (a, y) in COMPETITIONS.items()},
-            "players": {str(pid): p for pid, p in players.items()},
+            "competitions": {c: {"abbrev": a, "name": a, "year": y} for c, (a, y) in COMPETITIONS.items()},
+            "players": players,
         },
-        indent=None,  # one line, as the real file: 3 000 box score lines
     )
     dump(
         "roster.json",

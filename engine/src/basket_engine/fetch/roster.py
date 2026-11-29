@@ -8,11 +8,11 @@ import unicodedata
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-from .. import season
+from .. import lnb_stats, season
 from ..league import League
 from ..matches import game_teams
 from ..paths import LNB_STATS
-from ..store import read_json, write_json
+from ..store import write_json
 from .lnb_api import get
 
 WORKERS = 4
@@ -116,7 +116,7 @@ def main(league: League):
             }
         )
 
-    lnb = read_json(LNB_STATS) if LNB_STATS.exists() else {"players": {}}
+    lnb = lnb_stats.read(LNB_STATS) if lnb_stats.exists(LNB_STATS) else {"players": {}}
     candidates = list(career_players(teams, lnb, league.career_tag))
     pairs = [(t, p) for t in teams for p in t["players"]] + candidates
     with ThreadPoolExecutor(WORKERS) as pool:  # one call per player: ~4 per second

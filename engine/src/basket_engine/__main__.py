@@ -4,12 +4,11 @@ basket-engine ...`). `--season`: a finished season to replay (past.py), instead 
 import argparse
 from collections.abc import Sequence
 
-from . import elo, export, past, projection, rating, unrated
+from . import elo, export, lnb_stats, past, projection, rating, unrated
 from .fetch import calendar, roster, stats
 from .league import LEAGUES
 from .paths import LNB_STATS
 from .season import SEASON
-from .store import read_json
 
 # command -> (what it runs with the league, help)
 COMMANDS = {
@@ -49,7 +48,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         commands = PAST_COMPUTE if args.command == "compute" else (args.command,)
         if unknown := [c for c in commands if c not in PAST_COMMANDS]:
             parser.error(f"{unknown[0]} ne s'applique pas à une saison terminée (--season) : {', '.join(PAST_COMMANDS)}, compute")
-        league = past.league_at(LEAGUES[args.league or DEFAULT_LEAGUE], read_json(LNB_STATS), args.season)
+        league = past.league_at(LEAGUES[args.league or DEFAULT_LEAGUE], lnb_stats.read(LNB_STATS), args.season)
         for command in commands:
             PAST_COMMANDS[command](league)
         return

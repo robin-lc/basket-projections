@@ -61,7 +61,7 @@ def past_calls(monkeypatch):
     out = []
     for name in cli.PAST_COMMANDS:
         monkeypatch.setitem(cli.PAST_COMMANDS, name, lambda league, name=name: out.append((name, league.key, league.season)))
-    monkeypatch.setattr(cli, "read_json", lambda _: {})
+    monkeypatch.setattr(cli.lnb_stats, "read", lambda _: {})
     monkeypatch.setattr(cli.past, "league_at", lambda league, lnb, season: league.at(season, 1))
     return out
 

@@ -1,4 +1,4 @@
-"""The games of a competition, rebuilt from the players' game logs of lnb_stats.json (the LNB API has no results feed
+"""The games of a competition, rebuilt from the players' game logs, lnb_stats.py (the LNB API has no results feed
 we use): who played whom, the result, and which team each player played for.
 
 The LNB files a traded player's games under his first team. A real match has the logs of two whole teams; the pairs

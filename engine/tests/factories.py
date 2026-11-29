@@ -5,7 +5,7 @@ from collections import defaultdict
 
 
 class LnbBuilder:
-    """A lnb_stats.json in memory.
+    """The game logs (what lnb_stats.read returns) in memory.
 
     >>> b = LnbBuilder().competition(30, "PROB", 2026)
     >>> b.match(30, "2026-09-25T18:00:00", home=1, away=2, score=(80, 70), lineups={1: [11, 12, 13], 2: [21, 22, 23]})

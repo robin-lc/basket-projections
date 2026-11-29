@@ -14,7 +14,7 @@ from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from typing import TypedDict
 
-from . import backtest, export, rating
+from . import backtest, export, lnb_stats, rating
 from .boxscore import game_score
 from .league import LEAGUES, League
 from .matches import Match, played_matches
@@ -395,7 +395,7 @@ def project(lnb, roster, schedule, league: League, today, sims=SIMS, simulate=si
 def main(league: League):
     cache = SimulationCache(league.simulations)
     out = project(
-        read_json(LNB_STATS),
+        lnb_stats.read(LNB_STATS),
         read_json(league.roster),
         read_json(league.calendar)["matches"],
         league,

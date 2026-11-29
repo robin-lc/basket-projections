@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from basket_engine import rating
+from basket_engine import lnb_stats, rating
 from basket_engine.league import LEAGUES, Zones
 from basket_engine.projection import project
 
@@ -27,12 +27,12 @@ def load(path):
 
 @pytest.fixture(scope="session")
 def _mini():
-    return {name: load(MINI / f"{name}.json") for name in ("lnb_stats", "roster", "calendar")}
+    return {"lnb_stats": lnb_stats.read(MINI / "lnb"), "roster": load(MINI / "roster.json"), "calendar": load(MINI / "calendar.json")}
 
 
 @pytest.fixture
 def mini_lnb(_mini):
-    """lnb_stats.json of the mini league. Shared between the tests: the engine only reads it."""
+    """The game logs of the mini league (lnb_stats.read). Shared between the tests: the engine only reads them."""
     return _mini["lnb_stats"]
 
 

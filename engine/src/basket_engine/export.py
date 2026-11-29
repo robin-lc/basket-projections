@@ -1,4 +1,4 @@
-"""Publish the front's data: the JSON files it reads, and nothing else (the 46 MB lnb_stats.json stays here).
+"""Publish the front's data: the JSON files it reads, and nothing else (the 47 MB of game logs, data/lnb/, stay here).
 
     web/public/data/leagues.json         the leagues, their display fields and their seasons (League.public)
     web/public/data/<key>/roster.json    players + ratings  (rating.py)

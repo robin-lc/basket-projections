@@ -4,6 +4,7 @@ Run after rating.py (and projection.py for rotations)."""
 import re
 from collections import defaultdict
 
+from . import lnb_stats
 from .league import League
 from .paths import LNB_STATS
 from .rating import PAST, RATED_MIN
@@ -98,7 +99,7 @@ def report(lnb, roster, projection, league: League):
 
 def main(league: League):
     projection = read_json(league.teams) if league.teams.exists() else None
-    text, n = report(read_json(LNB_STATS), read_json(league.roster), projection, league)
+    text, n = report(lnb_stats.read(LNB_STATS), read_json(league.roster), projection, league)
     write_text(league.sans_stats, text)
     print(
         f"{league.sans_stats.name} : {n['none'] + n['few']} joueurs ({n['none']} sans données, {n['few']} avec peu de minutes), "

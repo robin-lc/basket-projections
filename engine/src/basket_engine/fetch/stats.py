@@ -1,4 +1,5 @@
-"""Dump raw LNB game logs + careers for every player of the LNB competitions (the season and the three before) to lnb_stats.json.
+"""Dump raw LNB game logs + careers for every player of the LNB competitions (the season and the three before) to
+data/lnb/ (lnb_stats.py). A season fetched earlier stays there once it is out of that window.
 
 Competitions: Betclic ÉLITE, ÉLITE 2, Espoirs ÉLITE, Espoirs ÉLITE 2.
 Per player and competition: every game as returned by altrstats/getPersonSeasonAdvanced (logos stripped).
@@ -7,14 +8,13 @@ ro/rd/rt (def/off/total rebounds: the API swaps ro and rd), pd (assists), in (st
 bp (turnovers), fte (fouls committed), fpr (fouls drawn), five_d (starter), plus_minus, eval, min.
 """
 
-import json
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+from .. import lnb_stats
 from ..league import League
 from ..paths import LNB_STATS as OUT
 from ..season import SEASON
-from ..store import read_json, write_text
 from .lnb_api import get
 
 YEARS = [SEASON - 3, SEASON - 2, SEASON - 1, SEASON]  # last one = current season, always refetched to add its games
@@ -37,7 +37,7 @@ def call(path, body=None):
 
 
 def save(competitions, players):
-    write_text(OUT, json.dumps({"competitions": competitions, "players": players}, ensure_ascii=False))
+    lnb_stats.write(OUT, {"competitions": competitions, "players": players})
 
 
 def main(league: League | None = None):
@@ -45,8 +45,8 @@ def main(league: League | None = None):
     With a `league`, only its competition of the current season is refetched: the three others keep the games they had."""
     competitions, players = {}, {}
     pool = ThreadPoolExecutor(WORKERS)
-    if OUT.exists():
-        data = read_json(OUT)
+    if lnb_stats.exists(OUT):
+        data = lnb_stats.read(OUT)
         competitions = {int(k): v for k, v in data["competitions"].items()}
         players = {int(k): v for k, v in data["players"].items()}
     for year in YEARS:

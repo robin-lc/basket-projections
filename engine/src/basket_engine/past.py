@@ -9,7 +9,7 @@ and Elo parameters are fitted on the other finished seasons, later ones included
 Its calendar is fetched like the current one: `fetch-calendar --season`.
 """
 
-from . import backtest, elo, export, projection, rating
+from . import backtest, elo, export, lnb_stats, projection, rating
 from .league import League
 from .matches import played_matches
 from .paths import LNB_STATS, REPO
@@ -76,7 +76,7 @@ def publish(league: League, name, content):
 
 
 def ratings(league: League):
-    out = rated_roster(read_json(LNB_STATS), league)
+    out = rated_roster(lnb_stats.read(LNB_STATS), league)
     players = [p for t in out["teams"] for p in t["players"]]
     print(f"{league.season}: {sum(1 for p in players if p['rating'])}/{len(players)} players rated")
     publish(league, "roster.json", out)
@@ -84,10 +84,10 @@ def ratings(league: League):
 
 def projections(league: League):
     cache = SimulationCache(league.simulations)
-    out = teams_file(read_json(LNB_STATS), read_json(league.calendar)["matches"], league, cache.simulate)
+    out = teams_file(lnb_stats.read(LNB_STATS), read_json(league.calendar)["matches"], league, cache.simulate)
     cache.save()
     publish(league, "teams.json", out)
 
 
 def elo_ratings(league: League):
-    publish(league, "elo.json", elo_file(read_json(LNB_STATS), read_json(league.calendar)["matches"], league))
+    publish(league, "elo.json", elo_file(lnb_stats.read(LNB_STATS), read_json(league.calendar)["matches"], league))

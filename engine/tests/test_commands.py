@@ -5,7 +5,7 @@ import shutil
 
 import pytest
 
-from basket_engine import elo, export, past, projection, rating, unrated
+from basket_engine import elo, export, lnb_stats, past, projection, rating, unrated
 from basket_engine.store import read_json
 
 from .conftest import MINI, MINI_TODAY
@@ -17,7 +17,7 @@ def workdir(tmp_path, mini_league, monkeypatch):
     shutil.copy(MINI / "roster.json", mini_league.roster)
     shutil.copy(MINI / "calendar.json", mini_league.calendar)
     for module in (rating, projection, elo, unrated, past):
-        monkeypatch.setattr(module, "LNB_STATS", MINI / "lnb_stats.json")
+        monkeypatch.setattr(module, "LNB_STATS", MINI / "lnb")
     monkeypatch.setattr(export, "EXPORT", tmp_path / "published")
 
     class Today(datetime.date):
@@ -66,7 +66,7 @@ def test_elo_writes_the_ratings_and_publishes_them(workdir, mini_league, capsys)
 
 
 def test_a_finished_season_is_published_without_working_files(workdir, mini_league):
-    league = past.league_at(mini_league, read_json(MINI / "lnb_stats.json"), 2025)
+    league = past.league_at(mini_league, lnb_stats.read(MINI / "lnb"), 2025)
     past.ratings(league)
     published = workdir / "published"
     assert read_json(published / "mini" / "2025" / "roster.json")["season"] == "2025/2026"
