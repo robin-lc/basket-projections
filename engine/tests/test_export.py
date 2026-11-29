@@ -7,7 +7,18 @@ from basket_engine.store import read_json, write_json
 
 def test_leagues_file_lists_the_public_fields_in_site_order(tmp_path):
     export.leagues(tmp_path)
-    assert read_json(tmp_path / "leagues.json") == [lg.public() for lg in LEAGUES.values()]
+    assert read_json(tmp_path / "leagues.json") == [lg.public([lg.season]) for lg in LEAGUES.values()]
+
+
+def test_a_finished_season_is_published_in_its_own_directory_and_listed(tmp_path, mini_league):
+    past = mini_league.at(2025, 20)
+    write_json(mini_league.teams, {"history": []})
+    write_json(past.teams, {"history": [], "season": 2025})
+    export.league(mini_league, tmp_path / "out")
+    export.league(past, tmp_path / "out")
+    assert read_json(tmp_path / "out" / "mini" / "2025" / "teams.json") == {"history": [], "season": 2025}
+    assert read_json(tmp_path / "out" / "mini" / "teams.json") == {"history": []}
+    assert export.published_seasons(mini_league, tmp_path / "out") == [2026, 2025]
 
 
 def test_league_publishes_its_two_files_compact(tmp_path, mini_league, capsys):

@@ -5,7 +5,7 @@ import shutil
 
 import pytest
 
-from basket_engine import elo, export, projection, rating, unrated
+from basket_engine import elo, export, past, projection, rating, unrated
 from basket_engine.store import read_json
 
 from .conftest import MINI, MINI_TODAY
@@ -16,7 +16,7 @@ def workdir(tmp_path, mini_league, monkeypatch):
     """The fetched files of the mini league where the commands expect them; nothing is written outside tmp_path."""
     shutil.copy(MINI / "roster.json", mini_league.roster)
     shutil.copy(MINI / "calendar.json", mini_league.calendar)
-    for module in (rating, projection, elo, unrated):
+    for module in (rating, projection, elo, unrated, past):
         monkeypatch.setattr(module, "LNB_STATS", MINI / "lnb_stats.json")
     monkeypatch.setattr(export, "EXPORT", tmp_path / "published")
 
@@ -63,3 +63,12 @@ def test_elo_writes_the_ratings_and_publishes_them(workdir, mini_league, capsys)
     elo.main(mini_league)
     assert read_json(workdir / "published" / "mini" / "elo.json") == read_json(mini_league.elo)
     assert "Elo: K=" in capsys.readouterr().out
+
+
+def test_a_finished_season_is_published_without_working_files(workdir, mini_league):
+    league = past.league_at(mini_league, read_json(MINI / "lnb_stats.json"), 2025)
+    past.ratings(league)
+    published = workdir / "published"
+    assert read_json(published / "mini" / "2025" / "roster.json")["season"] == "2025/2026"
+    assert not league.roster.exists()
+    assert read_json(published / "leagues.json")[0]["seasons"] == [2026]  # of the real leagues: the mini one is not listed

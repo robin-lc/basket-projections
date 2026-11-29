@@ -180,9 +180,10 @@ class Fit(NamedTuple):
     held_out: bool  # each season forecast with the parameters that suit the others (needs two seasons)
 
 
-def fit(played: list[Season], scored) -> Fit:
+def fit(played: list[Season], scored, without=None) -> Fit:
     """The parameters of GRID that forecast the seasons `scored` (years) best. The earlier seasons only bring the
-    ratings to where they stand when the scored ones start."""
+    ratings to where they stand when the scored ones start. `without`: a scored season the parameters must not be
+    chosen on (unless it is the only one); the Brier score is the one of all the scored seasons either way."""
     past = [s for s in played if s.year <= max(scored)]
     errors = {
         p: {s.year: sum((f - won) ** 2 for f, won in forecasts) for s, (_, forecasts) in zip(past, run(past, p), strict=True)} for p in GRID
@@ -191,7 +192,7 @@ def fit(played: list[Season], scored) -> Fit:
     held_out = len(scored) > 1
     error = sum(errors[best([y for y in scored if y != year]) if held_out else best(scored)][year] for year in scored)
     games = sum(len(s.matches) for s in past if s.year in scored)
-    return Fit(best(scored), error / games, games, held_out)
+    return Fit(best([y for y in scored if y != without] or scored), error / games, games, held_out)
 
 
 def snapshots(season: Season, start, schedule, p: Params):
@@ -222,16 +223,18 @@ def snapshots(season: Season, start, schedule, p: Params):
     return history, checked
 
 
-def ratings_file(lnb, roster, schedule, league: League, season=SEASON):
-    """The Elo file of the league: the parameters, how they forecast the past seasons and this one, and the ratings
-    as of each journée played (history, journée 0 = before the season). The teams of the season are those of the
-    `roster`: all of them are rated from journée 0, whoever has played."""
-    scored = backtest.backtestable(lnb, league.abbrev, season)
+def ratings_file(lnb, roster, schedule, league: League):
+    """The Elo file of a season of the league: the parameters, how they forecast the finished seasons and this one,
+    and the ratings as of each journée played (history, journée 0 = before the season). The teams of the season are
+    those of the `roster`: all of them are rated from journée 0, whoever has played. A finished season is rated with
+    the parameters that suit the others."""
+    season = league.season
+    scored = backtest.backtestable(lnb, league.abbrev, SEASON)
     if not scored:
         raise ValueError(f"{league.abbrev}: no past season to replay, the Elo parameters cannot be fitted")
+    fitted = fit(seasons(lnb, league.abbrev, max(scored)), scored, without=season)
     current = official_journees(played_matches(league.competition, lnb), schedule)
     played = seasons(lnb, league.abbrev, season, current, {t["id"]: (t["code"], t["name"]) for t in roster["teams"]})
-    fitted = fit(played, scored)
     start, _ = run(played, fitted.params)[-1]
     history, checked = snapshots(played[-1], start, schedule, fitted.params)
     return {

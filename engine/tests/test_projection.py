@@ -1,5 +1,6 @@
 import pytest
 
+from basket_engine.backtest import as_of
 from basket_engine.league import ZONES
 from basket_engine.matches import Match, played_matches
 from basket_engine.projection import (
@@ -118,7 +119,10 @@ class TestCalibrate:
 
     def test_a_league_without_a_season_to_replay_cannot_be_projected(self, mini_lnb):
         with pytest.raises(ValueError, match="no past season"):
-            calibrate(mini_lnb, "PROB", 2025)  # the seasons from 2025 on are not used
+            calibrate(as_of(mini_lnb, 2024), "PROB")  # 2024 alone: no season before it for the position means
+
+    def test_a_finished_season_alone_is_fitted_on_itself(self, mini_lnb):
+        assert calibrate(mini_lnb, "PROB", 2025) == calibrate(mini_lnb, "PROB")
 
 
 class TestResultsCorrections:

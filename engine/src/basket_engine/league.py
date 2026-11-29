@@ -3,6 +3,7 @@
 Élite 2 keeps its historical file names (data/elite2_2026.json...).
 """
 
+import dataclasses
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -46,10 +47,32 @@ class League:
     elo: Path
     sans_stats: Path
     simulations: Path  # simulations of the last projection, reused while their inputs do not change: never committed
+    season: int = SEASON  # year the season starts in
 
-    def public(self) -> dict[str, Any]:
-        """The fields the front reads (exported to leagues.json)."""
-        return {"key": self.key, "name": self.name, "de": self.de, "le": self.le, "labels": self.labels}
+    def public(self, seasons: list[int]) -> dict[str, Any]:
+        """The fields the front reads (exported to leagues.json). `seasons`: the ones published, the latest first."""
+        return {"key": self.key, "name": self.name, "de": self.de, "le": self.le, "labels": self.labels, "seasons": seasons}
+
+    def at(self, season: int, competition: int) -> "League":
+        """This league in another season: the LNB competition it was then, and working files of its own, named after
+        that season as this one's are after its own."""
+
+        def renamed(path: Path) -> Path:
+            name = path.name.replace(str(self.season), str(season))
+            if name == path.name:
+                raise ValueError(f"{path.name} does not name its season: the season {season} would overwrite it")
+            return path.with_name(name)
+
+        return dataclasses.replace(
+            self,
+            season=season,
+            competition=competition,
+            roster=renamed(self.roster),
+            calendar=renamed(self.calendar),
+            teams=renamed(self.teams),
+            elo=renamed(self.elo),
+            simulations=renamed(self.simulations),
+        )
 
 
 # in this order on the site: the first one is its home page

@@ -45,17 +45,23 @@ class Calibration(TypedDict):
 
 
 def calibrate(lnb, ref, season=SEASON) -> Calibration:
-    """Game model of the league `ref` (LNB code), fitted on its past seasons as the engine would have projected them.
-    The weight of the players' ratings against the results is the one that suits every league of the site."""
+    """Game model of the league `ref` (LNB code) for `season`, fitted on the league's finished seasons as the engine
+    would have projected them. The weight of the players' ratings against the results is the one that suits every
+    league of the site. A finished season is not fitted on itself: its model comes from the others (unless it is the
+    only one), in every league. The Brier scores are those of all the finished seasons, whatever `season`."""
     replayed = {
-        code: {year: backtest.replay(lnb, code, year) for year in backtest.backtestable(lnb, code, season)}
+        code: {year: backtest.replay(lnb, code, year) for year in backtest.backtestable(lnb, code, SEASON)}
         for code in sorted({ref, *(lg.abbrev for lg in LEAGUES.values())})
     }
     leagues = {code: seasons for code, seasons in replayed.items() if seasons}
     if ref not in leagues:
         raise ValueError(f"{ref}: no past season to replay, the game model cannot be fitted")
-    seasons = leagues[ref]
-    model = backtest.fit(seasons, backtest.shared_prior_games(leagues))
+    others = {code: {y: g for y, g in seasons.items() if y != season} for code, seasons in leagues.items()}
+    known = {code: seasons for code, seasons in others.items() if seasons}
+    if ref not in known:
+        known = leagues
+    seasons = known[ref]
+    model = backtest.fit(seasons, backtest.shared_prior_games(known))
     evaluation = backtest.evaluate(leagues, ref)
     games = [g for played in seasons.values() for g in played]
     return {
@@ -66,8 +72,8 @@ def calibrate(lnb, ref, season=SEASON) -> Calibration:
         "prior_games": model.prior_games,
         "sigma": backtest.residual_sd(model, seasons),
         "home_win": backtest.home_rate(games),
-        "seasons": list(seasons),
-        "games": len(games),
+        "seasons": list(leagues[ref]),
+        "games": sum(len(played) for played in leagues[ref].values()),
         "brier": evaluation.brier,
         "brier_home": evaluation.brier_home,
         "held_out": evaluation.held_out,
@@ -176,6 +182,7 @@ def snapshot(season: Season, journee, cutoff, latest, earlier):
         started,
         absences(season.roster, season.index, cutoff),
         season.start,
+        lg.season,
     )
     played = {(m.home, m.away): m.margin for m in done}
     real = Counter(m.home if m.margin > 0 else m.away for m in done)
@@ -314,8 +321,8 @@ def method(ctx: Context, matches):
     return {
         "K": rating.K,
         "rated_min": rating.RATED_MIN,
-        "weights": {str(y): w for y, w in rating.PAST.items()},
-        "season": SEASON,
+        "weights": {str(y): w for y, w in rating.past_weights(ctx.season).items()},
+        "season": ctx.season,
         "age": {"young": rating.AGE_YOUNG, "old": rating.AGE_OLD, "up": rating.AGE_UP, "down": rating.AGE_DOWN},
         "calib": {"min": rating.CALIB_MIN, "pairs": rating.CALIB_PAIRS},
         "ref": ctx.ref,
@@ -331,10 +338,11 @@ def method(ctx: Context, matches):
     }
 
 
-def project(lnb, roster, schedule, league: League, today, sims=SIMS, simulate=simulate):
+def project(lnb, roster, schedule, league: League, today, sims=SIMS, simulate=simulate, cal: Calibration | None = None):
     """The teams file of the league: one snapshot per journée played (history, journée 0 = before the season), the
-    latest being the current projection. `schedule` = the calendar's matches, `today` = ISO date."""
-    cal = calibrate(lnb, league.abbrev)
+    latest being the current projection. `schedule` = the calendar's matches, `today` = ISO date. `cal`: the game
+    model, when `lnb` cannot give it (a finished season is fitted on the others, that its own `lnb` does not hold)."""
+    cal = cal or calibrate(lnb, league.abbrev, league.season)
     print(
         f"calibration: k={cal['k']:.3f}, s={cal['s']:.2f} pts, players' power worth {cal['prior_games']} games, "
         f"Brier {cal['brier']:.3f} (home team alone {cal['brier_home']:.3f}) on {cal['games']} games"
@@ -346,7 +354,7 @@ def project(lnb, roster, schedule, league: League, today, sims=SIMS, simulate=si
         schedule=schedule,
         matches=matches,
         index=game_index(league.competition, lnb, matches),
-        ctx=prepare(lnb, league.abbrev),
+        ctx=prepare(lnb, league.abbrev, league.season),
         cal=cal,
         today=today,
         sims=sims,

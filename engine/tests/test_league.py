@@ -23,14 +23,24 @@ class TestLeagues:
         others = [f for k, o in LEAGUES.items() if k != key for f in (o.roster, o.calendar, o.teams, o.sans_stats)]
         assert not set(files) & set(others)
 
+    def test_another_season_has_its_own_competition_and_working_files(self, key):
+        lg = LEAGUES[key]
+        past = lg.at(lg.season - 1, 1)
+        assert (past.season, past.competition) == (lg.season - 1, 1)
+        files = [lg.roster, lg.calendar, lg.teams, lg.elo, lg.simulations]
+        others = [past.roster, past.calendar, past.teams, past.elo, past.simulations]
+        assert all(f.parent == DATA for f in others)
+        assert not set(files) & set(others)
+
     def test_zones_fit_in_the_standings(self, key):
         z = LEAGUES[key].zones
         assert 1 <= z.promotion <= z.playoffs <= z.playin
         assert z.relegation >= 1
 
     def test_public_fields_are_what_the_front_reads(self, key):
-        public = LEAGUES[key].public()
-        assert set(public) == {"key", "name", "de", "le", "labels"}
+        public = LEAGUES[key].public([2026, 2025])
+        assert set(public) == {"key", "name", "de", "le", "labels", "seasons"}
+        assert public["seasons"] == [2026, 2025]
         assert set(public["labels"]) == {
             "promotion",
             "promotion_long",

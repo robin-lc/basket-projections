@@ -249,9 +249,9 @@ def rate_players(ctx, roster, cutoff=None):
     return out
 
 
-def rate(lnb, roster, ref):
+def rate(lnb, roster, ref, season=SEASON):
     """Adds the ratings (rate_players) to the players of `roster`, and the thresholds the data page reads."""
-    info = rate_players(prepare(lnb, ref), roster)
+    info = rate_players(prepare(lnb, ref, season), roster)
     for team in roster["teams"]:
         for pl in team["players"]:
             pl.update(info[str(pl["id"])])

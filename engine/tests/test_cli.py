@@ -53,3 +53,36 @@ def test_help_lists_every_command(capsys):
 def test_every_command_is_wired_to_a_callable():
     assert all(callable(run) for run, _ in cli.COMMANDS.values())
     assert set(cli.COMPUTE) <= set(cli.COMMANDS)
+
+
+@pytest.fixture
+def past_calls(monkeypatch):
+    """Replaces the commands of a finished season by a recorder, and the reading of the 47 MB of game logs."""
+    out = []
+    for name in cli.PAST_COMMANDS:
+        monkeypatch.setitem(cli.PAST_COMMANDS, name, lambda league, name=name: out.append((name, league.key, league.season)))
+    monkeypatch.setattr(cli, "read_json", lambda _: {})
+    monkeypatch.setattr(cli.past, "league_at", lambda league, lnb, season: league.at(season, 1))
+    return out
+
+
+def test_a_finished_season_is_computed_without_fetching_or_listing_the_unrated(past_calls):
+    cli.main(["compute", "--league", "e1", "--season", "2025"])
+    assert past_calls == [("rate", "e1", 2025), ("project", "e1", 2025), ("elo", "e1", 2025)]
+
+
+def test_the_calendar_of_a_finished_season_can_be_fetched(past_calls):
+    cli.main(["fetch-calendar", "--season", "2025"])
+    assert past_calls == [("fetch-calendar", "e2", 2025)]
+
+
+def test_the_current_season_by_its_year_is_the_current_season(calls):
+    cli.main(["rate", "--league", "e1", "--season", str(LEAGUES["e1"].season)])
+    assert calls == [("rate", LEAGUES["e1"])]
+
+
+@pytest.mark.parametrize("command", ["fetch-roster", "fetch-stats", "unrated", "export"])
+def test_the_other_commands_do_not_take_a_finished_season(past_calls, command):
+    with pytest.raises(SystemExit):
+        cli.main([command, "--season", "2025"])
+    assert past_calls == []

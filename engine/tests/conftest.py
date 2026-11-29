@@ -55,12 +55,12 @@ def mini_league_in(directory):
         competition_name="MINI",
         competition=30,
         zones=Zones(promotion=1, playoffs=2, playin=4, relegation=1),
-        roster=directory / "roster.json",
-        calendar=directory / "calendar.json",
-        teams=directory / "teams.json",
-        elo=directory / "elo.json",
+        roster=directory / "roster_2026.json",
+        calendar=directory / "calendar_2026.json",
+        teams=directory / "teams_2026.json",
+        elo=directory / "elo_2026.json",
         sans_stats=directory / "unrated.txt",
-        simulations=directory / "simulations.json",
+        simulations=directory / "simulations_2026.json",
     )
 
 
