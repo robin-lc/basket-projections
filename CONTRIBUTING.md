@@ -31,7 +31,7 @@ flowchart TD
     config["league.py<br/>ligues suivies"]
 
     subgraph engine["engine/data/ : fichiers de travail du moteur"]
-        stats["lnb_stats.json<br/>feuilles de match de toutes les ligues"]
+        stats["lnb/ : feuilles de match<br/>de toutes les ligues, un fichier par saison"]
         roster["effectif de la ligue<br/>+ notes des joueurs"]
         calendar["calendrier de la ligue"]
         teams["projections de la ligue"]
@@ -62,7 +62,7 @@ flowchart TD
     leagues -- "chargement + validation zod" --> pages
 ```
 
-Les commandes `fetch-*` sont les seules à interroger le réseau. `compute` enchaîne `rate`, `project`, `elo` (classement Elo, à partir des seuls résultats) et `unrated` (liste des joueurs sans note) ; `rate`, `project` et `elo` publient leur JSON à la fin. `lnb_stats.json` reste dans `engine/data/` : il pèse plusieurs dizaines de Mo et le site n'en a pas besoin.
+Les commandes `fetch-*` sont les seules à interroger le réseau. `compute` enchaîne `rate`, `project`, `elo` (classement Elo, à partir des seuls résultats) et `unrated` (liste des joueurs sans note) ; `rate`, `project` et `elo` publient leur JSON à la fin. Les feuilles de match (`engine/data/lnb/`) ne sont pas publiées : elles pèsent plusieurs dizaines de Mo et le site n'en a pas besoin. Elles sont rangées par saison sportive (`2025-2026.json`...), pas par année civile, plus `players.json` pour l'identité et la carrière des joueurs. Le fichier d'une saison terminée n'est plus jamais réécrit : une mise à jour ne touche que celui de la saison en cours.
 
 Le format des JSON publiés est le contrat entre les deux parties. Si `engine/src/basket_engine/export.py` change ce format, il faut mettre à jour `web/src/data/schema.ts` en même temps. Un test du front (`npm test`) vérifie les vrais fichiers par rapport aux schémas.
 
@@ -99,6 +99,7 @@ Les modules, du calcul de base aux commandes :
 | Module | Rôle |
 | --- | --- |
 | `boxscore.py` | totaux, stats par 40 minutes, Game Score |
+| `lnb_stats.py` | lecture et écriture des feuilles de match, un fichier par saison |
 | `matches.py` | matchs reconstruits à partir des feuilles de stats des joueurs |
 | `rating.py` | notes des joueurs |
 | `rotation.py` | absences, minutes de la rotation, force des équipes |
