@@ -36,7 +36,12 @@ def test_working_files_are_never_published(tmp_path, mini_league):
 def test_main_publishes_every_league(tmp_path, monkeypatch):
     leagues = {}
     for key, lg in LEAGUES.items():
-        leagues[key] = dataclasses.replace(lg, roster=tmp_path / f"{key}_roster.json", teams=tmp_path / f"{key}_teams.json")
+        leagues[key] = dataclasses.replace(
+            lg,
+            roster=tmp_path / f"{key}_roster.json",
+            teams=tmp_path / f"{key}_teams.json",
+            elo=tmp_path / f"{key}_elo.json",
+        )
         write_json(leagues[key].roster, {"league": key})
     monkeypatch.setattr(export, "LEAGUES", leagues)
     export.main(tmp_path / "out")

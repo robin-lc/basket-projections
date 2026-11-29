@@ -29,9 +29,9 @@ def test_fetch_stats_is_for_every_league_unless_one_is_given(calls):
     assert calls == [("fetch-stats", None), ("fetch-stats", LEAGUES["e1"])]
 
 
-def test_compute_is_rate_then_project_then_unrated(calls):
+def test_compute_is_rate_then_project_then_elo_then_unrated(calls):
     cli.main(["compute", "--league", "e1"])
-    assert calls == [("rate", LEAGUES["e1"]), ("project", LEAGUES["e1"]), ("unrated", LEAGUES["e1"])]
+    assert calls == [("rate", LEAGUES["e1"]), ("project", LEAGUES["e1"]), ("elo", LEAGUES["e1"]), ("unrated", LEAGUES["e1"])]
 
 
 @pytest.mark.parametrize("argv", [["nope"], ["rate", "--league", "nba"], []])

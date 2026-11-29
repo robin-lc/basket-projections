@@ -43,6 +43,7 @@ class League:
     roster: Path
     calendar: Path
     teams: Path
+    elo: Path
     sans_stats: Path
     simulations: Path  # simulations of the last projection, reused while their inputs do not change: never committed
 
@@ -64,6 +65,7 @@ LEAGUES = {
         roster=DATA / f"elite1_{SEASON}.json",
         calendar=DATA / f"elite1_calendar_{SEASON}.json",
         teams=DATA / f"elite1_teams_{SEASON}.json",
+        elo=DATA / f"elite1_elo_{SEASON}.json",
         sans_stats=DATA / "elite1_joueurs_sans_stats.txt",
         simulations=DATA / f"elite1_simulations_{SEASON}.json",
         # "(Betclic ELITE)", "(BETCLIC Elite)", "(-Betclic ELITE)" but not "(Espoirs ELITE)"
@@ -91,6 +93,7 @@ LEAGUES = {
         roster=DATA / f"elite2_{SEASON}.json",
         calendar=DATA / f"calendar_{SEASON}.json",
         teams=DATA / f"teams_{SEASON}.json",
+        elo=DATA / f"elo_{SEASON}.json",
         sans_stats=DATA / "joueurs_sans_stats.txt",
         simulations=DATA / f"simulations_{SEASON}.json",
         # LNB career line of a player signed this season, e.g. "2026-27 | Caen (ELITE 2)"

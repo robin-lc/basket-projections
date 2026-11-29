@@ -3,7 +3,7 @@
 import argparse
 from collections.abc import Sequence
 
-from . import export, projection, rating, unrated
+from . import elo, export, projection, rating, unrated
 from .fetch import calendar, roster, stats
 from .league import LEAGUES
 
@@ -14,10 +14,11 @@ COMMANDS = {
     "fetch-calendar": (calendar.main, "calendrier de la ligue"),
     "rate": (rating.main, "notes des joueurs, puis export"),
     "project": (projection.main, "projections des équipes, puis export"),
+    "elo": (elo.main, "classement Elo des équipes (résultats seuls), puis export"),
     "unrated": (unrated.main, "liste des joueurs sans note (data/*joueurs_sans_stats.txt)"),
     "export": (lambda _: export.main(), "republie les JSON du front pour toutes les ligues"),
 }
-COMPUTE = ("rate", "project", "unrated")  # `compute`: the whole computation of a league, without fetching
+COMPUTE = ("rate", "project", "elo", "unrated")  # `compute`: the whole computation of a league, without fetching
 DEFAULT_LEAGUE = "e2"
 EVERY_LEAGUE_BY_DEFAULT = ("fetch-stats", "export")  # commands that take no league to mean all of them
 

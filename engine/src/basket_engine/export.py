@@ -3,6 +3,7 @@
     web/public/data/leagues.json         the leagues and their display fields (League.public)
     web/public/data/<key>/roster.json    players + ratings  (rating.py)
     web/public/data/<key>/teams.json     projections        (projection.py)
+    web/public/data/<key>/elo.json       Elo ratings        (elo.py)
 
 The front validates these files against its schemas (web/src/data/schema.ts): change both together.
 """
@@ -22,7 +23,7 @@ def league(lg: League, dest: Path | None = None) -> None:
     """`dest`: the published directory, web/public/data (EXPORT) by default."""
     dest = dest or EXPORT
     leagues(dest)
-    for source, name in ((lg.roster, "roster.json"), (lg.teams, "teams.json")):
+    for source, name in ((lg.roster, "roster.json"), (lg.teams, "teams.json"), (lg.elo, "elo.json")):
         if source.exists():
             path = dest / lg.key / name
             write_json(path, read_json(source))

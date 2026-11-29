@@ -5,7 +5,7 @@ import shutil
 
 import pytest
 
-from basket_engine import export, projection, rating, unrated
+from basket_engine import elo, export, projection, rating, unrated
 from basket_engine.store import read_json
 
 from .conftest import MINI, MINI_TODAY
@@ -16,7 +16,7 @@ def workdir(tmp_path, mini_league, monkeypatch):
     """The fetched files of the mini league where the commands expect them; nothing is written outside tmp_path."""
     shutil.copy(MINI / "roster.json", mini_league.roster)
     shutil.copy(MINI / "calendar.json", mini_league.calendar)
-    for module in (rating, projection, unrated):
+    for module in (rating, projection, elo, unrated):
         monkeypatch.setattr(module, "LNB_STATS", MINI / "lnb_stats.json")
     monkeypatch.setattr(export, "EXPORT", tmp_path / "published")
 
@@ -57,3 +57,9 @@ def test_unrated_before_the_first_projection(workdir, mini_league):
     rating.main(mini_league)
     unrated.main(mini_league)
     assert "[rotation]" not in mini_league.sans_stats.read_text(encoding="utf-8").split("\n", 3)[3]
+
+
+def test_elo_writes_the_ratings_and_publishes_them(workdir, mini_league, capsys):
+    elo.main(mini_league)
+    assert read_json(workdir / "published" / "mini" / "elo.json") == read_json(mini_league.elo)
+    assert "Elo: K=" in capsys.readouterr().out
