@@ -15,7 +15,6 @@ interface Props {
   journee: number;
   byId: (id: number) => TeamInfo;
   zoneLabel: Record<Zone, string>;
-  onSelect: (id: number) => void;
 }
 
 function Roster({ team }: { team: TeamView }) {
@@ -169,26 +168,10 @@ function Decisive({
 
 /** Sheet of the selected team: probable final standing over the journées, roster with projected minutes, profile, decisive games. */
 export function TeamSheet(props: Props) {
-  const { file, teams, team, onSelect } = props;
-  const sorted = [...file.teams].sort((a, b) => a.name.localeCompare(b.name));
+  const { file, teams, team } = props;
   return (
     <section>
-      <div className={styles.sheetHead}>
-        <h2>Fiche équipe</h2>
-        <select
-          aria-label="Équipe"
-          value={team.id}
-          onChange={(e) => {
-            onSelect(Number(e.target.value));
-          }}
-        >
-          {sorted.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.name}
-            </option>
-          ))}
-        </select>
-      </div>
+      <h2 className={styles.sheetHead}>{team.name}</h2>
       <h3>Classement final probable, journée après journée</h3>
       <Evolution file={file} league={props.league} teamId={team.id} teamName={team.name} journee={props.journee} />
       <div className={styles.grid2}>

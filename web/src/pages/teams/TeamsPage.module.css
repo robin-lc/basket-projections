@@ -210,10 +210,6 @@
 
 /* ---------- team sheet ---------- */
 .sheetHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 12px;
   margin: 32px 0 4px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
@@ -223,10 +219,6 @@
   margin-top: 32px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
-}
-
-.sheetHead h2 {
-  margin: 0;
 }
 
 .legend {

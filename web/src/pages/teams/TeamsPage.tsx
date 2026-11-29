@@ -104,7 +104,6 @@ export function TeamsPage() {
             journee={journee}
             byId={byId}
             zoneLabel={zoneLabel}
-            onSelect={onSelect}
           />
         )}
 
