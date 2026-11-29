@@ -1,6 +1,6 @@
 [project]
 name = "basket-engine"
-version = "1.4.0"
+version = "1.5.0"
 description = "Notes des joueurs et projections des équipes de Betclic Élite et d'Élite 2"
 requires-python = ">=3.12"
 dependencies = []

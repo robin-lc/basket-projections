@@ -2,6 +2,14 @@
 
 All notable changes to this project are listed here.
 
+## 1.5.0 - 2026-11-29
+
+### ⛰️ Features
+
+- _(web)_ Version mobile (onglets en bas, cartes, infobulles au toucher) ([ae4b74c](https://github.com/robin-lc/basket-projections/commit/ae4b74c8afd374520eb6469823c21e2f0ef00bfe))
+- _(web)_ Thème sombre, choix système / clair / sombre dans le menu ([0c088e4](https://github.com/robin-lc/basket-projections/commit/0c088e41bf28ae7dfdd61f1a61f32a73c5058f0d))
+- _(web)_ Formules de la page Méthode en MathML ([2eb1f1c](https://github.com/robin-lc/basket-projections/commit/2eb1f1c7bd5228ab81950842f70e3e61cfd6c776))
+- _(web)_ Schéma de la vue d'ensemble en deux colonnes, joueurs et équipes ([276d63a](https://github.com/robin-lc/basket-projections/commit/276d63a049caf0df64afb53a4f666b2b5d3d1cf3))
 ## 1.4.0 - 2026-11-29
 
 ### ⛰️ Features
