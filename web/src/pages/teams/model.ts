@@ -97,9 +97,6 @@ export function journeeLabel(file: TeamsFile, j: number): string {
   return `J${j} · ${played < full ? `${played}/${full} matchs joués` : "terminée"}`;
 }
 
-/** A journée still being played (fewer games than half the teams). */
-export const isPartial = (file: TeamsFile, j: number) => j > 0 && gamesOfJournee(file, j) < file.teams.length / 2;
-
 export const ratedInRotation = (t: TeamSnapshot) => t.rotation_size - t.unrated_rotation;
 
 export const realGames = (t: TeamSnapshot) => t.real_wins + t.real_losses;

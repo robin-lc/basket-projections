@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import type { TeamsFile } from "../../data/schema";
-import { isPartial, journeeLabel } from "./model";
+import { journeeLabel } from "./model";
 import styles from "./TeamsPage.module.css";
 
 interface Props {
@@ -9,18 +9,17 @@ interface Props {
   onChange: (j: number) => void;
 }
 
-/** Sticky journée picker; the arrow keys move between journées too. */
+/**
+ * Sticky journée picker: a slider from before the season to the last journée played, whatever their number (a
+ * finished season has 30 to 38). The arrow keys move between journées too, wherever the focus is.
+ */
 export function JourneeBar({ file, journee, onChange }: Props) {
   const last = file.history.length - 1;
-  const current = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    current.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }, [journee]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
+      // the slider handles its own arrow keys
       if (e.target instanceof Element && e.target.closest("input, select, textarea")) return;
       if (e.key === "ArrowLeft") onChange(Math.max(0, journee - 1));
       else if (e.key === "ArrowRight") onChange(Math.min(last, journee + 1));
@@ -43,26 +42,22 @@ export function JourneeBar({ file, journee, onChange }: Props) {
       >
         ◀
       </button>
-      <div className={styles.days} role="group" aria-label="Journée de championnat">
-        {file.history.map((snap, j) => {
-          const partial = isPartial(file, j);
-          return (
-            <button
-              key={snap.journee}
-              type="button"
-              ref={j === journee ? current : undefined}
-              className={partial ? styles.partial : undefined}
-              title={partial ? "Journée en cours" : undefined}
-              aria-current={j === journee ? "true" : undefined}
-              onClick={() => {
-                onChange(j);
-              }}
-            >
-              {j ? `J${j}` : "Avant"}
-            </button>
-          );
-        })}
-      </div>
+      <span className={styles.scale}>
+        <span aria-hidden="true">Avant</span>
+        <input
+          type="range"
+          min={0}
+          max={last}
+          step={1}
+          value={journee}
+          aria-label="Journée de championnat"
+          aria-valuetext={journeeLabel(file, journee)}
+          onChange={(e) => {
+            onChange(Number(e.target.value));
+          }}
+        />
+        <span aria-hidden="true">{`J${last}`}</span>
+      </span>
       <button
         type="button"
         aria-label="Journée suivante"

@@ -36,8 +36,11 @@
 
 .journees {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 6px 12px;
+  flex: 1 1 520px;
+  justify-content: flex-end;
   min-width: 0;
   max-width: 100%;
 }
@@ -76,34 +79,29 @@
   cursor: default;
 }
 
-.days {
+.scale {
   display: flex;
-  gap: 4px;
-  overflow-x: auto;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 260px;
   min-width: 0;
-  flex: 0 1 auto;
-  scrollbar-width: thin;
-}
-
-.days button {
-  flex-shrink: 0;
-  min-width: 34px;
-  padding: 4px 6px;
+  color: var(--text-2);
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
-.days button.partial {
-  border-style: dashed;
+.scale input {
+  flex: 1;
+  min-width: 120px;
+  max-width: 420px;
+  margin: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
 }
 
-.days button[aria-current] {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #fff;
-  font-weight: 600;
-}
-
+/* as wide as its longest text, so that the slider does not move while it is dragged */
 .journeeLabel {
+  min-width: 14em;
   white-space: nowrap;
 }
 
@@ -229,4 +227,24 @@
 
 .estimate {
   font-style: italic;
+}
+
+/* narrow screens: the slider and its arrows on one line, the label under them */
+@media (max-width: 600px) {
+  .journees {
+    justify-content: flex-start;
+  }
+
+  .scale {
+    flex-basis: 140px;
+  }
+
+  .scale input {
+    min-width: 60px;
+  }
+
+  .journeeLabel {
+    flex-basis: 100%;
+    min-width: 0;
+  }
 }
