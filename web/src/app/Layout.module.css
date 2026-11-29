@@ -99,7 +99,16 @@
 }
 
 .seasons:hover {
-  color: var(--blue);
+  background: var(--surface-2);
+}
+
+.seasons:focus {
+  outline: none;
+}
+
+.seasons:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
 }
 
 .past {
