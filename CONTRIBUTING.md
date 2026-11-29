@@ -35,11 +35,12 @@ flowchart TD
         roster["effectif de la ligue<br/>+ notes des joueurs"]
         calendar["calendrier de la ligue"]
         teams["projections de la ligue"]
+        elo["classement Elo de la ligue"]
     end
 
     subgraph public["web/public/data/ : JSON publiés et commités"]
         leagues["leagues.json"]
-        published["e1/ et e2/ :<br/>roster.json, teams.json"]
+        published["e1/ et e2/ :<br/>roster.json, teams.json, elo.json"]
     end
 
     pages(["pages du site"])
@@ -51,14 +52,17 @@ flowchart TD
     stats -- project --> teams
     roster -- project --> teams
     calendar -- project --> teams
+    stats -- elo --> elo
+    calendar -- elo --> elo
     roster -- export --> published
     teams -- export --> published
+    elo -- export --> published
     config -- export --> leagues
     published -- "chargement + validation zod" --> pages
     leagues -- "chargement + validation zod" --> pages
 ```
 
-Les commandes `fetch-*` sont les seules à interroger le réseau. `compute` enchaîne `rate`, `project` et `unrated` (liste des joueurs sans note) ; `rate` et `project` publient leur JSON à la fin. `lnb_stats.json` reste dans `engine/data/` : il pèse plusieurs dizaines de Mo et le site n'en a pas besoin.
+Les commandes `fetch-*` sont les seules à interroger le réseau. `compute` enchaîne `rate`, `project`, `elo` (classement Elo, à partir des seuls résultats) et `unrated` (liste des joueurs sans note) ; `rate`, `project` et `elo` publient leur JSON à la fin. `lnb_stats.json` reste dans `engine/data/` : il pèse plusieurs dizaines de Mo et le site n'en a pas besoin.
 
 Le format des JSON publiés est le contrat entre les deux parties. Si `engine/src/basket_engine/export.py` change ce format, il faut mettre à jour `web/src/data/schema.ts` en même temps. Un test du front (`npm test`) vérifie les vrais fichiers par rapport aux schémas.
 
@@ -76,7 +80,7 @@ uv run basket-engine compute --league e2         # notes + projections, puis exp
 uv run basket-engine compute --league e1
 ```
 
-- `compute` enchaîne `rate` (notes), `project` (projections) et `unrated` (liste des joueurs sans note). `rate` et `project` publient leurs JSON dans `web/public/data/`.
+- `compute` enchaîne `rate` (notes), `project` (projections), `elo` (classement Elo) et `unrated` (liste des joueurs sans note). `rate`, `project` et `elo` publient leurs JSON dans `web/public/data/`.
 - `fetch-stats --league` ne rafraîchit que la ligue demandée. Les autres ligues et les Espoirs gardent leurs matchs de la dernière récupération complète : en relancer une sans `--league` de temps en temps, elles comptent dans les coefficients de ligue et dans la page Sources.
 - `project` garde ses simulations dans `engine/data/*simulations_*.json` (non commité) : une journée dont rien n'a changé n'est pas simulée à nouveau. Supprimer le fichier suffit à tout recalculer.
 - Pour republier les JSON sans rien recalculer : `uv run basket-engine export`.
@@ -93,6 +97,7 @@ Les modules, du calcul de base aux commandes :
 | `simulation.py` | simulation de la saison et départage des égalités (règlement LNB) |
 | `backtest.py` | saisons passées rejouées journée par journée : modèle de match, correction par les résultats, score de Brier |
 | `projection.py` | une projection par journée |
+| `elo.py` | classement Elo des équipes à partir des seuls résultats, comme point de comparaison des projections |
 | `simulation_cache.py` | simulations gardées d'une projection à la suivante |
 | `unrated.py`, `export.py` | liste des joueurs sans note, publication des JSON |
 | `fetch/` | récupération des données LNB : `stats.py`, `roster.py` et `calendar.py` (une commande chacun), `lnb_api.py` (client de l'API) |
@@ -115,6 +120,7 @@ React, TypeScript strict, Vite, React Router et zod. Le routage se fait par `#`,
 | Page        | Adresse         |
 | ----------- | --------------- |
 | Projections | `#/e1`          |
+| Elo         | `#/e1/elo`      |
 | Notes       | `#/e1/notes`    |
 | Absences    | `#/e1/absences` |
 | Sources     | `#/e1/sources`  |

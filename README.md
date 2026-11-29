@@ -9,6 +9,7 @@ Qui va finir en play-offs, qui risque de descendre ? Ce projet note chaque joueu
 ## Sur le site
 
 - **Projections** : le classement attendu en fin de saison, avec pour chaque équipe ses chances de play-offs, de play-in, de montée ou de descente, et les matchs qui pèsent le plus sur sa saison. On peut revenir à n'importe quelle journée pour voir comment les pronostics ont évolué.
+- **Elo** : un classement tiré des seuls résultats, sans regarder les joueurs, pour le comparer aux projections et voir lequel prévoit le mieux.
 - **Notes** : tous les joueurs de la ligue, notés de 0 à 100, au global et par domaine (tir, création, rebond, défense).
 - **Absences** : les joueurs absents depuis plusieurs matchs et l'effet de leur absence sur leur équipe.
 - **Sources** : la quantité de données derrière chaque note, pour savoir lesquelles sont solides.
