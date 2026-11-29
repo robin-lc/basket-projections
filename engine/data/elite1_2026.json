@@ -23,7 +23,7 @@
             "creation": 1,
             "rebond": 96,
             "defense": 81,
-            "minutes_2026": 55,
+            "minutes_season": 55,
             "fiabilite": 0.48,
             "provisoire": true
           },
@@ -55,7 +55,7 @@
             "creation": 32,
             "rebond": 56,
             "defense": 84,
-            "minutes_2026": 214,
+            "minutes_season": 214,
             "fiabilite": 0.5,
             "provisoire": true
           },
@@ -87,7 +87,7 @@
             "creation": 10,
             "rebond": 63,
             "defense": 10,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.71,
             "provisoire": false
           },
@@ -123,7 +123,7 @@
             "creation": 77,
             "rebond": 13,
             "defense": 37,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.62,
             "provisoire": false
           },
@@ -159,7 +159,7 @@
             "creation": 53,
             "rebond": 51,
             "defense": 85,
-            "minutes_2026": 214,
+            "minutes_season": 214,
             "fiabilite": 0.46,
             "provisoire": true
           },
@@ -212,7 +212,7 @@
             "creation": 94,
             "rebond": 18,
             "defense": 87,
-            "minutes_2026": 265,
+            "minutes_season": 265,
             "fiabilite": 0.93,
             "provisoire": false
           },
@@ -246,7 +246,7 @@
             "creation": 9,
             "rebond": 87,
             "defense": 44,
-            "minutes_2026": 220,
+            "minutes_season": 220,
             "fiabilite": 0.91,
             "provisoire": false
           },
@@ -280,7 +280,7 @@
             "creation": 80,
             "rebond": 37,
             "defense": 41,
-            "minutes_2026": 191,
+            "minutes_season": 191,
             "fiabilite": 0.91,
             "provisoire": false
           },
@@ -314,7 +314,7 @@
             "creation": 46,
             "rebond": 54,
             "defense": 91,
-            "minutes_2026": 192,
+            "minutes_season": 192,
             "fiabilite": 0.91,
             "provisoire": false
           },
@@ -348,7 +348,7 @@
             "creation": 19,
             "rebond": 68,
             "defense": 58,
-            "minutes_2026": 183,
+            "minutes_season": 183,
             "fiabilite": 0.75,
             "provisoire": false
           },
@@ -380,7 +380,7 @@
             "creation": 36,
             "rebond": 43,
             "defense": 65,
-            "minutes_2026": 214,
+            "minutes_season": 214,
             "fiabilite": 0.87,
             "provisoire": false
           },
@@ -438,7 +438,7 @@
             "creation": 64,
             "rebond": 12,
             "defense": 23,
-            "minutes_2026": 80,
+            "minutes_season": 80,
             "fiabilite": 0.88,
             "provisoire": false
           },
@@ -502,7 +502,7 @@
             "creation": 21,
             "rebond": 90,
             "defense": 79,
-            "minutes_2026": 189,
+            "minutes_season": 189,
             "fiabilite": 0.91,
             "provisoire": false
           },
@@ -536,7 +536,7 @@
             "creation": 63,
             "rebond": 2,
             "defense": 5,
-            "minutes_2026": 58,
+            "minutes_season": 58,
             "fiabilite": 0.86,
             "provisoire": false
           },
@@ -570,7 +570,7 @@
             "creation": 75,
             "rebond": 32,
             "defense": 63,
-            "minutes_2026": 92,
+            "minutes_season": 92,
             "fiabilite": 0.89,
             "provisoire": false
           },
@@ -626,7 +626,7 @@
             "creation": 17,
             "rebond": 97,
             "defense": 65,
-            "minutes_2026": 139,
+            "minutes_season": 139,
             "fiabilite": 0.36,
             "provisoire": true
           },
@@ -679,7 +679,7 @@
             "creation": 77,
             "rebond": 26,
             "defense": 19,
-            "minutes_2026": 210,
+            "minutes_season": 210,
             "fiabilite": 0.46,
             "provisoire": true
           },
@@ -710,7 +710,7 @@
             "creation": 45,
             "rebond": 57,
             "defense": 45,
-            "minutes_2026": 160,
+            "minutes_season": 160,
             "fiabilite": 0.39,
             "provisoire": true
           },
@@ -741,7 +741,7 @@
             "creation": 21,
             "rebond": 85,
             "defense": 73,
-            "minutes_2026": 178,
+            "minutes_season": 178,
             "fiabilite": 0.79,
             "provisoire": false
           },
@@ -773,7 +773,7 @@
             "creation": 62,
             "rebond": 59,
             "defense": 77,
-            "minutes_2026": 198,
+            "minutes_season": 198,
             "fiabilite": 0.74,
             "provisoire": false
           },
@@ -805,7 +805,7 @@
             "creation": 67,
             "rebond": 1,
             "defense": 26,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.66,
             "provisoire": false
           },
@@ -841,7 +841,7 @@
             "creation": 81,
             "rebond": 10,
             "defense": 72,
-            "minutes_2026": 243,
+            "minutes_season": 243,
             "fiabilite": 0.92,
             "provisoire": false
           },
@@ -875,7 +875,7 @@
             "creation": 42,
             "rebond": 29,
             "defense": 9,
-            "minutes_2026": 24,
+            "minutes_season": 24,
             "fiabilite": 0.65,
             "provisoire": false
           },
@@ -935,7 +935,7 @@
             "creation": 99,
             "rebond": 17,
             "defense": 16,
-            "minutes_2026": 94,
+            "minutes_season": 94,
             "fiabilite": 0.55,
             "provisoire": true
           },
@@ -967,7 +967,7 @@
             "creation": 50,
             "rebond": 16,
             "defense": 5,
-            "minutes_2026": 120,
+            "minutes_season": 120,
             "fiabilite": 0.83,
             "provisoire": false
           },
@@ -1030,7 +1030,7 @@
             "creation": 22,
             "rebond": 53,
             "defense": 46,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.63,
             "provisoire": false
           },
@@ -1065,7 +1065,7 @@
             "creation": 93,
             "rebond": 42,
             "defense": 92,
-            "minutes_2026": 242,
+            "minutes_season": 242,
             "fiabilite": 0.92,
             "provisoire": false
           },
@@ -1098,7 +1098,7 @@
             "creation": 75,
             "rebond": 91,
             "defense": 6,
-            "minutes_2026": 199,
+            "minutes_season": 199,
             "fiabilite": 0.75,
             "provisoire": false
           },
@@ -1130,7 +1130,7 @@
             "creation": 71,
             "rebond": 47,
             "defense": 95,
-            "minutes_2026": 118,
+            "minutes_season": 118,
             "fiabilite": 0.87,
             "provisoire": false
           },
@@ -1164,7 +1164,7 @@
             "creation": 25,
             "rebond": 67,
             "defense": 30,
-            "minutes_2026": 39,
+            "minutes_season": 39,
             "fiabilite": 0.78,
             "provisoire": false
           },
@@ -1201,7 +1201,7 @@
             "creation": 100,
             "rebond": 58,
             "defense": 94,
-            "minutes_2026": 217,
+            "minutes_season": 217,
             "fiabilite": 0.9,
             "provisoire": false
           },
@@ -1235,7 +1235,7 @@
             "creation": 43,
             "rebond": 73,
             "defense": 37,
-            "minutes_2026": 172,
+            "minutes_season": 172,
             "fiabilite": 0.85,
             "provisoire": false
           },
@@ -1268,7 +1268,7 @@
             "creation": 61,
             "rebond": 48,
             "defense": 83,
-            "minutes_2026": 153,
+            "minutes_season": 153,
             "fiabilite": 0.38,
             "provisoire": true
           },
@@ -1299,7 +1299,7 @@
             "creation": 27,
             "rebond": 72,
             "defense": 82,
-            "minutes_2026": 171,
+            "minutes_season": 171,
             "fiabilite": 0.41,
             "provisoire": true
           },
@@ -1330,7 +1330,7 @@
             "creation": 53,
             "rebond": 38,
             "defense": 55,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.57,
             "provisoire": false
           },
@@ -1365,7 +1365,7 @@
             "creation": 5,
             "rebond": 75,
             "defense": 24,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.69,
             "provisoire": false
           },
@@ -1398,7 +1398,7 @@
             "creation": 26,
             "rebond": 46,
             "defense": 21,
-            "minutes_2026": 191,
+            "minutes_season": 191,
             "fiabilite": 0.43,
             "provisoire": true
           },
@@ -1429,7 +1429,7 @@
             "creation": 47,
             "rebond": 28,
             "defense": 44,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.45,
             "provisoire": true
           },
@@ -1462,7 +1462,7 @@
             "creation": 48,
             "rebond": 61,
             "defense": 54,
-            "minutes_2026": 161,
+            "minutes_season": 161,
             "fiabilite": 0.39,
             "provisoire": true
           },
@@ -1493,7 +1493,7 @@
             "creation": 76,
             "rebond": 9,
             "defense": 20,
-            "minutes_2026": 21,
+            "minutes_season": 21,
             "fiabilite": 0.53,
             "provisoire": false
           },
@@ -1528,7 +1528,7 @@
             "creation": 3,
             "rebond": 69,
             "defense": 13,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.68,
             "provisoire": false
           },
@@ -1566,7 +1566,7 @@
             "creation": 68,
             "rebond": 46,
             "defense": 80,
-            "minutes_2026": 140,
+            "minutes_season": 140,
             "fiabilite": 0.42,
             "provisoire": true
           },
@@ -1605,7 +1605,7 @@
             "creation": 52,
             "rebond": 27,
             "defense": 4,
-            "minutes_2026": 215,
+            "minutes_season": 215,
             "fiabilite": 0.63,
             "provisoire": false
           },
@@ -1637,7 +1637,7 @@
             "creation": 25,
             "rebond": 96,
             "defense": 98,
-            "minutes_2026": 243,
+            "minutes_season": 243,
             "fiabilite": 0.9,
             "provisoire": false
           },
@@ -1670,7 +1670,7 @@
             "creation": 13,
             "rebond": 62,
             "defense": 68,
-            "minutes_2026": 209,
+            "minutes_season": 209,
             "fiabilite": 0.92,
             "provisoire": false
           },
@@ -1726,7 +1726,7 @@
             "creation": 20,
             "rebond": 71,
             "defense": 70,
-            "minutes_2026": 155,
+            "minutes_season": 155,
             "fiabilite": 0.92,
             "provisoire": false
           },
@@ -1760,7 +1760,7 @@
             "creation": 37,
             "rebond": 42,
             "defense": 18,
-            "minutes_2026": 197,
+            "minutes_season": 197,
             "fiabilite": 0.84,
             "provisoire": false
           },
@@ -1814,7 +1814,7 @@
             "creation": 15,
             "rebond": 91,
             "defense": 58,
-            "minutes_2026": 194,
+            "minutes_season": 194,
             "fiabilite": 0.44,
             "provisoire": true
           },
@@ -1845,7 +1845,7 @@
             "creation": 69,
             "rebond": 51,
             "defense": 89,
-            "minutes_2026": 210,
+            "minutes_season": 210,
             "fiabilite": 0.63,
             "provisoire": false
           },
@@ -1877,7 +1877,7 @@
             "creation": 82,
             "rebond": 14,
             "defense": 51,
-            "minutes_2026": 63,
+            "minutes_season": 63,
             "fiabilite": 0.33,
             "provisoire": true
           },
@@ -1911,7 +1911,7 @@
             "creation": 95,
             "rebond": 7,
             "defense": 81,
-            "minutes_2026": 215,
+            "minutes_season": 215,
             "fiabilite": 0.82,
             "provisoire": false
           },
@@ -1971,7 +1971,7 @@
             "creation": 96,
             "rebond": 15,
             "defense": 84,
-            "minutes_2026": 87,
+            "minutes_season": 87,
             "fiabilite": 0.56,
             "provisoire": false
           },
@@ -2023,7 +2023,7 @@
             "creation": 31,
             "rebond": 65,
             "defense": 68,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.59,
             "provisoire": false
           },
@@ -2064,7 +2064,7 @@
             "creation": 99,
             "rebond": 21,
             "defense": 57,
-            "minutes_2026": 199,
+            "minutes_season": 199,
             "fiabilite": 0.85,
             "provisoire": false
           },
@@ -2097,7 +2097,7 @@
             "creation": 98,
             "rebond": 3,
             "defense": 66,
-            "minutes_2026": 146,
+            "minutes_season": 146,
             "fiabilite": 0.89,
             "provisoire": false
           },
@@ -2131,7 +2131,7 @@
             "creation": 0,
             "rebond": 100,
             "defense": 40,
-            "minutes_2026": 190,
+            "minutes_season": 190,
             "fiabilite": 0.87,
             "provisoire": false
           },
@@ -2164,7 +2164,7 @@
             "creation": 79,
             "rebond": 6,
             "defense": 38,
-            "minutes_2026": 3,
+            "minutes_season": 3,
             "fiabilite": 0.63,
             "provisoire": false
           },
@@ -2200,7 +2200,7 @@
             "creation": 11,
             "rebond": 66,
             "defense": 60,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.7,
             "provisoire": false
           },
@@ -2234,7 +2234,7 @@
             "creation": 44,
             "rebond": 64,
             "defense": 4,
-            "minutes_2026": 204,
+            "minutes_season": 204,
             "fiabilite": 0.76,
             "provisoire": false
           },
@@ -2266,7 +2266,7 @@
             "creation": 45,
             "rebond": 92,
             "defense": 31,
-            "minutes_2026": 129,
+            "minutes_season": 129,
             "fiabilite": 0.87,
             "provisoire": false
           },
@@ -2299,7 +2299,7 @@
             "creation": 12,
             "rebond": 82,
             "defense": 17,
-            "minutes_2026": 186,
+            "minutes_season": 186,
             "fiabilite": 0.86,
             "provisoire": false
           },
@@ -2333,7 +2333,7 @@
             "creation": 69,
             "rebond": 29,
             "defense": 14,
-            "minutes_2026": 110,
+            "minutes_season": 110,
             "fiabilite": 0.81,
             "provisoire": false
           },
@@ -2369,7 +2369,7 @@
             "creation": 41,
             "rebond": 41,
             "defense": 46,
-            "minutes_2026": 193,
+            "minutes_season": 193,
             "fiabilite": 0.91,
             "provisoire": false
           },
@@ -2403,7 +2403,7 @@
             "creation": 32,
             "rebond": 41,
             "defense": 15,
-            "minutes_2026": 197,
+            "minutes_season": 197,
             "fiabilite": 0.44,
             "provisoire": true
           },
@@ -2434,7 +2434,7 @@
             "creation": 68,
             "rebond": 20,
             "defense": 21,
-            "minutes_2026": 243,
+            "minutes_season": 243,
             "fiabilite": 0.49,
             "provisoire": true
           },
@@ -2472,7 +2472,7 @@
             "creation": 72,
             "rebond": 19,
             "defense": 38,
-            "minutes_2026": 200,
+            "minutes_season": 200,
             "fiabilite": 0.87,
             "provisoire": false
           },
@@ -2508,7 +2508,7 @@
             "creation": 98,
             "rebond": 3,
             "defense": 96,
-            "minutes_2026": 303,
+            "minutes_season": 303,
             "fiabilite": 0.84,
             "provisoire": false
           },
@@ -2540,7 +2540,7 @@
             "creation": 18,
             "rebond": 49,
             "defense": 55,
-            "minutes_2026": 187,
+            "minutes_season": 187,
             "fiabilite": 0.85,
             "provisoire": false
           },
@@ -2577,7 +2577,7 @@
             "creation": 56,
             "rebond": 93,
             "defense": 31,
-            "minutes_2026": 78,
+            "minutes_season": 78,
             "fiabilite": 0.83,
             "provisoire": false
           },
@@ -2610,7 +2610,7 @@
             "creation": 36,
             "rebond": 63,
             "defense": 63,
-            "minutes_2026": 74,
+            "minutes_season": 74,
             "fiabilite": 0.86,
             "provisoire": false
           },
@@ -2644,7 +2644,7 @@
             "creation": 4,
             "rebond": 68,
             "defense": 76,
-            "minutes_2026": 208,
+            "minutes_season": 208,
             "fiabilite": 0.84,
             "provisoire": false
           },
@@ -2705,7 +2705,7 @@
             "creation": 23,
             "rebond": 18,
             "defense": 1,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.72,
             "provisoire": false
           },
@@ -2763,7 +2763,7 @@
             "creation": 37,
             "rebond": 77,
             "defense": 36,
-            "minutes_2026": 191,
+            "minutes_season": 191,
             "fiabilite": 0.43,
             "provisoire": true
           },
@@ -2794,7 +2794,7 @@
             "creation": 51,
             "rebond": 49,
             "defense": 36,
-            "minutes_2026": 197,
+            "minutes_season": 197,
             "fiabilite": 0.44,
             "provisoire": true
           },
@@ -2825,7 +2825,7 @@
             "creation": 40,
             "rebond": 72,
             "defense": 48,
-            "minutes_2026": 281,
+            "minutes_season": 281,
             "fiabilite": 0.53,
             "provisoire": false
           },
@@ -2877,7 +2877,7 @@
             "creation": 70,
             "rebond": 16,
             "defense": 28,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.42,
             "provisoire": true
           },
@@ -2910,7 +2910,7 @@
             "creation": 29,
             "rebond": 70,
             "defense": 53,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.54,
             "provisoire": false
           },
@@ -2972,7 +2972,7 @@
             "creation": 78,
             "rebond": 67,
             "defense": 90,
-            "minutes_2026": 131,
+            "minutes_season": 131,
             "fiabilite": 0.88,
             "provisoire": false
           },
@@ -3006,7 +3006,7 @@
             "creation": 58,
             "rebond": 84,
             "defense": 100,
-            "minutes_2026": 203,
+            "minutes_season": 203,
             "fiabilite": 0.92,
             "provisoire": false
           },
@@ -3040,7 +3040,7 @@
             "creation": 59,
             "rebond": 93,
             "defense": 64,
-            "minutes_2026": 82,
+            "minutes_season": 82,
             "fiabilite": 0.86,
             "provisoire": false
           },
@@ -3074,7 +3074,7 @@
             "creation": 92,
             "rebond": 80,
             "defense": 73,
-            "minutes_2026": 169,
+            "minutes_season": 169,
             "fiabilite": 0.82,
             "provisoire": false
           },
@@ -3107,7 +3107,7 @@
             "creation": 76,
             "rebond": 25,
             "defense": 59,
-            "minutes_2026": 169,
+            "minutes_season": 169,
             "fiabilite": 0.86,
             "provisoire": false
           },
@@ -3143,7 +3143,7 @@
             "creation": 31,
             "rebond": 74,
             "defense": 19,
-            "minutes_2026": 127,
+            "minutes_season": 127,
             "fiabilite": 0.76,
             "provisoire": false
           },
@@ -3178,7 +3178,7 @@
             "creation": 12,
             "rebond": 76,
             "defense": 25,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.69,
             "provisoire": false
           },
@@ -3214,7 +3214,7 @@
             "creation": 83,
             "rebond": 0,
             "defense": 8,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.61,
             "provisoire": false
           },
@@ -3247,7 +3247,7 @@
             "creation": 28,
             "rebond": 70,
             "defense": 35,
-            "minutes_2026": 8,
+            "minutes_season": 8,
             "fiabilite": 0.57,
             "provisoire": false
           },
@@ -3283,7 +3283,7 @@
             "creation": 49,
             "rebond": 71,
             "defense": 41,
-            "minutes_2026": 144,
+            "minutes_season": 144,
             "fiabilite": 0.88,
             "provisoire": false
           },
@@ -3316,7 +3316,7 @@
             "creation": 93,
             "rebond": 8,
             "defense": 27,
-            "minutes_2026": 147,
+            "minutes_season": 147,
             "fiabilite": 0.37,
             "provisoire": true
           },
@@ -3347,7 +3347,7 @@
             "creation": 49,
             "rebond": 53,
             "defense": 85,
-            "minutes_2026": 216,
+            "minutes_season": 216,
             "fiabilite": 0.46,
             "provisoire": true
           },
@@ -3378,7 +3378,7 @@
             "creation": 82,
             "rebond": 13,
             "defense": 49,
-            "minutes_2026": 220,
+            "minutes_season": 220,
             "fiabilite": 0.47,
             "provisoire": true
           },
@@ -3409,7 +3409,7 @@
             "creation": 38,
             "rebond": 45,
             "defense": 16,
-            "minutes_2026": 195,
+            "minutes_season": 195,
             "fiabilite": 0.89,
             "provisoire": false
           },
@@ -3445,7 +3445,7 @@
             "creation": 27,
             "rebond": 89,
             "defense": 69,
-            "minutes_2026": 38,
+            "minutes_season": 38,
             "fiabilite": 0.86,
             "provisoire": false
           },
@@ -3485,7 +3485,7 @@
             "creation": 66,
             "rebond": 8,
             "defense": 0,
-            "minutes_2026": 133,
+            "minutes_season": 133,
             "fiabilite": 0.92,
             "provisoire": false
           },
@@ -3519,7 +3519,7 @@
             "creation": 74,
             "rebond": 19,
             "defense": 53,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.59,
             "provisoire": false
           },
@@ -3553,7 +3553,7 @@
             "creation": 97,
             "rebond": 4,
             "defense": 40,
-            "minutes_2026": 276,
+            "minutes_season": 276,
             "fiabilite": 0.52,
             "provisoire": false
           },
@@ -3584,7 +3584,7 @@
             "creation": 89,
             "rebond": 45,
             "defense": 77,
-            "minutes_2026": 145,
+            "minutes_season": 145,
             "fiabilite": 0.55,
             "provisoire": true
           },
@@ -3616,7 +3616,7 @@
             "creation": 85,
             "rebond": 55,
             "defense": 8,
-            "minutes_2026": 290,
+            "minutes_season": 290,
             "fiabilite": 0.94,
             "provisoire": false
           },
@@ -3650,7 +3650,7 @@
             "creation": 4,
             "rebond": 68,
             "defense": 26,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.62,
             "provisoire": false
           },
@@ -3686,7 +3686,7 @@
             "creation": 37,
             "rebond": 15,
             "defense": 7,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.71,
             "provisoire": false
           },
@@ -3722,7 +3722,7 @@
             "creation": 33,
             "rebond": 89,
             "defense": 53,
-            "minutes_2026": 184,
+            "minutes_season": 184,
             "fiabilite": 0.88,
             "provisoire": false
           },
@@ -3755,7 +3755,7 @@
             "creation": 16,
             "rebond": 82,
             "defense": 80,
-            "minutes_2026": 219,
+            "minutes_season": 219,
             "fiabilite": 0.73,
             "provisoire": false
           },
@@ -3787,7 +3787,7 @@
             "creation": 3,
             "rebond": 94,
             "defense": 25,
-            "minutes_2026": 50,
+            "minutes_season": 50,
             "fiabilite": 0.88,
             "provisoire": false
           },
@@ -3843,7 +3843,7 @@
             "creation": 84,
             "rebond": 24,
             "defense": 6,
-            "minutes_2026": 206,
+            "minutes_season": 206,
             "fiabilite": 0.45,
             "provisoire": true
           },
@@ -3874,7 +3874,7 @@
             "creation": 74,
             "rebond": 48,
             "defense": 61,
-            "minutes_2026": 100,
+            "minutes_season": 100,
             "fiabilite": 0.73,
             "provisoire": false
           },
@@ -3906,7 +3906,7 @@
             "creation": 59,
             "rebond": 78,
             "defense": 28,
-            "minutes_2026": 185,
+            "minutes_season": 185,
             "fiabilite": 0.88,
             "provisoire": false
           },
@@ -3964,7 +3964,7 @@
             "creation": 21,
             "rebond": 79,
             "defense": 42,
-            "minutes_2026": 60,
+            "minutes_season": 60,
             "fiabilite": 0.66,
             "provisoire": false
           },
@@ -4003,7 +4003,7 @@
             "creation": 88,
             "rebond": 21,
             "defense": 58,
-            "minutes_2026": 207,
+            "minutes_season": 207,
             "fiabilite": 0.45,
             "provisoire": true
           },
@@ -4034,7 +4034,7 @@
             "creation": 5,
             "rebond": 98,
             "defense": 62,
-            "minutes_2026": 45,
+            "minutes_season": 45,
             "fiabilite": 0.79,
             "provisoire": false
           },
@@ -4068,7 +4068,7 @@
             "creation": 28,
             "rebond": 47,
             "defense": 24,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.38,
             "provisoire": true
           },
@@ -4101,7 +4101,7 @@
             "creation": 84,
             "rebond": 23,
             "defense": 33,
-            "minutes_2026": 9,
+            "minutes_season": 9,
             "fiabilite": 0.29,
             "provisoire": true
           },
@@ -4135,7 +4135,7 @@
             "creation": 42,
             "rebond": 86,
             "defense": 69,
-            "minutes_2026": 159,
+            "minutes_season": 159,
             "fiabilite": 0.39,
             "provisoire": true
           },
@@ -4166,7 +4166,7 @@
             "creation": 73,
             "rebond": 32,
             "defense": 61,
-            "minutes_2026": 147,
+            "minutes_season": 147,
             "fiabilite": 0.85,
             "provisoire": false
           },
@@ -4202,7 +4202,7 @@
             "creation": 65,
             "rebond": 34,
             "defense": 20,
-            "minutes_2026": 101,
+            "minutes_season": 101,
             "fiabilite": 0.84,
             "provisoire": false
           },
@@ -4236,7 +4236,7 @@
             "creation": 23,
             "rebond": 97,
             "defense": 93,
-            "minutes_2026": 100,
+            "minutes_season": 100,
             "fiabilite": 0.78,
             "provisoire": false
           },
@@ -4269,7 +4269,7 @@
             "creation": 56,
             "rebond": 28,
             "defense": 56,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.52,
             "provisoire": false
           },
@@ -4324,7 +4324,7 @@
             "creation": 6,
             "rebond": 77,
             "defense": 16,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.63,
             "provisoire": false
           },
@@ -4380,7 +4380,7 @@
             "creation": 19,
             "rebond": 52,
             "defense": 13,
-            "minutes_2026": 1,
+            "minutes_season": 1,
             "fiabilite": 0.59,
             "provisoire": false
           },
@@ -4415,7 +4415,7 @@
             "creation": 33,
             "rebond": 59,
             "defense": 12,
-            "minutes_2026": 139,
+            "minutes_season": 139,
             "fiabilite": 0.36,
             "provisoire": true
           },
@@ -4446,7 +4446,7 @@
             "creation": 38,
             "rebond": 20,
             "defense": 5,
-            "minutes_2026": 16,
+            "minutes_season": 16,
             "fiabilite": 0.79,
             "provisoire": false
           },
@@ -4480,7 +4480,7 @@
             "creation": 48,
             "rebond": 37,
             "defense": 18,
-            "minutes_2026": 175,
+            "minutes_season": 175,
             "fiabilite": 0.85,
             "provisoire": false
           },
@@ -4512,7 +4512,7 @@
             "creation": 86,
             "rebond": 22,
             "defense": 48,
-            "minutes_2026": 161,
+            "minutes_season": 161,
             "fiabilite": 0.39,
             "provisoire": true
           },
@@ -4543,7 +4543,7 @@
             "creation": 97,
             "rebond": 10,
             "defense": 79,
-            "minutes_2026": 182,
+            "minutes_season": 182,
             "fiabilite": 0.42,
             "provisoire": true
           },
@@ -4574,7 +4574,7 @@
             "creation": 85,
             "rebond": 12,
             "defense": 83,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.54,
             "provisoire": false
           },
@@ -4629,7 +4629,7 @@
             "creation": 65,
             "rebond": 64,
             "defense": 68,
-            "minutes_2026": 199,
+            "minutes_season": 199,
             "fiabilite": 0.44,
             "provisoire": true
           },
@@ -4682,7 +4682,7 @@
             "creation": 54,
             "rebond": 44,
             "defense": 70,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.54,
             "provisoire": false
           },
@@ -4715,7 +4715,7 @@
             "creation": 6,
             "rebond": 50,
             "defense": 32,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.59,
             "provisoire": false
           },
@@ -4750,7 +4750,7 @@
             "creation": 52,
             "rebond": 66,
             "defense": 97,
-            "minutes_2026": 40,
+            "minutes_season": 40,
             "fiabilite": 0.82,
             "provisoire": false
           },
@@ -4791,7 +4791,7 @@
             "creation": 9,
             "rebond": 95,
             "defense": 99,
-            "minutes_2026": 143,
+            "minutes_season": 143,
             "fiabilite": 0.82,
             "provisoire": false
           },
@@ -4823,7 +4823,7 @@
             "creation": 18,
             "rebond": 80,
             "defense": 92,
-            "minutes_2026": 147,
+            "minutes_season": 147,
             "fiabilite": 0.9,
             "provisoire": false
           },
@@ -4856,7 +4856,7 @@
             "creation": 26,
             "rebond": 81,
             "defense": 56,
-            "minutes_2026": 259,
+            "minutes_season": 259,
             "fiabilite": 0.87,
             "provisoire": false
           },
@@ -4888,7 +4888,7 @@
             "creation": 87,
             "rebond": 4,
             "defense": 52,
-            "minutes_2026": 199,
+            "minutes_season": 199,
             "fiabilite": 0.9,
             "provisoire": false
           },
@@ -4922,7 +4922,7 @@
             "creation": 39,
             "rebond": 89,
             "defense": 89,
-            "minutes_2026": 251,
+            "minutes_season": 251,
             "fiabilite": 0.92,
             "provisoire": false
           },
@@ -4956,7 +4956,7 @@
             "creation": 8,
             "rebond": 81,
             "defense": 71,
-            "minutes_2026": 9,
+            "minutes_season": 9,
             "fiabilite": 0.52,
             "provisoire": false
           },
@@ -4993,7 +4993,7 @@
             "creation": 43,
             "rebond": 31,
             "defense": 21,
-            "minutes_2026": 4,
+            "minutes_season": 4,
             "fiabilite": 0.65,
             "provisoire": false
           },
@@ -5029,7 +5029,7 @@
             "creation": 30,
             "rebond": 33,
             "defense": 3,
-            "minutes_2026": 1,
+            "minutes_season": 1,
             "fiabilite": 0.76,
             "provisoire": false
           },
@@ -5066,7 +5066,7 @@
             "creation": 67,
             "rebond": 11,
             "defense": 7,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.57,
             "provisoire": false
           },
@@ -5100,7 +5100,7 @@
             "creation": 60,
             "rebond": 56,
             "defense": 71,
-            "minutes_2026": 250,
+            "minutes_season": 250,
             "fiabilite": 0.91,
             "provisoire": false
           },
@@ -5136,7 +5136,7 @@
             "creation": 80,
             "rebond": 31,
             "defense": 87,
-            "minutes_2026": 164,
+            "minutes_season": 164,
             "fiabilite": 0.4,
             "provisoire": true
           },
@@ -5167,7 +5167,7 @@
             "creation": 58,
             "rebond": 39,
             "defense": 74,
-            "minutes_2026": 216,
+            "minutes_season": 216,
             "fiabilite": 0.46,
             "provisoire": true
           },
@@ -5198,7 +5198,7 @@
             "creation": 70,
             "rebond": 36,
             "defense": 0,
-            "minutes_2026": 156,
+            "minutes_season": 156,
             "fiabilite": 0.91,
             "provisoire": false
           },
@@ -5231,7 +5231,7 @@
             "creation": 10,
             "rebond": 79,
             "defense": 37,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.64,
             "provisoire": false
           },
@@ -5272,7 +5272,7 @@
             "creation": 95,
             "rebond": 5,
             "defense": 52,
-            "minutes_2026": 231,
+            "minutes_season": 231,
             "fiabilite": 0.78,
             "provisoire": false
           },
@@ -5304,7 +5304,7 @@
             "creation": 55,
             "rebond": 58,
             "defense": 35,
-            "minutes_2026": 137,
+            "minutes_season": 137,
             "fiabilite": 0.88,
             "provisoire": false
           },
@@ -5360,7 +5360,7 @@
             "creation": 81,
             "rebond": 54,
             "defense": 89,
-            "minutes_2026": 126,
+            "minutes_season": 126,
             "fiabilite": 0.9,
             "provisoire": false
           },
@@ -5416,7 +5416,7 @@
             "creation": 29,
             "rebond": 83,
             "defense": 79,
-            "minutes_2026": 194,
+            "minutes_season": 194,
             "fiabilite": 0.44,
             "provisoire": true
           },
@@ -5447,7 +5447,7 @@
             "creation": 42,
             "rebond": 100,
             "defense": 88,
-            "minutes_2026": 166,
+            "minutes_season": 166,
             "fiabilite": 0.8,
             "provisoire": false
           },
@@ -5501,7 +5501,7 @@
             "creation": 50,
             "rebond": 22,
             "defense": 54,
-            "minutes_2026": 249,
+            "minutes_season": 249,
             "fiabilite": 0.83,
             "provisoire": false
           },
@@ -5533,7 +5533,7 @@
             "creation": 7,
             "rebond": 75,
             "defense": 29,
-            "minutes_2026": 247,
+            "minutes_season": 247,
             "fiabilite": 0.87,
             "provisoire": false
           },
@@ -5565,7 +5565,7 @@
             "creation": 95,
             "rebond": 11,
             "defense": 43,
-            "minutes_2026": 177,
+            "minutes_season": 177,
             "fiabilite": 0.92,
             "provisoire": false
           },
@@ -5599,7 +5599,7 @@
             "creation": 2,
             "rebond": 83,
             "defense": 32,
-            "minutes_2026": 207,
+            "minutes_season": 207,
             "fiabilite": 0.83,
             "provisoire": false
           },
@@ -5654,7 +5654,7 @@
             "creation": 14,
             "rebond": 76,
             "defense": 49,
-            "minutes_2026": 4,
+            "minutes_season": 4,
             "fiabilite": 0.58,
             "provisoire": false
           },
@@ -5718,7 +5718,7 @@
             "creation": 89,
             "rebond": 27,
             "defense": 78,
-            "minutes_2026": 164,
+            "minutes_season": 164,
             "fiabilite": 0.9,
             "provisoire": false
           },
@@ -5752,7 +5752,7 @@
             "creation": 61,
             "rebond": 84,
             "defense": 95,
-            "minutes_2026": 135,
+            "minutes_season": 135,
             "fiabilite": 0.86,
             "provisoire": false
           },
@@ -5808,7 +5808,7 @@
             "creation": 46,
             "rebond": 74,
             "defense": 22,
-            "minutes_2026": 103,
+            "minutes_season": 103,
             "fiabilite": 0.29,
             "provisoire": true
           },
@@ -5839,7 +5839,7 @@
             "creation": 71,
             "rebond": 99,
             "defense": 100,
-            "minutes_2026": 181,
+            "minutes_season": 181,
             "fiabilite": 0.88,
             "provisoire": false
           },
@@ -5873,7 +5873,7 @@
             "creation": 63,
             "rebond": 21,
             "defense": 33,
-            "minutes_2026": 143,
+            "minutes_season": 143,
             "fiabilite": 0.86,
             "provisoire": false
           },
@@ -5907,7 +5907,7 @@
             "creation": 66,
             "rebond": 39,
             "defense": 94,
-            "minutes_2026": 71,
+            "minutes_season": 71,
             "fiabilite": 0.74,
             "provisoire": false
           },
@@ -5940,7 +5940,7 @@
             "creation": 47,
             "rebond": 79,
             "defense": 23,
-            "minutes_2026": 207,
+            "minutes_season": 207,
             "fiabilite": 0.89,
             "provisoire": false
           },
@@ -5974,7 +5974,7 @@
             "creation": 57,
             "rebond": 23,
             "defense": 15,
-            "minutes_2026": 176,
+            "minutes_season": 176,
             "fiabilite": 0.41,
             "provisoire": true
           },
@@ -6005,7 +6005,7 @@
             "creation": 1,
             "rebond": 99,
             "defense": 99,
-            "minutes_2026": 131,
+            "minutes_season": 131,
             "fiabilite": 0.73,
             "provisoire": false
           },
@@ -6060,7 +6060,7 @@
             "creation": 47,
             "rebond": 60,
             "defense": 47,
-            "minutes_2026": 110,
+            "minutes_season": 110,
             "fiabilite": 0.68,
             "provisoire": false
           },
@@ -6093,7 +6093,7 @@
             "creation": 64,
             "rebond": 60,
             "defense": 78,
-            "minutes_2026": 142,
+            "minutes_season": 142,
             "fiabilite": 0.73,
             "provisoire": false
           },
@@ -6125,7 +6125,7 @@
             "creation": 91,
             "rebond": 30,
             "defense": 34,
-            "minutes_2026": 124,
+            "minutes_season": 124,
             "fiabilite": 0.33,
             "provisoire": true
           },
@@ -6201,7 +6201,7 @@
             "creation": 15,
             "rebond": 78,
             "defense": 57,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.56,
             "provisoire": false
           },
@@ -6233,7 +6233,7 @@
             "creation": 94,
             "rebond": 86,
             "defense": 98,
-            "minutes_2026": 198,
+            "minutes_season": 198,
             "fiabilite": 0.9,
             "provisoire": false
           },
@@ -6274,7 +6274,7 @@
             "creation": 35,
             "rebond": 50,
             "defense": 11,
-            "minutes_2026": 141,
+            "minutes_season": 141,
             "fiabilite": 0.92,
             "provisoire": false
           },
@@ -6308,7 +6308,7 @@
             "creation": 86,
             "rebond": 26,
             "defense": 32,
-            "minutes_2026": 188,
+            "minutes_season": 188,
             "fiabilite": 0.86,
             "provisoire": false
           },
@@ -6341,7 +6341,7 @@
             "creation": 96,
             "rebond": 35,
             "defense": 67,
-            "minutes_2026": 168,
+            "minutes_season": 168,
             "fiabilite": 0.91,
             "provisoire": false
           },
@@ -6375,7 +6375,7 @@
             "creation": 0,
             "rebond": 87,
             "defense": 96,
-            "minutes_2026": 215,
+            "minutes_season": 215,
             "fiabilite": 0.78,
             "provisoire": false
           },
@@ -6407,7 +6407,7 @@
             "creation": 30,
             "rebond": 95,
             "defense": 86,
-            "minutes_2026": 162,
+            "minutes_season": 162,
             "fiabilite": 0.41,
             "provisoire": true
           },
@@ -6439,7 +6439,7 @@
             "creation": 87,
             "rebond": 24,
             "defense": 50,
-            "minutes_2026": 219,
+            "minutes_season": 219,
             "fiabilite": 0.47,
             "provisoire": true
           },
@@ -6492,7 +6492,7 @@
             "creation": 58,
             "rebond": 5,
             "defense": 12,
-            "minutes_2026": 163,
+            "minutes_season": 163,
             "fiabilite": 0.92,
             "provisoire": false
           },
@@ -6526,7 +6526,7 @@
             "creation": 24,
             "rebond": 92,
             "defense": 74,
-            "minutes_2026": 154,
+            "minutes_season": 154,
             "fiabilite": 0.38,
             "provisoire": true
           },
@@ -6557,7 +6557,7 @@
             "creation": 51,
             "rebond": 40,
             "defense": 63,
-            "minutes_2026": 167,
+            "minutes_season": 167,
             "fiabilite": 0.4,
             "provisoire": true
           },
@@ -6588,7 +6588,7 @@
             "creation": 14,
             "rebond": 40,
             "defense": 11,
-            "minutes_2026": 13,
+            "minutes_season": 13,
             "fiabilite": 0.58,
             "provisoire": false
           },
@@ -6623,7 +6623,7 @@
             "creation": 89,
             "rebond": 44,
             "defense": 90,
-            "minutes_2026": 193,
+            "minutes_season": 193,
             "fiabilite": 0.9,
             "provisoire": false
           },
@@ -6663,7 +6663,7 @@
             "creation": 53,
             "rebond": 9,
             "defense": 3,
-            "minutes_2026": 23,
+            "minutes_season": 23,
             "fiabilite": 0.83,
             "provisoire": false
           },
@@ -6696,7 +6696,7 @@
             "creation": 91,
             "rebond": 7,
             "defense": 66,
-            "minutes_2026": 146,
+            "minutes_season": 146,
             "fiabilite": 0.9,
             "provisoire": false
           },
@@ -6730,7 +6730,7 @@
             "creation": 57,
             "rebond": 94,
             "defense": 2,
-            "minutes_2026": 261,
+            "minutes_season": 261,
             "fiabilite": 0.93,
             "provisoire": false
           },
@@ -6763,7 +6763,7 @@
             "creation": 54,
             "rebond": 73,
             "defense": 97,
-            "minutes_2026": 231,
+            "minutes_season": 231,
             "fiabilite": 0.86,
             "provisoire": false
           },
@@ -6795,7 +6795,7 @@
             "creation": 90,
             "rebond": 17,
             "defense": 95,
-            "minutes_2026": 138,
+            "minutes_season": 138,
             "fiabilite": 0.9,
             "provisoire": false
           },
@@ -6829,7 +6829,7 @@
             "creation": 20,
             "rebond": 98,
             "defense": 42,
-            "minutes_2026": 132,
+            "minutes_season": 132,
             "fiabilite": 0.86,
             "provisoire": false
           },
@@ -6863,7 +6863,7 @@
             "creation": 32,
             "rebond": 32,
             "defense": 47,
-            "minutes_2026": 2,
+            "minutes_season": 2,
             "fiabilite": 0.59,
             "provisoire": false
           },
@@ -6899,7 +6899,7 @@
             "creation": 5,
             "rebond": 63,
             "defense": 27,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.61,
             "provisoire": false
           },
@@ -6932,7 +6932,7 @@
             "creation": 11,
             "rebond": 34,
             "defense": 39,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.72,
             "provisoire": false
           },
@@ -6968,7 +6968,7 @@
             "creation": 16,
             "rebond": 47,
             "defense": 93,
-            "minutes_2026": 130,
+            "minutes_season": 130,
             "fiabilite": 0.89,
             "provisoire": false
           },
@@ -7001,7 +7001,7 @@
             "creation": 84,
             "rebond": 16,
             "defense": 50,
-            "minutes_2026": 218,
+            "minutes_season": 218,
             "fiabilite": 0.47,
             "provisoire": true
           },
@@ -7052,7 +7052,7 @@
             "creation": 90,
             "rebond": 36,
             "defense": 86,
-            "minutes_2026": 245,
+            "minutes_season": 245,
             "fiabilite": 0.5,
             "provisoire": true
           },
@@ -7083,7 +7083,7 @@
             "creation": 34,
             "rebond": 57,
             "defense": 74,
-            "minutes_2026": 228,
+            "minutes_season": 228,
             "fiabilite": 0.93,
             "provisoire": false
           },
@@ -7141,7 +7141,7 @@
             "creation": 60,
             "rebond": 0,
             "defense": 11,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.73,
             "provisoire": false
           },
@@ -7178,7 +7178,7 @@
             "creation": 34,
             "rebond": 74,
             "defense": 76,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.57,
             "provisoire": false
           },
@@ -7216,7 +7216,7 @@
             "creation": 41,
             "rebond": 65,
             "defense": 10,
-            "minutes_2026": 212,
+            "minutes_season": 212,
             "fiabilite": 0.86,
             "provisoire": false
           },
@@ -7250,7 +7250,7 @@
             "creation": 8,
             "rebond": 90,
             "defense": 60,
-            "minutes_2026": 153,
+            "minutes_season": 153,
             "fiabilite": 0.89,
             "provisoire": false
           },
@@ -7283,7 +7283,7 @@
             "creation": 11,
             "rebond": 88,
             "defense": 75,
-            "minutes_2026": 149,
+            "minutes_season": 149,
             "fiabilite": 0.37,
             "provisoire": true
           },
@@ -7314,7 +7314,7 @@
             "creation": 62,
             "rebond": 26,
             "defense": 14,
-            "minutes_2026": 271,
+            "minutes_season": 271,
             "fiabilite": 0.52,
             "provisoire": false
           },
@@ -7345,7 +7345,7 @@
             "creation": 17,
             "rebond": 52,
             "defense": 17,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.68,
             "provisoire": false
           },
@@ -7379,7 +7379,7 @@
             "creation": 2,
             "rebond": 85,
             "defense": 67,
-            "minutes_2026": 258,
+            "minutes_season": 258,
             "fiabilite": 0.92,
             "provisoire": false
           },
@@ -7412,7 +7412,7 @@
             "creation": 16,
             "rebond": 37,
             "defense": 1,
-            "minutes_2026": 50,
+            "minutes_season": 50,
             "fiabilite": 0.8,
             "provisoire": false
           },
@@ -7445,7 +7445,7 @@
             "creation": 26,
             "rebond": 69,
             "defense": 72,
-            "minutes_2026": 202,
+            "minutes_season": 202,
             "fiabilite": 0.45,
             "provisoire": true
           },
@@ -7476,7 +7476,7 @@
             "creation": 40,
             "rebond": 42,
             "defense": 75,
-            "minutes_2026": 176,
+            "minutes_season": 176,
             "fiabilite": 0.68,
             "provisoire": false
           },
@@ -7508,7 +7508,7 @@
             "creation": 63,
             "rebond": 5,
             "defense": 29,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.6,
             "provisoire": false
           },
@@ -7544,7 +7544,7 @@
             "creation": 78,
             "rebond": 6,
             "defense": 30,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.52,
             "provisoire": false
           },
@@ -7577,7 +7577,7 @@
             "creation": 100,
             "rebond": 43,
             "defense": 88,
-            "minutes_2026": 296,
+            "minutes_season": 296,
             "fiabilite": 0.54,
             "provisoire": false
           },
@@ -7608,7 +7608,7 @@
             "creation": 79,
             "rebond": 25,
             "defense": 22,
-            "minutes_2026": 203,
+            "minutes_season": 203,
             "fiabilite": 0.45,
             "provisoire": true
           },
@@ -7641,7 +7641,7 @@
             "creation": 88,
             "rebond": 30,
             "defense": 51,
-            "minutes_2026": 53,
+            "minutes_season": 53,
             "fiabilite": 0.89,
             "provisoire": false
           },
@@ -7675,7 +7675,7 @@
             "creation": 72,
             "rebond": 2,
             "defense": 34,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.58,
             "provisoire": false
           },
@@ -7714,7 +7714,7 @@
             "creation": 79,
             "rebond": 1,
             "defense": 2,
-            "minutes_2026": 225,
+            "minutes_season": 225,
             "fiabilite": 0.92,
             "provisoire": false
           },
@@ -7773,7 +7773,7 @@
             "creation": 35,
             "rebond": 33,
             "defense": 9,
-            "minutes_2026": 4,
+            "minutes_season": 4,
             "fiabilite": 0.63,
             "provisoire": false
           },
@@ -7808,7 +7808,7 @@
             "creation": 74,
             "rebond": 14,
             "defense": 42,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.42,
             "provisoire": true
           },
@@ -7840,7 +7840,7 @@
             "creation": 22,
             "rebond": 62,
             "defense": 45,
-            "minutes_2026": 0,
+            "minutes_season": 0,
             "fiabilite": 0.38,
             "provisoire": true
           },
@@ -7873,7 +7873,7 @@
             "creation": 44,
             "rebond": 53,
             "defense": 84,
-            "minutes_2026": 188,
+            "minutes_season": 188,
             "fiabilite": 0.43,
             "provisoire": true
           },
@@ -7926,7 +7926,7 @@
             "creation": 73,
             "rebond": 35,
             "defense": 43,
-            "minutes_2026": 271,
+            "minutes_season": 271,
             "fiabilite": 0.52,
             "provisoire": false
           },
@@ -7957,7 +7957,7 @@
             "creation": 13,
             "rebond": 88,
             "defense": 64,
-            "minutes_2026": 233,
+            "minutes_season": 233,
             "fiabilite": 0.48,
             "provisoire": true
           },
@@ -7988,7 +7988,7 @@
             "creation": 55,
             "rebond": 55,
             "defense": 91,
-            "minutes_2026": 287,
+            "minutes_season": 287,
             "fiabilite": 0.94,
             "provisoire": false
           },
@@ -8022,7 +8022,7 @@
             "creation": 39,
             "rebond": 61,
             "defense": 82,
-            "minutes_2026": 200,
+            "minutes_season": 200,
             "fiabilite": 0.83,
             "provisoire": false
           },
@@ -8054,7 +8054,7 @@
             "creation": 92,
             "rebond": 58,
             "defense": 59,
-            "minutes_2026": 227,
+            "minutes_season": 227,
             "fiabilite": 0.92,
             "provisoire": false
           },
@@ -8088,7 +8088,7 @@
             "creation": 24,
             "rebond": 84,
             "defense": 26,
-            "minutes_2026": 79,
+            "minutes_season": 79,
             "fiabilite": 0.86,
             "provisoire": false
           },
@@ -8122,7 +8122,7 @@
             "creation": 83,
             "rebond": 38,
             "defense": 47,
-            "minutes_2026": 328,
+            "minutes_season": 328,
             "fiabilite": 0.57,
             "provisoire": false
           },
@@ -8153,7 +8153,7 @@
             "creation": 68,
             "rebond": 11,
             "defense": 39,
-            "minutes_2026": 3,
+            "minutes_season": 3,
             "fiabilite": 0.49,
             "provisoire": true
           },
@@ -8212,7 +8212,7 @@
             "creation": 7,
             "rebond": 95,
             "defense": 62,
-            "minutes_2026": 69,
+            "minutes_season": 69,
             "fiabilite": 0.82,
             "provisoire": false
           },

@@ -53,7 +53,7 @@ const COLUMNS: readonly Column[] = [
   { key: "age", label: "Âge", numeric: true, get: (p) => p.age },
   { key: "height", label: "Taille", numeric: true, get: (p) => p.height_cm, format: (v) => `${v} cm` },
   { key: "nat", label: "Nationalité", numeric: false, get: (p) => p.nationality || null, clip: true },
-  { key: "min", label: "Min. 2026", numeric: true, get: fromRating("minutes_2026") },
+  { key: "min", label: "Min. 2026", numeric: true, get: fromRating("minutes_season") },
   {
     key: "fiab",
     label: "Fiabilité",

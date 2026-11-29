@@ -255,7 +255,7 @@ class TestRatePlayers:
         out = rate_players(prepare(builder.build(), "PROB"), roster({1: [player(50), player(51)]}))
         best, worst = out["50"]["rating"], out["51"]["rating"]
         assert (best["global"], worst["global"]) == (100, 0)
-        assert set(best) == {*SCORES, "minutes_2026", "fiabilite", "provisoire"}
+        assert set(best) == {*SCORES, "minutes_season", "fiabilite", "provisoire"}
         assert (best["provisoire"], worst["provisoire"]) == (False, True)  # under K minutes: mostly the position mean
         assert 0 < worst["fiabilite"] < best["fiabilite"] < 1
 

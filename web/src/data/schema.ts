@@ -33,7 +33,7 @@ const ratingSchema = z.object({
   creation: z.number().int(),
   rebond: z.number().int(),
   defense: z.number().int(),
-  minutes_2026: z.number().int(),
+  minutes_season: z.number().int(),
   fiabilite: z.number(),
   /** rated, but with fewer kept + season minutes than the provisional threshold */
   provisoire: z.boolean(),

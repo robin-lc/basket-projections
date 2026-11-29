@@ -242,7 +242,7 @@ def rate_players(ctx, roster, cutoff=None):
             o["rating"] = o["rating"] or {}
             o["rating"][key] = n
     for o, _, m, eff in rated:
-        o["rating"]["minutes_2026"] = round(m)  # minutes of the season; the key is part of the front's schema
+        o["rating"]["minutes_season"] = round(m)  # minutes of the season; the key is part of the front's schema
         # share of the player's own data (history + season) in the final stats, the rest is the position mean
         o["rating"]["fiabilite"] = round(1 - K * K / ((m + K) * (eff + K)), 2)
         o["rating"]["provisoire"] = m + eff < K  # rated, but still mostly the position mean
