@@ -81,18 +81,25 @@
 .switches {
   margin-left: auto;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 16px;
+  font-size: 13px;
 }
 
+/* reads as one of the menu's labels: no box, on the baseline of the league names */
 .seasons {
   font: inherit;
-  font-size: 13px;
+  line-height: inherit;
   color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 3px 6px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  padding: 0;
+  cursor: pointer;
+}
+
+.seasons:hover {
+  color: var(--blue);
 }
 
 .past {
@@ -107,8 +114,8 @@
 
 .leagues {
   display: flex;
+  align-items: baseline;
   gap: 12px;
-  font-size: 13px;
 }
 
 .leagues b {
