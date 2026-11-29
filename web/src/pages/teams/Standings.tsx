@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { RankTrend } from "../../components/RankTrend";
 import { SortHeader } from "../../components/SortHeader";
 import type { League, TeamsFile } from "../../data/schema";
 import { pct, signed } from "../../lib/format";
@@ -28,12 +29,6 @@ interface Props {
 const heat = (p: number, color: "--blue" | "--red") => ({
   background: `color-mix(in oklab, var(${color}) ${Math.round(45 * p)}%, transparent)`,
 });
-
-function Trend({ delta }: { delta: number }) {
-  return (
-    <td className={`num ${delta > 0 ? "up" : "down"}`}>{delta ? `${delta > 0 ? "▲" : "▼"} ${Math.abs(delta)}` : ""}</td>
-  );
-}
 
 function PowerBar({ value, correction, maxAbs }: { value: number; correction: number; maxAbs: number }) {
   const w = Math.round((40 * Math.abs(value)) / (maxAbs || 1));
@@ -134,7 +129,7 @@ export function Standings({ file, league, teams, previousRanks, selected, onSele
                     {t.name}
                   </button>
                 </td>
-                <Trend delta={previousRanks ? (previousRanks.get(t.id) ?? r) - r : 0} />
+                <RankTrend delta={previousRanks ? (previousRanks.get(t.id) ?? r) - r : 0} />
                 {realGames(t) ? (
                   <td className="num">{`${t.real_wins} – ${t.real_losses}`}</td>
                 ) : (

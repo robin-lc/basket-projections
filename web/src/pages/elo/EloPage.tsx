@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { useLeagueData } from "../../app/useLeagueData";
+import { RankTrend } from "../../components/RankTrend";
 import { SortHeader } from "../../components/SortHeader";
 import { Tile } from "../../components/Tile";
 import { PageHead } from "../../components/PageHead";
@@ -65,6 +66,7 @@ function Ranking({
           <tr>
             <th className="num">#</th>
             <th>Équipe</th>
+            <th title="Places gagnées ou perdues depuis la journée précédente" />
             {header("record", "Bilan", "Victoires – défaites de la saison")}
             {header("elo", "Elo", "Note Elo : 1500 = moyenne de la ligue")}
             {header("step", "Journée", "Points gagnés ou perdus depuis la journée précédente")}
@@ -92,6 +94,7 @@ function Ranking({
                 </button>
                 {row.newcomer && <span className={`badge ${styles.newcomer ?? ""}`}>{NEWCOMER[row.newcomer]}</span>}
               </td>
+              <RankTrend delta={row.rankStep ?? 0} />
               <td className="num">{`${row.wins} – ${row.losses}`}</td>
               <td className="num">
                 <b>{rounded(row.elo)}</b>

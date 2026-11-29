@@ -29,6 +29,8 @@ export interface EloRow {
   name: string;
   /** 1-based, by Elo */
   rank: number;
+  /** places gained since the journée before (negative: lost); null before the season */
+  rankStep: number | null;
   elo: number;
   /** since the journée before; null before the season */
   step: number | null;
@@ -42,10 +44,17 @@ export interface EloRow {
   newcomer: EloFile["newcomers"][string] | null;
 }
 
+/** 1-based rank of each team by Elo at a snapshot. */
+function ranksOf(file: TeamsFile, snap: EloSnapshot): Map<number, number> {
+  const order = file.teams.map((t) => ({ id: t.id, elo: ratingOf(snap, t.id) })).sort((a, b) => b.elo - a.elo);
+  return new Map(order.map((t, i) => [t.id, i + 1]));
+}
+
 /** The teams as of journée j, best Elo first. */
 export function rowsAt(file: TeamsFile, elo: EloFile, j: number): EloRow[] {
   const snap = eloSnapshotAt(elo, j);
   const before = j > 0 ? eloSnapshotAt(elo, j - 1) : null;
+  const ranksBefore = before && ranksOf(file, before);
   const first = eloSnapshotAt(elo, 0);
   const projected = snapshotAt(file, j);
   return file.teams
@@ -67,7 +76,10 @@ export function rowsAt(file: TeamsFile, elo: EloFile, j: number): EloRow[] {
       };
     })
     .sort((a, b) => b.elo - a.elo)
-    .map((row, i) => ({ ...row, rank: i + 1 }));
+    .map((row, i) => {
+      const previous = ranksBefore?.get(row.id);
+      return { ...row, rank: i + 1, rankStep: previous === undefined ? null : previous - (i + 1) };
+    });
 }
 
 export interface EloPoint {

@@ -32,8 +32,16 @@ describe("rowsAt", () => {
   it("has no step before the season, and nothing gained yet", () => {
     for (const row of rowsAt(file, elo, 0)) {
       expect(row.step).toBeNull();
+      expect(row.rankStep).toBeNull();
       expect(row.season).toBe(0);
     }
+  });
+
+  it("moves teams between places without creating any: the rank steps of a journée cancel out", () => {
+    const rows = rowsAt(file, elo, last);
+    expect(rows.reduce((sum, r) => sum + (r.rankStep ?? 0), 0)).toBe(0);
+    const before = new Map(rowsAt(file, elo, last - 1).map((r) => [r.id, r.rank]));
+    for (const row of rows) expect(row.rankStep).toBe((before.get(row.id) ?? 0) - row.rank);
   });
 
   it("moves the ratings without creating points: the steps of a journée cancel out", () => {
