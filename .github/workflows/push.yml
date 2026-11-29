@@ -1,5 +1,5 @@
 # engine/ (Python) and web/ (React) are checked on every push. Nothing is published here: the site is, by release.yml
-# on a new version and by data.yml every Sunday. The engine is not run here either: its published JSON
+# on a new version and by data.yml when it is run. The engine is not run here either: its published JSON
 # (web/public/data/) is committed, and the front build ships it.
 name: CI
 

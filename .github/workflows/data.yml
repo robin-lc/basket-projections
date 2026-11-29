@@ -1,11 +1,9 @@
-# Every Sunday evening (or by hand from the Actions tab): fetches the LNB data, computes both leagues again, commits
+# By hand from the Actions tab: fetches the LNB data, computes both leagues again, commits
 # the data to main and publishes the site. The only place where the engine runs on GitHub: several minutes of calls
 # to the LNB API.
 name: Data
 
 on:
-  schedule:
-    - cron: "0 22 * * 0" # Sunday 22:00 UTC: 23:00 in Paris in winter, midnight in summer
   workflow_dispatch:
 
 permissions:

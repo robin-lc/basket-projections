@@ -137,7 +137,7 @@ GitHub Actions a trois workflows (`.github/workflows/`) :
 | --- | --- | --- |
 | `push.yml` | à chaque push et pull request | les vérifications ci-dessus, sans rien publier |
 | `release.yml` | à chaque version (tag `v*.*.*`) | la release GitHub, puis le site sur GitHub Pages |
-| `data.yml` | le dimanche soir, ou à la main | récupère les données LNB, recalcule les deux ligues, commite les données sur `main` et publie le site |
+| `data.yml` | à la main | récupère les données LNB, recalcule les deux ligues, commite les données sur `main` et publie le site |
 
 Le moteur ne tourne que dans `data.yml`, parce qu'il interroge l'API LNB pendant plusieurs minutes : les JSON qu'il publie sont commités.
 
@@ -145,7 +145,7 @@ Les messages de commit suivent les [Conventional Commits](https://www.convention
 
 ## Versions
 
-Le moteur et le site partagent un seul numéro de version, qui suit le code et la méthode. Les mises à jour de données (`chore(data)`) n'en créent pas : elles sont mises en ligne chaque dimanche soir par `data.yml`, qu'on peut aussi lancer à la main (`gh workflow run data.yml`).
+Le moteur et le site partagent un seul numéro de version, qui suit le code et la méthode. Les mises à jour de données (`chore(data)`) n'en créent pas : elles sont mises en ligne par `data.yml`, à lancer à la main (`gh workflow run data.yml`).
 
 - **majeure** : la méthode change au point que les notes ou les projections ne sont plus comparables, ou le format des JSON publiés change ;
 - **mineure** : une nouveauté ;
