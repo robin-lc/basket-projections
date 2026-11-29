@@ -1,6 +1,14 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
-import { NavLink, Outlet, ScrollRestoration, useLocation, useNavigation, useParams } from "react-router";
+import {
+  NavLink,
+  Outlet,
+  ScrollRestoration,
+  useLocation,
+  useNavigation,
+  useParams,
+  useSearchParams,
+} from "react-router";
 import { useLeagues } from "./useLeagueData";
 import styles from "./Layout.module.css";
 
@@ -99,6 +107,16 @@ function useIndicator() {
   return { nav, bar, onPick };
 }
 
+/**
+ * "?j=4" when a journée is picked, "" otherwise: the league pages link to each other with it, so the reader stays at
+ * the same point of the season from one page to the next. Another league has other journées: its links drop it.
+ */
+function useJourneeSearch(): string {
+  const [params] = useSearchParams();
+  const journee = params.get("j");
+  return journee === null ? "" : `?${new URLSearchParams({ j: journee }).toString()}`;
+}
+
 function LeagueSwitch({ current }: { current: string }) {
   const leagues = useLeagues();
   const page = usePagePath();
@@ -123,12 +141,13 @@ export function Layout() {
   const { league: current } = useParams();
   const loading = useNavigation().state === "loading";
   const { nav, bar, onPick } = useIndicator();
+  const journee = useJourneeSearch();
   return (
     <main className={styles.main} aria-busy={loading}>
       <nav ref={nav} className={styles.nav} aria-label="Pages">
         {league !== undefined &&
           LEAGUE_PAGES.map(({ path, label }) => (
-            <PageLink key={path} to={`/${league}/${path}`} end onPick={onPick}>
+            <PageLink key={path} to={`/${league}/${path}${league === current ? journee : ""}`} end onPick={onPick}>
               {label}
             </PageLink>
           ))}
