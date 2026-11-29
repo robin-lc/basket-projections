@@ -89,9 +89,9 @@ export function gamesOfJournee(file: TeamsFile, j: number): number {
   return snapshotAt(file, j).matches - snapshotAt(file, j - 1).matches;
 }
 
-/** "J5 · 3/8 matchs joués", "J5 · terminée", "J0 · avant le début de la saison" */
+/** "J5 · 3/8 matchs joués", "J5 · terminée", "J0 · avant la saison" */
 export function journeeLabel(file: TeamsFile, j: number): string {
-  if (j === 0) return "J0 · avant le début de la saison";
+  if (j === 0) return "J0 · avant la saison";
   const played = gamesOfJournee(file, j);
   const full = file.teams.length / 2;
   return `J${j} · ${played < full ? `${played}/${full} matchs joués` : "terminée"}`;

@@ -286,3 +286,24 @@ th[aria-sort="descending"] .sort::after {
   background: var(--blue);
   border-radius: 0 3px 3px 0;
 }
+
+/* a page that is one table: the page fits the window and only the table scrolls */
+main:has(> .table-page) {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding-bottom: 16px;
+}
+
+.table-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.table-page > .wrap {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+}

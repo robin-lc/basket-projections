@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useLeagueData } from "../../app/useLeagueData";
+import { PageHead } from "../../components/PageHead";
 import { RatingMeter } from "../../components/RatingMeter";
 import { SortHeader } from "../../components/SortHeader";
 import type { Rating, RosterPlayer } from "../../data/schema";
@@ -102,8 +103,6 @@ export function PlayersPage() {
     const stayed = new Set(all.filter((p) => p.until === undefined).map((p) => p.id));
     return all.filter((p) => p.until === undefined || !stayed.has(p.id));
   }, [roster, season, past]);
-  const rated = players.filter((p) => p.rating).length;
-  const provisional = players.filter((p) => p.rating?.provisoire).length;
 
   const column = COLUMNS.find((c) => c.key === sort.key) ?? COLUMNS[0];
   const q = query.trim().toLowerCase();
@@ -118,59 +117,63 @@ export function PlayersPage() {
     .sort((a, b) => (column ? compareValues(column.get(a), column.get(b), sort.dir) : 0));
 
   return (
-    <>
+    <div className="table-page">
       <title>{`Notes ${league.name}`}</title>
-      <h1>{`Notes des joueurs ${league.de}`}</h1>
-      <p className="sub">{`${players.length} joueurs · ${rated} notés, dont ${provisional} provisoires`}</p>
-      <div className="filters">
-        <input
-          type="search"
-          placeholder="Rechercher un joueur…"
-          aria-label="Rechercher un joueur"
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value);
-          }}
-        />
-        <select
-          aria-label="Équipe"
-          value={team}
-          onChange={(e) => {
-            setTeam(e.target.value);
-          }}
-        >
-          <option value="">Toutes les équipes</option>
-          {uniqueSorted(players.map((p) => p.team)).map((v) => (
-            <option key={v}>{v}</option>
-          ))}
-        </select>
-        <select
-          aria-label="Poste"
-          value={position}
-          onChange={(e) => {
-            setPosition(e.target.value);
-          }}
-        >
-          <option value="">Tous les postes</option>
-          {uniqueSorted(players.map((p) => p.position)).map((v) => (
-            <option key={v}>{v}</option>
-          ))}
-        </select>
-        <label>
+      <PageHead
+        title="Notes des joueurs"
+        info={
+          <>
+            <p>{`Notes en gris italique : provisoires (moins de ${roster.provisional_threshold} minutes retenues + saison), encore proches de la moyenne du poste.`}</p>
+            <p>* pas encore dans l'effectif officiel LNB, mais licencié dans le club (données LNB).</p>
+          </>
+        }
+      >
+        <div className="filters">
           <input
-            type="checkbox"
-            checked={ratedOnly}
+            type="search"
+            placeholder="Rechercher un joueur…"
+            aria-label="Rechercher un joueur"
+            value={query}
             onChange={(e) => {
-              setRatedOnly(e.target.checked);
+              setQuery(e.target.value);
             }}
-          />{" "}
-          Joueurs notés uniquement
-        </label>
-      </div>
-      <p className="sub">
-        {`Notes en gris italique : provisoires (moins de ${roster.provisional_threshold} minutes retenues + saison), encore proches de la moyenne du poste.`}
-      </p>
-      <p className="sub">* pas encore dans l'effectif officiel LNB, mais licencié dans le club (données LNB).</p>
+          />
+          <select
+            aria-label="Équipe"
+            value={team}
+            onChange={(e) => {
+              setTeam(e.target.value);
+            }}
+          >
+            <option value="">Toutes les équipes</option>
+            {uniqueSorted(players.map((p) => p.team)).map((v) => (
+              <option key={v}>{v}</option>
+            ))}
+          </select>
+          <select
+            aria-label="Poste"
+            value={position}
+            onChange={(e) => {
+              setPosition(e.target.value);
+            }}
+          >
+            <option value="">Tous les postes</option>
+            {uniqueSorted(players.map((p) => p.position)).map((v) => (
+              <option key={v}>{v}</option>
+            ))}
+          </select>
+          <label>
+            <input
+              type="checkbox"
+              checked={ratedOnly}
+              onChange={(e) => {
+                setRatedOnly(e.target.checked);
+              }}
+            />{" "}
+            Joueurs notés uniquement
+          </label>
+        </div>
+      </PageHead>
       <div className="wrap">
         <table>
           <thead>
@@ -209,6 +212,6 @@ export function PlayersPage() {
           </tbody>
         </table>
       </div>
-    </>
+    </div>
   );
 }

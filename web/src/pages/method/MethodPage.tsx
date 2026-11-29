@@ -44,8 +44,6 @@ export function MethodPage() {
   return (
     <div className={styles.page}>
       <title>Méthode</title>
-      <h1>Méthode de calcul</h1>
-      <p className="sub">{`Comment sont calculées les notes des joueurs et les projections des équipes, en ${leagues.map((l) => l.league.name).join(" et ")}`}</p>
       <div className={styles.layout}>
         <nav className={styles.toc} aria-label="Sommaire">
           <ol>

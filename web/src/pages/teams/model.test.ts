@@ -48,7 +48,7 @@ describe("teams model", () => {
   });
 
   it("labels the journées", () => {
-    expect(journeeLabel(file, 0)).toBe("J0 · avant le début de la saison");
+    expect(journeeLabel(file, 0)).toBe("J0 · avant la saison");
     expect(journeeLabel(file, 1)).toMatch(/^J1 · /);
   });
 

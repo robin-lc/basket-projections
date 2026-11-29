@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLeagueData } from "../../app/useLeagueData";
+import { PageHead } from "../../components/PageHead";
 import type { Absent } from "../../data/schema";
 import { isoToFr } from "../../lib/format";
 import styles from "./AbsentsPage.module.css";
@@ -23,17 +24,20 @@ export function AbsentsPage() {
   const current = teams.absents.filter(isCurrent).length;
 
   return (
-    <>
+    <div className="table-page">
       <title>{`Absences ${league.name}`}</title>
-      <h1>{`Absences ${league.de}`}</h1>
-      <p className="sub">
-        Détectés automatiquement à partir des feuilles de match : un joueur qui n'a joué aucune minute lors des 3
-        derniers matchs de son équipe est considéré absent (blessure, mise à l'écart… la cause n'est pas connue), à
-        partir de ce 3<sup>e</sup> match. Il ne reçoit plus de minutes dans la force de son équipe, et revient dès qu'il
-        rejoue. Sont listées toutes les absences de la saison qui ont changé la projection d'au moins une journée (le
-        joueur aurait fait partie de la rotation).
-      </p>
-      <div className="filters">
+      <PageHead
+        title="Absences"
+        info={
+          <p>
+            Détectés automatiquement à partir des feuilles de match : un joueur qui n'a joué aucune minute lors des 3
+            derniers matchs de son équipe est considéré absent (blessure, mise à l'écart… la cause n'est pas connue), à
+            partir de ce 3<sup>e</sup> match. Il ne reçoit plus de minutes dans la force de son équipe, et revient dès
+            qu'il rejoue. Sont listées toutes les absences de la saison qui ont changé la projection d'au moins une
+            journée (le joueur aurait fait partie de la rotation).
+          </p>
+        }
+      >
         <select
           aria-label="Absences"
           value={filter}
@@ -46,8 +50,8 @@ export function AbsentsPage() {
           <option value="current">{`En cours (${current})`}</option>
           <option value="past">{`Terminées (${teams.absents.length - current})`}</option>
         </select>
-      </div>
-      <div className={`wrap ${styles.wrap}`}>
+      </PageHead>
+      <div className="wrap">
         <table>
           <thead>
             <tr>
@@ -88,6 +92,6 @@ export function AbsentsPage() {
           </tbody>
         </table>
       </div>
-    </>
+    </div>
   );
 }

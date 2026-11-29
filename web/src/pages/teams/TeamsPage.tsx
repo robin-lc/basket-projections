@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router";
 import { useLeagueData } from "../../app/useLeagueData";
+import { PageHead } from "../../components/PageHead";
 import { TooltipProvider } from "../../components/Tooltip";
 import { DataError } from "../../data/api";
 import { Fixtures } from "./Fixtures";
@@ -70,17 +71,20 @@ export function TeamsPage() {
     <TooltipProvider>
       <div className={styles.page}>
         <title>{`Projections ${league.name}`}</title>
-        <header className={styles.head}>
-          <h1>{`Projections ${league.de} : fin de saison`}</h1>
+        <PageHead
+          title="Classement projeté en fin de saison"
+          sticky
+          info={
+            <>
+              <p>Force = écart au Game Score par match moyen de la ligue (points de GS).</p>
+              <p>Calendrier = force moyenne des adversaires restants (+ = plus dur).</p>
+            </>
+          }
+        >
           <JourneeBar file={file} journee={journee} onChange={onJournee} />
-        </header>
+        </PageHead>
 
         <section>
-          <h2>Classement projeté</h2>
-          <p className="note">
-            Force = écart au Game Score par match moyen de la ligue (points de GS). Calendrier = force moyenne des
-            adversaires restants (+ = plus dur).
-          </p>
           <Standings
             file={file}
             league={league}

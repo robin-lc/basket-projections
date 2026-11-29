@@ -48,7 +48,6 @@ export function JourneeBar({ file, journee, onChange }: Props) {
         ◀
       </button>
       <span className={styles.scale}>
-        <span aria-hidden="true">Avant</span>
         <span className={styles.slider}>
           {/* drawn here, the native thumb is invisible: the part already played, then the thumb at its end */}
           <span className={styles.fill} style={{ width: `calc(${offset} + ${THUMB / 2}px)` }} aria-hidden="true" />
@@ -66,7 +65,6 @@ export function JourneeBar({ file, journee, onChange }: Props) {
             }}
           />
         </span>
-        <span aria-hidden="true">{`J${last}`}</span>
       </span>
       <button
         type="button"

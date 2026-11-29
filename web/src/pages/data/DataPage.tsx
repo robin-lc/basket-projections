@@ -1,8 +1,8 @@
 import { Fragment, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { useLeagueData } from "../../app/useLeagueData";
+import { PageHead } from "../../components/PageHead";
 import { SortHeader } from "../../components/SortHeader";
-import { Tile } from "../../components/Tile";
 import type { RosterPlayer } from "../../data/schema";
 import { seasonShort } from "../../lib/format";
 import { compareValues, nextSort } from "../../lib/sort";
@@ -150,7 +150,6 @@ export function DataPage() {
       }),
     [roster],
   );
-  const count = (f: (p: Player) => boolean) => players.filter(f).length;
 
   const column = cols.find((c) => c.key === sort.key);
   const q = query.trim().toLowerCase();
@@ -165,68 +164,68 @@ export function DataPage() {
     .sort((a, b) => (column ? compareValues(column.get(a), column.get(b), sort.dir) : 0));
 
   return (
-    <>
+    <div className="table-page">
       <title>{`Sources ${league.name}`}</title>
-      <h1>{`Sources des notes ${league.de}`}</h1>
-      <p className="sub">{`Seuil de notation : ${threshold} minutes retenues (note provisoire sous ${roster.provisional_threshold})`}</p>
-      <div className="tiles">
-        <Tile label="Joueurs" value={players.length} />
-        <Tile label="Notés" value={count((p) => p.rating !== null)} />
-        <Tile label="Rotation sans note" value={count((p) => p.rot !== null && !p.rating)} />
-        <Tile label="Aucune donnée" value={count((p) => p.status === "Aucune donnée")} />
-        <Tile label="Hors effectif officiel" value={count((p) => p.off_roster === true)} />
-      </div>
-      <div className="filters">
-        <input
-          type="search"
-          placeholder="Rechercher un joueur…"
-          aria-label="Rechercher un joueur"
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value);
-          }}
-        />
-        <select
-          aria-label="Équipe"
-          value={team}
-          onChange={(e) => {
-            setTeam(e.target.value);
-          }}
-        >
-          <option value="">Toutes les équipes</option>
-          {uniqueSorted(players.map((p) => p.team)).map((v) => (
-            <option key={v}>{v}</option>
-          ))}
-        </select>
-        <select
-          aria-label="Statut"
-          value={status}
-          onChange={(e) => {
-            setStatus(e.target.value);
-          }}
-        >
-          <option value="">Tous les statuts</option>
-          {STATUSES.map((v) => (
-            <option key={v}>{v}</option>
-          ))}
-        </select>
-        <label>
+      <PageHead
+        title="Sources des notes"
+        info={
+          <>
+            <p>{`Seuil de notation : ${threshold} minutes retenues (note provisoire sous ${roster.provisional_threshold}).`}</p>
+            <p>
+              Minutes brutes par saison (25-26 = saison 2025/2026). « LNB » : Betclic Élite et Élite 2, suivies en gris
+              des minutes Espoirs (+N esp.). « Retenues » : minutes pondérées vers le seuil de notation (3/2/1 selon la
+              saison, Espoirs à moitié) + minutes 2026. * pas encore dans l'effectif officiel LNB.
+            </p>
+          </>
+        }
+      >
+        <div className="filters">
           <input
-            type="checkbox"
-            checked={rotationOnly}
+            type="search"
+            placeholder="Rechercher un joueur…"
+            aria-label="Rechercher un joueur"
+            value={query}
             onChange={(e) => {
-              setRotationOnly(e.target.checked);
+              setQuery(e.target.value);
             }}
-          />{" "}
-          Rotation uniquement
-        </label>
-      </div>
-      <p className="sub">
-        Minutes brutes par saison (25-26 = saison 2025/2026). « LNB » : Betclic Élite et Élite 2, suivies en gris des
-        minutes Espoirs (+N esp.). « Retenues » : minutes pondérées vers le seuil de notation (3/2/1 selon la saison,
-        Espoirs à moitié) + minutes 2026. * pas encore dans l'effectif officiel LNB.
-      </p>
-      <div className={`wrap ${styles.wrap}`}>
+          />
+          <select
+            aria-label="Équipe"
+            value={team}
+            onChange={(e) => {
+              setTeam(e.target.value);
+            }}
+          >
+            <option value="">Toutes les équipes</option>
+            {uniqueSorted(players.map((p) => p.team)).map((v) => (
+              <option key={v}>{v}</option>
+            ))}
+          </select>
+          <select
+            aria-label="Statut"
+            value={status}
+            onChange={(e) => {
+              setStatus(e.target.value);
+            }}
+          >
+            <option value="">Tous les statuts</option>
+            {STATUSES.map((v) => (
+              <option key={v}>{v}</option>
+            ))}
+          </select>
+          <label>
+            <input
+              type="checkbox"
+              checked={rotationOnly}
+              onChange={(e) => {
+                setRotationOnly(e.target.checked);
+              }}
+            />{" "}
+            Rotation uniquement
+          </label>
+        </div>
+      </PageHead>
+      <div className="wrap">
         <table>
           <thead>
             <tr>
@@ -268,6 +267,6 @@ export function DataPage() {
           </tbody>
         </table>
       </div>
-    </>
+    </div>
   );
 }

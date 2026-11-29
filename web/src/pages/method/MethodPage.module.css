@@ -110,6 +110,13 @@
   scroll-margin-top: calc(var(--nav-h) + 16px);
 }
 
+/* level with the top of the table of contents */
+.doc section:first-child h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   :global(html):has(.page) {
     scroll-behavior: smooth;

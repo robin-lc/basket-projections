@@ -1,0 +1,100 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin: 0 -16px 12px;
+  padding: 8px 16px;
+  min-height: 52px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.sticky {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 5;
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.title h1 {
+  margin: 0;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.meta {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.infoButton {
+  anchor-name: --page-info;
+  align-self: center;
+  inline-size: 18px;
+  block-size: 18px;
+  padding: 0;
+  border-radius: 50%;
+  border-color: var(--muted);
+  color: var(--text-2);
+  font:
+    italic 600 12px/1 Georgia,
+    serif;
+  cursor: pointer;
+}
+
+.infoButton:hover {
+  color: var(--text);
+  border-color: var(--text-2);
+}
+
+.info {
+  max-inline-size: min(520px, calc(100vw - 32px));
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
+}
+
+.info p {
+  margin: 0;
+}
+
+.info p + p {
+  margin-top: 6px;
+}
+
+/* under the ⓘ where anchor positioning exists; centered in the window (the popover's default) elsewhere */
+@supports (position-area: bottom) {
+  .info {
+    position-anchor: --page-info;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-inline;
+    margin-top: 6px;
+  }
+}
+
+.controls :global(.filters) {
+  margin: 0;
+}

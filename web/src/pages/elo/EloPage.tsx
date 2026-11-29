@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router";
 import { useLeagueData } from "../../app/useLeagueData";
 import { SortHeader } from "../../components/SortHeader";
 import { Tile } from "../../components/Tile";
+import { PageHead } from "../../components/PageHead";
 import { TooltipProvider } from "../../components/Tooltip";
 import type { EloFile, TeamsFile } from "../../data/schema";
 import { num, pct, seasonLong, shortDate } from "../../lib/format";
@@ -281,17 +282,23 @@ export function EloPage() {
     <TooltipProvider>
       <div className={teamsStyles.page}>
         <title>{`Elo ${league.name}`}</title>
-        <header className={teamsStyles.head}>
-          <h1>{`Classement Elo ${league.de}`}</h1>
+        <PageHead
+          title="Classement Elo"
+          sticky
+          info={
+            <>
+              <p>
+                Modèle par force = la force de l'équipe selon les projections, convertie en points Elo (même écart =
+                mêmes chances de victoire), avec entre parenthèses son écart à l'Elo.
+              </p>
+              <p>Cliquer sur une équipe pour voir sa courbe.</p>
+            </>
+          }
+        >
           <JourneeBar file={file} journee={journee} onChange={onJournee} />
-        </header>
+        </PageHead>
 
         <section>
-          <h2>Classement</h2>
-          <p className="note">
-            Modèle par force = la force de l'équipe selon les projections, convertie en points Elo (même écart = mêmes
-            chances de victoire), avec entre parenthèses son écart à l'Elo. Cliquer sur une équipe pour voir sa courbe.
-          </p>
           <Ranking rows={rows} selected={selected?.id ?? 0} onSelect={onSelect} />
         </section>
 

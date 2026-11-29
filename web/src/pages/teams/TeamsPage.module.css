@@ -15,54 +15,15 @@
 }
 
 /* ---------- journée picker ---------- */
-.head {
-  position: sticky;
-  top: var(--nav-h);
-  z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin: 0 -16px 8px;
-  padding: 10px 16px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-
-.head h1 {
-  margin: 0;
-}
-
 .journees {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
-  flex: 1 1 520px;
+  gap: 4px 8px;
+  flex: 1 1 420px;
   justify-content: flex-end;
   min-width: 0;
   max-width: 100%;
-}
-
-@media (max-width: 600px) {
-  .head {
-    display: contents;
-  }
-
-  .head h1 {
-    margin-bottom: 4px;
-  }
-
-  .journees {
-    position: sticky;
-    top: var(--nav-h);
-    z-index: 5;
-    margin: 0 -16px 8px;
-    padding: 10px 16px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-  }
 }
 
 .journees button {
@@ -83,7 +44,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: 1 1 260px;
+  flex: 0 1 420px;
   min-width: 0;
   color: var(--text-2);
   font-size: 12px;
@@ -97,7 +58,6 @@
   align-items: center;
   flex: 1;
   min-width: 120px;
-  max-width: 420px;
   height: 16px;
 }
 
@@ -176,7 +136,7 @@
 
 /* as wide as its longest text, so that the slider does not move while it is dragged */
 .journeeLabel {
-  min-width: 14em;
+  min-width: 11em;
   white-space: nowrap;
 }
 
@@ -311,7 +271,7 @@
   }
 
   .scale {
-    flex-basis: 140px;
+    flex: 1 1 140px;
   }
 
   .slider {
