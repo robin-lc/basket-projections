@@ -247,7 +247,7 @@ export function DataPage() {
           <tbody>
             {list.length ? (
               list.map((p) => (
-                <tr key={p.id}>
+                <tr key={`${p.team}-${p.id}`}>
                   {cols.map((c) =>
                     c.render ? (
                       <Fragment key={c.key}>{c.render(p)}</Fragment>
