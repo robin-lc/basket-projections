@@ -2,6 +2,41 @@
 
 All notable changes to this project are listed here.
 
+## 1.2.0 - 2026-11-29
+
+### ⛰️ Features
+
+- _(web)_ Fiche équipe juste sous le classement projeté ([9989bc2](https://github.com/robin-lc/basket-projections/commit/9989bc24dad66dcdd2d15700c5ac49eb0b558ce0))
+- _(web)_ Sélecteur de journées à droite du titre ([dee3171](https://github.com/robin-lc/basket-projections/commit/dee31710a15292013910e089ec1de0a2d8d6dd30))
+- _(web)_ Graphique d'évolution des probabilités à la place des tuiles de la fiche équipe ([8bb054e](https://github.com/robin-lc/basket-projections/commit/8bb054e9a76ca2b9357b636bc6422d7687a51060))
+- _(web)_ Classement final probable en bandes empilées dans la fiche équipe ([ab57cc4](https://github.com/robin-lc/basket-projections/commit/ab57cc4740294b5fb843e79c2b61228e7af854e0))
+- _(engine)_ [**breaking**] Modèle réglé sur les saisons rejouées, correction par les résultats et marge d'erreur sur la force ([409c33f](https://github.com/robin-lc/basket-projections/commit/409c33fa09745dfc8654b741ffdf913ae255af71))
+- _(web)_ Correction par les résultats et score de Brier dans la page Méthode ([6357663](https://github.com/robin-lc/basket-projections/commit/6357663e04e4469aab01bf02f42bb928b39f5c51))
+- _(engine)_ Poids des résultats réglé sur toutes les ligues réunies ([5b5bd10](https://github.com/robin-lc/basket-projections/commit/5b5bd1099dcb31b16e0f7e3af62c76d71fae1a41))
+
+### 🐛 Fixes
+
+- _(engine)_ Erreurs de typage relevées par pyright corrigées ([3e38794](https://github.com/robin-lc/basket-projections/commit/3e387946dd66ba07828dac758e4025aac9d4e261))
+
+### 🚜 Refactoring
+
+- Commentaires qui paraphrasent le code retirés, préfixe ponytail supprimé ([8f24717](https://github.com/robin-lc/basket-projections/commit/8f24717c8c4f1a632cf068587ccaf6a719d132e2))
+- _(engine)_ Types explicites à la place des commentaires de type ([83532f5](https://github.com/robin-lc/basket-projections/commit/83532f55ce810991a1347622b9413b9cde8dba6d))
+- _(engine)_ Saison en paramètre des notes, de la rotation et de la calibration ([1a316d2](https://github.com/robin-lc/basket-projections/commit/1a316d2a434a399695ccecefb8a508958daf50ca))
+- Plafond d'écart et nombre de saisons rejouées lus dans les données par la page Méthode ([5d996dc](https://github.com/robin-lc/basket-projections/commit/5d996dcc28f9cc92a0899731ac90a0f762bdb22a))
+
+### 📦 Build and dependencies
+
+- _(engine)_ Pyright vérifie les types en local et en CI ([f744567](https://github.com/robin-lc/basket-projections/commit/f7445679b2a22b19f6ce050e2a869137cc750019))
+
+### 📚 Documentation
+
+- README simplifié pour les lecteurs, détails techniques dans CONTRIBUTING.md ([4d3a5db](https://github.com/robin-lc/basket-projections/commit/4d3a5db222e9a156842620c912297d4fbd2f5391))
+- _(web)_ Poids des résultats commun aux ligues dans la page Méthode ([78f186e](https://github.com/robin-lc/basket-projections/commit/78f186ea3fe80e5e7b6c558cff800ce01d7d7053))
+
+### 🧪 Tests
+
+- _(engine)_ Tests typés et vérifiés par pyright ([41fc7dc](https://github.com/robin-lc/basket-projections/commit/41fc7dcb9b4d8931ca5270555e7492b19ccf1f16))
 ## 1.1.0 - 2026-11-28
 
 ### ⛰️ Features
