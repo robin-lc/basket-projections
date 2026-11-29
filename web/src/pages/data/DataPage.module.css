@@ -1,4 +1,4 @@
-.team {
+.teamCell {
   max-width: 120px;
   white-space: nowrap;
 }
@@ -32,4 +32,46 @@
 
 .progress :global(.track) i.full {
   background: var(--good);
+}
+
+/* phones: one card per player, the minutes kept towards the rating threshold under his name */
+@media (max-width: 600px) {
+  .players tbody tr {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name status"
+      "team rot"
+      "kept kept";
+  }
+
+  .players .name {
+    font-weight: 600;
+  }
+
+  .players .team,
+  .players .rot {
+    color: var(--text-2);
+  }
+
+  .players .status,
+  .players .rot {
+    text-align: right;
+  }
+
+  .players .teamCell {
+    max-width: none;
+  }
+
+  .players .kept {
+    margin-top: 4px;
+  }
+
+  .players .progress {
+    min-width: 0;
+  }
+
+  .players .progress > span {
+    width: auto;
+    text-align: left;
+  }
 }

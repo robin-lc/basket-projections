@@ -59,3 +59,54 @@
   margin-left: 6px;
   text-align: right;
 }
+
+/* under the sticky menu and journée picker when scrolled to (reveal.ts) */
+.chartHead {
+  scroll-margin-top: calc(var(--nav-h) + 120px);
+}
+
+/* phones: a game per card, the two forecasts side by side */
+@media (max-width: 600px) {
+  /* the team name takes the room left by the figures, cut short if need be */
+  .teamCell {
+    width: 100%;
+    max-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ranking th {
+    white-space: normal;
+    vertical-align: bottom;
+  }
+
+  .forecasts tbody tr {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "date outcome outcome"
+      "home home away"
+      "elo model gap";
+  }
+
+  .forecasts .date {
+    color: var(--text-2);
+    font-size: 12px;
+  }
+
+  .forecasts .away,
+  .forecasts .outcome {
+    text-align: right;
+  }
+
+  .forecasts :global(td.num) {
+    text-align: right;
+  }
+
+  .forecasts .elo {
+    text-align: left;
+  }
+
+  .forecasts .model {
+    text-align: center;
+  }
+}

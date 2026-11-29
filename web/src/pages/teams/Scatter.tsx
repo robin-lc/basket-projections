@@ -70,7 +70,7 @@ function Dot({
 /** Attack vs defense profile of the teams; dashed cross = median of the teams. */
 export function Scatter({ teams, selected, onSelect }: Props) {
   const [ref, width] = useElementWidth<HTMLDivElement>(300);
-  const W = Math.max(300, width);
+  const W = Math.max(260, width);
   const H = Math.min(W, 420);
   const points = teams.flatMap((team): Point[] =>
     team.profile.attaque !== null && team.profile.defense_reb !== null

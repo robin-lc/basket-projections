@@ -1,4 +1,4 @@
-import { createContext, use, useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createContext, use, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { FocusEvent, PointerEvent, ReactNode } from "react";
 import styles from "./Tooltip.module.css";
 
@@ -26,6 +26,18 @@ export function TooltipProvider({ children }: { children: ReactNode }) {
   }, []);
   const api = useMemo(() => ({ show: setTip, hide }), [hide]);
 
+  // a tap (touch) leaves the tooltip open: the next tap elsewhere or a scroll closes it
+  useEffect(() => {
+    if (!tip) return undefined;
+    const options = { capture: true, passive: true };
+    window.addEventListener("pointerdown", hide, options);
+    window.addEventListener("scroll", hide, options);
+    return () => {
+      window.removeEventListener("pointerdown", hide, options);
+      window.removeEventListener("scroll", hide, options);
+    };
+  }, [tip, hide]);
+
   // keep the tooltip inside the window, once its size is known
   useLayoutEffect(() => {
     const el = ref.current;
@@ -50,7 +62,8 @@ export function TooltipProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** Props that show `value` / `label` in the page tooltip, for an SVG element made focusable. */
+/** Props that show `value` / `label` in the page tooltip, for an SVG element made focusable: on hover, on keyboard
+ * focus, and on a tap on touch screens. */
 export function useTooltip(value: string, label: string) {
   const api = use(TooltipContext);
   if (!api) throw new Error("useTooltip() hors de <TooltipProvider>");
@@ -60,11 +73,17 @@ export function useTooltip(value: string, label: string) {
     onPointerMove: (e: PointerEvent) => {
       show({ value, label, x: e.clientX, y: e.clientY });
     },
+    onPointerDown: (e: PointerEvent) => {
+      show({ value, label, x: e.clientX, y: e.clientY });
+    },
     onFocus: (e: FocusEvent) => {
       const r = e.currentTarget.getBoundingClientRect();
       show({ value, label, x: r.left + r.width / 2, y: r.top });
     },
-    onPointerLeave: hide,
+    onPointerLeave: (e: PointerEvent) => {
+      // a finger leaves the element as soon as it lifts: the tooltip of a tap stays
+      if (e.pointerType !== "touch") hide();
+    },
     onBlur: hide,
   };
 }

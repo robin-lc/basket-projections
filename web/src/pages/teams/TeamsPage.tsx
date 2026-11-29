@@ -12,6 +12,7 @@ import { Fixtures } from "./Fixtures";
 import { JourneeBar } from "./JourneeBar";
 import { ranksAt, snapshotAt, teamsAt, zoneLabels } from "./model";
 import type { TeamInfo } from "./model";
+import { revealOnPhone } from "./reveal";
 import { Scatter } from "./Scatter";
 import { Standings } from "./Standings";
 import { TeamSheet } from "./TeamSheet";
@@ -69,6 +70,7 @@ export function TeamsPage() {
   const onSelect = useCallback(
     (id: number) => {
       void navigate(teamHref(id), { replace: true, preventScrollReset: true });
+      revealOnPhone("fiche");
     },
     [teamHref, navigate],
   );

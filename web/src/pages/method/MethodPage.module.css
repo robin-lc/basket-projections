@@ -193,3 +193,17 @@
   color: var(--muted);
   font-style: normal;
 }
+
+/* phones: tighter cells, and a table still too wide scrolls on its own rather than the page */
+@media (max-width: 600px) {
+  .doc table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .doc th,
+  .doc td {
+    padding: 5px 6px;
+  }
+}

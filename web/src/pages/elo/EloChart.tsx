@@ -56,9 +56,9 @@ function Column({
         onHover(point.journee);
         tooltip.onFocus(e);
       }}
-      onPointerLeave={() => {
-        onHover(null);
-        tooltip.onPointerLeave();
+      onPointerLeave={(e) => {
+        tooltip.onPointerLeave(e);
+        if (e.pointerType !== "touch") onHover(null);
       }}
       onBlur={() => {
         onHover(null);
@@ -72,7 +72,7 @@ function Column({
 export function EloChart({ teamName, points, others, mean, journee }: Props) {
   const [ref, width] = useElementWidth<HTMLDivElement>(320);
   const [hover, setHover] = useState<number | null>(null);
-  const W = Math.max(320, width);
+  const W = Math.max(260, width);
   const n = points.length;
   const values = [...others.flat(), ...points.flatMap((p) => [p.elo, p.model]), mean];
   const low = Math.floor(Math.min(...values) / TICK) * TICK;

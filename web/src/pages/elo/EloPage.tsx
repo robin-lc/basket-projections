@@ -14,6 +14,7 @@ import { compareValues, nextSort } from "../../lib/sort";
 import type { SortState } from "../../lib/sort";
 import { slug, teamFromParam } from "../../lib/text";
 import { JourneeBar } from "../teams/JourneeBar";
+import { revealOnPhone } from "../teams/reveal";
 import teamsStyles from "../teams/TeamsPage.module.css";
 import { EloChart } from "./EloChart";
 import { eloSnapshotAt, eloTrajectory, forecastsAt, rowsAt } from "./model";
@@ -33,9 +34,9 @@ function sortValue(row: EloRow, key: Key): number | null {
   return row[key];
 }
 
-function Change({ value }: { value: number | null }) {
-  if (value === null || Math.round(value) === 0) return <td className="num muted">—</td>;
-  return <td className={`num ${value > 0 ? "up" : "down"}`}>{signedRound(value)}</td>;
+function Change({ value, className = "" }: { value: number | null; className?: string }) {
+  if (value === null || Math.round(value) === 0) return <td className={`num muted ${className}`}>—</td>;
+  return <td className={`num ${value > 0 ? "up" : "down"} ${className}`}>{signedRound(value)}</td>;
 }
 
 function Ranking({
@@ -49,12 +50,14 @@ function Ranking({
 }) {
   const [sort, setSort] = useState<SortState<Key>>({ key: "elo", dir: -1 });
   const sorted = [...rows].sort((a, b) => compareValues(sortValue(a, sort.key), sortValue(b, sort.key), sort.dir));
-  const header = (key: Key, label: string, title: string) => (
+  // on phones: record, Elo and the last change; the model's figures stay in the chart under the table
+  const header = (key: Key, label: string, title: string, phone = true) => (
     <SortHeader
       sortKey={key}
       sort={sort}
       numeric
       title={title}
+      {...(phone ? {} : { className: "opt" })}
       onSort={(k) => {
         setSort(nextSort(sort, k, true));
       }}
@@ -64,20 +67,21 @@ function Ranking({
   );
   return (
     <div className="card">
-      <table>
+      <table className={styles.ranking}>
         <thead>
           <tr>
             <th className="num">#</th>
             <th>Équipe</th>
-            <th title="Places gagnées ou perdues depuis la journée précédente" />
+            <th className="opt" title="Places gagnées ou perdues depuis la journée précédente" />
             {header("record", "Bilan", "Victoires – défaites de la saison")}
             {header("elo", "Elo", "Note Elo : 1500 = moyenne de la ligue")}
             {header("step", "Journée", "Points gagnés ou perdus depuis la journée précédente")}
-            {header("season", "Saison", "Points gagnés ou perdus depuis le début de la saison")}
+            {header("season", "Saison", "Points gagnés ou perdus depuis le début de la saison", false)}
             {header(
               "model",
               "Modèle par force",
               "Force de l'équipe selon le modèle des projections, convertie en points Elo. Entre parenthèses : son écart à l'Elo",
+              false,
             )}
           </tr>
         </thead>
@@ -91,20 +95,20 @@ function Ranking({
               }}
             >
               <td className="num muted">{row.rank}</td>
-              <td>
+              <td className={styles.teamCell}>
                 <button type="button" className={styles.pick} aria-pressed={row.id === selected}>
                   {row.name}
                 </button>
                 {row.newcomer && <span className={`badge ${styles.newcomer ?? ""}`}>{NEWCOMER[row.newcomer]}</span>}
               </td>
-              <RankTrend delta={row.rankStep ?? 0} />
+              <RankTrend delta={row.rankStep ?? 0} className="opt" />
               <td className="num">{`${row.wins} – ${row.losses}`}</td>
               <td className="num">
                 <b>{rounded(row.elo)}</b>
               </td>
               <Change value={row.step} />
-              <Change value={row.season} />
-              <td className="num">
+              <Change value={row.season} className="opt" />
+              <td className="num opt">
                 {rounded(row.model)}
                 <span className={`muted ${styles.gap ?? ""}`}>{`(${signedRound(row.gap)})`}</span>
               </td>
@@ -117,11 +121,17 @@ function Ranking({
 }
 
 function Outcome({ game }: { game: ForecastPair }) {
-  if (game.homeWon === null) return <td className="muted">à jouer</td>;
+  const place = { gridArea: "outcome" };
+  if (game.homeWon === null)
+    return (
+      <td className={`muted ${styles.outcome ?? ""}`} style={place}>
+        à jouer
+      </td>
+    );
   const right = (p: number) => p > 0.5 === game.homeWon;
   const who = [right(game.elo) ? "Elo" : null, right(game.model) ? "modèle" : null].filter((x) => x !== null);
   return (
-    <td>
+    <td className={styles.outcome} style={place}>
       {game.homeWon ? "Domicile" : "Extérieur"}
       <span className="muted">{` · vu par ${who.length ? who.join(" et ") : "aucun des deux"}`}</span>
     </td>
@@ -145,7 +155,7 @@ function Forecasts({
         Chances de victoire de l'équipe à domicile, selon l'Elo et selon le modèle des projections.
       </p>
       <div className="card">
-        <table>
+        <table className={`stack ${styles.forecasts}`}>
           <thead>
             <tr>
               <th>Date</th>
@@ -160,12 +170,24 @@ function Forecasts({
           <tbody>
             {games.map((g) => (
               <tr key={`${g.home}-${g.away}`}>
-                <td>{shortDate(g.time)}</td>
-                <td>{name(g.home)}</td>
-                <td>{name(g.away)}</td>
-                <td className="num">{pct(g.elo)}</td>
-                <td className="num">{pct(g.model)}</td>
-                <td className="num muted">{`${signedRound((g.elo - g.model) * 100)} pts`}</td>
+                <td className={styles.date} style={{ gridArea: "date" }}>
+                  {shortDate(g.time)}
+                </td>
+                <td style={{ gridArea: "home" }} data-label="Domicile">
+                  {name(g.home)}
+                </td>
+                <td className={styles.away} style={{ gridArea: "away" }} data-label="Extérieur">
+                  {name(g.away)}
+                </td>
+                <td className={`num ${styles.elo ?? ""}`} style={{ gridArea: "elo" }} data-label="Elo">
+                  {pct(g.elo)}
+                </td>
+                <td className={`num ${styles.model ?? ""}`} style={{ gridArea: "model" }} data-label="Modèle">
+                  {pct(g.model)}
+                </td>
+                <td className="num muted" style={{ gridArea: "gap" }} data-label="Écart">
+                  {`${signedRound((g.elo - g.model) * 100)} pts`}
+                </td>
                 <Outcome game={g} />
               </tr>
             ))}
@@ -273,6 +295,7 @@ export function EloPage() {
     (id: number) => {
       const team = file.teams.find((t) => t.id === id);
       if (team) update("equipe", slug(team.name));
+      revealOnPhone("courbe");
     },
     [file.teams, update],
   );
@@ -311,7 +334,7 @@ export function EloPage() {
 
         {selected && (
           <section>
-            <h2>{`${selected.name} : Elo et modèle, journée par journée`}</h2>
+            <h2 id="courbe" className={styles.chartHead}>{`${selected.name} : Elo et modèle, journée par journée`}</h2>
             <EloChart
               teamName={selected.name}
               points={eloTrajectory(file, elo, selected.id)}

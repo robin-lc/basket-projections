@@ -9,6 +9,7 @@ import type { SortState } from "../../lib/sort";
 import { DataBadge } from "./DataBadge";
 import { promotionHeader, ratedInRotation, realGames, realWinRate } from "./model";
 import type { TeamView } from "./model";
+import { revealOnPhone } from "./reveal";
 import styles from "./TeamsPage.module.css";
 
 type Key = "real" | "wins" | "power_rel" | "p_promotion" | "p_playoffs" | "p_playin" | "p_relegation" | "sos";
@@ -36,7 +37,7 @@ const heat = (p: number, color: "--blue" | "--red") => ({
 function PowerBar({ value, correction, maxAbs }: { value: number; correction: number; maxAbs: number }) {
   const w = Math.round((40 * Math.abs(value)) / (maxAbs || 1));
   return (
-    <td title={`Dont résultats de la saison : ${signed(correction)}`}>
+    <td className="opt" title={`Dont résultats de la saison : ${signed(correction)}`}>
       <svg width="84" height="12" className={styles.inline} aria-hidden="true">
         <line x1="42" x2="42" y1="0" y2="12" style={{ stroke: "var(--muted)" }} />
         <rect
@@ -64,11 +65,13 @@ export function Standings({ file, league, teams, previousRanks, selected, onSele
     sort.key === "wins" && sort.dir < 0 ? [zones.promotion, zones.playoffs, zones.playin, n - zones.relegation] : [],
   );
   const rows = [...teams].sort((a, b) => compareValues(sortValue(a, sort.key), sortValue(b, sort.key), sort.dir));
-  const header = (key: Key, label: string, title?: string) => (
+  // on phones the table keeps the projected record and two probabilities: the team sheet has the rest
+  const header = (key: Key, label: string, title?: string, phone = false) => (
     <SortHeader
       sortKey={key}
       sort={sort}
       numeric
+      {...(phone ? {} : { className: "opt" })}
       onSort={(k) => {
         setSort(nextSort(sort, k, true));
       }}
@@ -82,7 +85,7 @@ export function Standings({ file, league, teams, previousRanks, selected, onSele
     <div className="card">
       <table className={styles.standings}>
         <thead>
-          <tr>
+          <tr className="opt">
             <th colSpan={6} />
             <th colSpan={4} className={styles.group}>
               Probabilités en fin de saison
@@ -92,24 +95,25 @@ export function Standings({ file, league, teams, previousRanks, selected, onSele
           <tr>
             <th className="num">#</th>
             <th>Équipe</th>
-            <th title="Évolution du rang projeté depuis la journée précédente" />
+            <th className="opt" title="Évolution du rang projeté depuis la journée précédente" />
             {header("real", "Réel", "Bilan réel à cette journée")}
-            {header("wins", "V – D proj.", "Bilan attendu en fin de saison")}
+            {header("wins", "V – D proj.", "Bilan attendu en fin de saison", true)}
             {header(
               "power_rel",
               "Force",
               "Force des joueurs, corrigée par les résultats de la saison : écart à la moyenne de la ligue",
             )}
             {header("p_promotion", promotionHeader(zones, league.labels))}
-            {header("p_playoffs", "Play-off")}
+            {header("p_playoffs", "Play-off", undefined, true)}
             {header("p_playin", "Play-in")}
-            {header("p_relegation", league.labels.relegation)}
+            {/* "Barrage/relég." may wrap after its slash in a narrow column */}
+            {header("p_relegation", league.labels.relegation.replace("/", "/\u200b"), undefined, true)}
             {header(
               "sos",
               "Calendrier",
               "Force moyenne des adversaires restants : + = calendrier plus dur que la moyenne",
             )}
-            <th className="ctr">Données</th>
+            <th className="ctr opt">Données</th>
           </tr>
         </thead>
         <tbody>
@@ -135,42 +139,43 @@ export function Standings({ file, league, teams, previousRanks, selected, onSele
                     className={styles.teamLink}
                     onClick={(e) => {
                       e.stopPropagation();
+                      revealOnPhone("fiche");
                     }}
                   >
                     {t.name}
                   </Link>
                 </td>
-                <RankTrend delta={previousRanks ? (previousRanks.get(t.id) ?? r) - r : 0} />
+                <RankTrend delta={previousRanks ? (previousRanks.get(t.id) ?? r) - r : 0} className="opt" />
                 {realGames(t) ? (
-                  <td className="num">{`${t.real_wins} – ${t.real_losses}`}</td>
+                  <td className="num opt">{`${t.real_wins} – ${t.real_losses}`}</td>
                 ) : (
-                  <td className="num muted">—</td>
+                  <td className="num muted opt">—</td>
                 )}
                 <td className="num">{`${wins} – ${file.games - wins}`}</td>
                 <PowerBar value={t.power_rel} correction={t.correction} maxAbs={maxAbs} />
-                <td className="num" style={heat(t.p_promotion, "--blue")}>
+                <td className="num opt" style={heat(t.p_promotion, "--blue")}>
                   {pct(t.p_promotion)}
                 </td>
                 <td className="num" style={heat(t.p_playoffs, "--blue")}>
                   {pct(t.p_playoffs)}
                 </td>
-                <td className="num" style={heat(t.p_playin, "--blue")}>
+                <td className="num opt" style={heat(t.p_playin, "--blue")}>
                   {pct(t.p_playin)}
                 </td>
                 <td className="num" style={heat(t.p_relegation, "--red")}>
                   {pct(t.p_relegation)}
                 </td>
                 {t.sos === null ? (
-                  <td className="num muted">—</td>
+                  <td className="num muted opt">—</td>
                 ) : (
                   <td
-                    className={`num ${t.sos > 0.5 ? "down" : t.sos < -0.5 ? "up" : ""}`}
+                    className={`num opt ${t.sos > 0.5 ? "down" : t.sos < -0.5 ? "up" : ""}`}
                     title={`${t.left} matchs restants, dont ${t.left_home} à domicile`}
                   >
                     {signed(t.sos)}
                   </td>
                 )}
-                <td className="ctr">
+                <td className="ctr opt">
                   <DataBadge
                     complete={t.complete}
                     rated={ratedInRotation(t)}

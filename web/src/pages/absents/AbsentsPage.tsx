@@ -54,7 +54,7 @@ export function AbsentsPage() {
         </select>
       </PageHead>
       <div className="wrap">
-        <table>
+        <table className={`stack ${styles.absences ?? ""}`}>
           <thead>
             <tr>
               <th>Joueur</th>
@@ -77,16 +77,40 @@ export function AbsentsPage() {
             )}
             {list.map((a) => (
               <tr key={`${a.team}-${a.name}-${a.since}`}>
-                <td>{a.name}</td>
-                <td className="clip" title={a.team}>
+                <td className={styles.name} style={{ gridArea: "name" }}>
+                  {a.name}
+                </td>
+                <td className={`clip ${styles.team ?? ""}`} title={a.team} style={{ gridArea: "team" }}>
                   {a.team}
                 </td>
-                <td>{a.position || "—"}</td>
-                {a.rating === null ? <td className="num muted">non noté</td> : <td className="num">{a.rating}</td>}
-                <td>{isoToFr(a.since)}</td>
-                {a.back === null ? <td className="muted">—</td> : <td>{isoToFr(a.back)}</td>}
-                <td className="num">{a.missed}</td>
-                <td>
+                <td className={styles.position} style={{ gridArea: "position" }}>
+                  {a.position || "—"}
+                </td>
+                {a.rating === null ? (
+                  <td className="num muted" style={{ gridArea: "rating" }} data-label="Note">
+                    non noté
+                  </td>
+                ) : (
+                  <td className="num" style={{ gridArea: "rating" }} data-label="Note">
+                    {a.rating}
+                  </td>
+                )}
+                <td style={{ gridArea: "since" }} data-label="Depuis">
+                  {isoToFr(a.since)}
+                </td>
+                {a.back === null ? (
+                  <td className="muted" style={{ gridArea: "back" }} data-label="Retour">
+                    —
+                  </td>
+                ) : (
+                  <td style={{ gridArea: "back" }} data-label="Retour">
+                    {isoToFr(a.back)}
+                  </td>
+                )}
+                <td className="num" style={{ gridArea: "missed" }} data-label="Manqués">
+                  {a.missed}
+                </td>
+                <td className={styles.status} style={{ gridArea: "status" }}>
                   <Status absence={a} />
                 </td>
               </tr>

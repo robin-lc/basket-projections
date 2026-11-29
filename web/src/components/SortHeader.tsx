@@ -8,13 +8,23 @@ interface Props<K extends string> {
   onSort: (key: K) => void;
   numeric?: boolean;
   title?: string;
+  className?: string;
   children: ReactNode;
 }
 
 /** Column header sorted on click (or Enter / Space: the label is a button). */
-export function SortHeader<K extends string>({ sortKey, sort, onSort, numeric = false, title, children }: Props<K>) {
+export function SortHeader<K extends string>({
+  sortKey,
+  sort,
+  onSort,
+  numeric = false,
+  title,
+  className,
+  children,
+}: Props<K>) {
+  const classes = [numeric && "num", className].filter(Boolean).join(" ") || undefined;
   return (
-    <th scope="col" className={numeric ? "num" : undefined} aria-sort={ariaSort(sort, sortKey)} title={title}>
+    <th scope="col" className={classes} aria-sort={ariaSort(sort, sortKey)} title={title}>
       <button
         type="button"
         className="sort"

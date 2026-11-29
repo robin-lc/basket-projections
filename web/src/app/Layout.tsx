@@ -224,20 +224,23 @@ export function Layout() {
             )}
           </span>
         )}
-        {base !== undefined &&
-          LEAGUE_PAGES.filter((p) => !(p.current && past)).map(({ path, label }) => (
-            <PageLink
-              key={path}
-              to={`${pageUrl(base, path)}${shared ? "" : journee}`}
-              active={!shared && page === path}
-              onPick={onPick}
-            >
-              {label}
-            </PageLink>
-          ))}
-        <PageLink to="/methode" active={shared} onPick={onPick}>
-          Méthode
-        </PageLink>
+        <div className={styles.pages}>
+          {base !== undefined &&
+            LEAGUE_PAGES.filter((p) => !(p.current && past)).map(({ path, label }) => (
+              <PageLink
+                key={path}
+                to={`${pageUrl(base, path)}${shared ? "" : journee}`}
+                active={!shared && page === path}
+                onPick={onPick}
+              >
+                {label}
+              </PageLink>
+            ))}
+          <PageLink to="/methode" active={shared} onPick={onPick}>
+            Méthode
+          </PageLink>
+          <span ref={bar} className={styles.indicator} aria-hidden="true" />
+        </div>
         <a
           className={styles.github}
           href="https://github.com/robin-lc/basket-projections"
@@ -248,7 +251,6 @@ export function Layout() {
         >
           <GitHubMark />
         </a>
-        <span ref={bar} className={styles.indicator} aria-hidden="true" />
       </nav>
       <Outlet />
       {/* a new page opens at its top; back / forward restore the previous position */}

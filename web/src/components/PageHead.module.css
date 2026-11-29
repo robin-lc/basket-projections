@@ -98,3 +98,20 @@
 .controls :global(.filters) {
   margin: 0;
 }
+
+@media (max-width: 600px) {
+  /* a larger touch area around the same small ⓘ */
+  .infoButton {
+    position: relative;
+  }
+
+  .infoButton::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+  }
+
+  .title h1 {
+    white-space: normal;
+  }
+}

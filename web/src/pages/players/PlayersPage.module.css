@@ -1,0 +1,31 @@
+/* phones: one card per player, the overall rating next to the name and the four others under it */
+@media (max-width: 600px) {
+  .players tbody tr {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "name name global global"
+      "team team position position"
+      "tir creation rebond defense";
+  }
+
+  .players .name {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .players .team,
+  .players .position {
+    overflow: hidden;
+    color: var(--text-2);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .players .tir,
+  .players .creation,
+  .players .rebond,
+  .players .defense {
+    margin-top: 4px;
+  }
+}

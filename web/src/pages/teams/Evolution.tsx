@@ -118,9 +118,9 @@ function Column({
         onHover(point.journee);
         tooltip.onFocus(e);
       }}
-      onPointerLeave={() => {
-        onHover(null);
-        tooltip.onPointerLeave();
+      onPointerLeave={(e) => {
+        tooltip.onPointerLeave(e);
+        if (e.pointerType !== "touch") onHover(null);
       }}
       onBlur={() => {
         onHover(null);
@@ -134,7 +134,7 @@ function Column({
 export function Evolution({ file, league, teamId, teamName, journee }: Props) {
   const [ref, width] = useElementWidth<HTMLDivElement>(320);
   const [hover, setHover] = useState<number | null>(null);
-  const W = Math.max(320, width);
+  const W = Math.max(260, width);
   const points = trajectory(file, teamId);
   const bands = bandsOf(file, league);
   const n = points.length;

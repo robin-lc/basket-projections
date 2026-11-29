@@ -153,3 +153,60 @@
 .nav a.github::after {
   content: none;
 }
+
+/* the pages: in the menu row on wide screens, a tab bar at the bottom of the window on phones */
+.pages {
+  display: contents;
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding-bottom: calc(var(--tabs-h) + 32px + env(safe-area-inset-bottom));
+  }
+
+  .nav {
+    overflow: visible;
+  }
+
+  .context {
+    flex: 1;
+    min-width: 0;
+    margin-right: 0;
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .pages {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 10;
+    display: flex;
+    padding-block-end: env(safe-area-inset-bottom);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .pages a {
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tabs-h);
+    padding: 0 2px;
+    font-size: 12px;
+  }
+
+  .indicator {
+    inset-block: -1px auto;
+  }
+
+  .picker {
+    padding: 8px 4px;
+  }
+}
+
+@media (max-width: 380px) {
+  .pages a {
+    font-size: 11px;
+  }
+}

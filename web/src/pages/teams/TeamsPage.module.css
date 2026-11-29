@@ -275,3 +275,101 @@
     min-width: 0;
   }
 }
+
+/* ---------- phones ---------- */
+@media (max-width: 600px) {
+  /* the team name takes the room left by the figures, cut short if need be: the table never scrolls sideways */
+  .standings :global(td.clip) {
+    width: 100%;
+    max-width: 0;
+  }
+
+  .standings th {
+    white-space: normal;
+    vertical-align: bottom;
+  }
+
+  .summary .tiles {
+    margin-top: 8px;
+  }
+
+  /* a game per card: the date and the result, then the two teams around the home win chance, then the stake */
+  .fixtures tbody tr {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas:
+      "date date res"
+      "home pct away"
+      "stake stake stake";
+    align-items: center;
+  }
+
+  .fixtures .date {
+    color: var(--text-2);
+    font-size: 12px;
+  }
+
+  .fixtures .result {
+    font-size: 12px;
+    text-align: right;
+  }
+
+  .fixtures .away {
+    text-align: right;
+  }
+
+  .decisive tbody tr {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "opp opp win"
+      "zone loss won";
+  }
+
+  .decisive .opp {
+    font-weight: 600;
+  }
+
+  .decisive :global(td.num) {
+    text-align: right;
+  }
+}
+
+/* under the sticky menu and journée picker when scrolled to (reveal.ts) */
+.sheetHead {
+  scroll-margin-top: calc(var(--nav-h) + 120px);
+}
+
+/* fingers: arrows and slider large enough to hit */
+@media (max-width: 600px) {
+  .journees button {
+    min-width: 40px;
+    min-height: 36px;
+  }
+
+  .slider,
+  .slider input {
+    block-size: 32px;
+  }
+
+  .slider::before,
+  .fill {
+    inset-block-start: 13px;
+  }
+
+  .thumb {
+    inset-block-start: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* a name and its badges wrap rather than push the figures out of view */
+  .roster td {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 600px) {
+  .roster th {
+    white-space: normal;
+    vertical-align: bottom;
+  }
+}

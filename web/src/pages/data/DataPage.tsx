@@ -5,6 +5,7 @@ import { useLeagueData } from "../../app/useLeagueData";
 import { DocumentHead } from "../../components/DocumentHead";
 import { PageHead } from "../../components/PageHead";
 import { SortHeader } from "../../components/SortHeader";
+import { SortSelect } from "../../components/SortSelect";
 import type { RosterPlayer } from "../../data/schema";
 import { seasonShort } from "../../lib/format";
 import { compareValues, nextSort } from "../../lib/sort";
@@ -33,7 +34,25 @@ interface Column {
   label: string;
   numeric: boolean;
   get: (p: Player) => SortValue;
-  render?: (p: Player) => ReactNode;
+  render?: (p: Player, place: Place) => ReactNode;
+  /** place in the player's card (phones, DataPage.module.css); left out of it when undefined */
+  card?: { area: string; labelled: boolean };
+}
+
+/** Props that place a cell in the player's card; `className` to be added to the cell's own. */
+interface Place {
+  className: string;
+  style: { gridArea: string } | undefined;
+  "data-label": string | undefined;
+}
+
+function placeOf(column: Column): Place {
+  const { card } = column;
+  return {
+    className: card ? (styles[card.area] ?? "") : "drop",
+    style: card && { gridArea: card.area },
+    "data-label": card?.labelled ? column.label : undefined,
+  };
 }
 
 function statusOf(p: RosterPlayer): Status {
@@ -48,14 +67,16 @@ function columns(threshold: number): Column[] {
       label: "Joueur",
       numeric: false,
       get: (p) => `${p.last_name} ${p.first_name}${p.off_roster ? " *" : ""}`,
+      card: { area: "name", labelled: false },
     },
     {
       key: "team",
       label: "Équipe",
       numeric: false,
       get: (p) => p.team,
-      render: (p) => (
-        <td className={`clip ${styles.team}`} title={p.team}>
+      card: { area: "team", labelled: false },
+      render: (p, { className, ...place }) => (
+        <td className={`clip ${styles.teamCell} ${className}`} title={p.team} {...place}>
           {p.team}
         </td>
       ),
@@ -65,15 +86,28 @@ function columns(threshold: number): Column[] {
       label: "Rotation",
       numeric: true,
       get: (p) => p.rot,
-      render: (p) => (p.rot === null ? <td className="num muted">—</td> : <td className="num">{`n° ${p.rot}`}</td>),
+      card: { area: "rot", labelled: false },
+      render: (p, { className, ...place }) =>
+        p.rot === null ? (
+          <td className={`num muted ${className}`} {...place}>
+            <span className="phone-only">hors rotation</span>
+            <span className="wide-only">—</span>
+          </td>
+        ) : (
+          <td className={`num ${className}`} {...place}>
+            <span className="phone-only">rotation </span>
+            {`n° ${p.rot}`}
+          </td>
+        ),
     },
     {
       key: "status",
       label: "Statut",
       numeric: false,
       get: (p) => p.status,
-      render: (p) => (
-        <td>
+      card: { area: "status", labelled: false },
+      render: (p, { className, ...place }) => (
+        <td className={className} {...place}>
           <span className={`badge ${p.rating ? "ok" : p.status === "Aucune donnée" ? "bad" : ""}`}>{p.status}</span>
         </td>
       ),
@@ -83,12 +117,17 @@ function columns(threshold: number): Column[] {
       label: `LNB ${seasonShort(year)}`,
       numeric: true,
       get: (p) => minutesOf(p.data.lnb, year) || null,
-      render: (p) => {
+      render: (p, { className, ...place }) => {
         const pro = minutesOf(p.data.lnb, year);
         const espoirs = minutesOf(p.data.esp, year); // pro minutes, Espoirs apart
-        if (!pro && !espoirs) return <td className="num muted">—</td>;
+        if (!pro && !espoirs)
+          return (
+            <td className={`num muted ${className}`} {...place}>
+              —
+            </td>
+          );
         return (
-          <td className="num">
+          <td className={`num ${className}`} {...place}>
             {pro}
             {espoirs ? <span className="muted">{` +${espoirs} esp.`}</span> : null}
           </td>
@@ -100,10 +139,11 @@ function columns(threshold: number): Column[] {
       label: `Retenues / ${threshold}`,
       numeric: true,
       get: kept,
-      render: (p) => {
+      card: { area: "kept", labelled: true },
+      render: (p, { className, ...place }) => {
         const v = kept(p);
         return (
-          <td>
+          <td className={className} {...place}>
             <div className={styles.progress}>
               <span>{v}</span>
               <div className="track" aria-hidden="true">
@@ -122,8 +162,19 @@ function columns(threshold: number): Column[] {
 
 function DefaultCell({ column, player }: { column: Column; player: Player }) {
   const v = column.get(player);
-  if (v === null || v === "") return <td className={column.numeric ? "num muted" : "muted"}>—</td>;
-  return <td className={column.numeric ? "num" : undefined}>{v}</td>;
+  const { className, ...place } = placeOf(column);
+  const numeric = column.numeric ? "num " : "";
+  if (v === null || v === "")
+    return (
+      <td className={`${numeric}muted ${className}`} {...place}>
+        —
+      </td>
+    );
+  return (
+    <td className={`${numeric}${className}`} {...place}>
+      {v}
+    </td>
+  );
 }
 
 /** Données: how much data each player has, and why he is rated or not. */
@@ -225,10 +276,11 @@ export function DataPage() {
             />{" "}
             Rotation uniquement
           </label>
+          <SortSelect options={cols} sort={sort} onSort={setSort} />
         </div>
       </PageHead>
       <div className="wrap">
-        <table>
+        <table className={`stack ${styles.players}`}>
           <thead>
             <tr>
               {cols.map((c) => (
@@ -252,7 +304,7 @@ export function DataPage() {
                 <tr key={`${p.team}-${p.id}`}>
                   {cols.map((c) =>
                     c.render ? (
-                      <Fragment key={c.key}>{c.render(p)}</Fragment>
+                      <Fragment key={c.key}>{c.render(p, placeOf(c))}</Fragment>
                     ) : (
                       <DefaultCell key={c.key} column={c} player={p} />
                     ),

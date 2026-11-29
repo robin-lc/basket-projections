@@ -27,7 +27,7 @@ export function Fixtures({ snapshot, latest, team, zoneLabel }: Props) {
         qu'elle gagne ou perde.
       </p>
       <div className="card">
-        <table>
+        <table className={`stack ${styles.fixtures}`}>
           <thead>
             <tr>
               <th>Date</th>
@@ -41,7 +41,7 @@ export function Fixtures({ snapshot, latest, team, zoneLabel }: Props) {
           <tbody>
             {games.length === 0 && (
               <tr>
-                <td colSpan={6} className="muted">
+                <td colSpan={6} className="muted empty">
                   Saison terminée.
                 </td>
               </tr>
@@ -56,17 +56,30 @@ export function Fixtures({ snapshot, latest, team, zoneLabel }: Props) {
               const expected = m.home_won === favourite;
               return (
                 <tr key={`${m.home}-${m.away}`} className={styles.static}>
-                  <td>{shortDate(m.time)}</td>
-                  <td className="clip" title={home.name} style={favourite ? { fontWeight: 600 } : undefined}>
+                  <td className={styles.date} style={{ gridArea: "date" }}>
+                    {shortDate(m.time)}
+                  </td>
+                  <td
+                    className="clip"
+                    title={home.name}
+                    style={{ gridArea: "home", ...(favourite ? { fontWeight: 600 } : {}) }}
+                  >
                     {home.name}
                   </td>
-                  <td className="num">
+                  <td className="num" style={{ gridArea: "pct" }}>
                     <span className="bar" style={{ width: `${Math.round(60 * m.p_home)}px` }} /> {pct(m.p_home)}
                   </td>
-                  <td className="clip" title={away.name} style={favourite ? undefined : { fontWeight: 600 }}>
+                  <td
+                    className={`clip ${styles.away}`}
+                    title={away.name}
+                    style={{ gridArea: "away", ...(favourite ? {} : { fontWeight: 600 }) }}
+                  >
                     {away.name}
                   </td>
                   <td
+                    style={{ gridArea: "stake" }}
+                    data-label={main ? "Enjeu" : undefined}
+                    className={main ? undefined : "drop"}
                     title={stakes
                       .map(
                         ([id, s]) =>
@@ -84,10 +97,13 @@ export function Fixtures({ snapshot, latest, team, zoneLabel }: Props) {
                   </td>
                   {winner ? (
                     <td
-                      className={expected ? "up" : "down"}
+                      className={`${expected ? "up" : "down"} ${styles.result}`}
+                      style={{ gridArea: "res" }}
                     >{`${winner.name} ${expected ? "✓ favori" : "· surprise"}`}</td>
                   ) : (
-                    <td className="muted">—</td>
+                    <td className={`muted ${styles.result}`} style={{ gridArea: "res" }}>
+                      —
+                    </td>
                   )}
                 </tr>
               );

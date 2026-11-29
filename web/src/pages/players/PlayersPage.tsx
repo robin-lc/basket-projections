@@ -5,11 +5,13 @@ import { DocumentHead } from "../../components/DocumentHead";
 import { PageHead } from "../../components/PageHead";
 import { RatingMeter } from "../../components/RatingMeter";
 import { SortHeader } from "../../components/SortHeader";
+import { SortSelect } from "../../components/SortSelect";
 import type { Rating, RosterPlayer } from "../../data/schema";
 import { age } from "../../lib/format";
 import { compareValues, nextSort } from "../../lib/sort";
 import type { SortState, SortValue } from "../../lib/sort";
 import { uniqueSorted } from "../../lib/text";
+import styles from "./PlayersPage.module.css";
 
 interface Player extends RosterPlayer {
   team: string;
@@ -27,6 +29,8 @@ interface Column {
   rating?: RatingKey;
   format?: (v: number) => string;
   clip?: boolean;
+  /** place in the player's card (phones, PlayersPage.module.css); left out of it when undefined */
+  card?: { area: string; labelled: boolean };
 }
 
 const fromRating = (key: keyof Omit<Rating, "provisoire">) => (p: Player) => p.rating?.[key] ?? null;
@@ -36,6 +40,7 @@ const ratingColumn = (key: RatingKey, label: string): Column => ({
   numeric: true,
   get: fromRating(key),
   rating: key,
+  card: { area: key, labelled: key !== "global" },
 });
 
 const COLUMNS: readonly Column[] = [
@@ -45,9 +50,23 @@ const COLUMNS: readonly Column[] = [
     label: "Joueur",
     numeric: false,
     get: (p) => `${p.last_name} ${p.first_name}${p.off_roster ? " *" : ""}`,
+    card: { area: "name", labelled: false },
   },
-  { key: "team", label: "Équipe", numeric: false, get: (p) => p.team, clip: true },
-  { key: "position", label: "Poste", numeric: false, get: (p) => p.position || null },
+  {
+    key: "team",
+    label: "Équipe",
+    numeric: false,
+    get: (p) => p.team,
+    clip: true,
+    card: { area: "team", labelled: false },
+  },
+  {
+    key: "position",
+    label: "Poste",
+    numeric: false,
+    get: (p) => p.position || null,
+    card: { area: "position", labelled: false },
+  },
   ratingColumn("global", "Globale"),
   ratingColumn("tir", "Tir"),
   ratingColumn("creation", "Création"),
@@ -68,10 +87,22 @@ const COLUMNS: readonly Column[] = [
 
 function Cell({ column, player }: { column: Column; player: Player }) {
   const v = column.get(player);
-  if (v === null || v === "") return <td className={column.numeric ? "num muted" : "muted"}>—</td>;
+  const { card } = column;
+  const place = {
+    style: card && { gridArea: card.area },
+    "data-label": card?.labelled ? column.label : undefined,
+  };
+  const classes = (...names: (string | false)[]) =>
+    [...names, card ? (styles[card.area] ?? false) : "drop"].filter(Boolean).join(" ") || undefined;
+  if (v === null || v === "")
+    return (
+      <td className={classes(column.numeric && "num", "muted")} {...place}>
+        —
+      </td>
+    );
   if (column.rating && typeof v === "number") {
     return (
-      <td>
+      <td className={classes()} {...place}>
         <RatingMeter value={v} strong={column.rating === "global"} provisional={player.rating?.provisoire ?? false} />
       </td>
     );
@@ -79,11 +110,15 @@ function Cell({ column, player }: { column: Column; player: Player }) {
   const text = typeof v === "number" && column.format ? column.format(v) : String(v);
   if (column.clip)
     return (
-      <td className="clip" title={text}>
+      <td className={classes("clip")} title={text} {...place}>
         {text}
       </td>
     );
-  return <td className={column.numeric ? "num" : undefined}>{text}</td>;
+  return (
+    <td className={classes(column.numeric && "num")} {...place}>
+      {text}
+    </td>
+  );
 }
 
 /** Joueurs: every player of the league with his ratings, filters and column sorting. */
@@ -174,10 +209,11 @@ export function PlayersPage() {
             />{" "}
             Joueurs notés uniquement
           </label>
+          <SortSelect options={COLUMNS} sort={sort} onSort={setSort} />
         </div>
       </PageHead>
       <div className="wrap">
-        <table>
+        <table className={`stack ${styles.players}`}>
           <thead>
             <tr>
               {COLUMNS.map((c) => (

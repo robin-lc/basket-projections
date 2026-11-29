@@ -8,3 +8,35 @@
   background: color-mix(in oklab, var(--good) 14%, var(--surface));
   color: var(--good-text);
 }
+
+/* phones: one card per absence, the dates side by side under the player */
+@media (max-width: 600px) {
+  .absences tbody tr {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "name name name status"
+      "team team position position"
+      "since back missed rating";
+  }
+
+  .absences .name {
+    font-weight: 600;
+  }
+
+  .absences .team,
+  .absences .position {
+    overflow: hidden;
+    color: var(--text-2);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .absences .position {
+    text-align: right;
+  }
+
+  .absences .status,
+  .absences :global(td.num) {
+    text-align: right;
+  }
+}

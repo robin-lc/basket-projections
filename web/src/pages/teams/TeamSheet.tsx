@@ -1,6 +1,8 @@
+import { Tile } from "../../components/Tile";
 import type { League, TeamsFile, Zone } from "../../data/schema";
-import { dec1, isoToFr, pct } from "../../lib/format";
-import { snapshotAt, teamSnapshot } from "./model";
+import { dec1, isoToFr, pct, signed } from "../../lib/format";
+import { DataBadge } from "./DataBadge";
+import { promotionHeader, ratedInRotation, realGames, snapshotAt, teamSnapshot } from "./model";
 import type { TeamInfo, TeamView } from "./model";
 import { Evolution } from "./Evolution";
 import { Profile } from "./Profile";
@@ -17,18 +19,50 @@ interface Props {
   zoneLabel: Record<Zone, string>;
 }
 
+/** The figures of the standings a phone leaves out of it, for the selected team. */
+function Summary({ file, league, team }: Pick<Props, "file" | "league" | "team">) {
+  const wins = Math.round(team.wins);
+  return (
+    <div className={`phone-only ${styles.summary}`}>
+      <div className="tiles">
+        <Tile label="Bilan projeté" value={`${wins} – ${file.games - wins}`} />
+        <Tile label="Bilan réel" value={realGames(team) ? `${team.real_wins} – ${team.real_losses}` : "—"} />
+        <Tile label={promotionHeader(file.zones, league.labels)} value={pct(team.p_promotion)} />
+        <Tile label="Play-off" value={pct(team.p_playoffs)} />
+        <Tile label="Play-in" value={pct(team.p_playin)} />
+        <Tile label={league.labels.relegation} value={pct(team.p_relegation)} />
+        <Tile label="Force" value={signed(team.power_rel)} detail={`dont résultats : ${signed(team.correction)}`} />
+        <Tile
+          label="Calendrier restant"
+          value={team.sos === null ? "—" : signed(team.sos)}
+          detail={`${team.left} matchs, dont ${team.left_home} à domicile`}
+        />
+      </div>
+      <p className="note">
+        {"Données de la rotation : "}
+        <DataBadge
+          complete={team.complete}
+          rated={ratedInRotation(team)}
+          size={team.rotation_size}
+          unrated={team.unrated_rotation}
+        />
+      </p>
+    </div>
+  );
+}
+
 function Roster({ team }: { team: TeamView }) {
   const maxMinutes = Math.max(...team.players.map((p) => p.minutes), 1);
   return (
     <div className="card">
-      <table>
+      <table className={styles.roster}>
         <thead>
           <tr>
             <th>Joueur</th>
-            <th>Poste</th>
+            <th className="opt">Poste</th>
             <th className="num">Min. projetées</th>
             <th className="num">Note</th>
-            <th className="num">GS/40 projeté</th>
+            <th className="num opt">GS/40 projeté</th>
           </tr>
         </thead>
         <tbody>
@@ -63,7 +97,7 @@ function Roster({ team }: { team: TeamView }) {
                     </>
                   )}
                 </td>
-                <td>{p.position || "—"}</td>
+                <td className="opt">{p.position || "—"}</td>
                 <td className="num">
                   {p.minutes ? (
                     <>
@@ -89,17 +123,17 @@ function Roster({ team }: { team: TeamView }) {
                 </td>
                 {p.rating ? <td className="num">{p.rating.global}</td> : <td className="num muted">non noté</td>}
                 {p.gs40 !== null ? (
-                  <td className="num">{dec1(p.gs40)}</td>
+                  <td className="num opt">{dec1(p.gs40)}</td>
                 ) : p.minutes ? (
                   // the estimate the rotation uses: mostly the position mean below the rating threshold
                   <td
-                    className={`num muted ${styles.estimate}`}
+                    className={`num muted opt ${styles.estimate}`}
                     title="Estimation, surtout la moyenne du poste (pas encore noté)"
                   >
                     {dec1(p.fill)}
                   </td>
                 ) : (
-                  <td className="num muted">—</td>
+                  <td className="num muted opt">—</td>
                 )}
               </tr>
             );
@@ -137,7 +171,7 @@ function Decisive({
         peu près autant.
       </p>
       <div className="card">
-        <table>
+        <table className={`stack ${styles.decisive}`}>
           <thead>
             <tr>
               <th className="num">J</th>
@@ -151,12 +185,22 @@ function Decisive({
           <tbody>
             {games.map((d) => (
               <tr key={`${d.journee}-${d.opp}`} className={styles.static}>
-                <td className="num">{d.journee}</td>
-                <td>{`${d.home ? "vs" : "à"} ${byId(d.opp).name}`}</td>
-                <td className="num">{pct(d.p_win)}</td>
-                <td>{d.zone ? zoneLabel[d.zone] : "—"}</td>
-                <td className="num">{d.zone && d.loss !== undefined ? pct(d.loss) : "—"}</td>
-                <td className="num">{d.zone && d.win !== undefined ? pct(d.win) : "—"}</td>
+                <td className="num drop">{d.journee}</td>
+                <td className={styles.opp} style={{ gridArea: "opp" }} data-label={`Journée ${d.journee}`}>
+                  {`${d.home ? "vs" : "à"} ${byId(d.opp).name}`}
+                </td>
+                <td className="num" style={{ gridArea: "win" }} data-label="Victoire">
+                  {pct(d.p_win)}
+                </td>
+                <td style={{ gridArea: "zone" }} data-label="Enjeu">
+                  {d.zone ? zoneLabel[d.zone] : "—"}
+                </td>
+                <td className="num" style={{ gridArea: "loss" }} data-label="si défaite">
+                  {d.zone && d.loss !== undefined ? pct(d.loss) : "—"}
+                </td>
+                <td className="num" style={{ gridArea: "won" }} data-label="si victoire">
+                  {d.zone && d.win !== undefined ? pct(d.win) : "—"}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -171,7 +215,10 @@ export function TeamSheet(props: Props) {
   const { file, teams, team } = props;
   return (
     <section>
-      <h2 className={styles.sheetHead}>{team.name}</h2>
+      <h2 id="fiche" className={styles.sheetHead}>
+        {team.name}
+      </h2>
+      <Summary file={file} league={props.league} team={team} />
       <h3>Classement final probable, journée après journée</h3>
       <Evolution file={file} league={props.league} teamId={team.id} teamName={team.name} journee={props.journee} />
       <div className={styles.grid2}>
