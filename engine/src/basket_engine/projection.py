@@ -16,7 +16,7 @@ from typing import TypedDict
 
 from . import backtest, export, rating
 from .boxscore import game_score
-from .league import League
+from .league import LEAGUES, League
 from .matches import Match, played_matches
 from .paths import LNB_STATS
 from .rating import Context, prepare, rate_players
@@ -45,12 +45,18 @@ class Calibration(TypedDict):
 
 
 def calibrate(lnb, ref, season=SEASON) -> Calibration:
-    """Game model of the league `ref` (LNB code), fitted on its past seasons as the engine would have projected them."""
-    seasons = {year: backtest.replay(lnb, ref, year) for year in backtest.backtestable(lnb, ref, season)}
-    if not seasons:
+    """Game model of the league `ref` (LNB code), fitted on its past seasons as the engine would have projected them.
+    The weight of the players' ratings against the results is the one that suits every league of the site."""
+    replayed = {
+        code: {year: backtest.replay(lnb, code, year) for year in backtest.backtestable(lnb, code, season)}
+        for code in sorted({ref, *(lg.abbrev for lg in LEAGUES.values())})
+    }
+    leagues = {code: seasons for code, seasons in replayed.items() if seasons}
+    if ref not in leagues:
         raise ValueError(f"{ref}: no past season to replay, the game model cannot be fitted")
-    model = backtest.fit(seasons)
-    evaluation = backtest.evaluate(seasons)
+    seasons = leagues[ref]
+    model = backtest.fit(seasons, backtest.shared_prior_games(leagues))
+    evaluation = backtest.evaluate(leagues, ref)
     games = [g for played in seasons.values() for g in played]
     return {
         "k": model.beta / model.s,

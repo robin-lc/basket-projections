@@ -205,20 +205,25 @@ class Model(NamedTuple):
     prior_games: int
 
 
-def fit(seasons: dict[int, list[Game]], prior_games=None) -> Model:
-    """The game model that forecasts the `seasons` best (Brier score), each game seen before it is played. With
-    `prior_games`, that weight is kept and the rest is fitted."""
-    games = [g for season in seasons.values() for g in season]
-    beta, home = margin_fit(games)
-    best = None
-    for n in PRIOR_GAMES if prior_games is None else (prior_games,):
-        expected = [x for season in seasons.values() for x in expected_margins(season, beta, home, n)]
-        s = scale_fit(expected)
-        score = brier(forecasts(expected, s))
-        if best is None or score < best[0]:
-            best = (score, Model(beta, home, s, n))
-    assert best is not None
-    return best[1]
+type Seasons = dict[int, list[Game]]  # replayed season -> its games
+
+
+def fit(seasons: Seasons, prior_games) -> Model:
+    """The game model of a league from its replayed `seasons`, the players' ratings being worth `prior_games` games."""
+    beta, home = margin_fit([g for season in seasons.values() for g in season])
+    expected = [x for season in seasons.values() for x in expected_margins(season, beta, home, prior_games)]
+    return Model(beta, home, scale_fit(expected), prior_games)
+
+
+def squared_error(model: Model, seasons: Seasons):
+    return sum((p - won) ** 2 for games in seasons.values() for p, won in score(model, games))
+
+
+def shared_prior_games(leagues: dict[str, Seasons]) -> int:
+    """The weight of the players' ratings that forecasts the replayed seasons of all the `leagues` together best (Brier
+    score), each game seen before it is played and each league keeping the rest of its model to itself. One value for
+    all: a league's own seasons are too few to tell its optimum from its neighbours."""
+    return min(PRIOR_GAMES, key=lambda n: sum(squared_error(fit(seasons, n), seasons) for seasons in leagues.values()))
 
 
 def home_rate(games):
@@ -233,13 +238,19 @@ class Evaluation(NamedTuple):
     held_out: bool  # each season forecast by a model fitted on the others (needs two seasons), not on itself
 
 
-def evaluate(seasons: dict[int, list[Game]]) -> Evaluation:
+def evaluate(leagues: dict[str, Seasons], ref) -> Evaluation:
+    """The forecasts of the league `ref`. Held out: a season is forecast by a model that has not seen that year, in
+    any of the `leagues`."""
+    seasons = leagues[ref]
     held_out = len(seasons) > 1
     model_forecasts, home_forecasts = [], []
     for year, games in seasons.items():
-        known = {y: g for y, g in seasons.items() if y != year} if held_out else seasons
-        model_forecasts += score(fit(known), games)
-        rate = home_rate([g for season in known.values() for g in season])
+        known = leagues
+        if held_out:
+            others = {league: {y: g for y, g in played.items() if y != year} for league, played in leagues.items()}
+            known = {league: played for league, played in others.items() if played}
+        model_forecasts += score(fit(known[ref], shared_prior_games(known)), games)
+        rate = home_rate([g for season in known[ref].values() for g in season])
         home_forecasts += [(rate, g.margin > 0) for g in games]
     return Evaluation(brier(model_forecasts), brier(home_forecasts), held_out)
 

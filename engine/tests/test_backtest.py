@@ -4,6 +4,7 @@ import pytest
 
 from basket_engine.backtest import (
     MARGIN_CAP,
+    PRIOR_GAMES,
     Game,
     Model,
     as_of,
@@ -17,6 +18,8 @@ from basket_engine.backtest import (
     past_roster,
     replay,
     score,
+    shared_prior_games,
+    squared_error,
 )
 from basket_engine.matches import played_matches
 
@@ -137,25 +140,37 @@ class TestFit:
 
     def test_model_of_the_mini_league(self, mini_lnb):
         seasons = {2025: replay(mini_lnb, "PROB", 2025)}
-        model = fit(seasons)
+        model = fit(seasons, 8)
         assert model.beta > 0
         assert model.s > 0
+        assert model.prior_games == 8
         forecasts = score(model, seasons[2025])
         assert len(forecasts) == 30
         assert all(0 < p < 1 for p, _ in forecasts)
 
-    def test_a_given_weight_is_kept(self, mini_lnb):
-        assert fit({2025: replay(mini_lnb, "PROB", 2025)}, prior_games=12).prior_games == 12
+    def test_the_weight_of_the_players_is_the_best_for_all_the_leagues_together(self, mini_lnb):
+        leagues = {"PROB": {2025: replay(mini_lnb, "PROB", 2025)}, "PROA": {2025: season(2025)}}
+        shared = shared_prior_games(leagues)
+        error = lambda n: sum(squared_error(fit(seasons, n), seasons) for seasons in leagues.values())
+        assert all(error(shared) <= error(n) for n in PRIOR_GAMES)
 
     def test_one_season_is_evaluated_on_itself(self, mini_lnb):
-        seasons = {2025: replay(mini_lnb, "PROB", 2025)}
-        evaluation = evaluate(seasons)
+        leagues = {"PROB": {2025: replay(mini_lnb, "PROB", 2025)}}
+        evaluation = evaluate(leagues, "PROB")
         assert not evaluation.held_out
-        assert evaluation.brier == pytest.approx(brier(score(fit(seasons), seasons[2025])))
+        model = fit(leagues["PROB"], shared_prior_games(leagues))
+        assert evaluation.brier == pytest.approx(brier(score(model, leagues["PROB"][2025])))
 
     def test_two_seasons_are_evaluated_on_each_other(self):
-        season = lambda year: [Game(year, f"{year}-10-{d:02}T18:00:00", A, B, float(x), 0.0, m) for d, (x, m) in enumerate(GAMES, 1)]
-        assert evaluate({2024: season(2024), 2025: season(2025)}).held_out
+        assert evaluate({"PROB": {2024: season(2024), 2025: season(2025)}}, "PROB").held_out
+
+    def test_a_league_with_one_season_is_no_longer_there_when_its_year_is_held_out(self):
+        leagues = {"PROB": {2024: season(2024), 2025: season(2025)}, "PROA": {2025: season(2025)}}
+        assert evaluate(leagues, "PROB").held_out
+
+
+def season(year):
+    return [Game(year, f"{year}-10-{d:02}T18:00:00", A, B, float(x), 0.0, m) for d, (x, m) in enumerate(GAMES, 1)]
 
 
 GAMES = [(4, 9), (-3, -6), (2, -4), (-5, -12), (1, 8), (6, 3), (-2, 5), (3, 14), (-4, -1), (0, -7)]
