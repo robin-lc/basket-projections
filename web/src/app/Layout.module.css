@@ -142,3 +142,14 @@
     display: none;
   }
 }
+
+.nav a.github {
+  flex-direction: row;
+  align-items: center;
+  margin-left: auto;
+  padding-bottom: 0;
+}
+
+.nav a.github::after {
+  content: none;
+}
