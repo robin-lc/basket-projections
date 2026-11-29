@@ -627,7 +627,8 @@ force de l'équipe = force des joueurs + correction ÷ β`}
       </pre>
       <p>
         N est le nombre de matchs que « vaut » la force des joueurs : après N matchs, les résultats pèsent autant
-        qu'elle. C'est la valeur qui donne les meilleurs pronostics sur les saisons rejouées.
+        qu'elle. C'est la valeur qui donne les meilleurs pronostics sur les saisons rejouées de{" "}
+        <b>toutes les ligues réunies</b> : deux saisons par ligue ne suffisent pas à régler un N propre à chacune.
       </p>
       <PerLeague
         head="Correction"
