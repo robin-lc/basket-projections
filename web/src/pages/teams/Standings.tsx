@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { RankTrend } from "../../components/RankTrend";
 import { SortHeader } from "../../components/SortHeader";
 import type { League, TeamsFile } from "../../data/schema";
@@ -23,6 +24,8 @@ interface Props {
   previousRanks: Map<number, number> | null;
   selected: number;
   onSelect: (id: number) => void;
+  /** address of a club's page */
+  teamHref: (id: number) => string;
 }
 
 /** Background darker as the probability grows. */
@@ -50,7 +53,7 @@ function PowerBar({ value, correction, maxAbs }: { value: number; correction: nu
   );
 }
 
-export function Standings({ file, league, teams, previousRanks, selected, onSelect }: Props) {
+export function Standings({ file, league, teams, previousRanks, selected, onSelect, teamHref }: Props) {
   const [sort, setSort] = useState<SortState<Key>>({ key: "wins", dir: -1 });
   const { zones } = file;
   const n = teams.length;
@@ -124,10 +127,18 @@ export function Standings({ file, league, teams, previousRanks, selected, onSele
               >
                 <td className="num">{r}</td>
                 <td className="clip" title={t.name}>
-                  {/* keyboard access to the row selection: the click bubbles to the row */}
-                  <button type="button" className={styles.teamLink}>
+                  {/* the row selects too: the link navigates by itself (and lets crawlers reach the club pages) */}
+                  <Link
+                    to={teamHref(t.id)}
+                    replace
+                    preventScrollReset
+                    className={styles.teamLink}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                    }}
+                  >
                     {t.name}
-                  </button>
+                  </Link>
                 </td>
                 <RankTrend delta={previousRanks ? (previousRanks.get(t.id) ?? r) - r : 0} />
                 {realGames(t) ? (

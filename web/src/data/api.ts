@@ -17,6 +17,11 @@ export class UnknownSeasonError extends Error {
   override name = "UnknownSeasonError";
 }
 
+/** A club that the teams of the season do not have (a mistyped URL, or a club of another season). */
+export class UnknownClubError extends Error {
+  override name = "UnknownClubError";
+}
+
 async function fetchParsed<S extends z.ZodType>(path: string, schema: S): Promise<z.infer<S>> {
   const response = await fetch(`${import.meta.env.BASE_URL}data/${path}`);
   if (!response.ok) throw new DataError(`data/${path} : HTTP ${response.status}`);

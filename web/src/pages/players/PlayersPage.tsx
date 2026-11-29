@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
+import { leaguePageMeta } from "../../app/seo";
 import { useLeagueData } from "../../app/useLeagueData";
+import { DocumentHead } from "../../components/DocumentHead";
 import { PageHead } from "../../components/PageHead";
 import { RatingMeter } from "../../components/RatingMeter";
 import { SortHeader } from "../../components/SortHeader";
@@ -118,7 +120,7 @@ export function PlayersPage() {
 
   return (
     <div className="table-page">
-      <title>{`Notes ${league.name}`}</title>
+      <DocumentHead meta={leaguePageMeta(league, season, "notes")} />
       <PageHead
         title="Notes des joueurs"
         info={

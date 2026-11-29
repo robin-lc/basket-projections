@@ -32,7 +32,7 @@ Les données calculées sont dans le dépôt : il suffit de Node.
 ```sh
 cd web
 npm ci
-npm run dev      # http://localhost:5173
+npm run dev      # http://localhost:5173/basket-projections/
 ```
 
 Pour recalculer les notes et les projections, faire tourner les tests ou publier une version, voir [CONTRIBUTING.md](CONTRIBUTING.md).

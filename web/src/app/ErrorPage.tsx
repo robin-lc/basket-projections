@@ -1,5 +1,6 @@
 import { isRouteErrorResponse, Link, useRouteError } from "react-router";
 import styles from "./Layout.module.css";
+import { SITE_NAME } from "./seo";
 
 function message(error: unknown): string {
   if (isRouteErrorResponse(error)) return error.status === 404 ? "Page introuvable." : `Erreur ${error.status}`;
@@ -12,6 +13,7 @@ export function ErrorPage({ standalone = false }: { standalone?: boolean }) {
   const error = useRouteError();
   const content = (
     <>
+      <title>{SITE_NAME}</title>
       <h1>Impossible d'afficher la page</h1>
       <p className="sub">{message(error)}</p>
       <p>

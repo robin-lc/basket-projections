@@ -1,9 +1,13 @@
 import { useCallback, useMemo } from "react";
-import { useSearchParams } from "react-router";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router";
+import { clubPage, pageUrl, seasonPath } from "../../app/paths";
+import { clubPageMeta, leaguePageMeta } from "../../app/seo";
 import { useLeagueData } from "../../app/useLeagueData";
+import { DocumentHead } from "../../components/DocumentHead";
 import { PageHead } from "../../components/PageHead";
 import { TooltipProvider } from "../../components/Tooltip";
-import { DataError } from "../../data/api";
+import { DataError, UnknownClubError } from "../../data/api";
+import { teamFromParam } from "../../lib/text";
 import { Fixtures } from "./Fixtures";
 import { JourneeBar } from "./JourneeBar";
 import { ranksAt, snapshotAt, teamsAt, zoneLabels } from "./model";
@@ -19,14 +23,19 @@ function intParam(value: string | null, max: number, fallback: number): number {
   return Number.isInteger(n) && n >= 0 && n <= max ? n : fallback;
 }
 
-/** Équipes: projected standings, next games, team profiles and the team sheet, at any journée (?j=, ?equipe=). */
+/** Équipes: projected standings, next games, team profiles and the sheet of a club (/equipe/<club>), at any
+ * journée (?j=). */
 export function TeamsPage() {
-  const { league, teams: file } = useLeagueData();
+  const { league, season, teams: file } = useLeagueData();
   const [params, setParams] = useSearchParams();
+  const { club } = useParams();
+  const { search } = useLocation();
+  const navigate = useNavigate();
   const last = file.history.length - 1;
   const journee = intParam(params.get("j"), last, last);
-  const requested = Number(params.get("equipe"));
-  const selected = file.teams.some((t) => t.id === requested) ? requested : (file.teams[0]?.id ?? 0);
+  const clubTeam = teamFromParam(file.teams, club ?? null);
+  if (club !== undefined && !clubTeam) throw new UnknownClubError(`Club inconnu : ${club}`);
+  const selected = (clubTeam ?? file.teams[0])?.id ?? 0;
 
   const teams = useMemo(() => teamsAt(file, journee), [file, journee]);
   const previousRanks = useMemo(() => (journee > 0 ? ranksAt(file, journee - 1) : null), [file, journee]);
@@ -40,12 +49,12 @@ export function TeamsPage() {
     [file],
   );
 
-  const update = useCallback(
-    (key: "j" | "equipe", value: number) => {
+  const onJournee = useCallback(
+    (j: number) => {
       setParams(
         (p) => {
           const next = new URLSearchParams(p);
-          next.set(key, String(value));
+          next.set("j", String(j));
           return next;
         },
         { replace: true, preventScrollReset: true },
@@ -53,24 +62,24 @@ export function TeamsPage() {
     },
     [setParams],
   );
-  const onJournee = useCallback(
-    (j: number) => {
-      update("j", j);
-    },
-    [update],
+  const teamHref = useCallback(
+    (id: number) => `${pageUrl(seasonPath(league, season), clubPage(byId(id).name))}${search}`,
+    [byId, league, season, search],
   );
   const onSelect = useCallback(
     (id: number) => {
-      update("equipe", id);
+      void navigate(teamHref(id), { replace: true, preventScrollReset: true });
     },
-    [update],
+    [teamHref, navigate],
   );
   const team = teams.find((t) => t.id === selected) ?? teams[0];
 
   return (
     <TooltipProvider>
       <div className={styles.page}>
-        <title>{`Projections ${league.name}`}</title>
+        <DocumentHead
+          meta={clubTeam ? clubPageMeta(league, season, clubTeam.name) : leaguePageMeta(league, season, "")}
+        />
         <PageHead
           title="Classement projeté en fin de saison"
           sticky
@@ -92,6 +101,7 @@ export function TeamsPage() {
             previousRanks={previousRanks}
             selected={selected}
             onSelect={onSelect}
+            teamHref={teamHref}
           />
         </section>
 

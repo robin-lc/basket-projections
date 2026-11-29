@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { age, isoToFr, num, ordinal, pct, pctFr, seasonLong, seasonShort, signed } from "./format";
 import { compareValues, median, nextSort } from "./sort";
+import { slug, teamFromParam } from "./text";
 
 describe("format", () => {
   it("formats French numbers", () => {
@@ -43,5 +44,25 @@ describe("sort", () => {
     expect(median([3, null, 1, 2])).toBe(2);
     expect(median([4, 1, 2, 3])).toBe(2.5);
     expect(median([null])).toBeNull();
+  });
+});
+
+describe("team addresses", () => {
+  const teams = [
+    { id: 7, name: "Chalon/Saône" },
+    { id: 9, name: "SCABB Saint-Étienne-Métropole" },
+  ];
+
+  it("names a team in an address", () => {
+    expect(slug("Chalon/Saône")).toBe("chalon-saone");
+    expect(slug("SCABB Saint-Étienne-Métropole")).toBe("scabb-saint-etienne-metropole");
+  });
+
+  it("finds a team by its name", () => {
+    expect(teamFromParam(teams, "chalon-saone")?.id).toBe(7);
+    expect(teamFromParam(teams, "scabb-saint-etienne-metropole")?.id).toBe(9);
+    expect(teamFromParam(teams, "9")).toBeUndefined();
+    expect(teamFromParam(teams, "monaco")).toBeUndefined();
+    expect(teamFromParam(teams, null)).toBeUndefined();
   });
 });

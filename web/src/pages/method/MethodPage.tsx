@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import { useLoaderData } from "react-router";
+import { METHOD_META } from "../../app/seo";
+import { DocumentHead } from "../../components/DocumentHead";
 import type { LeagueTeams } from "../../data/api";
 import { SECTIONS } from "./sections";
 import type { Ctx } from "./sections";
@@ -43,7 +45,7 @@ export function MethodPage() {
 
   return (
     <div className={styles.page}>
-      <title>Méthode</title>
+      <DocumentHead meta={METHOD_META} />
       <div className={styles.layout}>
         <nav className={styles.toc} aria-label="Sommaire">
           <ol>

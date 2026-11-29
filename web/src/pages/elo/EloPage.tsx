@@ -1,6 +1,8 @@
 import { useCallback, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
+import { leaguePageMeta } from "../../app/seo";
 import { useLeagueData } from "../../app/useLeagueData";
+import { DocumentHead } from "../../components/DocumentHead";
 import { RankTrend } from "../../components/RankTrend";
 import { SortHeader } from "../../components/SortHeader";
 import { Tile } from "../../components/Tile";
@@ -10,6 +12,7 @@ import type { EloFile, TeamsFile } from "../../data/schema";
 import { num, pct, seasonLong, shortDate } from "../../lib/format";
 import { compareValues, nextSort } from "../../lib/sort";
 import type { SortState } from "../../lib/sort";
+import { slug, teamFromParam } from "../../lib/text";
 import { JourneeBar } from "../teams/JourneeBar";
 import teamsStyles from "../teams/TeamsPage.module.css";
 import { EloChart } from "./EloChart";
@@ -239,20 +242,20 @@ function intParam(value: string | null, max: number, fallback: number): number {
 
 /** Elo: the teams rated from their results alone, next to the model of the projections (?j=, ?equipe=). */
 export function EloPage() {
-  const { league, teams: file, elo } = useLeagueData();
+  const { league, season, teams: file, elo } = useLeagueData();
   const [params, setParams] = useSearchParams();
   const last = elo.history.length - 1;
   const journee = intParam(params.get("j"), last, last);
   const rows = useMemo(() => rowsAt(file, elo, journee), [file, elo, journee]);
-  const requested = Number(params.get("equipe"));
+  const requested = teamFromParam(file.teams, params.get("equipe"))?.id;
   const selected = rows.find((r) => r.id === requested) ?? rows[0];
 
   const update = useCallback(
-    (key: "j" | "equipe", value: number) => {
+    (key: "j" | "equipe", value: string) => {
       setParams(
         (p) => {
           const next = new URLSearchParams(p);
-          next.set(key, String(value));
+          next.set(key, value);
           return next;
         },
         { replace: true, preventScrollReset: true },
@@ -262,15 +265,16 @@ export function EloPage() {
   );
   const onJournee = useCallback(
     (j: number) => {
-      update("j", j);
+      update("j", String(j));
     },
     [update],
   );
   const onSelect = useCallback(
     (id: number) => {
-      update("equipe", id);
+      const team = file.teams.find((t) => t.id === id);
+      if (team) update("equipe", slug(team.name));
     },
-    [update],
+    [file.teams, update],
   );
   const name = useCallback((id: number) => file.teams.find((t) => t.id === id)?.name ?? String(id), [file]);
   const others = useMemo(
@@ -284,7 +288,7 @@ export function EloPage() {
   return (
     <TooltipProvider>
       <div className={teamsStyles.page}>
-        <title>{`Elo ${league.name}`}</title>
+        <DocumentHead meta={leaguePageMeta(league, season, "elo")} />
         <PageHead
           title="Classement Elo"
           sticky

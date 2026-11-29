@@ -2,7 +2,6 @@ import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import {
   Link,
-  NavLink,
   Outlet,
   ScrollRestoration,
   useLocation,
@@ -14,6 +13,7 @@ import {
 import { currentSeason } from "../data/api";
 import type { League } from "../data/schema";
 import { seasonLong } from "../lib/format";
+import { menuPage, pageUrl, seasonPath } from "./paths";
 import { useLeagues } from "./useLeagueData";
 import styles from "./Layout.module.css";
 
@@ -26,23 +26,18 @@ const LEAGUE_PAGES = [
   { path: "sources", label: "Sources", current: true },
 ] as const;
 
-/** Page part of the current path, without the league and the season: "/e1/2025/notes" -> "notes", "/e1" -> "". */
+/** Menu entry of the current path, without the league and the season: "/e1/2025/notes" -> "notes", "/e1" -> "",
+ * "/e1/equipe/le-mans" -> "". */
 function usePagePath(): string {
   const { pathname } = useLocation();
   const { season } = useParams();
-  return pathname
-    .split("/")
-    .slice(season === undefined ? 2 : 3)
-    .join("/");
+  return menuPage(
+    pathname
+      .split("/")
+      .slice(season === undefined ? 2 : 3)
+      .join("/"),
+  );
 }
-
-/** A page of a season: "/e1/2025" + "notes" -> "/e1/2025/notes", "/e1/2025" + "" -> "/e1/2025" (no trailing slash, which
- * the menu links would not match). */
-const pageUrl = (season: string, page: string) => (page ? `${season}/${page}` : season);
-
-/** "/e1" for the current season of a league, "/e1/2025" for a finished one. */
-const seasonPath = (league: League, season: number) =>
-  season === currentSeason(league) ? `/${league.key}` : `/${league.key}/${season}`;
 
 interface MenuContext {
   league: League;
@@ -69,19 +64,19 @@ function useMenuContext(): MenuContext | undefined {
 /** A menu link. `data-label` lets the CSS reserve the width of its bold (current) version: the menu never shifts. */
 function PageLink({
   to,
-  end = false,
+  active,
   onPick,
   children,
 }: {
   to: string;
-  end?: boolean;
+  active: boolean;
   onPick: (e: MouseEvent<HTMLAnchorElement>) => void;
   children: string;
 }) {
   return (
-    <NavLink to={to} end={end} data-label={children} onClick={onPick}>
+    <Link to={to} aria-current={active ? "page" : undefined} data-label={children} onClick={onPick}>
       {children}
-    </NavLink>
+    </Link>
   );
 }
 
@@ -210,6 +205,7 @@ export function Layout() {
   const { nav, bar, onPick } = useIndicator();
   const journee = useJourneeSearch();
   const base = menu && seasonPath(menu.league, menu.season);
+  const page = usePagePath();
   return (
     <main className={styles.main} aria-busy={loading}>
       <nav ref={nav} className={styles.nav} aria-label="Pages">
@@ -230,11 +226,16 @@ export function Layout() {
         )}
         {base !== undefined &&
           LEAGUE_PAGES.filter((p) => !(p.current && past)).map(({ path, label }) => (
-            <PageLink key={path} to={`${pageUrl(base, path)}${shared ? "" : journee}`} end onPick={onPick}>
+            <PageLink
+              key={path}
+              to={`${pageUrl(base, path)}${shared ? "" : journee}`}
+              active={!shared && page === path}
+              onPick={onPick}
+            >
               {label}
             </PageLink>
           ))}
-        <PageLink to="/methode" onPick={onPick}>
+        <PageLink to="/methode" active={shared} onPick={onPick}>
           Méthode
         </PageLink>
         <a

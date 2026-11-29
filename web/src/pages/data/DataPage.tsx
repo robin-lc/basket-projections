@@ -1,6 +1,8 @@
 import { Fragment, useMemo, useState } from "react";
 import type { ReactNode } from "react";
+import { leaguePageMeta } from "../../app/seo";
 import { useLeagueData } from "../../app/useLeagueData";
+import { DocumentHead } from "../../components/DocumentHead";
 import { PageHead } from "../../components/PageHead";
 import { SortHeader } from "../../components/SortHeader";
 import type { RosterPlayer } from "../../data/schema";
@@ -126,7 +128,7 @@ function DefaultCell({ column, player }: { column: Column; player: Player }) {
 
 /** Données: how much data each player has, and why he is rated or not. */
 export function DataPage() {
-  const { league, roster } = useLeagueData();
+  const { league, season, roster } = useLeagueData();
   const threshold = roster.min_threshold;
   const [query, setQuery] = useState("");
   const [team, setTeam] = useState("");
@@ -165,7 +167,7 @@ export function DataPage() {
 
   return (
     <div className="table-page">
-      <title>{`Sources ${league.name}`}</title>
+      <DocumentHead meta={leaguePageMeta(league, season, "sources")} />
       <PageHead
         title="Sources des notes"
         info={

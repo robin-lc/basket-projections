@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { leaguePageMeta } from "../../app/seo";
 import { useLeagueData } from "../../app/useLeagueData";
+import { DocumentHead } from "../../components/DocumentHead";
 import { PageHead } from "../../components/PageHead";
 import type { Absent } from "../../data/schema";
 import { isoToFr } from "../../lib/format";
@@ -17,7 +19,7 @@ function Status({ absence }: { absence: Absent }) {
 
 /** Absences: every absence detected this season (3 games in a row without playing) that changed a projection. */
 export function AbsentsPage() {
-  const { league, teams } = useLeagueData();
+  const { league, season, teams } = useLeagueData();
   const [filter, setFilter] = useState<Filter>("");
   // from the engine: current absences first, then the past ones
   const list = teams.absents.filter((a) => filter === "" || (filter === "current" ? isCurrent(a) : !isCurrent(a)));
@@ -25,7 +27,7 @@ export function AbsentsPage() {
 
   return (
     <div className="table-page">
-      <title>{`Absences ${league.name}`}</title>
+      <DocumentHead meta={leaguePageMeta(league, season, "absences")} />
       <PageHead
         title="Absences"
         info={

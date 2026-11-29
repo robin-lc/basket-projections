@@ -1,4 +1,4 @@
-import { createHashRouter, redirect } from "react-router";
+import { createBrowserRouter, redirect } from "react-router";
 import type { LoaderFunctionArgs } from "react-router";
 import { currentSeason, DataError, loadAllTeams, loadLeague, loadLeagues } from "../data/api";
 import { AbsentsPage } from "../pages/absents/AbsentsPage";
@@ -30,55 +30,49 @@ async function seasonLoader({ params }: LoaderFunctionArgs) {
 /** The pages every season of a league has. Sources describes the data behind the current ratings only. */
 const seasonPages = () => [
   { index: true, element: <TeamsPage /> },
+  { path: "equipe/:club", element: <TeamsPage /> },
   { path: "notes", element: <PlayersPage /> },
   { path: "elo", element: <EloPage /> },
   { path: "absences", element: <AbsentsPage /> },
 ];
 
-/** Former page addresses of a league -> current ones (old links keep working). */
-const RENAMED = { joueurs: "notes", donnees: "sources", absents: "absences", methode: "methode" };
-
-// Hash routing (#/e1/notes): GitHub Pages serves static files under a sub-path, with no rewrite to index.html.
-export const router = createHashRouter([
-  {
-    id: ROOT_ROUTE,
-    path: "/",
-    loader: loadLeagues,
-    element: <Layout />,
-    errorElement: <ErrorPage standalone />,
-    hydrateFallbackElement: <LoadingPage />,
-    children: [
-      { index: true, loader: homeLoader, element: <Loading /> },
-      // shared by the leagues: it compares their parameters
-      { path: "methode", loader: loadAllTeams, element: <MethodPage /> },
+/** It reads the address when created: after main.tsx has set it to the one the routes expect. */
+export const createRouter = () =>
+  createBrowserRouter(
+    [
       {
-        id: LEAGUE_ROUTE,
-        path: ":league",
-        loader: leagueLoader,
-        errorElement: <ErrorPage />,
+        id: ROOT_ROUTE,
+        path: "/",
+        loader: loadLeagues,
+        element: <Layout />,
+        errorElement: <ErrorPage standalone />,
+        hydrateFallbackElement: <LoadingPage />,
         children: [
-          ...seasonPages(),
-          { path: "sources", element: <DataPage /> },
-          ...Object.entries(RENAMED).map(([from, to]) => ({
-            path: from,
-            loader: ({ params }: LoaderFunctionArgs) =>
-              redirect(to === "methode" ? "/methode" : `/${params.league ?? ""}/${to}`),
-          })),
-        ],
-      },
-      {
-        id: SEASON_ROUTE,
-        path: ":league/:season",
-        loader: seasonLoader,
-        errorElement: <ErrorPage />,
-        children: [
-          ...seasonPages(),
+          { index: true, loader: homeLoader, element: <Loading /> },
+          // shared by the leagues: it compares their parameters
+          { path: "methode", loader: loadAllTeams, element: <MethodPage /> },
           {
-            path: "sources",
-            loader: ({ params }: LoaderFunctionArgs) => redirect(`/${params.league ?? ""}/sources`),
+            id: LEAGUE_ROUTE,
+            path: ":league",
+            loader: leagueLoader,
+            errorElement: <ErrorPage />,
+            children: [...seasonPages(), { path: "sources", element: <DataPage /> }],
+          },
+          {
+            id: SEASON_ROUTE,
+            path: ":league/:season",
+            loader: seasonLoader,
+            errorElement: <ErrorPage />,
+            children: [
+              ...seasonPages(),
+              {
+                path: "sources",
+                loader: ({ params }: LoaderFunctionArgs) => redirect(`/${params.league ?? ""}/sources`),
+              },
+            ],
           },
         ],
       },
     ],
-  },
-]);
+    { basename: import.meta.env.BASE_URL },
+  );

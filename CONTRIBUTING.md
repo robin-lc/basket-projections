@@ -9,7 +9,7 @@ Les données calculées sont commitées dans le dépôt : le site se lance sans 
 ```sh
 cd web
 npm ci
-npm run dev      # http://localhost:5173
+npm run dev      # http://localhost:5173/basket-projections/
 ```
 
 Il faut Node (version minimale : `engines` de `web/package.json`).
@@ -125,20 +125,20 @@ Les tests n'appellent jamais l'API LNB. Ils s'appuient sur une ligue fictive de 
 
 ## Site (`web/`)
 
-React, TypeScript strict, Vite, React Router et zod. Le routage se fait par `#`, pour fonctionner sur GitHub Pages sans réécriture d'URL.
+React, TypeScript strict, Vite, React Router et zod. Chaque page a sa propre adresse : le build (`vite.config.ts`) écrit un fichier HTML par page, avec son titre, sa description et son adresse canonique, plus `sitemap.xml` et un `404.html` qui renvoie toute autre adresse vers l'application (GitHub Pages ne réécrit pas les URL). Titres et descriptions : `web/src/app/seo.ts`. Le site est construit pour `https://robin-lc.github.io/basket-projections/` : une autre adresse se donne par `SITE_URL` au build.
 
-| Page        | Adresse         |
-| ----------- | --------------- |
-| Projections | `#/e1`          |
-| Elo         | `#/e1/elo`      |
-| Notes       | `#/e1/notes`    |
-| Absences    | `#/e1/absences` |
-| Sources     | `#/e1/sources`  |
-| Méthode     | `#/methode`     |
+| Page        | Adresse        |
+| ----------- | -------------- |
+| Projections | `/e1`          |
+| Elo         | `/e1/elo`      |
+| Notes       | `/e1/notes`    |
+| Absences    | `/e1/absences` |
+| Sources     | `/e1/sources`  |
+| Méthode     | `/methode`     |
 
-Remplacer `e1` par `e2` pour l'Élite 2. La page Méthode est commune aux deux ligues.
+Remplacer `e1` par `e2` pour l'Élite 2. Chaque club a sa page, Projections avec sa fiche : `/e1/equipe/le-mans`. Sur Elo, l'équipe choisie est dans `?equipe=le-mans`. La page Méthode est commune aux deux ligues.
 
-Une saison terminée a les mêmes pages sous son année de début, sauf Sources : `#/e1/2025`, `#/e1/2025/elo`... Ses fichiers sont dans `web/public/data/e1/2025/`, et `leagues.json` liste les saisons publiées de chaque ligue.
+Une saison terminée a les mêmes pages sous son année de début, sauf Sources : `/e1/2025`, `/e1/2025/elo`... Ses fichiers sont dans `web/public/data/e1/2025/`, et `leagues.json` liste les saisons publiées de chaque ligue.
 
 ## Vérifications et CI
 
