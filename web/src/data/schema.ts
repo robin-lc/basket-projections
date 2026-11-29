@@ -24,6 +24,8 @@ export const leagueSchema = z.object({
   de: z.string(),
   le: z.string(),
   labels: leagueLabelsSchema,
+  /** the seasons published (year they start in), the current one first; the others are finished and replayed */
+  seasons: z.tuple([z.number().int()], z.number().int()),
 });
 export const leaguesSchema = z.array(leagueSchema).nonempty();
 

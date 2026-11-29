@@ -53,7 +53,7 @@ const COLUMNS: readonly Column[] = [
   { key: "age", label: "Âge", numeric: true, get: (p) => p.age },
   { key: "height", label: "Taille", numeric: true, get: (p) => p.height_cm, format: (v) => `${v} cm` },
   { key: "nat", label: "Nationalité", numeric: false, get: (p) => p.nationality || null, clip: true },
-  { key: "min", label: "Min. 2026", numeric: true, get: fromRating("minutes_season") },
+  { key: "min", label: "Min. saison", numeric: true, get: fromRating("minutes_season") },
   {
     key: "fiab",
     label: "Fiabilité",
@@ -85,7 +85,7 @@ function Cell({ column, player }: { column: Column; player: Player }) {
 
 /** Joueurs: every player of the league with his ratings, filters and column sorting. */
 export function PlayersPage() {
-  const { league, roster } = useLeagueData();
+  const { league, roster, season, past } = useLeagueData();
   const [query, setQuery] = useState("");
   const [team, setTeam] = useState("");
   const [position, setPosition] = useState("");
@@ -93,11 +93,15 @@ export function PlayersPage() {
   const [sort, setSort] = useState<SortState<string>>({ key: "global", dir: -1 });
 
   const players = useMemo(() => {
-    const today = new Date();
-    return roster.teams.flatMap((t) =>
-      t.players.map((p): Player => ({ ...p, team: t.name, age: age(p.birth_date, today) })),
+    // a finished season: the age the players had when it ended
+    const day = past ? new Date(`${season + 1}-06-30`) : new Date();
+    const all = roster.teams.flatMap((t) =>
+      t.players.map((p): Player => ({ ...p, team: t.name, age: age(p.birth_date, day) })),
     );
-  }, [roster]);
+    // a player who changed teams during a replayed season is on both rosters: listed with the team he ended it in
+    const stayed = new Set(all.filter((p) => p.until === undefined).map((p) => p.id));
+    return all.filter((p) => p.until === undefined || !stayed.has(p.id));
+  }, [roster, season, past]);
   const rated = players.filter((p) => p.rating).length;
   const provisional = players.filter((p) => p.rating?.provisoire).length;
 
@@ -189,7 +193,7 @@ export function PlayersPage() {
           <tbody>
             {list.length ? (
               list.map((p) => (
-                <tr key={p.id}>
+                <tr key={`${p.team}-${p.id}`}>
                   {COLUMNS.map((c) => (
                     <Cell key={c.key} column={c} player={p} />
                   ))}

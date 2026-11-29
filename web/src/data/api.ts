@@ -12,6 +12,11 @@ export class UnknownLeagueError extends Error {
   override name = "UnknownLeagueError";
 }
 
+/** A season that leagues.json does not list for the league (a mistyped URL, or a season never replayed). */
+export class UnknownSeasonError extends Error {
+  override name = "UnknownSeasonError";
+}
+
 async function fetchParsed<S extends z.ZodType>(path: string, schema: S): Promise<z.infer<S>> {
   const response = await fetch(`${import.meta.env.BASE_URL}data/${path}`);
   if (!response.ok) throw new DataError(`data/${path} : HTTP ${response.status}`);
@@ -42,24 +47,36 @@ export interface LeagueData {
   /** every league, for the league switch */
   leagues: readonly League[];
   league: League;
+  /** year the season shown starts in */
+  season: number;
+  /** a finished season, replayed: not the current one */
+  past: boolean;
   roster: Roster;
   teams: TeamsFile;
   elo: EloFile;
 }
 
+/** The current season of a league: the first one of its list. */
+export const currentSeason = (league: League): number => league.seasons[0];
+
 export const loadLeagues = () => leaguesFile("leagues.json");
 
-/** Everything the pages of a league read. */
-export async function loadLeague(key: string): Promise<LeagueData> {
+/** Everything the pages of a league read, for its current season or for a finished one (`season`, as in the URL). */
+export async function loadLeague(key: string, season?: string): Promise<LeagueData> {
   const leagues = await loadLeagues();
   const league = leagues.find((l) => l.key === key);
   if (!league) throw new UnknownLeagueError(`Ligue inconnue : ${key}`);
+  const current = currentSeason(league);
+  const year = season === undefined ? current : Number(season);
+  if (!league.seasons.includes(year)) throw new UnknownSeasonError(`Saison inconnue : ${season ?? ""}`);
+  const past = year !== current;
+  const directory = past ? `${key}/${year}` : key;
   const [roster, teams, elo] = await Promise.all([
-    rosterFile(`${key}/roster.json`),
-    teamsFile(`${key}/teams.json`),
-    eloFile(`${key}/elo.json`),
+    rosterFile(`${directory}/roster.json`),
+    teamsFile(`${directory}/teams.json`),
+    eloFile(`${directory}/elo.json`),
   ]);
-  return { leagues, league, roster, teams, elo };
+  return { leagues, league, season: year, past, roster, teams, elo };
 }
 
 export interface LeagueTeams {

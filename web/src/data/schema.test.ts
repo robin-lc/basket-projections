@@ -8,19 +8,28 @@ const read = (path: string): unknown =>
 
 const leagues = leaguesSchema.parse(read("leagues.json"));
 
+/** [label, directory of its files] of every published season: the current one at the root of its league. */
+const seasons = leagues.flatMap((l) =>
+  l.seasons.map((year) => [`${l.key} ${year}`, year === l.seasons[0] ? l.key : `${l.key}/${year}`] as const),
+);
+
 describe("published data", () => {
   it("lists both leagues", () => {
     expect(leagues.map((l) => l.key).sort()).toEqual(["e1", "e2"]);
   });
 
-  describe.each(leagues.map((l) => l.key))("league %s", (key) => {
+  it("lists the seasons of a league from the current one back", () => {
+    for (const l of leagues) expect(l.seasons).toEqual([...l.seasons].sort((a, b) => b - a));
+  });
+
+  describe.each(seasons)("season %s", (_, directory) => {
     it("roster.json matches the schema", () => {
-      const result = rosterSchema.safeParse(read(`${key}/roster.json`));
+      const result = rosterSchema.safeParse(read(`${directory}/roster.json`));
       expect(result.error).toBeUndefined();
     });
 
     it("teams.json matches the schema, with a snapshot of every team at every journée", () => {
-      const result = teamsFileSchema.safeParse(read(`${key}/teams.json`));
+      const result = teamsFileSchema.safeParse(read(`${directory}/teams.json`));
       expect(result.error).toBeUndefined();
       const file = result.data;
       if (!file) return;
@@ -31,11 +40,11 @@ describe("published data", () => {
     });
 
     it("elo.json matches the schema, with the journées, the teams and the next games of teams.json", () => {
-      const result = eloFileSchema.safeParse(read(`${key}/elo.json`));
+      const result = eloFileSchema.safeParse(read(`${directory}/elo.json`));
       expect(result.error).toBeUndefined();
       const elo = result.data;
       if (!elo) return;
-      const file = teamsFileSchema.parse(read(`${key}/teams.json`));
+      const file = teamsFileSchema.parse(read(`${directory}/teams.json`));
       const pairs = (games: readonly { home: number; away: number }[]) => games.map((g) => [g.home, g.away]);
       expect(elo.history.map((s) => [s.journee, s.matches])).toEqual(file.history.map((s) => [s.journee, s.matches]));
       for (const [j, snap] of elo.history.entries()) {
