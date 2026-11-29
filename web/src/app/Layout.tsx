@@ -36,29 +36,34 @@ function usePagePath(): string {
     .join("/");
 }
 
+/** A page of a season: "/e1/2025" + "notes" -> "/e1/2025/notes", "/e1/2025" + "" -> "/e1/2025" (no trailing slash, which
+ * the menu links would not match). */
+const pageUrl = (season: string, page: string) => (page ? `${season}/${page}` : season);
+
 /** "/e1" for the current season of a league, "/e1/2025" for a finished one. */
 const seasonPath = (league: League, season: number) =>
   season === currentSeason(league) ? `/${league.key}` : `/${league.key}/${season}`;
 
-/**
- * League of the league pages linked from the menu: the current one, or on a shared page (Méthode)
- * the last one visited, so that "Joueurs" goes back to the league the reader came from.
- */
-function useMenuLeague(): League | undefined {
-  const leagues = useLeagues();
-  const { league } = useParams();
-  const current = leagues.find((l) => l.key === league);
-  const [last, setLast] = useState(current ?? leagues[0]);
-  if (current && current !== last) setLast(current); // state derived from the previous renders
-  return current ?? last;
+interface MenuContext {
+  league: League;
+  season: number;
 }
 
-/** The season shown, when it is one of the league's: the year of the address, the current season without one. */
-function useSeason(league: League | undefined): number | undefined {
-  const { league: key, season } = useParams();
-  if (!league || league.key !== key) return undefined;
-  const year = season === undefined ? currentSeason(league) : Number(season);
-  return league.seasons.includes(year) ? year : undefined;
+/**
+ * League and season of the menu: those of the address, or on a shared page (Méthode) the last ones visited, so that
+ * the menu stays the same there and its pages lead back to where the reader came from.
+ */
+function useMenuContext(): MenuContext | undefined {
+  const leagues = useLeagues();
+  const { league: key, season: year } = useParams();
+  const league = leagues.find((l) => l.key === key);
+  const season = league && (year === undefined ? currentSeason(league) : Number(year));
+  const current = league && season !== undefined && league.seasons.includes(season) ? { league, season } : undefined;
+  const first = leagues[0];
+  const [last, setLast] = useState(() => current ?? (first && { league: first, season: currentSeason(first) }));
+  // state derived from the previous renders
+  if (current && (current.league !== last?.league || current.season !== last.season)) setLast(current);
+  return current ?? last;
 }
 
 /** A menu link. `data-label` lets the CSS reserve the width of its bold (current) version: the menu never shifts. */
@@ -139,26 +144,29 @@ function useJourneeSearch(): string {
   return journee === null ? "" : `?${new URLSearchParams({ j: journee }).toString()}`;
 }
 
-/** The same page in the other leagues, in the season shown when they have it (their current one otherwise). */
-function LeagueSwitch({ current, season }: { current: League; season: number | undefined }) {
+/** The same page in another league, in the season shown when it has it (its current one otherwise). */
+function LeagueSwitch({ current, season }: { current: League; season: number }) {
   const leagues = useLeagues();
+  const navigate = useNavigate();
   const page = usePagePath();
   // in the order of leagues.json (engine/src/basket_engine/league.py)
   return (
-    <span className={styles.leagues}>
-      {leagues.map((l) =>
-        l.key === current.key ? (
-          <b key={l.key}>{l.name}</b>
-        ) : (
-          <NavLink
-            key={l.key}
-            to={`${seasonPath(l, season !== undefined && l.seasons.includes(season) ? season : currentSeason(l))}/${page}`}
-          >
-            {l.name}
-          </NavLink>
-        ),
-      )}
-    </span>
+    <select
+      className={`${styles.picker} ${styles.league}`}
+      aria-label="Ligue"
+      value={current.key}
+      onChange={(e) => {
+        const l = leagues.find((x) => x.key === e.target.value);
+        if (!l) return;
+        void navigate(pageUrl(seasonPath(l, l.seasons.includes(season) ? season : currentSeason(l)), page));
+      }}
+    >
+      {leagues.map((l) => (
+        <option key={l.key} value={l.key}>
+          {l.name}
+        </option>
+      ))}
+    </select>
   );
 }
 
@@ -169,13 +177,13 @@ function SeasonSwitch({ league, season }: { league: League; season: number }) {
   if (league.seasons.length < 2) return null;
   return (
     <select
-      className={styles.seasons}
+      className={styles.picker}
       aria-label="Saison"
       value={season}
       onChange={(e) => {
         const year = Number(e.target.value);
         const kept = LEAGUE_PAGES.some((p) => p.path === page && !(p.current && year !== currentSeason(league)));
-        void navigate(`${seasonPath(league, year)}/${kept ? page : ""}`);
+        void navigate(pageUrl(seasonPath(league, year), kept ? page : ""));
       }}
     >
       {league.seasons.map((year) => (
@@ -188,41 +196,42 @@ function SeasonSwitch({ league, season }: { league: League; season: number }) {
 }
 
 export function Layout() {
-  const league = useMenuLeague();
-  const { league: currentKey } = useParams();
-  const shown = league?.key === currentKey ? league : undefined;
-  const season = useSeason(shown);
-  const past = shown !== undefined && season !== undefined && season !== currentSeason(shown);
+  const menu = useMenuContext();
+  const shared = useParams().league === undefined;
+  const past = menu !== undefined && menu.season !== currentSeason(menu.league);
   const loading = useNavigation().state === "loading";
   const { nav, bar, onPick } = useIndicator();
   const journee = useJourneeSearch();
-  const base = league && (shown && season !== undefined ? seasonPath(shown, season) : `/${league.key}`);
+  const base = menu && seasonPath(menu.league, menu.season);
   return (
     <main className={styles.main} aria-busy={loading}>
       <nav ref={nav} className={styles.nav} aria-label="Pages">
+        {menu && (
+          <span className={styles.context}>
+            <LeagueSwitch current={menu.league} season={menu.season} />
+            <SeasonSwitch league={menu.league} season={menu.season} />
+            {past && (
+              <Link className={styles.past} to={`/${menu.league.key}`} title="Saison rejouée journée par journée">
+                terminée
+                <span className={styles.back}>
+                  {" · "}
+                  <u>{`revenir à ${seasonLong(currentSeason(menu.league))}`}</u>
+                </span>
+              </Link>
+            )}
+          </span>
+        )}
         {base !== undefined &&
           LEAGUE_PAGES.filter((p) => !(p.current && past)).map(({ path, label }) => (
-            <PageLink key={path} to={`${base}/${path}${shown ? journee : ""}`} end onPick={onPick}>
+            <PageLink key={path} to={`${pageUrl(base, path)}${shared ? "" : journee}`} end onPick={onPick}>
               {label}
             </PageLink>
           ))}
         <PageLink to="/methode" onPick={onPick}>
           Méthode
         </PageLink>
-        {shown && (
-          <span className={styles.switches}>
-            {season !== undefined && <SeasonSwitch league={shown} season={season} />}
-            <LeagueSwitch current={shown} season={season} />
-          </span>
-        )}
         <span ref={bar} className={styles.indicator} aria-hidden="true" />
       </nav>
-      {past && (
-        <p className={styles.past}>
-          <b>{`Saison ${seasonLong(season)} terminée`}</b>, rejouée journée par journée.{" "}
-          <Link to={`/${shown.key}`}>Saison en cours</Link>
-        </p>
-      )}
       <Outlet />
       {/* a new page opens at its top; back / forward restore the previous position */}
       <ScrollRestoration />

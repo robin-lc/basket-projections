@@ -78,56 +78,67 @@
   }
 }
 
-.switches {
-  margin-left: auto;
+/* league and season, then the pages: where the reader is, then what to look at */
+.context {
   display: flex;
-  align-items: baseline;
-  gap: 16px;
-  font-size: 13px;
+  align-items: center;
+  gap: 4px;
+  margin-right: 8px;
+  padding-right: 16px;
+  border-right: 1px solid var(--border);
 }
 
-/* reads as one of the menu's labels: no box, on the baseline of the league names */
-.seasons {
+/* reads as a label of the menu: no box until hovered */
+.picker {
   font: inherit;
   line-height: inherit;
   color: var(--text);
   background: transparent;
   border: 0;
   border-radius: 4px;
-  padding: 0;
+  padding: 2px 4px;
   cursor: pointer;
 }
 
-.seasons:hover {
+.picker:hover {
   background: var(--surface-2);
 }
 
-.seasons:focus {
+.picker:focus {
   outline: none;
 }
 
-.seasons:focus-visible {
+.picker:focus-visible {
   outline: 2px solid var(--muted);
   outline-offset: 2px;
 }
 
-.past {
-  margin: 0 0 16px;
-  padding: 8px 12px;
-  border: 1px solid color-mix(in oklab, var(--orange) 35%, var(--surface));
-  border-radius: 8px;
-  background: color-mix(in oklab, var(--orange) 12%, var(--surface));
-  color: var(--text);
-  font-size: 13px;
-}
-
-.leagues {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.leagues b {
-  color: var(--text);
+.league {
   font-weight: 600;
+}
+
+.nav a.past {
+  display: inline;
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--orange) 14%, var(--surface));
+  color: var(--bad-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nav a.past::after {
+  content: none;
+}
+
+.nav a.past u {
+  font-weight: 400;
+}
+
+/* narrow screens: the pill alone, so that the pages stay in view */
+@media (max-width: 600px) {
+  .back {
+    display: none;
+  }
 }
