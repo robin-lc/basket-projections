@@ -12,7 +12,7 @@
   align-items: center;
   gap: 16px;
   height: var(--nav-h);
-  margin: -24px -16px 16px;
+  margin: -24px -16px 0;
   padding: 0 16px;
   overflow-x: auto;
   white-space: nowrap;
