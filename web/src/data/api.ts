@@ -1,7 +1,7 @@
 /** Loads the engine's published JSON (public/data/) and validates it: the front's read-only database. */
 import type { z } from "zod";
-import { leaguesSchema, rosterSchema, teamsFileSchema } from "./schema";
-import type { League, Roster, TeamsFile } from "./schema";
+import { eloFileSchema, leaguesSchema, rosterSchema, teamsFileSchema } from "./schema";
+import type { EloFile, League, Roster, TeamsFile } from "./schema";
 
 export class DataError extends Error {
   override name = "DataError";
@@ -36,6 +36,7 @@ function cached<T>(loader: (path: string) => Promise<T>): (path: string) => Prom
 const leaguesFile = cached((path) => fetchParsed(path, leaguesSchema));
 const rosterFile = cached((path) => fetchParsed(path, rosterSchema));
 const teamsFile = cached((path) => fetchParsed(path, teamsFileSchema));
+const eloFile = cached((path) => fetchParsed(path, eloFileSchema));
 
 export interface LeagueData {
   /** every league, for the league switch */
@@ -43,6 +44,7 @@ export interface LeagueData {
   league: League;
   roster: Roster;
   teams: TeamsFile;
+  elo: EloFile;
 }
 
 export const loadLeagues = () => leaguesFile("leagues.json");
@@ -52,17 +54,30 @@ export async function loadLeague(key: string): Promise<LeagueData> {
   const leagues = await loadLeagues();
   const league = leagues.find((l) => l.key === key);
   if (!league) throw new UnknownLeagueError(`Ligue inconnue : ${key}`);
-  const [roster, teams] = await Promise.all([rosterFile(`${key}/roster.json`), teamsFile(`${key}/teams.json`)]);
-  return { leagues, league, roster, teams };
+  const [roster, teams, elo] = await Promise.all([
+    rosterFile(`${key}/roster.json`),
+    teamsFile(`${key}/teams.json`),
+    eloFile(`${key}/elo.json`),
+  ]);
+  return { leagues, league, roster, teams, elo };
 }
 
 export interface LeagueTeams {
   league: League;
   teams: TeamsFile;
+  elo: EloFile;
 }
 
-/** The projections of every league, in the order of leagues.json (the Méthode page compares them). */
+/** The projections and the Elo ratings of every league, in the order of leagues.json (the Méthode page compares them). */
 export async function loadAllTeams(): Promise<LeagueTeams[]> {
   const leagues = await loadLeagues();
-  return Promise.all(leagues.map(async (league) => ({ league, teams: await teamsFile(`${league.key}/teams.json`) })));
+  return Promise.all(
+    leagues.map(async (league) => {
+      const [teams, elo] = await Promise.all([
+        teamsFile(`${league.key}/teams.json`),
+        eloFile(`${league.key}/elo.json`),
+      ]);
+      return { league, teams, elo };
+    }),
+  );
 }

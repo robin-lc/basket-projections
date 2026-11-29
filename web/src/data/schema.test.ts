@@ -1,7 +1,7 @@
 // Contract check: the files published by the engine (public/data/) parse against the front's schemas.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { leaguesSchema, rosterSchema, teamsFileSchema } from "./schema";
+import { eloFileSchema, leaguesSchema, rosterSchema, teamsFileSchema } from "./schema";
 
 const read = (path: string): unknown =>
   JSON.parse(readFileSync(new URL(`../../public/data/${path}`, import.meta.url), "utf8"));
@@ -28,6 +28,22 @@ describe("published data", () => {
         expect(snap.journee).toBe(j);
         expect(Object.keys(snap.teams).sort()).toEqual(file.teams.map((t) => String(t.id)).sort());
       }
+    });
+
+    it("elo.json matches the schema, with the journées, the teams and the next games of teams.json", () => {
+      const result = eloFileSchema.safeParse(read(`${key}/elo.json`));
+      expect(result.error).toBeUndefined();
+      const elo = result.data;
+      if (!elo) return;
+      const file = teamsFileSchema.parse(read(`${key}/teams.json`));
+      const pairs = (games: readonly { home: number; away: number }[]) => games.map((g) => [g.home, g.away]);
+      expect(elo.history.map((s) => [s.journee, s.matches])).toEqual(file.history.map((s) => [s.journee, s.matches]));
+      for (const [j, snap] of elo.history.entries()) {
+        expect(Object.keys(snap.ratings).sort()).toEqual(file.teams.map((t) => String(t.id)).sort());
+        expect(pairs(snap.next)).toEqual(pairs(file.history[j]?.next ?? []));
+      }
+      expect(elo.backtest.games).toBe(file.calibration.games);
+      expect(elo.accuracy.games).toBe(file.accuracy.games);
     });
   });
 });

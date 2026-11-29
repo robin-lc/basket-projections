@@ -6,6 +6,7 @@ import styles from "./Layout.module.css";
 
 const LEAGUE_PAGES = [
   { path: "", label: "Projections" },
+  { path: "elo", label: "Elo" },
   { path: "notes", label: "Notes" },
   { path: "absences", label: "Absences" },
   { path: "sources", label: "Sources" },

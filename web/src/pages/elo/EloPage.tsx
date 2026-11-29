@@ -1,0 +1,312 @@
+import { useCallback, useMemo, useState } from "react";
+import { useSearchParams } from "react-router";
+import { useLeagueData } from "../../app/useLeagueData";
+import { SortHeader } from "../../components/SortHeader";
+import { Tile } from "../../components/Tile";
+import { TooltipProvider } from "../../components/Tooltip";
+import type { EloFile, TeamsFile } from "../../data/schema";
+import { num, pct, seasonLong, shortDate } from "../../lib/format";
+import { compareValues, nextSort } from "../../lib/sort";
+import type { SortState } from "../../lib/sort";
+import { JourneeBar } from "../teams/JourneeBar";
+import teamsStyles from "../teams/TeamsPage.module.css";
+import { EloChart } from "./EloChart";
+import { eloSnapshotAt, eloTrajectory, forecastsAt, rowsAt } from "./model";
+import type { EloRow, ForecastPair } from "./model";
+import styles from "./EloPage.module.css";
+
+type Key = "elo" | "record" | "step" | "season" | "model" | "gap";
+
+const NEWCOMER = { promoted: "Promu", relegated: "Relégué" } as const;
+
+const rounded = (x: number) => String(Math.round(x));
+const signedRound = (x: number) => `${Math.round(x) > 0 ? "+" : ""}${Math.round(x)}`;
+const brier = (x: number | null) => (x === null ? "—" : num(x, 3));
+
+function sortValue(row: EloRow, key: Key): number | null {
+  if (key === "record") return row.wins + row.losses ? row.wins / (row.wins + row.losses) : null;
+  return row[key];
+}
+
+function Change({ value }: { value: number | null }) {
+  if (value === null || Math.round(value) === 0) return <td className="num muted">—</td>;
+  return <td className={`num ${value > 0 ? "up" : "down"}`}>{signedRound(value)}</td>;
+}
+
+function Ranking({
+  rows,
+  selected,
+  onSelect,
+}: {
+  rows: readonly EloRow[];
+  selected: number;
+  onSelect: (id: number) => void;
+}) {
+  const [sort, setSort] = useState<SortState<Key>>({ key: "elo", dir: -1 });
+  const sorted = [...rows].sort((a, b) => compareValues(sortValue(a, sort.key), sortValue(b, sort.key), sort.dir));
+  const header = (key: Key, label: string, title: string) => (
+    <SortHeader
+      sortKey={key}
+      sort={sort}
+      numeric
+      title={title}
+      onSort={(k) => {
+        setSort(nextSort(sort, k, true));
+      }}
+    >
+      {label}
+    </SortHeader>
+  );
+  return (
+    <div className="card">
+      <table>
+        <thead>
+          <tr>
+            <th className="num">#</th>
+            <th>Équipe</th>
+            {header("record", "Bilan", "Victoires – défaites de la saison")}
+            {header("elo", "Elo", "Note Elo : 1500 = moyenne de la ligue")}
+            {header("step", "Journée", "Points gagnés ou perdus depuis la journée précédente")}
+            {header("season", "Saison", "Points gagnés ou perdus depuis le début de la saison")}
+            {header("model", "Modèle", "Force de l'équipe selon le modèle des projections, convertie en points Elo")}
+            {header("gap", "Écart", "Elo moins modèle : positif quand les résultats disent plus que l'effectif")}
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((row) => (
+            <tr
+              key={row.id}
+              className={`${styles.row ?? ""} ${row.id === selected ? (styles.selected ?? "") : ""}`}
+              onClick={() => {
+                onSelect(row.id);
+              }}
+            >
+              <td className="num muted">{row.rank}</td>
+              <td>
+                <button type="button" className={styles.pick} aria-pressed={row.id === selected}>
+                  {row.name}
+                </button>
+                {row.newcomer && <span className={`badge ${styles.newcomer ?? ""}`}>{NEWCOMER[row.newcomer]}</span>}
+              </td>
+              <td className="num">{`${row.wins} – ${row.losses}`}</td>
+              <td className="num">
+                <b>{rounded(row.elo)}</b>
+              </td>
+              <Change value={row.step} />
+              <Change value={row.season} />
+              <td className="num">{rounded(row.model)}</td>
+              <Change value={row.gap} />
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Outcome({ game }: { game: ForecastPair }) {
+  if (game.homeWon === null) return <td className="muted">à jouer</td>;
+  const right = (p: number) => p > 0.5 === game.homeWon;
+  const who = [right(game.elo) ? "Elo" : null, right(game.model) ? "modèle" : null].filter((x) => x !== null);
+  return (
+    <td>
+      {game.homeWon ? "Domicile" : "Extérieur"}
+      <span className="muted">{` · vu par ${who.length ? who.join(" et ") : "aucun des deux"}`}</span>
+    </td>
+  );
+}
+
+function Forecasts({
+  games,
+  journee,
+  name,
+}: {
+  games: readonly ForecastPair[];
+  journee: number;
+  name: (id: number) => string;
+}) {
+  if (!games.length) return null;
+  return (
+    <section>
+      <h2>{`Journée ${journee + 1} : les deux pronostics`}</h2>
+      <p className="note">
+        Chances de victoire de l'équipe à domicile, selon l'Elo et selon le modèle des projections.
+      </p>
+      <div className="card">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Domicile</th>
+              <th>Extérieur</th>
+              <th className="num">Elo</th>
+              <th className="num">Modèle</th>
+              <th className="num">Écart</th>
+              <th>Résultat</th>
+            </tr>
+          </thead>
+          <tbody>
+            {games.map((g) => (
+              <tr key={`${g.home}-${g.away}`}>
+                <td>{shortDate(g.time)}</td>
+                <td>{name(g.home)}</td>
+                <td>{name(g.away)}</td>
+                <td className="num">{pct(g.elo)}</td>
+                <td className="num">{pct(g.model)}</td>
+                <td className="num muted">{`${signedRound((g.elo - g.model) * 100)} pts`}</td>
+                <Outcome game={g} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function Scores({ file, elo }: { file: TeamsFile; elo: EloFile }) {
+  const seasons = elo.backtest.seasons.map(seasonLong).join(", ");
+  const past = `${elo.backtest.games} matchs rejoués (${seasons})`;
+  const now = elo.accuracy.games
+    ? `${elo.accuracy.games} matchs de la saison`
+    : "aucun match vérifiable pour l'instant";
+  return (
+    <section>
+      <h2>Qui prévoit le mieux ?</h2>
+      <p className="note">
+        Score de Brier : l'erreur moyenne des pronostics, 0 = parfait, 0,25 = pile ou face. Plus bas = meilleur. Donner
+        toujours à l'équipe à domicile son taux de victoire habituel fait {num(file.calibration.brier_home, 3)} sur les
+        saisons passées. Les deux sont jugés sur les mêmes matchs
+        {elo.backtest.held_out && file.calibration.held_out
+          ? ", chaque saison passée étant prévue avec des réglages faits sur les autres."
+          : "."}
+      </p>
+      <div className="tiles">
+        <Tile label="Elo · saisons passées" value={brier(elo.backtest.brier)} detail={past} />
+        <Tile label="Modèle · saisons passées" value={brier(file.calibration.brier)} detail={past} />
+        <Tile label="Elo · cette saison" value={brier(elo.accuracy.brier)} detail={now} />
+        <Tile label="Modèle · cette saison" value={brier(file.accuracy.brier)} detail={now} />
+      </div>
+    </section>
+  );
+}
+
+function Rules({ elo, cap, leagueName }: { elo: EloFile; cap: number; leagueName: string }) {
+  const { params } = elo;
+  return (
+    <section>
+      <h2>Les règles de cet Elo</h2>
+      <p className="note">
+        Après chaque match, le vainqueur prend des points au perdant, d'autant plus que le résultat était inattendu. Les
+        réglages sont ceux qui prévoient le mieux les saisons passées de {leagueName}.
+      </p>
+      <ul className={styles.params}>
+        <li>
+          {`K = ${params.k} : les points que rapporte la victoire la plus inattendue${params.margin ? `, pour ${elo.usual_margin} points d'écart au score` : ""}. Entre deux équipes de même niveau, c'est la moitié.`}
+        </li>
+        <li>{`Jouer à domicile vaut ${params.home} points.`}</li>
+        {params.margin && (
+          <li>
+            {`L'écart au score compte : une victoire de ${elo.usual_margin} points pèse le poids normal, une plus large davantage, sans dépasser celui d'une victoire de ${cap} points.`}
+          </li>
+        )}
+        <li>
+          {`D'une saison à l'autre, un club garde ${pct(params.carry)} de son écart à la moyenne (${elo.start}). Les notes partent toutes de ${elo.start} en ${seasonLong(elo.first_season)}.`}
+        </li>
+        <li>
+          {`Un promu démarre ${params.promoted} points sous la moyenne, un peu moins une fois la moyenne de la ligue ramenée à ${elo.start}.`}
+        </li>
+        {params.relegated !== null && <li>{`Un relégué démarre ${params.relegated} points au-dessus.`}</li>}
+      </ul>
+    </section>
+  );
+}
+
+/** Integer search param within [0, max], else `fallback`. */
+function intParam(value: string | null, max: number, fallback: number): number {
+  const n = value === null ? NaN : Number(value);
+  return Number.isInteger(n) && n >= 0 && n <= max ? n : fallback;
+}
+
+/** Elo: the teams rated from their results alone, next to the model of the projections (?j=, ?equipe=). */
+export function EloPage() {
+  const { league, teams: file, elo } = useLeagueData();
+  const [params, setParams] = useSearchParams();
+  const last = elo.history.length - 1;
+  const journee = intParam(params.get("j"), last, last);
+  const rows = useMemo(() => rowsAt(file, elo, journee), [file, elo, journee]);
+  const requested = Number(params.get("equipe"));
+  const selected = rows.find((r) => r.id === requested) ?? rows[0];
+
+  const update = useCallback(
+    (key: "j" | "equipe", value: number) => {
+      setParams(
+        (p) => {
+          const next = new URLSearchParams(p);
+          next.set(key, String(value));
+          return next;
+        },
+        { replace: true, preventScrollReset: true },
+      );
+    },
+    [setParams],
+  );
+  const onJournee = useCallback(
+    (j: number) => {
+      update("j", j);
+    },
+    [update],
+  );
+  const onSelect = useCallback(
+    (id: number) => {
+      update("equipe", id);
+    },
+    [update],
+  );
+  const name = useCallback((id: number) => file.teams.find((t) => t.id === id)?.name ?? String(id), [file]);
+  const others = useMemo(
+    () =>
+      file.teams
+        .filter((t) => t.id !== selected?.id)
+        .map((t) => elo.history.map((_, j) => eloSnapshotAt(elo, j).ratings[String(t.id)] ?? elo.start)),
+    [file, elo, selected?.id],
+  );
+
+  return (
+    <TooltipProvider>
+      <div className={teamsStyles.page}>
+        <title>{`Elo ${league.name}`}</title>
+        <header className={teamsStyles.head}>
+          <h1>{`Classement Elo ${league.de}`}</h1>
+          <JourneeBar file={file} journee={journee} onChange={onJournee} />
+        </header>
+
+        <section>
+          <h2>Classement</h2>
+          <p className="note">
+            Modèle = la force de l'équipe selon les projections, convertie en points Elo (même écart = mêmes chances de
+            victoire). Écart = Elo moins modèle. Cliquer sur une équipe pour voir sa courbe.
+          </p>
+          <Ranking rows={rows} selected={selected?.id ?? 0} onSelect={onSelect} />
+        </section>
+
+        {selected && (
+          <section>
+            <h2>{`${selected.name} : Elo et modèle, journée par journée`}</h2>
+            <EloChart
+              teamName={selected.name}
+              points={eloTrajectory(file, elo, selected.id)}
+              others={others}
+              mean={elo.start}
+              journee={journee}
+            />
+          </section>
+        )}
+
+        <Forecasts games={forecastsAt(file, elo, journee)} journee={journee} name={name} />
+        <Scores file={file} elo={elo} />
+        <Rules elo={elo} cap={file.method.margin_cap} leagueName={league.le} />
+      </div>
+    </TooltipProvider>
+  );
+}

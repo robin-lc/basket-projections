@@ -1,0 +1,54 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 18px;
+  margin-right: 6px;
+  vertical-align: 3px;
+  border-top: 2px solid var(--blue);
+}
+
+.legend i.lineModel {
+  border-top: 2px dashed var(--text-2);
+}
+
+.legend i.lineOther {
+  border-top: 2px solid var(--track);
+}
+
+.row {
+  cursor: pointer;
+}
+
+.selected {
+  background: color-mix(in oklab, var(--blue) 10%, transparent);
+}
+
+.pick {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.pick:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.newcomer {
+  margin-left: 8px;
+}
+
+.params {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: var(--text-2);
+}

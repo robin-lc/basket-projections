@@ -262,7 +262,55 @@ export const teamsFileSchema = z.object({
   ),
 });
 
+// ---------- elo.json: Elo ratings from the results alone (elo.py) ----------
+
+const eloSnapshotSchema = z.object({
+  journee: z.number().int(),
+  matches: z.number().int(),
+  /** by team id */
+  ratings: byKey(z.number()),
+  /** the games of the next journée, in the order of the same snapshot of teams.json */
+  next: z.array(z.object({ home: z.number().int(), away: z.number().int(), p_home: z.number() })),
+});
+
+export const eloFileSchema = z.object({
+  /** mean rating of the league */
+  start: z.number(),
+  /** rating gap that multiplies the odds of a win by 10 */
+  scale: z.number(),
+  params: z.object({
+    k: z.number(),
+    /** home advantage, in rating points */
+    home: z.number(),
+    /** share of its gap to the mean a club keeps from a season to the next */
+    carry: z.number(),
+    /** points below the mean a club new to the league starts at */
+    promoted: z.number(),
+    /** points above the mean a club coming down from the league above starts at; null: no league above */
+    relegated: z.number().nullable(),
+    /** a larger win moves the ratings more */
+    margin: z.boolean(),
+  }),
+  /** points: the win that moves the ratings by K when the margin counts */
+  usual_margin: z.number().int(),
+  /** the ratings start level at the beginning of this season */
+  first_season: z.number().int(),
+  /** the past seasons forecast game by game: the ones of teams.json's calibration */
+  backtest: z.object({
+    seasons: z.array(z.number().int()),
+    games: z.number().int(),
+    brier: z.number(),
+    held_out: z.boolean(),
+  }),
+  /** the next-journée forecasts of the season against the real results, as teams.json's accuracy */
+  accuracy: z.object({ games: z.number().int(), brier: z.number().nullable() }),
+  /** by team id: the clubs that were not in the league last season */
+  newcomers: byKey(z.enum(["promoted", "relegated"])),
+  history: z.array(eloSnapshotSchema).nonempty(),
+});
+
 export type Zone = z.infer<typeof zoneSchema>;
+export type EloFile = z.infer<typeof eloFileSchema>;
 export type League = z.infer<typeof leagueSchema>;
 export type Rating = z.infer<typeof ratingSchema>;
 export type Roster = z.infer<typeof rosterSchema>;

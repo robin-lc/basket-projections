@@ -3,6 +3,7 @@ import type { LoaderFunctionArgs } from "react-router";
 import { DataError, loadAllTeams, loadLeague, loadLeagues } from "../data/api";
 import { AbsentsPage } from "../pages/absents/AbsentsPage";
 import { DataPage } from "../pages/data/DataPage";
+import { EloPage } from "../pages/elo/EloPage";
 import { MethodPage } from "../pages/method/MethodPage";
 import { PlayersPage } from "../pages/players/PlayersPage";
 import { TeamsPage } from "../pages/teams/TeamsPage";
@@ -43,6 +44,7 @@ export const router = createHashRouter([
         children: [
           { index: true, element: <TeamsPage /> },
           { path: "notes", element: <PlayersPage /> },
+          { path: "elo", element: <EloPage /> },
           { path: "absences", element: <AbsentsPage /> },
           { path: "sources", element: <DataPage /> },
           ...Object.entries(RENAMED).map(([from, to]) => ({
