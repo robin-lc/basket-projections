@@ -1,22 +1,39 @@
 /* Design tokens and the elements shared by every page (tables, filters, tiles, badges). */
 :root {
-  color-scheme: light;
+  /* the system's theme, unless the reader picked one (data-theme, set by ThemeToggle) */
+  color-scheme: light dark;
   --nav-h: 48px;
   /* height of the bottom tab bar on phones (Layout.module.css) */
   --tabs-h: 52px;
-  --surface: #fcfcfb;
-  --surface-2: #f3f2ef;
-  --border: #e2e1dc;
-  --text: #0b0b0b;
-  --text-2: #52514e;
-  --muted: #8a8984;
-  --blue: #2a78d6;
-  --orange: #eb6834;
-  --red: #e34948;
-  --track: #e8e7e3;
-  --good: #0ca30c;
-  --good-text: #087a08;
-  --bad-text: #c23b3a;
+  /* dark: a soft slate rather than black, colors a little lighter to keep their contrast */
+  --surface: light-dark(#fcfcfb, #24272d);
+  --surface-2: light-dark(#f3f2ef, #2d3037);
+  --border: light-dark(#e2e1dc, #3b3f47);
+  --text: light-dark(#0b0b0b, #e9e7e2);
+  --text-2: light-dark(#52514e, #b4b1aa);
+  --muted: light-dark(#8a8984, #868580);
+  --blue: light-dark(#2a78d6, #6ba6ec);
+  --orange: light-dark(#eb6834, #f0895c);
+  --red: light-dark(#e34948, #ee7471);
+  --track: light-dark(#e8e7e3, #3a3e46);
+  --good: light-dark(#0ca30c, #4dbf57);
+  --good-text: light-dark(#087a08, #7fd486);
+  --bad-text: light-dark(#c23b3a, #f2948f);
+  --shadow: light-dark(rgb(0 0 0 / 15%), rgb(0 0 0 / 40%));
+  /* final standing bands (Evolution.tsx): blues for the top of the table, neutral mid-table, red at the bottom */
+  --band-promotion: light-dark(#3d6aa6, #4f7fbf);
+  --band-playoffs: light-dark(#6f9fdc, #6a95cc);
+  --band-playin: light-dark(#b3cdee, #3f5675);
+  --band-middle: light-dark(#ebe9e4, #393c43);
+  --band-relegation: light-dark(#e9918c, #b9625e);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 * {

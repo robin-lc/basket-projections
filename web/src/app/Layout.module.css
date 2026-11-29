@@ -146,12 +146,32 @@
 .nav a.github {
   flex-direction: row;
   align-items: center;
-  margin-left: auto;
   padding-bottom: 0;
 }
 
 .nav a.github::after {
   content: none;
+}
+
+.theme {
+  display: inline-flex;
+  margin-left: auto;
+  padding: 6px;
+  color: var(--text-2);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.theme:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.theme:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
 }
 
 /* the pages: in the menu row on wide screens, a tab bar at the bottom of the window on phones */

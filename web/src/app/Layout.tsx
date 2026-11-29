@@ -13,6 +13,7 @@ import {
 import { currentSeason } from "../data/api";
 import type { League } from "../data/schema";
 import { seasonLong } from "../lib/format";
+import { ThemeToggle } from "../components/ThemeToggle";
 import { menuPage, pageUrl, seasonPath } from "./paths";
 import { useLeagues } from "./useLeagueData";
 import styles from "./Layout.module.css";
@@ -241,6 +242,7 @@ export function Layout() {
           </PageLink>
           <span ref={bar} className={styles.indicator} aria-hidden="true" />
         </div>
+        <ThemeToggle className={styles.theme} />
         <a
           className={styles.github}
           href="https://github.com/robin-lc/basket-projections"

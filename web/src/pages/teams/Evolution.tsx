@@ -29,13 +29,13 @@ const LABEL_GAP = 13;
 /** below this, a band gets no end label */
 const LABEL_MIN = 0.01;
 
-/** Diverging: blues for the top of the table, neutral gray mid-table, red at the bottom. */
+/** Diverging, from the theme (base.css): blues for the top of the table, neutral gray mid-table, red at the bottom. */
 const COLORS: Record<Outcome, string> = {
-  promotion: "#3d6aa6",
-  playoffs: "#6f9fdc",
-  playin: "#b3cdee",
-  middle: "#ebe9e4",
-  relegation: "#e9918c",
+  promotion: "var(--band-promotion)",
+  playoffs: "var(--band-playoffs)",
+  playin: "var(--band-playin)",
+  middle: "var(--band-middle)",
+  relegation: "var(--band-relegation)",
 };
 
 function bandsOf(file: TeamsFile, league: League): Band[] {
