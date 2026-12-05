@@ -891,7 +891,7 @@
   {
    "journee": 12,
    "time": "2026-12-03T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1880,
    "away": 1877,
    "venue": "Centre Omnisports - Salle Jean Fourré"
@@ -899,7 +899,7 @@
   {
    "journee": 12,
    "time": "2026-12-04T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1879,
    "away": 1882,
    "venue": "Complexe Sportif Jean Degros"
@@ -907,7 +907,7 @@
   {
    "journee": 12,
    "time": "2026-12-04T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1890,
    "away": 1875,
    "venue": "Kindarena"
@@ -915,7 +915,7 @@
   {
    "journee": 12,
    "time": "2026-12-04T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1883,
    "away": 1887,
    "venue": "Salle Gaston Neveur"
@@ -923,7 +923,7 @@
   {
    "journee": 12,
    "time": "2026-12-04T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1886,
    "away": 1884,
    "venue": "La Trocardière"
@@ -931,7 +931,7 @@
   {
    "journee": 12,
    "time": "2026-12-04T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1878,
    "away": 1889,
    "venue": "Palais des Sports Pierre de Coubertin"
@@ -939,7 +939,7 @@
   {
    "journee": 12,
    "time": "2026-12-04T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1891,
    "away": 1874,
    "venue": "Arena Saint-Etienne Métropole"
@@ -947,7 +947,7 @@
   {
    "journee": 12,
    "time": "2026-12-04T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1893,
    "away": 1881,
    "venue": "Palais des Sports Pierre Coulon"
@@ -1396,6 +1396,14 @@
    "journee": 18,
    "time": "2027-01-08T19:00:00.000Z",
    "status": "SCHEDULED",
+   "home": 1930,
+   "away": 1874,
+   "venue": "Halle des Sports Parsemain"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-08T19:00:00.000Z",
+   "status": "SCHEDULED",
    "home": 1889,
    "away": 1875,
    "venue": "Kostum Park - A nous la vie"
@@ -1431,14 +1439,6 @@
    "home": 1885,
    "away": 1876,
    "venue": "Palais des Sports Marcel Cerdan"
-  },
-  {
-   "journee": 18,
-   "time": "2027-04-30T18:30:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1930,
-   "away": 1874,
-   "venue": "Halle des Sports Parsemain"
   },
   {
    "journee": 19,
@@ -1484,14 +1484,6 @@
    "journee": 19,
    "time": "2027-01-15T19:00:00.000Z",
    "status": "SCHEDULED",
-   "home": 1888,
-   "away": 1874,
-   "venue": "Salle Saint-Eloi"
-  },
-  {
-   "journee": 19,
-   "time": "2027-01-15T19:00:00.000Z",
-   "status": "SCHEDULED",
    "home": 1878,
    "away": 1877,
    "venue": "Palais des Sports Pierre de Coubertin"
@@ -1503,6 +1495,14 @@
    "home": 1881,
    "away": 1884,
    "venue": "Espace Sport La Forêt"
+  },
+  {
+   "journee": 19,
+   "time": "2027-01-15T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1888,
+   "away": 1874,
+   "venue": "Salle Saint-Eloi"
   },
   {
    "journee": 19,
@@ -1612,14 +1612,6 @@
    "journee": 21,
    "time": "2027-01-29T19:00:00.000Z",
    "status": "SCHEDULED",
-   "home": 1884,
-   "away": 1882,
-   "venue": "Docks Océane"
-  },
-  {
-   "journee": 21,
-   "time": "2027-01-29T19:00:00.000Z",
-   "status": "SCHEDULED",
    "home": 1886,
    "away": 1874,
    "venue": "La Trocardière"
@@ -1647,6 +1639,14 @@
    "home": 1888,
    "away": 1885,
    "venue": "Salle Saint-Eloi"
+  },
+  {
+   "journee": 21,
+   "time": "2027-01-29T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1884,
+   "away": 1882,
+   "venue": "Docks Océane"
   },
   {
    "journee": 21,
@@ -2290,6 +2290,14 @@
   },
   {
    "journee": 29,
+   "time": "2027-03-26T19:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1876,
+   "away": 1890,
+   "venue": "Le Jeu de Paume"
+  },
+  {
+   "journee": 29,
    "time": "2027-03-26T19:30:00.000Z",
    "status": "SCHEDULED",
    "home": 1881,
@@ -2303,14 +2311,6 @@
    "home": 1885,
    "away": 1875,
    "venue": "Palais des Sports Marcel Cerdan"
-  },
-  {
-   "journee": 29,
-   "time": "2027-03-27T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1876,
-   "away": 1890,
-   "venue": "Le Jeu de Paume"
   },
   {
    "journee": 29,
@@ -2802,14 +2802,6 @@
   },
   {
    "journee": 36,
-   "time": "2027-01-08T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1874,
-   "away": 1930,
-   "venue": "Halle Marlioz"
-  },
-  {
-   "journee": 36,
    "time": "2027-04-30T18:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1880,
@@ -2871,6 +2863,14 @@
    "home": 1891,
    "away": 1886,
    "venue": "Arena Saint-Etienne Métropole"
+  },
+  {
+   "journee": 36,
+   "time": "2027-04-30T18:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1874,
+   "away": 1930,
+   "venue": "Halle Marlioz"
   },
   {
    "journee": 36,

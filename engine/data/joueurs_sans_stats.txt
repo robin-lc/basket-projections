@@ -1,6 +1,6 @@
 Joueurs d'Élite 2 2026/2027 sans note
 =====================================
-19 joueurs sur 274, dont 2 dans la rotation de leur équipe [rotation].
+19 joueurs sur 279, dont 1 dans la rotation de leur équipe [rotation].
 Seuil : 100 minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; ligues au coefficient provisoire comptées à moitié) + saison en cours.
 Ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.
 
@@ -8,8 +8,7 @@ Ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent
 --------------------------------------------------
 
 Caen
-  - Adrien Roman-Charmois (France) [rotation]
-  - Mathias M'Madi (France) [rotation] — dernier club : BC Orchies (NM1) (2025-26)
+  - Adrien Roman-Charmois (France)
 
 Fos-sur-Mer
   - Melvyn Da Silva (France) — dernier club : Etoile Charleville-Mezieres (NM1) (2025-26)
@@ -42,6 +41,9 @@ Orléans
 
 Rouen
   - Chris Mpaka (Congo, Democratic Republic of the) — dernier club : Tarleton State University (NCAA I) (2024-26)
+
+SCABB Saint-Étienne-Métropole
+  - Marquis Wright (United States of America) [rotation] — dernier club : OGM Ormanspor (Turquie-D2) puis Gigantes de San Francisco (République Dominicaine) puis  Club Rafael Barias (République Dominicaine.-Torneo Basker San Pedro) (2025-26)
 
 Vichy
   - Arouna Sakho (France) — dernier club : C Chartres (NM1) (2025-26)

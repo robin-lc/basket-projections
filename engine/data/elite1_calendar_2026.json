@@ -580,14 +580,6 @@
    "journee": 10,
    "time": "2026-12-05T17:00:00.000Z",
    "status": "SCHEDULED",
-   "home": 1863,
-   "away": 1860,
-   "venue": "Stade des Flandres"
-  },
-  {
-   "journee": 10,
-   "time": "2026-12-05T17:00:00.000Z",
-   "status": "SCHEDULED",
    "home": 1892,
    "away": 1869,
    "venue": "Palais des Sports Pierre Ratte"
@@ -607,6 +599,14 @@
    "home": 1864,
    "away": 1872,
    "venue": "Antares"
+  },
+  {
+   "journee": 10,
+   "time": "2026-12-05T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1863,
+   "away": 1860,
+   "venue": "Stade des Flandres"
   },
   {
    "journee": 10,
@@ -834,6 +834,14 @@
   },
   {
    "journee": 14,
+   "time": "2026-12-26T16:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1873,
+   "away": 1868,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 14,
    "time": "2026-12-26T17:30:00.000Z",
    "status": "SCHEDULED",
    "home": 1870,
@@ -842,39 +850,7 @@
   },
   {
    "journee": 14,
-   "time": "2026-12-27T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1858,
-   "away": 1869,
-   "venue": "Le Palio"
-  },
-  {
-   "journee": 14,
-   "time": "2026-12-27T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1859,
-   "away": 1865,
-   "venue": "Ekinox"
-  },
-  {
-   "journee": 14,
-   "time": "2026-12-27T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1863,
-   "away": 1871,
-   "venue": "Stade des Flandres"
-  },
-  {
-   "journee": 14,
-   "time": "2026-12-27T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1864,
-   "away": 1861,
-   "venue": "Antares"
-  },
-  {
-   "journee": 14,
-   "time": "2026-12-27T19:00:00.000Z",
+   "time": "2026-12-26T17:30:00.000Z",
    "status": "SCHEDULED",
    "home": 1872,
    "away": 1860,
@@ -882,39 +858,47 @@
   },
   {
    "journee": 14,
-   "time": "2026-12-27T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1873,
-   "away": 1868,
-   "venue": "Rhénus Sport"
-  },
-  {
-   "journee": 14,
-   "time": "2026-12-27T19:00:00.000Z",
+   "time": "2026-12-26T19:30:00.000Z",
    "status": "SCHEDULED",
    "home": 1866,
    "away": 1862,
    "venue": "Astroballe"
   },
   {
-   "journee": 15,
-   "time": "2027-01-09T19:00:00.000Z",
+   "journee": 14,
+   "time": "2026-12-27T15:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1858,
-   "away": 1866,
+   "away": 1869,
    "venue": "Le Palio"
   },
   {
-   "journee": 15,
-   "time": "2027-01-09T19:00:00.000Z",
+   "journee": 14,
+   "time": "2026-12-27T15:00:00.000Z",
    "status": "SCHEDULED",
-   "home": 1861,
-   "away": 1872,
-   "venue": "La Meilleraie"
+   "home": 1863,
+   "away": 1871,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 14,
+   "time": "2026-12-27T15:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1859,
+   "away": 1865,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 14,
+   "time": "2026-12-27T17:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1864,
+   "away": 1861,
+   "venue": "Antares"
   },
   {
    "journee": 15,
-   "time": "2027-01-09T19:00:00.000Z",
+   "time": "2027-01-08T19:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1862,
    "away": 1860,
@@ -922,7 +906,7 @@
   },
   {
    "journee": 15,
-   "time": "2027-01-09T19:00:00.000Z",
+   "time": "2027-01-09T17:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1865,
    "away": 1873,
@@ -930,7 +914,7 @@
   },
   {
    "journee": 15,
-   "time": "2027-01-09T19:00:00.000Z",
+   "time": "2027-01-09T17:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1892,
    "away": 1863,
@@ -938,7 +922,7 @@
   },
   {
    "journee": 15,
-   "time": "2027-01-09T19:00:00.000Z",
+   "time": "2027-01-09T17:30:00.000Z",
    "status": "SCHEDULED",
    "home": 1868,
    "away": 1864,
@@ -946,23 +930,39 @@
   },
   {
    "journee": 15,
-   "time": "2027-01-09T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1869,
-   "away": 1870,
-   "venue": "Palais des Sports Maurice Thorez"
-  },
-  {
-   "journee": 15,
-   "time": "2027-01-09T19:00:00.000Z",
+   "time": "2027-01-09T17:30:00.000Z",
    "status": "SCHEDULED",
    "home": 1871,
    "away": 1859,
    "venue": "Palais des Sports de Pau"
   },
   {
+   "journee": 15,
+   "time": "2027-01-09T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1861,
+   "away": 1872,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 15,
+   "time": "2027-01-10T15:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1858,
+   "away": 1866,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 15,
+   "time": "2027-01-10T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1869,
+   "away": 1870,
+   "venue": "Palais des Sports Maurice Thorez"
+  },
+  {
    "journee": 16,
-   "time": "2027-01-16T19:00:00.000Z",
+   "time": "2027-01-15T19:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1860,
    "away": 1863,
@@ -970,15 +970,7 @@
   },
   {
    "journee": 16,
-   "time": "2027-01-16T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1861,
-   "away": 1868,
-   "venue": "La Meilleraie"
-  },
-  {
-   "journee": 16,
-   "time": "2027-01-16T19:00:00.000Z",
+   "time": "2027-01-16T17:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1864,
    "away": 1892,
@@ -986,15 +978,31 @@
   },
   {
    "journee": 16,
-   "time": "2027-01-16T19:00:00.000Z",
+   "time": "2027-01-16T17:00:00.000Z",
    "status": "SCHEDULED",
-   "home": 1865,
-   "away": 1862,
-   "venue": "Palais des Sports de Beaublanc"
+   "home": 1871,
+   "away": 1869,
+   "venue": "Palais des Sports de Pau"
   },
   {
    "journee": 16,
-   "time": "2027-01-16T19:00:00.000Z",
+   "time": "2027-01-16T17:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1861,
+   "away": 1868,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 16,
+   "time": "2027-01-16T17:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1873,
+   "away": 1859,
+   "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 16,
+   "time": "2027-01-16T19:30:00.000Z",
    "status": "SCHEDULED",
    "home": 1870,
    "away": 1866,
@@ -1002,15 +1010,7 @@
   },
   {
    "journee": 16,
-   "time": "2027-01-16T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1871,
-   "away": 1869,
-   "venue": "Palais des Sports de Pau"
-  },
-  {
-   "journee": 16,
-   "time": "2027-01-16T19:00:00.000Z",
+   "time": "2027-01-17T15:30:00.000Z",
    "status": "SCHEDULED",
    "home": 1872,
    "away": 1858,
@@ -1018,47 +1018,15 @@
   },
   {
    "journee": 16,
-   "time": "2027-01-16T19:00:00.000Z",
+   "time": "2027-01-17T18:00:00.000Z",
    "status": "SCHEDULED",
-   "home": 1873,
-   "away": 1859,
-   "venue": "Rhénus Sport"
+   "home": 1865,
+   "away": 1862,
+   "venue": "Palais des Sports de Beaublanc"
   },
   {
    "journee": 17,
-   "time": "2027-01-23T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1859,
-   "away": 1861,
-   "venue": "Ekinox"
-  },
-  {
-   "journee": 17,
-   "time": "2027-01-23T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1862,
-   "away": 1870,
-   "venue": "Palais des Sports J.M. Geoffroy"
-  },
-  {
-   "journee": 17,
-   "time": "2027-01-23T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1863,
-   "away": 1865,
-   "venue": "Stade des Flandres"
-  },
-  {
-   "journee": 17,
-   "time": "2027-01-23T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1864,
-   "away": 1858,
-   "venue": "Antares"
-  },
-  {
-   "journee": 17,
-   "time": "2027-01-23T19:00:00.000Z",
+   "time": "2027-01-22T19:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1892,
    "away": 1871,
@@ -1066,7 +1034,7 @@
   },
   {
    "journee": 17,
-   "time": "2027-01-23T19:00:00.000Z",
+   "time": "2027-01-23T17:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1868,
    "away": 1860,
@@ -1074,7 +1042,7 @@
   },
   {
    "journee": 17,
-   "time": "2027-01-23T19:00:00.000Z",
+   "time": "2027-01-23T17:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1869,
    "away": 1872,
@@ -1082,55 +1050,47 @@
   },
   {
    "journee": 17,
-   "time": "2027-01-23T19:00:00.000Z",
+   "time": "2027-01-23T17:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1859,
+   "away": 1861,
+   "venue": "Ekinox"
+  },
+  {
+   "journee": 17,
+   "time": "2027-01-23T17:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1864,
+   "away": 1858,
+   "venue": "Antares"
+  },
+  {
+   "journee": 17,
+   "time": "2027-01-23T19:30:00.000Z",
    "status": "SCHEDULED",
    "home": 1866,
    "away": 1873,
    "venue": "Astroballe"
   },
   {
-   "journee": 18,
-   "time": "2027-01-30T19:00:00.000Z",
+   "journee": 17,
+   "time": "2027-01-24T15:30:00.000Z",
    "status": "SCHEDULED",
-   "home": 1858,
+   "home": 1863,
+   "away": 1865,
+   "venue": "Stade des Flandres"
+  },
+  {
+   "journee": 17,
+   "time": "2027-01-24T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1862,
    "away": 1870,
-   "venue": "Le Palio"
+   "venue": "Palais des Sports J.M. Geoffroy"
   },
   {
    "journee": 18,
-   "time": "2027-01-30T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1859,
-   "away": 1866,
-   "venue": "Ekinox"
-  },
-  {
-   "journee": 18,
-   "time": "2027-01-30T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1860,
-   "away": 1869,
-   "venue": "Le Colisée"
-  },
-  {
-   "journee": 18,
-   "time": "2027-01-30T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1861,
-   "away": 1863,
-   "venue": "La Meilleraie"
-  },
-  {
-   "journee": 18,
-   "time": "2027-01-30T19:00:00.000Z",
-   "status": "SCHEDULED",
-   "home": 1865,
-   "away": 1868,
-   "venue": "Palais des Sports de Beaublanc"
-  },
-  {
-   "journee": 18,
-   "time": "2027-01-30T19:00:00.000Z",
+   "time": "2027-01-29T19:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1871,
    "away": 1864,
@@ -1138,7 +1098,15 @@
   },
   {
    "journee": 18,
-   "time": "2027-01-30T19:00:00.000Z",
+   "time": "2027-01-30T17:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1865,
+   "away": 1868,
+   "venue": "Palais des Sports de Beaublanc"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-30T17:00:00.000Z",
    "status": "SCHEDULED",
    "home": 1872,
    "away": 1862,
@@ -1146,11 +1114,43 @@
   },
   {
    "journee": 18,
-   "time": "2027-01-30T19:00:00.000Z",
+   "time": "2027-01-30T17:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1861,
+   "away": 1863,
+   "venue": "La Meilleraie"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-30T17:30:00.000Z",
    "status": "SCHEDULED",
    "home": 1873,
    "away": 1892,
    "venue": "Rhénus Sport"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-30T19:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1860,
+   "away": 1869,
+   "venue": "Le Colisée"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-31T15:30:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1858,
+   "away": 1870,
+   "venue": "Le Palio"
+  },
+  {
+   "journee": 18,
+   "time": "2027-01-31T18:00:00.000Z",
+   "status": "SCHEDULED",
+   "home": 1859,
+   "away": 1866,
+   "venue": "Ekinox"
   },
   {
    "journee": 19,
