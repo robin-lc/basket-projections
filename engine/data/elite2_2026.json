@@ -20,7 +20,7 @@
           "rating": {
             "global": 51,
             "tir": 62,
-            "creation": 46,
+            "creation": 47,
             "rebond": 64,
             "defense": 30,
             "minutes_season": 290,
@@ -52,7 +52,7 @@
           "nationality": "France",
           "since": "2026-09-08",
           "rating": {
-            "global": 17,
+            "global": 18,
             "tir": 9,
             "creation": 86,
             "rebond": 21,
@@ -86,7 +86,7 @@
           "nationality": "Senegal",
           "since": "2026-09-08",
           "rating": {
-            "global": 22,
+            "global": 23,
             "tir": 2,
             "creation": 54,
             "rebond": 92,
@@ -118,7 +118,7 @@
           "nationality": "France",
           "since": "2026-09-08",
           "rating": {
-            "global": 34,
+            "global": 33,
             "tir": 24,
             "creation": 27,
             "rebond": 67,
@@ -185,7 +185,7 @@
             "tir": 78,
             "creation": 12,
             "rebond": 84,
-            "defense": 48,
+            "defense": 47,
             "minutes_season": 266,
             "fiabilite": 0.52,
             "provisoire": false
@@ -250,7 +250,7 @@
             "tir": 94,
             "creation": 16,
             "rebond": 50,
-            "defense": 33,
+            "defense": 32,
             "minutes_season": 243,
             "fiabilite": 0.81,
             "provisoire": false
@@ -317,7 +317,7 @@
           "since": "2026-09-08",
           "rating": {
             "global": 14,
-            "tir": 10,
+            "tir": 11,
             "creation": 56,
             "rebond": 61,
             "defense": 51,
@@ -352,7 +352,7 @@
           "nationality": "France",
           "since": "2026-09-08",
           "rating": {
-            "global": 37,
+            "global": 36,
             "tir": 39,
             "creation": 48,
             "rebond": 26,
@@ -392,7 +392,7 @@
             "tir": 50,
             "creation": 91,
             "rebond": 31,
-            "defense": 56,
+            "defense": 57,
             "minutes_season": 213,
             "fiabilite": 0.69,
             "provisoire": false
@@ -495,7 +495,7 @@
             "global": 48,
             "tir": 64,
             "creation": 83,
-            "rebond": 6,
+            "rebond": 5,
             "defense": 5,
             "minutes_season": 88,
             "fiabilite": 0.56,
@@ -524,7 +524,7 @@
           "nationality": "France",
           "since": "2026-07-01",
           "rating": {
-            "global": 16,
+            "global": 17,
             "tir": 17,
             "creation": 83,
             "rebond": 7,
@@ -563,7 +563,7 @@
           "nationality": "Croatia",
           "since": "2026-09-07",
           "rating": {
-            "global": 81,
+            "global": 80,
             "tir": 86,
             "creation": 50,
             "rebond": 84,
@@ -630,7 +630,7 @@
           "since": "2026-09-07",
           "rating": {
             "global": 82,
-            "tir": 73,
+            "tir": 72,
             "creation": 24,
             "rebond": 90,
             "defense": 60,
@@ -664,7 +664,7 @@
             "tir": 66,
             "creation": 43,
             "rebond": 40,
-            "defense": 46,
+            "defense": 45,
             "minutes_season": 330,
             "fiabilite": 0.57,
             "provisoire": false
@@ -695,7 +695,7 @@
             "tir": 4,
             "creation": 78,
             "rebond": 1,
-            "defense": 36,
+            "defense": 34,
             "minutes_season": 144,
             "fiabilite": 0.84,
             "provisoire": false
@@ -731,7 +731,7 @@
             "tir": 79,
             "creation": 93,
             "rebond": 40,
-            "defense": 74,
+            "defense": 73,
             "minutes_season": 360,
             "fiabilite": 0.95,
             "provisoire": false
@@ -831,7 +831,7 @@
           "rating": {
             "global": 71,
             "tir": 65,
-            "creation": 90,
+            "creation": 89,
             "rebond": 15,
             "defense": 83,
             "minutes_season": 348,
@@ -897,11 +897,11 @@
           "nationality": "France",
           "since": "2026-09-07",
           "rating": {
-            "global": 43,
+            "global": 42,
             "tir": 61,
             "creation": 0,
             "rebond": 68,
-            "defense": 40,
+            "defense": 39,
             "minutes_season": 120,
             "fiabilite": 0.83,
             "provisoire": false
@@ -934,8 +934,8 @@
           "since": "2026-09-26",
           "rating": {
             "global": 14,
-            "tir": 16,
-            "creation": 15,
+            "tir": 15,
+            "creation": 16,
             "rebond": 59,
             "defense": 27,
             "minutes_season": 1,
@@ -977,13 +977,13 @@
           "nationality": "France",
           "since": "2026-09-10",
           "rating": {
-            "global": 94,
-            "tir": 92,
-            "creation": 40,
-            "rebond": 86,
-            "defense": 63,
-            "minutes_season": 232,
-            "fiabilite": 0.9,
+            "global": 97,
+            "tir": 97,
+            "creation": 36,
+            "rebond": 85,
+            "defense": 64,
+            "minutes_season": 251,
+            "fiabilite": 0.91,
             "provisoire": false
           },
           "data": {
@@ -991,14 +991,14 @@
               "2023": 309,
               "2024": 253,
               "2025": 818,
-              "2026": 232
+              "2026": 251
             },
             "esp": {},
             "eff": 1090,
-            "cur": 232
+            "cur": 251
           },
-          "gs40": 16.11,
-          "fill": 16.11
+          "gs40": 17.14,
+          "fill": 17.14
         },
         {
           "id": 584,
@@ -1043,12 +1043,12 @@
           "nationality": "France",
           "since": "2026-09-10",
           "rating": {
-            "global": 78,
-            "tir": 70,
+            "global": 83,
+            "tir": 76,
             "creation": 97,
-            "rebond": 5,
-            "defense": 31,
-            "minutes_season": 194,
+            "rebond": 3,
+            "defense": 52,
+            "minutes_season": 214,
             "fiabilite": 0.89,
             "provisoire": false
           },
@@ -1057,16 +1057,16 @@
               "2023": 108,
               "2024": 112,
               "2025": 824,
-              "2026": 194
+              "2026": 214
             },
             "esp": {
               "2023": 365
             },
             "eff": 995,
-            "cur": 194
+            "cur": 214
           },
-          "gs40": 13.51,
-          "fill": 13.51
+          "gs40": 14.34,
+          "fill": 14.34
         },
         {
           "id": 4894,
@@ -1080,11 +1080,11 @@
           "since": "2026-09-10",
           "rating": {
             "global": 88,
-            "tir": 86,
-            "creation": 39,
-            "rebond": 90,
+            "tir": 85,
+            "creation": 38,
+            "rebond": 92,
             "defense": 82,
-            "minutes_season": 221,
+            "minutes_season": 243,
             "fiabilite": 0.93,
             "provisoire": false
           },
@@ -1093,14 +1093,14 @@
               "2023": 588,
               "2024": 819,
               "2025": 788,
-              "2026": 221
+              "2026": 243
             },
             "esp": {},
             "eff": 1530,
-            "cur": 221
+            "cur": 243
           },
-          "gs40": 15.06,
-          "fill": 15.06
+          "gs40": 15.11,
+          "fill": 15.11
         },
         {
           "id": 5506,
@@ -1113,12 +1113,12 @@
           "nationality": "France",
           "since": "2026-09-10",
           "rating": {
-            "global": 42,
-            "tir": 15,
-            "creation": 59,
+            "global": 46,
+            "tir": 18,
+            "creation": 61,
             "rebond": 78,
-            "defense": 88,
-            "minutes_season": 219,
+            "defense": 89,
+            "minutes_season": 239,
             "fiabilite": 0.93,
             "provisoire": false
           },
@@ -1127,14 +1127,14 @@
               "2023": 535,
               "2024": 870,
               "2025": 832,
-              "2026": 219
+              "2026": 239
             },
             "esp": {},
             "eff": 1590,
-            "cur": 219
+            "cur": 239
           },
-          "gs40": 10.34,
-          "fill": 10.34
+          "gs40": 10.61,
+          "fill": 10.61
         },
         {
           "id": 10810,
@@ -1147,26 +1147,26 @@
           "nationality": "Jamaica",
           "since": "2026-09-10",
           "rating": {
-            "global": 85,
+            "global": 88,
             "tir": 88,
-            "creation": 55,
-            "rebond": 29,
+            "creation": 60,
+            "rebond": 28,
             "defense": 100,
-            "minutes_season": 245,
+            "minutes_season": 266,
             "fiabilite": 0.8,
             "provisoire": false
           },
           "data": {
             "lnb": {
               "2025": 369,
-              "2026": 245
+              "2026": 266
             },
             "esp": {},
             "eff": 369,
-            "cur": 245
+            "cur": 266
           },
-          "gs40": 14.83,
-          "fill": 14.83
+          "gs40": 15.03,
+          "fill": 15.03
         },
         {
           "id": 10260,
@@ -1179,19 +1179,19 @@
           "nationality": "France",
           "since": "2026-09-10",
           "rating": {
-            "global": 21,
-            "tir": 25,
-            "creation": 70,
-            "rebond": 12,
-            "defense": 31,
-            "minutes_season": 1,
-            "fiabilite": 0.48,
+            "global": 20,
+            "tir": 22,
+            "creation": 69,
+            "rebond": 10,
+            "defense": 41,
+            "minutes_season": 4,
+            "fiabilite": 0.49,
             "provisoire": true
           },
           "data": {
             "lnb": {
               "2025": 3,
-              "2026": 1
+              "2026": 4
             },
             "esp": {
               "2024": 290,
@@ -1199,10 +1199,10 @@
               "2026": 162
             },
             "eff": 229,
-            "cur": 1
+            "cur": 4
           },
-          "gs40": 8.83,
-          "fill": 8.83
+          "gs40": 8.79,
+          "fill": 8.79
         },
         {
           "id": 10209,
@@ -1215,30 +1215,30 @@
           "nationality": "France",
           "since": "2026-09-11",
           "rating": {
-            "global": 18,
-            "tir": 46,
-            "creation": 19,
-            "rebond": 31,
-            "defense": 73,
-            "minutes_season": 90,
-            "fiabilite": 0.68,
+            "global": 21,
+            "tir": 47,
+            "creation": 20,
+            "rebond": 36,
+            "defense": 76,
+            "minutes_season": 111,
+            "fiabilite": 0.7,
             "provisoire": false
           },
           "data": {
             "lnb": {
               "2024": 1,
               "2025": 65,
-              "2026": 90
+              "2026": 111
             },
             "esp": {
               "2024": 312,
               "2025": 316
             },
             "eff": 328,
-            "cur": 90
+            "cur": 111
           },
-          "gs40": 8.57,
-          "fill": 8.57
+          "gs40": 8.82,
+          "fill": 8.82
         },
         {
           "id": 9574,
@@ -1251,12 +1251,12 @@
           "nationality": "France",
           "since": "2026-09-10",
           "rating": {
-            "global": 85,
-            "tir": 83,
-            "creation": 29,
+            "global": 84,
+            "tir": 85,
+            "creation": 27,
             "rebond": 75,
-            "defense": 78,
-            "minutes_season": 242,
+            "defense": 76,
+            "minutes_season": 254,
             "fiabilite": 0.89,
             "provisoire": false
           },
@@ -1265,17 +1265,17 @@
               "2023": 10,
               "2024": 33,
               "2025": 456,
-              "2026": 242
+              "2026": 254
             },
             "esp": {
               "2023": 832,
               "2024": 711
             },
             "eff": 857,
-            "cur": 242
+            "cur": 254
           },
-          "gs40": 14.57,
-          "fill": 14.57
+          "gs40": 14.5,
+          "fill": 14.5
         },
         {
           "id": 9793,
@@ -1288,18 +1288,18 @@
           "nationality": "France",
           "since": "2026-09-16",
           "rating": {
-            "global": 8,
-            "tir": 15,
-            "creation": 44,
-            "rebond": 18,
-            "defense": 47,
-            "minutes_season": 2,
+            "global": 11,
+            "tir": 18,
+            "creation": 43,
+            "rebond": 17,
+            "defense": 46,
+            "minutes_season": 3,
             "fiabilite": 0.45,
             "provisoire": true
           },
           "data": {
             "lnb": {
-              "2026": 2
+              "2026": 3
             },
             "esp": {
               "2023": 17,
@@ -1308,10 +1308,10 @@
               "2026": 219
             },
             "eff": 198,
-            "cur": 2
+            "cur": 3
           },
-          "gs40": 7.57,
-          "fill": 7.57
+          "gs40": 7.8,
+          "fill": 7.8
         },
         {
           "id": 7378,
@@ -1329,7 +1329,7 @@
             "tir": 35,
             "creation": 21,
             "rebond": 55,
-            "defense": 15,
+            "defense": 16,
             "minutes_season": 0,
             "fiabilite": 0.86,
             "provisoire": false
@@ -1358,25 +1358,25 @@
           "nationality": "United States of America",
           "since": "2026-09-10",
           "rating": {
-            "global": 98,
+            "global": 99,
             "tir": 100,
-            "creation": 87,
+            "creation": 90,
             "rebond": 3,
-            "defense": 19,
-            "minutes_season": 257,
-            "fiabilite": 0.51,
+            "defense": 13,
+            "minutes_season": 281,
+            "fiabilite": 0.53,
             "provisoire": false
           },
           "data": {
             "lnb": {
-              "2026": 257
+              "2026": 281
             },
             "esp": {},
             "eff": 0,
-            "cur": 257
+            "cur": 281
           },
-          "gs40": 17.9,
-          "fill": 17.9
+          "gs40": 18.26,
+          "fill": 18.26
         },
         {
           "id": 9823,
@@ -1389,28 +1389,28 @@
           "nationality": "France",
           "since": "2026-09-11",
           "rating": {
-            "global": 12,
-            "tir": 12,
-            "creation": 47,
+            "global": 9,
+            "tir": 9,
+            "creation": 46,
             "rebond": 47,
-            "defense": 41,
-            "minutes_season": 95,
-            "fiabilite": 0.59,
+            "defense": 42,
+            "minutes_season": 113,
+            "fiabilite": 0.61,
             "provisoire": false
           },
           "data": {
             "lnb": {
-              "2026": 95
+              "2026": 113
             },
             "esp": {
               "2023": 54,
               "2024": 544
             },
             "eff": 190,
-            "cur": 95
+            "cur": 113
           },
-          "gs40": 7.99,
-          "fill": 7.99
+          "gs40": 7.66,
+          "fill": 7.66
         },
         {
           "id": 9969,
@@ -1423,12 +1423,12 @@
           "nationality": "France",
           "since": "2026-09-10",
           "rating": {
-            "global": 97,
-            "tir": 93,
-            "creation": 13,
-            "rebond": 92,
-            "defense": 92,
-            "minutes_season": 210,
+            "global": 94,
+            "tir": 92,
+            "creation": 10,
+            "rebond": 91,
+            "defense": 91,
+            "minutes_season": 227,
             "fiabilite": 0.86,
             "provisoire": false
           },
@@ -1436,14 +1436,14 @@
             "lnb": {
               "2023": 248,
               "2025": 621,
-              "2026": 210
+              "2026": 227
             },
             "esp": {},
             "eff": 704,
-            "cur": 210
+            "cur": 227
           },
-          "gs40": 16.6,
-          "fill": 16.6
+          "gs40": 16.21,
+          "fill": 16.21
         }
       ]
     },
@@ -1464,7 +1464,7 @@
           "since": "2026-09-08",
           "rating": {
             "global": 23,
-            "tir": 22,
+            "tir": 23,
             "creation": 81,
             "rebond": 7,
             "defense": 57,
@@ -1535,7 +1535,7 @@
             "tir": 31,
             "creation": 33,
             "rebond": 65,
-            "defense": 24,
+            "defense": 25,
             "minutes_season": 258,
             "fiabilite": 0.68,
             "provisoire": false
@@ -1696,10 +1696,10 @@
           "since": "2026-09-08",
           "rating": {
             "global": 53,
-            "tir": 61,
+            "tir": 60,
             "creation": 23,
             "rebond": 70,
-            "defense": 34,
+            "defense": 32,
             "minutes_season": 277,
             "fiabilite": 0.53,
             "provisoire": false
@@ -1728,7 +1728,7 @@
           "rating": {
             "global": 2,
             "tir": 3,
-            "creation": 60,
+            "creation": 59,
             "rebond": 8,
             "defense": 6,
             "minutes_season": 6,
@@ -1743,7 +1743,7 @@
             "esp": {
               "2024": 579,
               "2025": 721,
-              "2026": 230
+              "2026": 267
             },
             "eff": 554,
             "cur": 6
@@ -1833,7 +1833,7 @@
             "tir": 47,
             "creation": 81,
             "rebond": 44,
-            "defense": 37,
+            "defense": 36,
             "minutes_season": 35,
             "fiabilite": 0.84,
             "provisoire": false
@@ -1868,7 +1868,7 @@
               "2026": 6
             },
             "esp": {
-              "2026": 200
+              "2026": 226
             },
             "eff": 0,
             "cur": 6
@@ -1887,7 +1887,7 @@
           "nationality": "United States of America",
           "since": "2026-09-08",
           "rating": {
-            "global": 99,
+            "global": 98,
             "tir": 98,
             "creation": 92,
             "rebond": 46,
@@ -1921,8 +1921,8 @@
           "until": "2026-12-22",
           "joker": true,
           "rating": {
-            "global": 84,
-            "tir": 79,
+            "global": 85,
+            "tir": 78,
             "creation": 90,
             "rebond": 22,
             "defense": 91,
@@ -1953,10 +1953,10 @@
           "since": "2026-11-09",
           "rating": {
             "global": 54,
-            "tir": 47,
+            "tir": 46,
             "creation": 85,
             "rebond": 22,
-            "defense": 76,
+            "defense": 75,
             "minutes_season": 103,
             "fiabilite": 0.29,
             "provisoire": true
@@ -2056,7 +2056,7 @@
           "rating": {
             "global": 31,
             "tir": 39,
-            "creation": 58,
+            "creation": 57,
             "rebond": 54,
             "defense": 8,
             "minutes_season": 255,
@@ -2188,7 +2188,7 @@
           "nationality": "France",
           "since": "2026-09-09",
           "rating": {
-            "global": 32,
+            "global": 31,
             "tir": 29,
             "creation": 73,
             "rebond": 16,
@@ -2221,7 +2221,7 @@
           "nationality": "France",
           "since": "2026-09-09",
           "rating": {
-            "global": 80,
+            "global": 79,
             "tir": 87,
             "creation": 88,
             "rebond": 18,
@@ -2255,8 +2255,8 @@
           "rating": {
             "global": 13,
             "tir": 21,
-            "creation": 56,
-            "rebond": 4,
+            "creation": 55,
+            "rebond": 5,
             "defense": 22,
             "minutes_season": 1,
             "fiabilite": 0.66,
@@ -2289,7 +2289,7 @@
           "since": "2026-09-09",
           "rating": {
             "global": 60,
-            "tir": 28,
+            "tir": 27,
             "creation": 98,
             "rebond": 33,
             "defense": 97,
@@ -2326,7 +2326,7 @@
             "tir": 86,
             "creation": 58,
             "rebond": 37,
-            "defense": 81,
+            "defense": 80,
             "minutes_season": 300,
             "fiabilite": 0.55,
             "provisoire": false
@@ -2354,7 +2354,7 @@
           "since": "2026-07-01",
           "rating": {
             "global": 16,
-            "tir": 18,
+            "tir": 17,
             "creation": 21,
             "rebond": 58,
             "defense": 11,
@@ -2500,7 +2500,7 @@
             "global": 69,
             "tir": 56,
             "creation": 23,
-            "rebond": 77,
+            "rebond": 78,
             "defense": 93,
             "minutes_season": 66,
             "fiabilite": 0.78,
@@ -2530,8 +2530,8 @@
           "since": "2026-09-15",
           "rating": {
             "global": 73,
-            "tir": 84,
-            "creation": 14,
+            "tir": 83,
+            "creation": 15,
             "rebond": 79,
             "defense": 1,
             "minutes_season": 323,
@@ -2563,8 +2563,8 @@
           "nationality": "France",
           "since": "2026-09-15",
           "rating": {
-            "global": 31,
-            "tir": 24,
+            "global": 30,
+            "tir": 25,
             "creation": 76,
             "rebond": 38,
             "defense": 99,
@@ -2600,7 +2600,7 @@
             "global": 64,
             "tir": 76,
             "creation": 2,
-            "rebond": 91,
+            "rebond": 90,
             "defense": 62,
             "minutes_season": 132,
             "fiabilite": 0.8,
@@ -2694,11 +2694,11 @@
           "nationality": "France",
           "since": "2026-09-15",
           "rating": {
-            "global": 46,
+            "global": 45,
             "tir": 24,
             "creation": 83,
-            "rebond": 17,
-            "defense": 92,
+            "rebond": 18,
+            "defense": 93,
             "minutes_season": 251,
             "fiabilite": 0.91,
             "provisoire": false
@@ -2802,7 +2802,7 @@
             "tir": 8,
             "creation": 25,
             "rebond": 25,
-            "defense": 19,
+            "defense": 20,
             "minutes_season": 0,
             "fiabilite": 0.64,
             "provisoire": false
@@ -2872,7 +2872,7 @@
             "global": 30,
             "tir": 12,
             "creation": 20,
-            "rebond": 82,
+            "rebond": 81,
             "defense": 89,
             "minutes_season": 86,
             "fiabilite": 0.82,
@@ -3013,11 +3013,11 @@
           "nationality": "France",
           "since": "2026-09-14",
           "rating": {
-            "global": 36,
+            "global": 35,
             "tir": 38,
             "creation": 55,
             "rebond": 53,
-            "defense": 89,
+            "defense": 88,
             "minutes_season": 284,
             "fiabilite": 0.86,
             "provisoire": false
@@ -3084,10 +3084,10 @@
           "since": "2026-09-14",
           "rating": {
             "global": 67,
-            "tir": 71,
-            "creation": 89,
+            "tir": 70,
+            "creation": 88,
             "rebond": 27,
-            "defense": 42,
+            "defense": 40,
             "minutes_season": 218,
             "fiabilite": 0.88,
             "provisoire": false
@@ -3121,9 +3121,9 @@
           "rating": {
             "global": 22,
             "tir": 36,
-            "creation": 63,
+            "creation": 64,
             "rebond": 17,
-            "defense": 42,
+            "defense": 41,
             "minutes_season": 89,
             "fiabilite": 0.63,
             "provisoire": false
@@ -3153,7 +3153,7 @@
           "nationality": "France",
           "since": "2026-09-14",
           "rating": {
-            "global": 71,
+            "global": 70,
             "tir": 83,
             "creation": 31,
             "rebond": 55,
@@ -3221,7 +3221,7 @@
             "tir": 73,
             "creation": 51,
             "rebond": 69,
-            "defense": 18,
+            "defense": 19,
             "minutes_season": 203,
             "fiabilite": 0.91,
             "provisoire": false
@@ -3250,7 +3250,7 @@
           "nationality": "Congo, Democratic Republic of the",
           "since": "2026-09-14",
           "rating": {
-            "global": 44,
+            "global": 43,
             "tir": 33,
             "creation": 6,
             "rebond": 95,
@@ -3314,8 +3314,8 @@
           "since": "2026-11-13",
           "rating": {
             "global": 15,
-            "tir": 17,
-            "creation": 10,
+            "tir": 16,
+            "creation": 11,
             "rebond": 75,
             "defense": 20,
             "minutes_season": 3,
@@ -3355,29 +3355,29 @@
           "nationality": "France",
           "since": "2026-09-18",
           "rating": {
-            "global": 19,
+            "global": 17,
             "tir": 21,
-            "creation": 22,
+            "creation": 17,
             "rebond": 49,
-            "defense": 59,
-            "minutes_season": 109,
+            "defense": 56,
+            "minutes_season": 115,
             "fiabilite": 0.73,
             "provisoire": false
           },
           "data": {
             "lnb": {
               "2024": 18,
-              "2026": 109
+              "2026": 115
             },
             "esp": {
               "2023": 765,
               "2024": 767
             },
             "eff": 395,
-            "cur": 109
+            "cur": 115
           },
-          "gs40": 8.62,
-          "fill": 8.62
+          "gs40": 8.43,
+          "fill": 8.43
         },
         {
           "id": 2569,
@@ -3391,26 +3391,26 @@
           "since": "2026-09-18",
           "rating": {
             "global": 52,
-            "tir": 60,
-            "creation": 17,
+            "tir": 61,
+            "creation": 18,
             "rebond": 71,
-            "defense": 18,
-            "minutes_season": 271,
-            "fiabilite": 0.84,
+            "defense": 20,
+            "minutes_season": 296,
+            "fiabilite": 0.85,
             "provisoire": false
           },
           "data": {
             "lnb": {
               "2023": 464,
               "2024": 553,
-              "2026": 271
+              "2026": 296
             },
             "esp": {},
             "eff": 523,
-            "cur": 271
+            "cur": 296
           },
-          "gs40": 11.13,
-          "fill": 11.13
+          "gs40": 11.15,
+          "fill": 11.15
         },
         {
           "id": 4099,
@@ -3423,12 +3423,12 @@
           "nationality": "France",
           "since": "2026-09-18",
           "rating": {
-            "global": 30,
-            "tir": 23,
-            "creation": 86,
-            "rebond": 37,
-            "defense": 21,
-            "minutes_season": 264,
+            "global": 38,
+            "tir": 30,
+            "creation": 90,
+            "rebond": 35,
+            "defense": 17,
+            "minutes_season": 289,
             "fiabilite": 0.93,
             "provisoire": false
           },
@@ -3437,14 +3437,14 @@
               "2023": 895,
               "2024": 605,
               "2025": 748,
-              "2026": 264
+              "2026": 289
             },
             "esp": {},
             "eff": 1449,
-            "cur": 264
+            "cur": 289
           },
-          "gs40": 9.38,
-          "fill": 9.38
+          "gs40": 10.03,
+          "fill": 10.03
         },
         {
           "id": 5231,
@@ -3457,25 +3457,25 @@
           "nationality": "France",
           "since": "2026-09-18",
           "rating": {
-            "global": 34,
-            "tir": 25,
-            "creation": 41,
-            "rebond": 78,
-            "defense": 75,
-            "minutes_season": 178,
-            "fiabilite": 0.42,
+            "global": 36,
+            "tir": 24,
+            "creation": 44,
+            "rebond": 76,
+            "defense": 81,
+            "minutes_season": 205,
+            "fiabilite": 0.45,
             "provisoire": true
           },
           "data": {
             "lnb": {
-              "2026": 178
+              "2026": 205
             },
             "esp": {},
             "eff": 0,
-            "cur": 178
+            "cur": 205
           },
-          "gs40": 9.86,
-          "fill": 9.86
+          "gs40": 9.99,
+          "fill": 9.99
         },
         {
           "id": 5793,
@@ -3488,25 +3488,25 @@
           "nationality": "France",
           "since": "2026-09-18",
           "rating": {
-            "global": 25,
-            "tir": 36,
-            "creation": 65,
-            "rebond": 35,
-            "defense": 39,
-            "minutes_season": 177,
-            "fiabilite": 0.41,
+            "global": 22,
+            "tir": 33,
+            "creation": 63,
+            "rebond": 33,
+            "defense": 41,
+            "minutes_season": 189,
+            "fiabilite": 0.43,
             "provisoire": true
           },
           "data": {
             "lnb": {
-              "2026": 177
+              "2026": 189
             },
             "esp": {},
             "eff": 0,
-            "cur": 177
+            "cur": 189
           },
-          "gs40": 9.08,
-          "fill": 9.08
+          "gs40": 8.94,
+          "fill": 8.94
         },
         {
           "id": 4109,
@@ -3521,24 +3521,24 @@
           "rating": {
             "global": 79,
             "tir": 75,
-            "creation": 88,
+            "creation": 87,
             "rebond": 31,
-            "defense": 58,
-            "minutes_season": 328,
-            "fiabilite": 0.74,
+            "defense": 66,
+            "minutes_season": 354,
+            "fiabilite": 0.75,
             "provisoire": false
           },
           "data": {
             "lnb": {
               "2024": 248,
-              "2026": 328
+              "2026": 354
             },
             "esp": {},
             "eff": 165,
-            "cur": 328
+            "cur": 354
           },
-          "gs40": 13.62,
-          "fill": 13.62
+          "gs40": 13.67,
+          "fill": 13.67
         },
         {
           "id": 1811,
@@ -3553,14 +3553,14 @@
           "rating": null,
           "data": {
             "lnb": {
-              "2026": 73
+              "2026": 84
             },
             "esp": {},
             "eff": 0,
-            "cur": 73
+            "cur": 84
           },
           "gs40": null,
-          "fill": 10.16
+          "fill": 9.77
         },
         {
           "id": 8761,
@@ -3576,26 +3576,26 @@
             "global": 0,
             "tir": 0,
             "creation": 64,
-            "rebond": 5,
-            "defense": 32,
-            "minutes_season": 68,
-            "fiabilite": 0.65,
+            "rebond": 8,
+            "defense": 38,
+            "minutes_season": 76,
+            "fiabilite": 0.66,
             "provisoire": false
           },
           "data": {
             "lnb": {
               "2024": 4,
-              "2026": 68
+              "2026": 76
             },
             "esp": {
               "2023": 475,
               "2024": 681
             },
             "eff": 309,
-            "cur": 68
+            "cur": 76
           },
-          "gs40": 4.79,
-          "fill": 4.79
+          "gs40": 4.66,
+          "fill": 4.66
         },
         {
           "id": 5865,
@@ -3608,8 +3608,8 @@
           "nationality": "Nigeria",
           "since": "2026-09-24",
           "rating": {
-            "global": 83,
-            "tir": 85,
+            "global": 82,
+            "tir": 84,
             "creation": 69,
             "rebond": 35,
             "defense": 92,
@@ -3672,28 +3672,28 @@
           "nationality": "France",
           "since": "2026-09-25",
           "rating": {
-            "global": 18,
-            "tir": 14,
-            "creation": 16,
+            "global": 16,
+            "tir": 12,
+            "creation": 14,
             "rebond": 85,
             "defense": 24,
-            "minutes_season": 72,
-            "fiabilite": 0.46,
+            "minutes_season": 75,
+            "fiabilite": 0.47,
             "provisoire": true
           },
           "data": {
             "lnb": {
-              "2026": 72
+              "2026": 75
             },
             "esp": {
               "2024": 330,
               "2026": 138
             },
             "eff": 110,
-            "cur": 72
+            "cur": 75
           },
-          "gs40": 8.55,
-          "fill": 8.55
+          "gs40": 8.32,
+          "fill": 8.32
         },
         {
           "id": 8931,
@@ -3706,12 +3706,12 @@
           "nationality": "United States of America",
           "since": "2026-09-30",
           "rating": {
-            "global": 70,
-            "tir": 78,
-            "creation": 25,
+            "global": 71,
+            "tir": 81,
+            "creation": 28,
             "rebond": 59,
-            "defense": 25,
-            "minutes_season": 194,
+            "defense": 19,
+            "minutes_season": 223,
             "fiabilite": 0.94,
             "provisoire": false
           },
@@ -3720,14 +3720,14 @@
               "2023": 1049,
               "2024": 1112,
               "2025": 881,
-              "2026": 194
+              "2026": 223
             },
             "esp": {},
             "eff": 1972,
-            "cur": 194
+            "cur": 223
           },
-          "gs40": 12.59,
-          "fill": 12.59
+          "gs40": 12.88,
+          "fill": 12.88
         },
         {
           "id": 10027,
@@ -3740,27 +3740,27 @@
           "nationality": "France",
           "since": "2026-10-15",
           "rating": {
-            "global": 64,
-            "tir": 64,
-            "creation": 20,
-            "rebond": 80,
-            "defense": 94,
-            "minutes_season": 109,
-            "fiabilite": 0.85,
+            "global": 62,
+            "tir": 63,
+            "creation": 22,
+            "rebond": 83,
+            "defense": 92,
+            "minutes_season": 136,
+            "fiabilite": 0.86,
             "provisoire": false
           },
           "data": {
             "lnb": {
               "2024": 466,
               "2025": 581,
-              "2026": 109
+              "2026": 136
             },
             "esp": {},
             "eff": 891,
-            "cur": 109
+            "cur": 136
           },
-          "gs40": 12.13,
-          "fill": 12.13
+          "gs40": 11.94,
+          "fill": 11.94
         },
         {
           "id": 10293,
@@ -3773,11 +3773,11 @@
           "nationality": "France",
           "since": "2026-10-16",
           "rating": {
-            "global": 35,
-            "tir": 34,
+            "global": 34,
+            "tir": 35,
             "creation": 78,
             "rebond": 25,
-            "defense": 36,
+            "defense": 35,
             "minutes_season": 0,
             "fiabilite": 0.33,
             "provisoire": true
@@ -3847,7 +3847,7 @@
           "since": "2026-09-14",
           "rating": {
             "global": 54,
-            "tir": 11,
+            "tir": 12,
             "creation": 99,
             "rebond": 44,
             "defense": 86,
@@ -3882,7 +3882,7 @@
             "global": 19,
             "tir": 42,
             "creation": 14,
-            "rebond": 81,
+            "rebond": 80,
             "defense": 12,
             "minutes_season": 124,
             "fiabilite": 0.86,
@@ -3926,7 +3926,7 @@
             "lnb": {},
             "esp": {
               "2025": 378,
-              "2026": 122
+              "2026": 135
             },
             "eff": 189,
             "cur": 0
@@ -3949,7 +3949,7 @@
             "tir": 1,
             "creation": 77,
             "rebond": 3,
-            "defense": 33,
+            "defense": 32,
             "minutes_season": 0,
             "fiabilite": 0.71,
             "provisoire": false
@@ -3960,7 +3960,7 @@
               "2023": 380,
               "2024": 795,
               "2025": 583,
-              "2026": 171
+              "2026": 193
             },
             "eff": 620,
             "cur": 0
@@ -3997,7 +3997,7 @@
               "2023": 162,
               "2024": 370,
               "2025": 672,
-              "2026": 91
+              "2026": 120
             },
             "eff": 503,
             "cur": 98
@@ -4101,11 +4101,11 @@
           "nationality": "United States of America",
           "since": "2026-09-14",
           "rating": {
-            "global": 79,
-            "tir": 80,
+            "global": 78,
+            "tir": 79,
             "creation": 86,
             "rebond": 11,
-            "defense": 63,
+            "defense": 62,
             "minutes_season": 347,
             "fiabilite": 0.58,
             "provisoire": false
@@ -4167,9 +4167,9 @@
           "rating": {
             "global": 40,
             "tir": 58,
-            "creation": 12,
+            "creation": 13,
             "rebond": 57,
-            "defense": 76,
+            "defense": 75,
             "minutes_season": 192,
             "fiabilite": 0.91,
             "provisoire": false
@@ -4205,7 +4205,7 @@
             "tir": 63,
             "creation": 7,
             "rebond": 94,
-            "defense": 52,
+            "defense": 51,
             "minutes_season": 153,
             "fiabilite": 0.38,
             "provisoire": true
@@ -4249,7 +4249,7 @@
             "esp": {
               "2024": 137,
               "2025": 378,
-              "2026": 131
+              "2026": 158
             },
             "eff": 235,
             "cur": 1
@@ -4272,7 +4272,7 @@
             "tir": 29,
             "creation": 41,
             "rebond": 42,
-            "defense": 38,
+            "defense": 37,
             "minutes_season": 65,
             "fiabilite": 0.72,
             "provisoire": false
@@ -4345,7 +4345,7 @@
           "rating": {
             "global": 2,
             "tir": 0,
-            "creation": 64,
+            "creation": 65,
             "rebond": 60,
             "defense": 10,
             "minutes_season": 160,
@@ -4379,7 +4379,7 @@
           "rating": {
             "global": 86,
             "tir": 73,
-            "creation": 36,
+            "creation": 37,
             "rebond": 96,
             "defense": 77,
             "minutes_season": 176,
@@ -4446,7 +4446,7 @@
             "tir": 81,
             "creation": 26,
             "rebond": 29,
-            "defense": 62,
+            "defense": 61,
             "minutes_season": 268,
             "fiabilite": 0.92,
             "provisoire": false
@@ -4480,7 +4480,7 @@
             "tir": 100,
             "creation": 95,
             "rebond": 0,
-            "defense": 41,
+            "defense": 40,
             "minutes_season": 327,
             "fiabilite": 0.9,
             "provisoire": false
@@ -4510,9 +4510,9 @@
           "rating": {
             "global": 66,
             "tir": 69,
-            "creation": 42,
+            "creation": 41,
             "rebond": 61,
-            "defense": 36,
+            "defense": 35,
             "minutes_season": 320,
             "fiabilite": 0.87,
             "provisoire": false
@@ -4540,9 +4540,9 @@
           "nationality": "Sweden",
           "since": "2026-09-11",
           "rating": {
-            "global": 24,
+            "global": 25,
             "tir": 25,
-            "creation": 88,
+            "creation": 87,
             "rebond": 36,
             "defense": 55,
             "minutes_season": 187,
@@ -4573,7 +4573,7 @@
           "rating": {
             "global": 86,
             "tir": 88,
-            "creation": 28,
+            "creation": 29,
             "rebond": 69,
             "defense": 87,
             "minutes_season": 323,
@@ -4604,7 +4604,7 @@
           "nationality": "France",
           "since": "2026-09-11",
           "rating": {
-            "global": 45,
+            "global": 44,
             "tir": 68,
             "creation": 68,
             "rebond": 9,
@@ -4694,7 +4694,7 @@
               "2026": 1
             },
             "esp": {
-              "2026": 240
+              "2026": 266
             },
             "eff": 0,
             "cur": 1
@@ -4728,7 +4728,7 @@
               "2023": 222,
               "2024": 184,
               "2025": 590,
-              "2026": 164
+              "2026": 198
             },
             "eff": 393,
             "cur": 0
@@ -4751,7 +4751,7 @@
             "tir": 47,
             "creation": 81,
             "rebond": 44,
-            "defense": 37,
+            "defense": 36,
             "minutes_season": 35,
             "fiabilite": 0.84,
             "provisoire": false
@@ -4789,10 +4789,10 @@
           "since": "2026-09-11",
           "rating": {
             "global": 42,
-            "tir": 29,
+            "tir": 28,
             "creation": 17,
             "rebond": 63,
-            "defense": 93,
+            "defense": 94,
             "minutes_season": 191,
             "fiabilite": 0.92,
             "provisoire": false
@@ -4823,10 +4823,10 @@
           "since": "2026-09-11",
           "rating": {
             "global": 13,
-            "tir": 12,
+            "tir": 13,
             "creation": 68,
             "rebond": 42,
-            "defense": 49,
+            "defense": 48,
             "minutes_season": 209,
             "fiabilite": 0.89,
             "provisoire": false
@@ -4891,7 +4891,7 @@
           "since": "2026-09-11",
           "rating": {
             "global": 93,
-            "tir": 75,
+            "tir": 74,
             "creation": 98,
             "rebond": 49,
             "defense": 79,
@@ -4925,7 +4925,7 @@
             "tir": 6,
             "creation": 31,
             "rebond": 45,
-            "defense": 21,
+            "defense": 22,
             "minutes_season": 0,
             "fiabilite": 0.7,
             "provisoire": false
@@ -4988,8 +4988,8 @@
           "nationality": "France",
           "since": "2026-09-11",
           "rating": {
-            "global": 86,
-            "tir": 76,
+            "global": 85,
+            "tir": 75,
             "creation": 33,
             "rebond": 93,
             "defense": 67,
@@ -5074,7 +5074,7 @@
           "rating": {
             "global": 29,
             "tir": 37,
-            "creation": 57,
+            "creation": 56,
             "rebond": 30,
             "defense": 52,
             "minutes_season": 0,
@@ -5111,7 +5111,7 @@
             "global": 37,
             "tir": 59,
             "creation": 32,
-            "rebond": 11,
+            "rebond": 12,
             "defense": 29,
             "minutes_season": 131,
             "fiabilite": 0.82,
@@ -5201,7 +5201,7 @@
             "tir": 3,
             "creation": 76,
             "rebond": 21,
-            "defense": 37,
+            "defense": 36,
             "minutes_season": 6,
             "fiabilite": 0.65,
             "provisoire": false
@@ -5267,7 +5267,7 @@
           "until": "2027-01-15",
           "joker": true,
           "rating": {
-            "global": 9,
+            "global": 8,
             "tir": 5,
             "creation": 96,
             "rebond": 19,
@@ -5344,7 +5344,7 @@
             "global": 75,
             "tir": 67,
             "creation": 92,
-            "rebond": 7,
+            "rebond": 6,
             "defense": 78,
             "minutes_season": 292,
             "fiabilite": 0.54,
@@ -5373,10 +5373,10 @@
           "since": "2026-09-09",
           "rating": {
             "global": 46,
-            "tir": 63,
-            "creation": 43,
+            "tir": 64,
+            "creation": 42,
             "rebond": 49,
-            "defense": 39,
+            "defense": 37,
             "minutes_season": 247,
             "fiabilite": 0.92,
             "provisoire": false
@@ -5410,7 +5410,7 @@
             "tir": 53,
             "creation": 4,
             "rebond": 89,
-            "defense": 80,
+            "defense": 79,
             "minutes_season": 168,
             "fiabilite": 0.61,
             "provisoire": false
@@ -5476,7 +5476,7 @@
             "tir": 92,
             "creation": 73,
             "rebond": 27,
-            "defense": 61,
+            "defense": 60,
             "minutes_season": 335,
             "fiabilite": 0.57,
             "provisoire": false
@@ -5538,7 +5538,7 @@
             "tir": 90,
             "creation": 8,
             "rebond": 96,
-            "defense": 50,
+            "defense": 49,
             "minutes_season": 257,
             "fiabilite": 0.51,
             "provisoire": false
@@ -5566,7 +5566,7 @@
           "since": "2026-09-09",
           "rating": {
             "global": 87,
-            "tir": 81,
+            "tir": 80,
             "creation": 94,
             "rebond": 36,
             "defense": 64,
@@ -5630,7 +5630,7 @@
           "data": {
             "lnb": {},
             "esp": {
-              "2026": 160
+              "2026": 189
             },
             "eff": 0,
             "cur": 0
@@ -5652,7 +5652,7 @@
           "data": {
             "lnb": {},
             "esp": {
-              "2026": 162
+              "2026": 190
             },
             "eff": 0,
             "cur": 0
@@ -5734,7 +5734,7 @@
           "rating": {
             "global": 99,
             "tir": 99,
-            "creation": 90,
+            "creation": 89,
             "rebond": 13,
             "defense": 31,
             "minutes_season": 339,
@@ -5873,7 +5873,7 @@
           "since": "2026-09-08",
           "rating": {
             "global": 41,
-            "tir": 18,
+            "tir": 17,
             "creation": 97,
             "rebond": 27,
             "defense": 84,
@@ -5907,7 +5907,7 @@
           "rating": {
             "global": 93,
             "tir": 87,
-            "creation": 11,
+            "creation": 12,
             "rebond": 92,
             "defense": 87,
             "minutes_season": 290,
@@ -5973,7 +5973,7 @@
             "tir": 22,
             "creation": 82,
             "rebond": 39,
-            "defense": 60,
+            "defense": 59,
             "minutes_season": 127,
             "fiabilite": 0.34,
             "provisoire": true
@@ -6117,7 +6117,7 @@
           "since": "2026-09-10",
           "rating": {
             "global": 53,
-            "tir": 13,
+            "tir": 14,
             "creation": 100,
             "rebond": 2,
             "defense": 22,
@@ -6150,11 +6150,11 @@
           "nationality": "France",
           "since": "2026-09-10",
           "rating": {
-            "global": 36,
+            "global": 35,
             "tir": 23,
             "creation": 10,
             "rebond": 89,
-            "defense": 91,
+            "defense": 92,
             "minutes_season": 64,
             "fiabilite": 0.76,
             "provisoire": false
@@ -6183,10 +6183,10 @@
           "since": "2026-09-10",
           "rating": {
             "global": 92,
-            "tir": 95,
+            "tir": 94,
             "creation": 66,
             "rebond": 48,
-            "defense": 79,
+            "defense": 78,
             "minutes_season": 240,
             "fiabilite": 0.93,
             "provisoire": false
@@ -6251,7 +6251,7 @@
           "rating": {
             "global": 75,
             "tir": 45,
-            "creation": 18,
+            "creation": 19,
             "rebond": 98,
             "defense": 97,
             "minutes_season": 211,
@@ -6285,7 +6285,7 @@
             "tir": 97,
             "creation": 80,
             "rebond": 19,
-            "defense": 40,
+            "defense": 39,
             "minutes_season": 330,
             "fiabilite": 0.95,
             "provisoire": false
@@ -6418,8 +6418,8 @@
             "global": 6,
             "tir": 8,
             "creation": 63,
-            "rebond": 8,
-            "defense": 17,
+            "rebond": 7,
+            "defense": 18,
             "minutes_season": 19,
             "fiabilite": 0.67,
             "provisoire": false
@@ -6451,11 +6451,11 @@
           "nationality": "France",
           "since": "2026-09-10",
           "rating": {
-            "global": 11,
+            "global": 12,
             "tir": 7,
             "creation": 36,
             "rebond": 59,
-            "defense": 17,
+            "defense": 18,
             "minutes_season": 0,
             "fiabilite": 0.58,
             "provisoire": false
@@ -6529,7 +6529,7 @@
             "tir": 66,
             "creation": 28,
             "rebond": 25,
-            "defense": 66,
+            "defense": 65,
             "minutes_season": 301,
             "fiabilite": 0.93,
             "provisoire": false
@@ -6593,7 +6593,7 @@
           "since": "2026-09-10",
           "rating": {
             "global": 100,
-            "tir": 97,
+            "tir": 96,
             "creation": 27,
             "rebond": 97,
             "defense": 98,
@@ -6693,7 +6693,7 @@
           "since": "2026-09-10",
           "rating": {
             "global": 98,
-            "tir": 96,
+            "tir": 95,
             "creation": 17,
             "rebond": 93,
             "defense": 96,
@@ -6793,7 +6793,7 @@
           "nationality": "France",
           "since": "2026-09-10",
           "rating": {
-            "global": 62,
+            "global": 63,
             "tir": 19,
             "creation": 99,
             "rebond": 69,
@@ -6854,8 +6854,8 @@
             "global": 12,
             "tir": 13,
             "creation": 51,
-            "rebond": 32,
-            "defense": 23,
+            "rebond": 31,
+            "defense": 24,
             "minutes_season": 7,
             "fiabilite": 0.64,
             "provisoire": false
@@ -6911,7 +6911,7 @@
           "since": "2026-09-10",
           "rating": {
             "global": 68,
-            "tir": 85,
+            "tir": 86,
             "creation": 65,
             "rebond": 10,
             "defense": 42,
@@ -6948,7 +6948,7 @@
             "tir": 27,
             "creation": 47,
             "rebond": 20,
-            "defense": 22,
+            "defense": 23,
             "minutes_season": 1,
             "fiabilite": 0.44,
             "provisoire": true
@@ -7020,7 +7020,7 @@
             "tir": 48,
             "creation": 84,
             "rebond": 0,
-            "defense": 14,
+            "defense": 15,
             "minutes_season": 203,
             "fiabilite": 0.87,
             "provisoire": false
@@ -7052,10 +7052,10 @@
           "nationality": "France",
           "since": "2026-09-09",
           "rating": {
-            "global": 17,
+            "global": 18,
             "tir": 37,
             "creation": 75,
-            "rebond": 36,
+            "rebond": 37,
             "defense": 5,
             "minutes_season": 145,
             "fiabilite": 0.91,
@@ -7086,11 +7086,11 @@
           "nationality": "France",
           "since": "2026-09-09",
           "rating": {
-            "global": 35,
+            "global": 34,
             "tir": 41,
             "creation": 76,
             "rebond": 54,
-            "defense": 44,
+            "defense": 43,
             "minutes_season": 227,
             "fiabilite": 0.48,
             "provisoire": true
@@ -7119,9 +7119,9 @@
           "rating": {
             "global": 5,
             "tir": 3,
-            "creation": 27,
+            "creation": 26,
             "rebond": 63,
-            "defense": 34,
+            "defense": 33,
             "minutes_season": 0,
             "fiabilite": 0.55,
             "provisoire": false
@@ -7132,7 +7132,7 @@
             },
             "esp": {
               "2025": 593,
-              "2026": 170
+              "2026": 194
             },
             "eff": 308,
             "cur": 0
@@ -7153,9 +7153,9 @@
           "rating": {
             "global": 51,
             "tir": 51,
-            "creation": 60,
+            "creation": 59,
             "rebond": 42,
-            "defense": 41,
+            "defense": 39,
             "minutes_season": 319,
             "fiabilite": 0.93,
             "provisoire": false
@@ -7255,7 +7255,7 @@
             "global": 97,
             "tir": 99,
             "creation": 74,
-            "rebond": 28,
+            "rebond": 29,
             "defense": 53,
             "minutes_season": 293,
             "fiabilite": 0.54,
@@ -7283,7 +7283,7 @@
           "nationality": "France",
           "since": "2026-09-11",
           "rating": {
-            "global": 87,
+            "global": 86,
             "tir": 90,
             "creation": 59,
             "rebond": 56,
@@ -7318,8 +7318,8 @@
           "since": "2026-09-09",
           "rating": {
             "global": 81,
-            "tir": 72,
-            "creation": 69,
+            "tir": 71,
+            "creation": 70,
             "rebond": 80,
             "defense": 56,
             "minutes_season": 225,
@@ -7351,8 +7351,8 @@
           "since": "2026-09-11",
           "rating": {
             "global": 21,
-            "tir": 33,
-            "creation": 38,
+            "tir": 34,
+            "creation": 39,
             "rebond": 39,
             "defense": 28,
             "minutes_season": 0,
@@ -7363,7 +7363,7 @@
             "lnb": {},
             "esp": {
               "2025": 414,
-              "2026": 217
+              "2026": 245
             },
             "eff": 207,
             "cur": 0
@@ -7386,7 +7386,7 @@
             "tir": 49,
             "creation": 78,
             "rebond": 15,
-            "defense": 35,
+            "defense": 34,
             "minutes_season": 0,
             "fiabilite": 0.33,
             "provisoire": true
@@ -7395,7 +7395,7 @@
             "lnb": {},
             "esp": {
               "2025": 245,
-              "2026": 219
+              "2026": 241
             },
             "eff": 123,
             "cur": 0
@@ -7421,11 +7421,11 @@
           "nationality": "Nigeria",
           "since": "2026-09-10",
           "rating": {
-            "global": 88,
+            "global": 87,
             "tir": 91,
             "creation": 8,
             "rebond": 88,
-            "defense": 32,
+            "defense": 31,
             "minutes_season": 258,
             "fiabilite": 0.89,
             "provisoire": false
@@ -7489,9 +7489,9 @@
           "rating": {
             "global": 63,
             "tir": 71,
-            "creation": 38,
+            "creation": 39,
             "rebond": 72,
-            "defense": 20,
+            "defense": 21,
             "minutes_season": 218,
             "fiabilite": 0.8,
             "provisoire": false
@@ -7521,10 +7521,10 @@
           "since": "2026-09-10",
           "rating": {
             "global": 4,
-            "tir": 26,
+            "tir": 25,
             "creation": 36,
             "rebond": 39,
-            "defense": 32,
+            "defense": 31,
             "minutes_season": 209,
             "fiabilite": 0.57,
             "provisoire": false
@@ -7554,7 +7554,7 @@
           "rating": {
             "global": 27,
             "tir": 28,
-            "creation": 39,
+            "creation": 40,
             "rebond": 50,
             "defense": 68,
             "minutes_season": 110,
@@ -7587,7 +7587,7 @@
           "since": "2026-09-10",
           "rating": {
             "global": 62,
-            "tir": 17,
+            "tir": 16,
             "creation": 15,
             "rebond": 94,
             "defense": 96,
@@ -7621,8 +7621,8 @@
           "rating": {
             "global": 10,
             "tir": 27,
-            "creation": 61,
-            "rebond": 3,
+            "creation": 60,
+            "rebond": 4,
             "defense": 17,
             "minutes_season": 24,
             "fiabilite": 0.62,
@@ -7658,7 +7658,7 @@
             "tir": 83,
             "creation": 49,
             "rebond": 68,
-            "defense": 75,
+            "defense": 74,
             "minutes_season": 220,
             "fiabilite": 0.78,
             "provisoire": false
@@ -7686,7 +7686,7 @@
           "nationality": "United States of America",
           "since": "2026-09-10",
           "rating": {
-            "global": 38,
+            "global": 37,
             "tir": 52,
             "creation": 45,
             "rebond": 34,
@@ -7718,7 +7718,7 @@
           "since": "2026-09-10",
           "rating": {
             "global": 97,
-            "tir": 94,
+            "tir": 93,
             "creation": 96,
             "rebond": 14,
             "defense": 71,
@@ -7785,7 +7785,7 @@
             "global": 55,
             "tir": 62,
             "creation": 10,
-            "rebond": 83,
+            "rebond": 82,
             "defense": 81,
             "minutes_season": 33,
             "fiabilite": 0.63,
@@ -7815,7 +7815,7 @@
           "since": "2026-12-04",
           "rating": {
             "global": 4,
-            "tir": 9,
+            "tir": 10,
             "creation": 15,
             "rebond": 47,
             "defense": 5,
@@ -7889,8 +7889,8 @@
           "nationality": "France",
           "since": "2026-09-08",
           "rating": {
-            "global": 82,
-            "tir": 74,
+            "global": 81,
+            "tir": 73,
             "creation": 42,
             "rebond": 88,
             "defense": 86,
@@ -7972,11 +7972,11 @@
           "nationality": "France",
           "since": "2026-09-08",
           "rating": {
-            "global": 23,
+            "global": 24,
             "tir": 31,
             "creation": 71,
             "rebond": 10,
-            "defense": 45,
+            "defense": 44,
             "minutes_season": 266,
             "fiabilite": 0.89,
             "provisoire": false
@@ -8008,7 +8008,7 @@
             "tir": 64,
             "creation": 61,
             "rebond": 34,
-            "defense": 38,
+            "defense": 37,
             "minutes_season": 298,
             "fiabilite": 0.54,
             "provisoire": false
@@ -8039,7 +8039,7 @@
             "tir": 69,
             "creation": 93,
             "rebond": 41,
-            "defense": 57,
+            "defense": 58,
             "minutes_season": 336,
             "fiabilite": 0.57,
             "provisoire": false
@@ -8106,9 +8106,9 @@
           "rating": {
             "global": 96,
             "tir": 98,
-            "creation": 89,
+            "creation": 88,
             "rebond": 14,
-            "defense": 39,
+            "defense": 38,
             "minutes_season": 149,
             "fiabilite": 0.37,
             "provisoire": true
@@ -8136,10 +8136,10 @@
           "since": "2026-09-08",
           "rating": {
             "global": 19,
-            "tir": 30,
+            "tir": 29,
             "creation": 30,
             "rebond": 37,
-            "defense": 43,
+            "defense": 42,
             "minutes_season": 172,
             "fiabilite": 0.84,
             "provisoire": false
@@ -8203,9 +8203,9 @@
           "rating": {
             "global": 20,
             "tir": 20,
-            "creation": 26,
+            "creation": 25,
             "rebond": 73,
-            "defense": 64,
+            "defense": 63,
             "minutes_season": 15,
             "fiabilite": 0.42,
             "provisoire": true
@@ -8240,7 +8240,7 @@
             "global": 26,
             "tir": 19,
             "creation": 68,
-            "rebond": 76,
+            "rebond": 77,
             "defense": 55,
             "minutes_season": 92,
             "fiabilite": 0.82,
@@ -8279,7 +8279,7 @@
           "since": "2026-09-11",
           "rating": {
             "global": 36,
-            "tir": 27,
+            "tir": 26,
             "creation": 97,
             "rebond": 22,
             "defense": 81,
@@ -8415,8 +8415,8 @@
           "rating": {
             "global": 83,
             "tir": 42,
-            "creation": 87,
-            "rebond": 85,
+            "creation": 86,
+            "rebond": 86,
             "defense": 95,
             "minutes_season": 260,
             "fiabilite": 0.9,
@@ -8483,7 +8483,7 @@
             "tir": 55,
             "creation": 46,
             "rebond": 62,
-            "defense": 20,
+            "defense": 21,
             "minutes_season": 144,
             "fiabilite": 0.92,
             "provisoire": false
@@ -8582,7 +8582,7 @@
           "nationality": "France",
           "since": "2026-09-11",
           "rating": {
-            "global": 20,
+            "global": 19,
             "tir": 20,
             "creation": 2,
             "rebond": 85,
@@ -8619,7 +8619,7 @@
           "since": "2026-09-11",
           "rating": {
             "global": 7,
-            "tir": 16,
+            "tir": 15,
             "creation": 35,
             "rebond": 29,
             "defense": 10,
@@ -8654,7 +8654,7 @@
             "tir": 45,
             "creation": 56,
             "rebond": 76,
-            "defense": 64,
+            "defense": 63,
             "minutes_season": 272,
             "fiabilite": 0.92,
             "provisoire": false
@@ -8751,9 +8751,9 @@
           "rating": {
             "global": 11,
             "tir": 4,
-            "creation": 59,
+            "creation": 58,
             "rebond": 61,
-            "defense": 34,
+            "defense": 33,
             "minutes_season": 18,
             "fiabilite": 0.86,
             "provisoire": false
@@ -8816,7 +8816,7 @@
             "tir": 41,
             "creation": 19,
             "rebond": 81,
-            "defense": 35,
+            "defense": 34,
             "minutes_season": 168,
             "fiabilite": 0.59,
             "provisoire": false
@@ -8886,7 +8886,7 @@
             "tir": 51,
             "creation": 94,
             "rebond": 66,
-            "defense": 16,
+            "defense": 17,
             "minutes_season": 272,
             "fiabilite": 0.77,
             "provisoire": false
@@ -8919,11 +8919,11 @@
           "nationality": "United States of America",
           "since": "2026-09-11",
           "rating": {
-            "global": 33,
+            "global": 32,
             "tir": 49,
             "creation": 25,
             "rebond": 71,
-            "defense": 51,
+            "defense": 50,
             "minutes_season": 268,
             "fiabilite": 0.52,
             "provisoire": false
@@ -8984,8 +8984,8 @@
             "global": 46,
             "tir": 42,
             "creation": 91,
-            "rebond": 33,
-            "defense": 65,
+            "rebond": 32,
+            "defense": 64,
             "minutes_season": 13,
             "fiabilite": 0.71,
             "provisoire": false
@@ -9017,7 +9017,7 @@
             "global": 3,
             "tir": 6,
             "creation": 61,
-            "rebond": 10,
+            "rebond": 11,
             "defense": 6,
             "minutes_season": 22,
             "fiabilite": 0.61,
@@ -9029,7 +9029,7 @@
             },
             "esp": {
               "2025": 679,
-              "2026": 206
+              "2026": 234
             },
             "eff": 340,
             "cur": 22
@@ -9085,7 +9085,7 @@
           "rating": {
             "global": 52,
             "tir": 54,
-            "creation": 37,
+            "creation": 38,
             "rebond": 67,
             "defense": 2,
             "minutes_season": 300,
@@ -9116,11 +9116,11 @@
           "nationality": "France",
           "since": "2026-09-11",
           "rating": {
-            "global": 63,
+            "global": 64,
             "tir": 74,
             "creation": 79,
             "rebond": 6,
-            "defense": 13,
+            "defense": 14,
             "minutes_season": 313,
             "fiabilite": 0.91,
             "provisoire": false
@@ -9186,7 +9186,7 @@
           "joker": true,
           "rating": {
             "global": 37,
-            "tir": 35,
+            "tir": 36,
             "creation": 85,
             "rebond": 24,
             "defense": 71,
@@ -9219,7 +9219,7 @@
           "data": {
             "lnb": {},
             "esp": {
-              "2026": 209
+              "2026": 234
             },
             "eff": 0,
             "cur": 0

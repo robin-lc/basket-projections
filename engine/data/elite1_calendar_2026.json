@@ -579,7 +579,7 @@
   {
    "journee": 10,
    "time": "2026-12-05T17:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1892,
    "away": 1869,
    "venue": "Palais des Sports Pierre Ratte"
@@ -587,7 +587,7 @@
   {
    "journee": 10,
    "time": "2026-12-05T17:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1858,
    "away": 1868,
    "venue": "Le Palio"
@@ -595,7 +595,7 @@
   {
    "journee": 10,
    "time": "2026-12-05T17:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1864,
    "away": 1872,
    "venue": "Antares"
@@ -603,7 +603,7 @@
   {
    "journee": 10,
    "time": "2026-12-05T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1863,
    "away": 1860,
    "venue": "Stade des Flandres"
@@ -611,7 +611,7 @@
   {
    "journee": 10,
    "time": "2026-12-05T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1865,
    "away": 1861,
    "venue": "Palais des Sports de Beaublanc"
@@ -619,7 +619,7 @@
   {
    "journee": 10,
    "time": "2026-12-05T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1859,
    "away": 1862,
    "venue": "Ekinox"
@@ -627,7 +627,7 @@
   {
    "journee": 10,
    "time": "2026-12-06T15:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1873,
    "away": 1866,
    "venue": "Rhénus Sport"
@@ -635,7 +635,7 @@
   {
    "journee": 10,
    "time": "2026-12-06T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1871,
    "away": 1870,
    "venue": "Palais des Sports de Pau"

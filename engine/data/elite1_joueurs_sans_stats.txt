@@ -1,16 +1,16 @@
 Joueurs de Betclic Élite 2026/2027 sans note
 ============================================
-37 joueurs sur 257, dont 1 dans la rotation de leur équipe [rotation].
+35 joueurs sur 257, dont 4 dans la rotation de leur équipe [rotation].
 Seuil : 100 minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; ligues au coefficient provisoire comptées à moitié) + saison en cours.
 Ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.
 
-1. Aucune minute LNB ces 3 dernières saisons (32 joueurs)
+1. Aucune minute LNB ces 3 dernières saisons (30 joueurs)
 --------------------------------------------------
 
 Boulazac
   - Matthew-Alexander Moncrieffe (United States of America) — dernier club : Motor City Cruise (NBA G League) puis  Brampton Honey Badgers (Canada) (2025-26)
   - Patrick Beverley (United States of America) — dernier club : PAOK Salonique (Grèce) (2025-26)
-  - Yanis Pierrot (France) — dernier club : Pôle France (NM1) (2023-26)
+  - Yanis Pierrot (France) [rotation] — dernier club : Pôle France (NM1) (2023-26)
 
 Bourg-en-Bresse
   - Kadin Shedrick (United States of America) — dernier club : Hapoel Gilboa Galil (Israël)2026-27 : Bourg-en-Bresse (Betclic ELITE) (2025-26)
@@ -20,8 +20,7 @@ Bourg-en-Bresse
 Cholet
   - Jarrod West (United States of America) — dernier club : KK Bosna Sarajevo (Bosnie Herzégovine) (2024-26)
   - Johnathan Williams (United States of America) — dernier club : London Lions (Grande Bretagne) puis Suwon KT Sonicboom (Corée du Sud) puis Phoenix Fuel Masters (Philippines-PBA) (2025-26)
-  - Messi Yangala (France) — dernier club : Pôle France (NM1) (2024-26)
-  - Miralem Halilovic (Bosnia and Herzegovina) — dernier club : KK Bosna Sarajevo (Bosnie Herzégovine) (2025-26)
+  - Messi Yangala (France) [rotation] — dernier club : Pôle France (NM1) (2024-26)
 
 Gravelines-Dunkerque
   - Hassan Martin (United States of America) — dernier club : Hapoel Holon (Israël) (2025-26)
@@ -39,7 +38,6 @@ Lyon-Villeurbanne
   - Yves Pons (France) — dernier club : MoraBanc Andorra (Espagne) (2025-26)
 
 Nanterre
-  - J'Wan Roberts (United States of America) — dernier club : Alba Berlin (Allemagne) (2025-26)
   - Jeremy Gohier (Canada) — dernier club : Nobel Elite (Canada) (2025-26)
   - Mehdi Chaouad (France) — dernier club : Pôle France (NM1) (2023-26)
   - Yanis Mbuy Kabuaya-Diondo (France) — dernier club : BC Orchies (NM1) (2024-26)
@@ -57,7 +55,7 @@ Roanne
   - Filip Stanic (Germany) — dernier club : EWE Baskets Oldenburg (Allemagne) (2025-26)
 
 Strasbourg
-  - Clifford Omoruyi (Nigeria)
+  - Clifford Omoruyi (Nigeria) [rotation]
   - Jake Forrester (United States of America) — dernier club : Aris Salonique (Grèce) (2025-26)
   - Ladji Konaté (Côte d'Ivoire) — dernier club : JTS Fusion (Côte d'Ivoire) (2025-26)
 
