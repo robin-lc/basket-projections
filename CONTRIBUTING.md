@@ -153,8 +153,8 @@ GitHub Actions a trois workflows (`.github/workflows/`) :
 
 | Workflow | Quand | Ce qu'il fait |
 | --- | --- | --- |
-| `push.yml` | à chaque push et pull request | les vérifications ci-dessus, sans rien publier |
-| `release.yml` | à chaque version (tag `v*.*.*`) | la release GitHub, puis le site sur GitHub Pages |
+| `push.yml` | à chaque push et pull request | les vérifications ci-dessus, puis le site sur GitHub Pages pour un push sur `main` |
+| `release.yml` | à chaque version (tag `v*.*.*`) | la release GitHub |
 | `data.yml` | à la main | récupère les données LNB, recalcule les deux ligues, commite les données sur `main` et publie le site |
 
 Le moteur ne tourne que dans `data.yml`, parce qu'il interroge l'API LNB pendant plusieurs minutes : les JSON qu'il publie sont commités.
