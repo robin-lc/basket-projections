@@ -963,7 +963,7 @@
   {
    "journee": 13,
    "time": "2026-12-08T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1876,
    "away": 1884,
    "venue": "Le Jeu de Paume"
@@ -971,7 +971,7 @@
   {
    "journee": 13,
    "time": "2026-12-08T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1877,
    "away": 1886,
    "venue": "Palais des Sports de Caen la mer"
@@ -979,7 +979,7 @@
   {
    "journee": 13,
    "time": "2026-12-08T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1882,
    "away": 1880,
    "venue": "Espace 3000"
@@ -987,7 +987,7 @@
   {
    "journee": 13,
    "time": "2026-12-08T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1874,
    "away": 1893,
    "venue": "Le Phare"
@@ -995,7 +995,7 @@
   {
    "journee": 13,
    "time": "2026-12-08T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1887,
    "away": 1879,
    "venue": "CO'Met"
@@ -1003,7 +1003,7 @@
   {
    "journee": 13,
    "time": "2026-12-08T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1888,
    "away": 1881,
    "venue": "Salle Saint-Eloi"
@@ -1011,7 +1011,7 @@
   {
    "journee": 13,
    "time": "2026-12-08T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1889,
    "away": 1890,
    "venue": "Kostum Park - A nous la vie"
@@ -1019,7 +1019,7 @@
   {
    "journee": 13,
    "time": "2026-12-08T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1930,
    "away": 1883,
    "venue": "Halle des Sports Parsemain"
@@ -1027,7 +1027,7 @@
   {
    "journee": 13,
    "time": "2026-12-08T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1875,
    "away": 1878,
    "venue": "Azur Arena"
@@ -1035,7 +1035,7 @@
   {
    "journee": 13,
    "time": "2026-12-08T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1891,
    "away": 1885,
    "venue": "Arena Saint-Etienne Métropole"
