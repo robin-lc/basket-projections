@@ -643,7 +643,7 @@
   {
    "journee": 11,
    "time": "2026-12-11T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1872,
    "away": 1871,
    "venue": "Halle André Vacheresse"
@@ -651,7 +651,7 @@
   {
    "journee": 11,
    "time": "2026-12-12T17:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1861,
    "away": 1859,
    "venue": "La Meilleraie"
@@ -659,7 +659,7 @@
   {
    "journee": 11,
    "time": "2026-12-12T17:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1873,
    "away": 1863,
    "venue": "Rhénus Sport"
@@ -667,7 +667,7 @@
   {
    "journee": 11,
    "time": "2026-12-12T17:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1860,
    "away": 1864,
    "venue": "Le Colisée"
@@ -675,7 +675,7 @@
   {
    "journee": 11,
    "time": "2026-12-12T17:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1868,
    "away": 1892,
    "venue": "Palais des Sports J. Weille-Espace J.J. Eisenbach"
@@ -683,7 +683,7 @@
   {
    "journee": 11,
    "time": "2026-12-12T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1869,
    "away": 1865,
    "venue": "Palais des Sports Maurice Thorez"
@@ -691,7 +691,7 @@
   {
    "journee": 11,
    "time": "2026-12-13T15:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1862,
    "away": 1858,
    "venue": "Palais des Sports J.M. Geoffroy"
@@ -699,7 +699,7 @@
   {
    "journee": 11,
    "time": "2026-12-13T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1866,
    "away": 1870,
    "venue": "Astroballe"
@@ -707,7 +707,7 @@
   {
    "journee": 12,
    "time": "2026-12-18T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1872,
    "away": 1868,
    "venue": "Halle André Vacheresse"
@@ -715,7 +715,7 @@
   {
    "journee": 12,
    "time": "2026-12-19T17:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1858,
    "away": 1892,
    "venue": "Le Palio"
@@ -723,7 +723,7 @@
   {
    "journee": 12,
    "time": "2026-12-19T17:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1871,
    "away": 1860,
    "venue": "Palais des Sports de Pau"
@@ -731,7 +731,7 @@
   {
    "journee": 12,
    "time": "2026-12-19T17:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1863,
    "away": 1861,
    "venue": "Stade des Flandres"
@@ -739,7 +739,7 @@
   {
    "journee": 12,
    "time": "2026-12-19T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1859,
    "away": 1873,
    "venue": "Ekinox"
@@ -747,7 +747,7 @@
   {
    "journee": 12,
    "time": "2026-12-20T15:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1864,
    "away": 1865,
    "venue": "Antares"
@@ -755,7 +755,7 @@
   {
    "journee": 12,
    "time": "2026-12-20T15:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1866,
    "away": 1869,
    "venue": "Astroballe"
@@ -763,7 +763,7 @@
   {
    "journee": 12,
    "time": "2026-12-20T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1870,
    "away": 1862,
    "venue": "Adidas Arena"
@@ -787,7 +787,7 @@
   {
    "journee": 13,
    "time": "2026-12-17T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1869,
    "away": 1864,
    "venue": "Palais des Sports Maurice Thorez"

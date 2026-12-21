@@ -1115,7 +1115,7 @@
   {
    "journee": 14,
    "time": "2026-12-15T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1878,
    "away": 1876,
    "venue": "Reims Arena"
@@ -1123,7 +1123,7 @@
   {
    "journee": 15,
    "time": "2026-12-18T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1890,
    "away": 1878,
    "venue": "Kindarena"
@@ -1131,7 +1131,7 @@
   {
    "journee": 15,
    "time": "2026-12-18T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1879,
    "away": 1881,
    "venue": "Complexe Sportif Jean Degros"
@@ -1139,7 +1139,7 @@
   {
    "journee": 15,
    "time": "2026-12-18T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1883,
    "away": 1874,
    "venue": "Salle Gaston Neveur"
@@ -1147,7 +1147,7 @@
   {
    "journee": 15,
    "time": "2026-12-18T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1888,
    "away": 1884,
    "venue": "Arena Futuroscope"
@@ -1155,7 +1155,7 @@
   {
    "journee": 15,
    "time": "2026-12-18T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1889,
    "away": 1880,
    "venue": "Kostum Park - A nous la vie"
@@ -1163,7 +1163,7 @@
   {
    "journee": 15,
    "time": "2026-12-18T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1930,
    "away": 1877,
    "venue": "Halle des Sports Parsemain"
@@ -1171,7 +1171,7 @@
   {
    "journee": 15,
    "time": "2026-12-18T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1887,
    "away": 1893,
    "venue": "CO'Met"
@@ -1179,7 +1179,7 @@
   {
    "journee": 15,
    "time": "2026-12-18T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1876,
    "away": 1886,
    "venue": "Le Jeu de Paume"
@@ -1187,7 +1187,7 @@
   {
    "journee": 15,
    "time": "2026-12-18T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1875,
    "away": 1891,
    "venue": "Azur Arena"
@@ -1195,7 +1195,7 @@
   {
    "journee": 15,
    "time": "2026-12-18T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1885,
    "away": 1882,
    "venue": "Clichy Hall"

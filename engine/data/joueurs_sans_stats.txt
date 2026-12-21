@@ -1,10 +1,10 @@
 Joueurs d'Élite 2 2026/2027 sans note
 =====================================
-20 joueurs sur 282, dont 2 dans la rotation de leur équipe [rotation].
+21 joueurs sur 288, dont 2 dans la rotation de leur équipe [rotation].
 Seuil : 100 minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; ligues au coefficient provisoire comptées à moitié) + saison en cours.
 Ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.
 
-1. Aucune minute LNB ces 3 dernières saisons (20 joueurs)
+1. Aucune minute LNB ces 3 dernières saisons (21 joueurs)
 --------------------------------------------------
 
 Caen
@@ -31,7 +31,7 @@ Le Havre
 
 Levallois
   - Charles Minlend Jr (Cameroon) — dernier club : Levallois Metropolitans (NM1) (2025-26)
-  - Hugo Kamdem (France) [rotation] — dernier club : Union Rennes B35 (NM2) (2024-26)
+  - Hugo Kamdem (France) — dernier club : Union Rennes B35 (NM2) (2024-26)
   - Kevin Thalien (France) — dernier club : Levallois SCB (NM2) (2022-24)
   - Noah Philibert (France)
   - Solly Stansbury (France) — dernier club : Levallois SCB (NM2) (2022-24)
@@ -42,6 +42,7 @@ Orléans
 
 Rouen
   - Chris Mpaka (Congo, Democratic Republic of the) — dernier club : Tarleton State University (NCAA I) (2024-26)
+  - Myles Hesson (United Kingdom of Great Britain and Northern Ireland) [rotation] — dernier club : Neptunas Klaipeda (Lituanie) (2024-25)
 
 SCABB Saint-Étienne Métropole
   - Marquis Wright (United States of America) [rotation] — dernier club : OGM Ormanspor (Turquie-D2) puis Gigantes de San Francisco (République Dominicaine) puis  Club Rafael Barias (République Dominicaine.-Torneo Basker San Pedro) (2025-26)
