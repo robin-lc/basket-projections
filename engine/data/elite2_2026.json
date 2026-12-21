@@ -1562,6 +1562,7 @@
           "height_cm": 209,
           "nationality": "France",
           "since": "2026-09-08",
+          "until": "2026-12-16",
           "rating": {
             "global": 29,
             "tir": 55,
@@ -1971,6 +1972,26 @@
           },
           "gs40": 11.26,
           "fill": 11.26
+        },
+        {
+          "id": 11242,
+          "first_name": "Marcellus",
+          "last_name": "Earlington",
+          "number": "10",
+          "position": "4/5 - Ailier fort/Pivot",
+          "birth_date": "2000-04-24",
+          "height_cm": null,
+          "nationality": "United States of America",
+          "since": "2026-12-21",
+          "rating": null,
+          "data": {
+            "lnb": {},
+            "esp": {},
+            "eff": 0,
+            "cur": 0
+          },
+          "gs40": null,
+          "fill": 11.97
         }
       ]
     },

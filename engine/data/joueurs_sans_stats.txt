@@ -1,14 +1,15 @@
 Joueurs d'Élite 2 2026/2027 sans note
 =====================================
-21 joueurs sur 288, dont 2 dans la rotation de leur équipe [rotation].
+22 joueurs sur 289, dont 3 dans la rotation de leur équipe [rotation].
 Seuil : 100 minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; ligues au coefficient provisoire comptées à moitié) + saison en cours.
 Ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.
 
-1. Aucune minute LNB ces 3 dernières saisons (21 joueurs)
+1. Aucune minute LNB ces 3 dernières saisons (22 joueurs)
 --------------------------------------------------
 
 Caen
-  - Adrien Roman-Charmois (France)
+  - Adrien Roman-Charmois (France) [rotation]
+  - Marcellus Earlington (United States of America)
 
 Fos-sur-Mer
   - Baptiste Potin-Mouchingam (France) — dernier club : VGA Saint-Maur (NM3) (2025-26)
