@@ -21,10 +21,10 @@ def full_name(p):
 
 
 class GameIndex(NamedTuple):
-    """Dates of the competition's games: by team and, with minutes played, by player."""
+    """Dates of the competition's games: by team and, with minutes played, by player and the team he played them for."""
 
     team_games: dict[TeamId, set[str]]
-    played: dict[PlayerId, set[str]]
+    played: dict[tuple[PlayerId, TeamId], set[str]]
 
 
 def game_index(comp_id, lnb, matches=None) -> GameIndex:
@@ -32,7 +32,7 @@ def game_index(comp_id, lnb, matches=None) -> GameIndex:
     for pid, team, g in game_teams(comp_id, lnb, matches):
         team_games[team].add(g["match_time_utc"][:10])
         if g.get("min"):
-            played[pid].add(g["match_time_utc"][:10])
+            played[pid, team].add(g["match_time_utc"][:10])
     return GameIndex(team_games, played)
 
 
@@ -43,8 +43,9 @@ def licensed_games(player, dates):
 
 def absences(roster, index, cutoff):
     """Players absent as of `cutoff` (the games played up to then only, nothing retroactive): no minute in their team's
-    last ABSENT_AFTER games or more, counted during their licence. Player id -> {"since": date of the ABSENT_AFTER-th
-    game missed, when he became absent; "missed": games missed in a row}. He is back as soon as he plays again."""
+    last ABSENT_AFTER games or more, counted during their licence. (team id, player id) -> {"since": date of the
+    ABSENT_AFTER-th game missed, when he became absent; "missed": games missed in a row}. He is back as soon as he plays
+    again for that team."""
     team_games, played = index
     out = {}
     for t in roster["teams"]:
@@ -53,11 +54,11 @@ def absences(roster, index, cutoff):
             games = licensed_games(p, dates)
             missed = 0
             for d in reversed(games):
-                if d in played[str(p["id"])]:
+                if d in played.get((str(p["id"]), t["id"]), ()):
                     break
                 missed += 1
             if missed >= ABSENT_AFTER:
-                out[p["id"]] = {"since": games[len(games) - missed + ABSENT_AFTER - 1], "missed": missed}
+                out[t["id"], p["id"]] = {"since": games[len(games) - missed + ABSENT_AFTER - 1], "missed": missed}
     return out
 
 
@@ -69,7 +70,7 @@ def team_rotation(team, info, day, played, absent, season_start, season=SEASON):
         return p.get("until", OPEN) < day
 
     def is_out(p):
-        return p["id"] in absent and not gone(p)
+        return (team["id"], p["id"]) in absent and not gone(p)
 
     def idle(i):
         # unrated with 0 minutes in the league this season while the team has played = probably just Espoirs: listed,
@@ -112,8 +113,8 @@ def team_rotation(team, info, day, played, absent, season_start, season=SEASON):
             "minutes": 0 if off(p, i) else m,
             "rating": i["rating"],
             "absent": is_out(p),
-            "absent_since": absent[p["id"]]["since"] if is_out(p) else None,
-            "missed": absent[p["id"]]["missed"] if is_out(p) else 0,
+            "absent_since": absent[team["id"], p["id"]]["since"] if is_out(p) else None,
+            "missed": absent[team["id"], p["id"]]["missed"] if is_out(p) else 0,
             "would_play": p["id"] in would_play,
             "inactive": idle(i),
             "until": p.get("until"),

@@ -7,6 +7,8 @@ import re
 import unicodedata
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date, timedelta
+from itertools import pairwise
 
 from .. import lnb_stats, season
 from ..league import League
@@ -91,6 +93,23 @@ def dated(player, team, dates, games, season_start):
     return player
 
 
+def left_for_another_team(teams):
+    """A player licensed in two teams of the league whose first licence has no end (the LNB API does not always close
+    it): it ends the day before the second one starts. -> the (player, team left) whose departure was set here."""
+    stints = defaultdict(list)
+    for t in teams:
+        for p in t["players"]:
+            stints[p["id"]].append((p, t))
+    out = []
+    for entries in stints.values():
+        entries.sort(key=lambda e: e[0].get("since", ""))
+        for (old, team), (new, _) in pairwise(entries):
+            if not old.get("until") and new.get("since", "") > old.get("since", ""):
+                old["until"] = (date.fromisoformat(new["since"]) - timedelta(days=1)).isoformat()
+                out.append((old, team))
+    return out
+
+
 def main(league: League):
     teams = []
     for t in get(f"competition/getCompetitionTeams?competition_external_id={league.competition}"):
@@ -129,6 +148,8 @@ def main(league: League):
     season_start = min((g[0] for g in games.values() if g), default="")
     for (team, player), d in zip(pairs, dates, strict=True):
         dated(player, team, d, games, season_start)
+    for player, team in left_for_another_team(teams):
+        print(f"- {player['first_name']} {player['last_name']} a quitté {team['name']} le {player['until']} (licence dans un autre club)")
     left = [f"{p['first_name']} {p['last_name']} ({t['name']}, {p['until']})" for t in teams for p in t["players"] if p.get("until")]
     print(f"licences terminées ou courtes : {len(left)}")
     write_json(league.roster, {"season": season.LABEL, "competition": league.competition_name, "teams": teams}, indent=2)

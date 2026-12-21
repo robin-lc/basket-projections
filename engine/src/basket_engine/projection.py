@@ -298,7 +298,7 @@ def absence_history(roster, index, history, today):
     for (tid, pid, since), p in episodes.items():
         player, team = players[(tid, pid)]
         dates = licensed_games(player, sorted(team_games[tid]))
-        mine = played[str(pid)]
+        mine = played.get((str(pid), tid), set())
         back = next((d for d in dates if d > since and d in mine), None)
         last_played = max((d for d in mine if d < since), default="")
         out.append(

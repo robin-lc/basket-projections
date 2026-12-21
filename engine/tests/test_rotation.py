@@ -106,22 +106,22 @@ class TestBuildTeams:
 
     def test_absent_player_gives_his_minutes_to_the_next_ones(self):
         players, infos = squad(11)
-        team, by_id = build(players, infos, absent={1: {"since": "2026-10-09", "missed": 4}})
+        team, by_id = build(players, infos, absent={(1, 1): {"since": "2026-10-09", "missed": 4}})
         assert by_id[1] | {"minutes": 0, "absent": True, "absent_since": "2026-10-09", "missed": 4, "would_play": True} == by_id[1]
         assert [by_id[i]["minutes"] for i in range(2, 12)] == ROTATION
         assert team["players"][-1]["id"] == 1  # listed after the players who play
 
     def test_absent_bench_player_would_not_play_anyway(self):
         players, infos = squad(12)
-        _, by_id = build(players, infos, absent={12: {"since": "2026-10-09", "missed": 3}})
+        _, by_id = build(players, infos, absent={(1, 12): {"since": "2026-10-09", "missed": 3}})
         assert (by_id[12]["absent"], by_id[12]["would_play"]) == (True, False)
 
     def test_would_play_is_judged_alone_the_other_absent_players_staying_out(self):
         players, infos = squad(12)
-        absent = {i: {"since": "2026-10-09", "missed": 3} for i in (11, 12)}
+        absent = {(1, i): {"since": "2026-10-09", "missed": 3} for i in (11, 12)}
         _, by_id = build(players, infos, absent=absent)
         assert (by_id[11]["would_play"], by_id[12]["would_play"]) == (False, False)
-        absent = {i: {"since": "2026-10-09", "missed": 3} for i in (1, 11)}
+        absent = {(1, i): {"since": "2026-10-09", "missed": 3} for i in (1, 11)}
         _, by_id = build(players, infos, absent=absent)
         assert (by_id[1]["would_play"], by_id[11]["would_play"]) == (True, True)  # 11th man: in, while the 1st is out
 
@@ -134,7 +134,7 @@ class TestBuildTeams:
     def test_licence_over_is_gone_not_absent(self):
         players, infos = squad(3)
         players[0]["until"] = "2026-10-05"
-        _, by_id = build(players, infos, absent={1: {"since": "2026-10-16", "missed": 3}})
+        _, by_id = build(players, infos, absent={(1, 1): {"since": "2026-10-16", "missed": 3}})
         assert by_id[1] | {"gone": True, "absent": False, "minutes": 0, "would_play": False, "absent_since": None, "missed": 0} == by_id[1]
 
     def test_licence_counts_until_its_last_day(self):
@@ -181,8 +181,8 @@ class TestAbsences:
     DATES = ["2026-09-25", "2026-10-02", "2026-10-09", "2026-10-16", "2026-10-23"]
 
     def absent(self, played, cutoff="9999", **licence):
-        index = ({1: set(self.DATES)}, {"7": {self.DATES[i] for i in played}})
-        return absences(roster({1: [player(7, **licence)]}), index, cutoff).get(7)
+        index = ({1: set(self.DATES)}, {("7", 1): {self.DATES[i] for i in played}})
+        return absences(roster({1: [player(7, **licence)]}), index, cutoff).get((1, 7))
 
     def test_two_games_missed_is_not_an_absence(self):
         assert ABSENT_AFTER == 3
@@ -211,6 +211,13 @@ class TestAbsences:
     def test_games_after_his_departure_are_not_missed(self):
         assert self.absent(played=[0, 1], until="2026-10-10") is None
 
+    def test_games_played_for_another_team_do_not_count(self):
+        dates = {1: set(self.DATES), 2: {"2026-10-23"}}
+        index = (dates, {("7", 2): {"2026-10-23"}})
+        old, new = player(7, until="2026-10-22"), player(7, since="2026-10-22")
+        out = absences(roster({1: [old], 2: [new]}), index, "9999")
+        assert out == {(1, 7): {"since": "2026-10-09", "missed": 4}}  # absent at his old team only, until he left
+
 
 def test_game_index_dates_by_team_and_by_player_who_played():
     b = LnbBuilder().competition(30, "PROB", 2026)
@@ -218,5 +225,5 @@ def test_game_index_dates_by_team_and_by_player_who_played():
     b.log(13, 30, 1, "2026-09-25T18:00:00", 2, True, (80, 70), minutes=0)  # on the sheet, did not play
     team_games, played = game_index(30, b.build())
     assert team_games == {1: {"2026-09-25"}, 2: {"2026-09-25"}}
-    assert played["11"] == {"2026-09-25"}
-    assert "13" not in played
+    assert played["11", 1] == {"2026-09-25"}
+    assert ("13", 1) not in played

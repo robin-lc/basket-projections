@@ -8,7 +8,7 @@ from basket_engine import lnb_stats
 from basket_engine.fetch import calendar as fetch_calendar
 from basket_engine.fetch import roster as fetch_roster
 from basket_engine.fetch import stats as fetch_stats
-from basket_engine.fetch.roster import career_players, dated, game_dates, norm
+from basket_engine.fetch.roster import career_players, dated, game_dates, left_for_another_team, norm
 from basket_engine.league import LEAGUES
 from basket_engine.season import SEASON
 from basket_engine.store import read_json
@@ -100,6 +100,24 @@ class TestDated:
 
     def test_games_alone_give_the_arrival(self):
         assert self.dated((None, None), played=["2026-10-02"]) == {"id": 7, "since": "2026-10-02"}
+
+
+class TestLeftForAnotherTeam:
+    def teams(self, old, new):
+        return [{"id": 1, "name": "Caen", "players": [{"id": 7, **old}]}, {"id": 2, "name": "Fos", "players": [{"id": 7, **new}]}]
+
+    def test_the_first_licence_ends_the_day_before_the_second(self):
+        teams = self.teams({"since": "2026-09-08"}, {"since": "2026-12-17"})
+        assert [(p["until"], t["name"]) for p, t in left_for_another_team(teams)] == [("2026-12-16", "Caen")]
+        assert "until" not in teams[1]["players"][0]
+
+    def test_a_licence_already_closed_is_kept(self):
+        teams = self.teams({"since": "2026-09-08", "until": "2026-11-30"}, {"since": "2026-12-17"})
+        assert left_for_another_team(teams) == []
+        assert teams[0]["players"][0]["until"] == "2026-11-30"
+
+    def test_a_player_in_one_team_is_left_alone(self):
+        assert left_for_another_team([{"id": 1, "name": "Caen", "players": [{"id": 7, "since": "2026-09-08"}]}]) == []
 
 
 class TestCareerPlayers:
