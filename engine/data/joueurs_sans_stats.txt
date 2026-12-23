@@ -1,15 +1,18 @@
 Joueurs d'Élite 2 2026/2027 sans note
 =====================================
-22 joueurs sur 289, dont 3 dans la rotation de leur équipe [rotation].
+24 joueurs sur 291, dont 4 dans la rotation de leur équipe [rotation].
 Seuil : 100 minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; ligues au coefficient provisoire comptées à moitié) + saison en cours.
 Ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.
 
-1. Aucune minute LNB ces 3 dernières saisons (22 joueurs)
+1. Aucune minute LNB ces 3 dernières saisons (24 joueurs)
 --------------------------------------------------
 
+Blois
+  - Noah Kabeya (France) [rotation]
+
 Caen
-  - Adrien Roman-Charmois (France) [rotation]
-  - Marcellus Earlington (United States of America)
+  - Adrien Roman-Charmois (France)
+  - Marcellus Earlington (United States of America) [rotation] — dernier club : Ironi Nahariya (Israël-D2) (2025-26)
 
 Fos-sur-Mer
   - Baptiste Potin-Mouchingam (France) — dernier club : VGA Saint-Maur (NM3) (2025-26)
@@ -28,6 +31,7 @@ La Rochelle
 
 Le Havre
   - Ebenezer Gianfranco Voitan (Benin) — dernier club : STB Le Havre (NM3) (2025-26)
+  - Tidiane Diomande (France) — dernier club : Stade Clermontois (NM3) (2024-26)
   - Yllian Sortambosc (France) — dernier club : STB Le Havre (NM3) (2025-26)
 
 Levallois
