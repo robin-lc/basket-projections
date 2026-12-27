@@ -1,6 +1,6 @@
 Joueurs d'Élite 2 2026/2027 sans note
 =====================================
-24 joueurs sur 291, dont 4 dans la rotation de leur équipe [rotation].
+24 joueurs sur 292, dont 3 dans la rotation de leur équipe [rotation].
 Seuil : 100 minutes retenues sur les 3 dernières saisons LNB (poids 3/2/1 ; ligues au coefficient provisoire comptées à moitié) + saison en cours.
 Ces joueurs sont notés d'eux-mêmes quand leurs minutes de la saison atteignent le seuil.
 
@@ -50,7 +50,7 @@ Rouen
   - Myles Hesson (United Kingdom of Great Britain and Northern Ireland) [rotation] — dernier club : Neptunas Klaipeda (Lituanie) (2024-25)
 
 SCABB Saint-Étienne Métropole
-  - Marquis Wright (United States of America) [rotation] — dernier club : OGM Ormanspor (Turquie-D2) puis Gigantes de San Francisco (République Dominicaine) puis  Club Rafael Barias (République Dominicaine.-Torneo Basker San Pedro) (2025-26)
+  - Marquis Wright (United States of America) — dernier club : OGM Ormanspor (Turquie-D2) puis Gigantes de San Francisco (République Dominicaine) puis  Club Rafael Barias (République Dominicaine.-Torneo Basker San Pedro) (2025-26)
 
 Vichy
   - Arouna Sakho (France) — dernier club : C Chartres (NM1) (2025-26)

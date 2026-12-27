@@ -1283,7 +1283,7 @@
   {
    "journee": 17,
    "time": "2026-12-26T18:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1875,
    "away": 1885,
    "venue": "Azur Arena"
@@ -1291,7 +1291,7 @@
   {
    "journee": 17,
    "time": "2026-12-27T15:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1876,
    "away": 1882,
    "venue": "Le Jeu de Paume"
@@ -1299,7 +1299,7 @@
   {
    "journee": 17,
    "time": "2026-12-27T16:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1879,
    "away": 1891,
    "venue": "Complexe Sportif Jean Degros"
@@ -1307,7 +1307,7 @@
   {
    "journee": 17,
    "time": "2026-12-27T16:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1880,
    "away": 1874,
    "venue": "Centre Omnisports - Salle Jean Fourré"
@@ -1315,7 +1315,7 @@
   {
    "journee": 17,
    "time": "2026-12-27T16:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1883,
    "away": 1889,
    "venue": "Salle Gaston Neveur"
@@ -1323,7 +1323,7 @@
   {
    "journee": 17,
    "time": "2026-12-27T16:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1887,
    "away": 1877,
    "venue": "CO'Met"
@@ -1331,7 +1331,7 @@
   {
    "journee": 17,
    "time": "2026-12-27T16:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1888,
    "away": 1893,
    "venue": "Salle Saint-Eloi"
@@ -1339,7 +1339,7 @@
   {
    "journee": 17,
    "time": "2026-12-27T16:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1878,
    "away": 1886,
    "venue": "Palais des Sports Pierre de Coubertin"
@@ -1347,7 +1347,7 @@
   {
    "journee": 17,
    "time": "2026-12-27T16:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1930,
    "away": 1881,
    "venue": "Halle des Sports Parsemain"

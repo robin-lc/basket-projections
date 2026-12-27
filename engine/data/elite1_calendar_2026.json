@@ -795,7 +795,7 @@
   {
    "journee": 13,
    "time": "2026-12-22T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1871,
    "away": 1858,
    "venue": "Palais des Sports de Pau"
@@ -803,7 +803,7 @@
   {
    "journee": 13,
    "time": "2026-12-23T19:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1865,
    "away": 1863,
    "venue": "Palais des Sports de Beaublanc"
@@ -811,7 +811,7 @@
   {
    "journee": 13,
    "time": "2026-12-23T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1862,
    "away": 1872,
    "venue": "Palais des Sports J.M. Geoffroy"
@@ -835,7 +835,7 @@
   {
    "journee": 14,
    "time": "2026-12-26T16:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1873,
    "away": 1868,
    "venue": "Rhénus Sport"
@@ -843,7 +843,7 @@
   {
    "journee": 14,
    "time": "2026-12-26T17:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1870,
    "away": 1892,
    "venue": "Adidas Arena"
@@ -851,7 +851,7 @@
   {
    "journee": 14,
    "time": "2026-12-26T17:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1872,
    "away": 1860,
    "venue": "Halle André Vacheresse"
@@ -859,7 +859,7 @@
   {
    "journee": 14,
    "time": "2026-12-26T19:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1866,
    "away": 1862,
    "venue": "Astroballe"
@@ -867,7 +867,7 @@
   {
    "journee": 14,
    "time": "2026-12-27T15:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1858,
    "away": 1869,
    "venue": "Le Palio"
@@ -875,7 +875,7 @@
   {
    "journee": 14,
    "time": "2026-12-27T15:00:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1863,
    "away": 1871,
    "venue": "Stade des Flandres"
@@ -883,7 +883,7 @@
   {
    "journee": 14,
    "time": "2026-12-27T15:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "COMPLETE",
    "home": 1859,
    "away": 1865,
    "venue": "Ekinox"
@@ -891,7 +891,7 @@
   {
    "journee": 14,
    "time": "2026-12-27T17:30:00.000Z",
-   "status": "SCHEDULED",
+   "status": "IN_PROGRESS",
    "home": 1864,
    "away": 1861,
    "venue": "Antares"
