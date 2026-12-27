@@ -194,7 +194,7 @@ export function DataPage() {
         // ~ rotation.py: rated players first by GS40, then the others who played this season (absents unknown here)
         const top = t.players
           .filter((p) => p.rating !== null || p.data.cur > 0)
-          .sort((a, b) => Number(!a.rating) - Number(!b.rating) || b.fill - a.fill)
+          .toSorted((a, b) => Number(!a.rating) - Number(!b.rating) || b.fill - a.fill)
           .slice(0, ROTATION);
         return t.players.map((p): Player => {
           const i = top.indexOf(p);
@@ -214,7 +214,7 @@ export function DataPage() {
         (!status || p.status === status) &&
         (!rotationOnly || p.rot !== null),
     )
-    .sort((a, b) => (column ? compareValues(column.get(a), column.get(b), sort.dir) : 0));
+    .toSorted((a, b) => (column ? compareValues(column.get(a), column.get(b), sort.dir) : 0));
 
   return (
     <div className="table-page">

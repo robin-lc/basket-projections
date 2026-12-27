@@ -63,7 +63,7 @@ function bandsOf(file: TeamsFile, league: League): Band[] {
 
 /** End-of-band labels pushed apart so that thin neighbouring bands stay readable. */
 function dodge(ys: number[], top: number, bottom: number): number[] {
-  const order = ys.map((y, i) => ({ y, i })).sort((a, b) => a.y - b.y);
+  const order = ys.map((y, i) => ({ y, i })).toSorted((a, b) => a.y - b.y);
   for (let k = 1; k < order.length; k++) {
     const prev = order[k - 1];
     const cur = order[k];
@@ -157,7 +157,7 @@ export function Evolution({ file, league, teamId, teamName, journee }: Props) {
   });
   const area = (i: number) => {
     const top = cumulative.map((c, j) => `${j ? "L" : "M"}${X(j).toFixed(1)},${Y(c[i]?.[0] ?? 0).toFixed(1)}`);
-    const bottom = cumulative.map((c, j) => `L${X(j).toFixed(1)},${Y(c[i]?.[1] ?? 0).toFixed(1)}`).reverse();
+    const bottom = cumulative.map((c, j) => `L${X(j).toFixed(1)},${Y(c[i]?.[1] ?? 0).toFixed(1)}`).toReversed();
     return `${top.join("")}${bottom.join("")}Z`;
   };
 

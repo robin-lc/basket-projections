@@ -29,7 +29,7 @@ export function ariaSort<K extends string>(state: SortState<K>, key: K): "ascend
 
 /** Median of the non-null values (the league median of a team stat). */
 export function median(values: readonly (number | null)[]): number | null {
-  const v = values.filter((x): x is number => x !== null).sort((a, b) => a - b);
+  const v = values.filter((x): x is number => x !== null).toSorted((a, b) => a - b);
   const n = v.length;
   const lo = v[(n - 1) >> 1];
   const hi = v[n >> 1];

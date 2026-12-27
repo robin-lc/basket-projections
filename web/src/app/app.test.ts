@@ -11,9 +11,10 @@ const leagues = leaguesSchema.parse(
 const e1 = leagues.find((l) => l.key === "e1");
 if (!e1) throw new Error("leagues.json sans e1");
 
+const clubs = (league: { key: string }, season: number) =>
+  league.key === "e1" && season === e1.seasons[0] ? ["Le Mans", "Chalon/Saône"] : [];
+
 describe("sitePages", () => {
-  const clubs = (league: { key: string }, season: number) =>
-    league.key === "e1" && season === e1.seasons[0] ? ["Le Mans", "Chalon/Saône"] : [];
   const pages = sitePages(leagues, clubs);
   const paths = pages.map((p) => p.path);
 

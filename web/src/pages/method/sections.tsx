@@ -167,7 +167,7 @@ function Sources({ years }: Ctx) {
 }
 
 function GameScore({ leagues }: Ctx) {
-  const positions = [...new Set(leagues.flatMap((l) => Object.keys(l.teams.method.pos_gs40)))].sort();
+  const positions = [...new Set(leagues.flatMap((l) => Object.keys(l.teams.method.pos_gs40)))].toSorted();
   return (
     <>
       <p>
@@ -241,10 +241,29 @@ function GameScore({ leagues }: Ctx) {
   );
 }
 
+const coefOf = (l: LeagueTeams, abbrev: string) => l.teams.method.lnb_coefs.find((c) => c.abbrev === abbrev);
+
+function coefValue(l: LeagueTeams, abbrev: string): ReactNode {
+  const c = coefOf(l, abbrev);
+  if (!c) return "—";
+  const origin =
+    c.abbrev === l.teams.method.ref ? (
+      <span className="badge">référence</span>
+    ) : c.calibrated ? (
+      <span className="badge ok">mesuré</span>
+    ) : (
+      <span className="badge">estimé</span>
+    );
+  return (
+    <>
+      {num(c.coef)} {origin}
+    </>
+  );
+}
+
 function Leagues({ leagues, shared }: Ctx) {
   const allCoefs = leagues.flatMap((l) => l.teams.method.lnb_coefs);
   const abbrevs = [...new Set(allCoefs.map((c) => c.abbrev))];
-  const coefOf = (l: LeagueTeams, abbrev: string) => l.teams.method.lnb_coefs.find((c) => c.abbrev === abbrev);
   const nameOf = (abbrev: string) => cleanName(allCoefs.find((c) => c.abbrev === abbrev)?.name ?? abbrev);
   // leagues whose estimated coefficients go through the measured Élite 2 one
   const bridged = leagues.flatMap((l) => {
@@ -327,23 +346,7 @@ function Leagues({ leagues, shared }: Ctx) {
         rows={abbrevs.map((abbrev) => ({
           key: abbrev,
           label: nameOf(abbrev),
-          value: (l: LeagueTeams) => {
-            const c = coefOf(l, abbrev);
-            if (!c) return "—";
-            const origin =
-              c.abbrev === l.teams.method.ref ? (
-                <span className="badge">référence</span>
-              ) : c.calibrated ? (
-                <span className="badge ok">mesuré</span>
-              ) : (
-                <span className="badge">estimé</span>
-              );
-            return (
-              <>
-                {num(c.coef)} {origin}
-              </>
-            );
-          },
+          value: (l: LeagueTeams) => coefValue(l, abbrev),
         }))}
       />
       <p className="note">
@@ -1006,10 +1009,11 @@ function Results({ leagues, shared }: Ctx) {
   );
 }
 
+const spread = (l: LeagueTeams, played: number) =>
+  l.teams.calibration.sigma / l.teams.calibration.beta / Math.sqrt(played + l.teams.calibration.prior_games);
+
 function Simulation({ leagues, sims }: Ctx) {
   const proa = leagues.filter((l) => l.teams.method.ref === "PROA");
-  const spread = (l: LeagueTeams, played: number) =>
-    l.teams.calibration.sigma / l.teams.calibration.beta / Math.sqrt(played + l.teams.calibration.prior_games);
   return (
     <>
       <p>

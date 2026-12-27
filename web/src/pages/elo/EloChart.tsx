@@ -133,8 +133,14 @@ export function EloChart({ teamName, points, others, mean, journee }: Props) {
             </g>
           ))}
           {others.map((ratings, i) => (
-            // eslint-disable-next-line react-x/no-array-index-key -- anonymous context lines, never reordered
-            <path key={i} d={path(ratings)} fill="none" style={{ stroke: "var(--track)" }} strokeWidth={1} />
+            <path
+              // oxlint-disable-next-line react/no-array-index-key -- anonymous context lines, never reordered
+              key={i}
+              d={path(ratings)}
+              fill="none"
+              style={{ stroke: "var(--track)" }}
+              strokeWidth={1}
+            />
           ))}
           {points.map((p, j) =>
             (j % tickEvery === 0 && n - 1 - j >= tickEvery) || j === n - 1 ? (

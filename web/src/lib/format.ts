@@ -25,7 +25,7 @@ export const seasonShort = (year: number) => `${String(year).slice(2)}-${String(
 export const seasonLong = (year: number) => `${year}/${String(year + 1).slice(2)}`;
 
 /** "2026-11-20" -> "20/11/2026" */
-export const isoToFr = (date: string) => date.split("-").reverse().join("/");
+export const isoToFr = (date: string) => date.split("-").toReversed().join("/");
 
 /** 1st, 2nd... in French: 1 -> "1er", 2 -> "2e" */
 export const ordinal = (rank: number) => `${rank}${rank > 1 ? "e" : "er"}`;

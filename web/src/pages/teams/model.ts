@@ -21,7 +21,7 @@ export function teamSnapshot(snap: Snapshot, id: number): TeamSnapshot {
 /** The teams as of journée j, best expected wins first (the projected ranking). */
 export function teamsAt(file: TeamsFile, j: number): TeamView[] {
   const snap = snapshotAt(file, j);
-  return file.teams.map((t) => ({ ...t, ...teamSnapshot(snap, t.id) })).sort((a, b) => b.wins - a.wins);
+  return file.teams.map((t) => ({ ...t, ...teamSnapshot(snap, t.id) })).toSorted((a, b) => b.wins - a.wins);
 }
 
 /** Projected rank of each team (id -> 1-based rank) as of journée j. */
@@ -108,5 +108,5 @@ export const realWinRate = (t: TeamSnapshot) => (realGames(t) ? t.real_wins / re
 export function stakesOf(fixture: Fixture): [number, Stake][] {
   return Object.entries(fixture.stakes)
     .flatMap(([id, s]): [number, Stake][] => (s ? [[Number(id), s]] : []))
-    .sort(([, a], [, b]) => Math.abs(b.win - b.loss) - Math.abs(a.win - a.loss));
+    .toSorted(([, a], [, b]) => Math.abs(b.win - b.loss) - Math.abs(a.win - a.loss));
 }

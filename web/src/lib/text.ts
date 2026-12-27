@@ -1,5 +1,5 @@
 /** Distinct non-empty values, in alphabetical order (filter options). */
-export const uniqueSorted = (values: readonly string[]) => [...new Set(values.filter(Boolean))].sort();
+export const uniqueSorted = (values: readonly string[]) => [...new Set(values.filter(Boolean))].toSorted();
 
 /** A name as an address part: "Chalon/Saône" -> "chalon-saone". */
 export const slug = (name: string) =>

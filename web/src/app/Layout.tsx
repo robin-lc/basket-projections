@@ -108,6 +108,7 @@ function useIndicator() {
   // after each navigation (link, back / forward, redirect), and when the menu's size changes (fonts, window)
   useLayoutEffect(() => {
     placeCurrent();
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pathname triggers it, the active link is read from the DOM
   }, [pathname, placeCurrent]);
   useLayoutEffect(() => {
     const el = nav.current;

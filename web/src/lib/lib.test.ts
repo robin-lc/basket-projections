@@ -30,8 +30,8 @@ describe("format", () => {
 describe("sort", () => {
   it("keeps empty values last in both directions", () => {
     const values = [2, null, 1, 3];
-    expect([...values].sort((a, b) => compareValues(a, b, 1))).toEqual([1, 2, 3, null]);
-    expect([...values].sort((a, b) => compareValues(a, b, -1))).toEqual([3, 2, 1, null]);
+    expect(values.toSorted((a, b) => compareValues(a, b, 1))).toEqual([1, 2, 3, null]);
+    expect(values.toSorted((a, b) => compareValues(a, b, -1))).toEqual([3, 2, 1, null]);
   });
 
   it("flips the same column, starts a new one highest first for numbers", () => {

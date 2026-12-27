@@ -121,6 +121,8 @@ function Cell({ column, player }: { column: Column; player: Player }) {
   );
 }
 
+const TODAY = new Date();
+
 /** Joueurs: every player of the league with his ratings, filters and column sorting. */
 export function PlayersPage() {
   const { league, roster, season, past } = useLeagueData();
@@ -132,7 +134,7 @@ export function PlayersPage() {
 
   const players = useMemo(() => {
     // a finished season: the age the players had when it ended
-    const day = past ? new Date(`${season + 1}-06-30`) : new Date();
+    const day = past ? new Date(`${season + 1}-06-30`) : TODAY;
     const all = roster.teams.flatMap((t) =>
       t.players.map((p): Player => ({ ...p, team: t.name, age: age(p.birth_date, day) })),
     );
@@ -151,7 +153,7 @@ export function PlayersPage() {
         (!position || p.position === position) &&
         (!ratedOnly || p.rating),
     )
-    .sort((a, b) => (column ? compareValues(column.get(a), column.get(b), sort.dir) : 0));
+    .toSorted((a, b) => (column ? compareValues(column.get(a), column.get(b), sort.dir) : 0));
 
   return (
     <div className="table-page">

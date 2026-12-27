@@ -64,7 +64,7 @@ export function Standings({ file, league, teams, previousRanks, selected, onSele
   const zoneEnds = new Set(
     sort.key === "wins" && sort.dir < 0 ? [zones.promotion, zones.playoffs, zones.playin, n - zones.relegation] : [],
   );
-  const rows = [...teams].sort((a, b) => compareValues(sortValue(a, sort.key), sortValue(b, sort.key), sort.dir));
+  const rows = teams.toSorted((a, b) => compareValues(sortValue(a, sort.key), sortValue(b, sort.key), sort.dir));
   // on phones the table keeps the projected record and two probabilities: the team sheet has the rest
   const header = (key: Key, label: string, title?: string, phone = false) => (
     <SortHeader

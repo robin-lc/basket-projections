@@ -26,7 +26,7 @@ describe("rowsAt", () => {
     const rows = rowsAt(file, elo, last);
     expect(rows).toHaveLength(file.teams.length);
     expect(rows.map((r) => r.rank)).toEqual(rows.map((_, i) => i + 1));
-    expect(rows.map((r) => r.elo)).toEqual([...rows.map((r) => r.elo)].sort((a, b) => b - a));
+    expect(rows.map((r) => r.elo)).toEqual(rows.map((r) => r.elo).toSorted((a, b) => b - a));
   });
 
   it("has no step before the season, and nothing gained yet", () => {

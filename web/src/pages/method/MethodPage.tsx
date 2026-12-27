@@ -40,7 +40,7 @@ export function MethodPage() {
   if (!first) return <p className="empty">Aucune ligue.</p>;
   const years = Object.keys(first.teams.method.weights)
     .map(Number)
-    .sort((a, b) => b - a);
+    .toSorted((a, b) => b - a);
   const ctx: Ctx = { leagues, shared: first.teams.method, sims: first.teams.sims, years };
 
   return (

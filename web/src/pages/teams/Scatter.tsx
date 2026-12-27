@@ -94,7 +94,7 @@ export function Scatter({ teams, selected, onSelect }: Props) {
   const mx = median(teams.map((t) => t.profile.attaque));
   const my = median(teams.map((t) => t.profile.defense_reb));
   // the selected team drawn last, on top
-  const ordered = [...points].sort((a, b) => Number(a.team.id === selected) - Number(b.team.id === selected));
+  const ordered = points.toSorted((a, b) => Number(a.team.id === selected) - Number(b.team.id === selected));
 
   return (
     <div className="card" ref={ref}>

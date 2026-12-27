@@ -56,6 +56,6 @@ describe("teams model", () => {
     const fixture = file.history[0]?.next[0];
     if (!fixture) return;
     const impacts = stakesOf(fixture).map(([, s]) => Math.abs(s.win - s.loss));
-    expect(impacts).toEqual([...impacts].sort((a, b) => b - a));
+    expect(impacts).toEqual(impacts.toSorted((a, b) => b - a));
   });
 });

@@ -49,7 +49,7 @@ function Ranking({
   onSelect: (id: number) => void;
 }) {
   const [sort, setSort] = useState<SortState<Key>>({ key: "elo", dir: -1 });
-  const sorted = [...rows].sort((a, b) => compareValues(sortValue(a, sort.key), sortValue(b, sort.key), sort.dir));
+  const sorted = rows.toSorted((a, b) => compareValues(sortValue(a, sort.key), sortValue(b, sort.key), sort.dir));
   // on phones: record, Elo and the last change; the model's figures stay in the chart under the table
   const header = (key: Key, label: string, title: string, phone = true) => (
     <SortHeader

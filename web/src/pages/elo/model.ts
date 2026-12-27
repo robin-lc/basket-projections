@@ -46,7 +46,7 @@ export interface EloRow {
 
 /** 1-based rank of each team by Elo at a snapshot. */
 function ranksOf(file: TeamsFile, snap: EloSnapshot): Map<number, number> {
-  const order = file.teams.map((t) => ({ id: t.id, elo: ratingOf(snap, t.id) })).sort((a, b) => b.elo - a.elo);
+  const order = file.teams.map((t) => ({ id: t.id, elo: ratingOf(snap, t.id) })).toSorted((a, b) => b.elo - a.elo);
   return new Map(order.map((t, i) => [t.id, i + 1]));
 }
 
@@ -75,7 +75,7 @@ export function rowsAt(file: TeamsFile, elo: EloFile, j: number): EloRow[] {
         newcomer: elo.newcomers[String(t.id)] ?? null,
       };
     })
-    .sort((a, b) => b.elo - a.elo)
+    .toSorted((a, b) => b.elo - a.elo)
     .map((row, i) => {
       const previous = ranksBefore?.get(row.id);
       return { ...row, rank: i + 1, rankStep: previous === undefined ? null : previous - (i + 1) };
