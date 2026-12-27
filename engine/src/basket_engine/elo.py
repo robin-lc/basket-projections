@@ -223,11 +223,32 @@ def snapshots(season: Season, start, schedule, p: Params):
     return history, checked
 
 
+def game_changes(season: Season, start, p: Params):
+    """Every game played this season, by time, with what it moved: `change` = points won by the home team, and lost by
+    the away one. Added to the ratings before the season, they lead to the latest ones."""
+    ratings, out = dict(start), []
+    for m in season.matches:
+        before = ratings[m.home]
+        [(expected, _)] = play(ratings, [m], p)
+        out.append(
+            {
+                "journee": m.journee,
+                "time": m.time,
+                "home": m.home,
+                "away": m.away,
+                "margin": m.margin,
+                "p_home": round(expected, 3),
+                "change": round(ratings[m.home] - before, 1),
+            }
+        )
+    return out
+
+
 def ratings_file(lnb, roster, schedule, league: League):
     """The Elo file of a season of the league: the parameters, how they forecast the finished seasons and this one,
-    and the ratings as of each journée played (history, journée 0 = before the season). The teams of the season are
-    those of the `roster`: all of them are rated from journée 0, whoever has played. A finished season is rated with
-    the parameters that suit the others."""
+    the ratings as of each journée played (history, journée 0 = before the season) and the games behind them. The
+    teams of the season are those of the `roster`: all of them are rated from journée 0, whoever has played. A
+    finished season is rated with the parameters that suit the others."""
     season = league.season
     scored = backtest.backtestable(lnb, league.abbrev, SEASON)
     if not scored:
@@ -248,6 +269,7 @@ def ratings_file(lnb, roster, schedule, league: League):
         "accuracy": {"games": len(checked), "brier": round(backtest.brier(checked), 4) if checked else None},
         "newcomers": {team: o for team, o in played[-1].origin.items() if o != STAYED},
         "history": history,
+        "games": game_changes(played[-1], start, fitted.params),
     }
 
 

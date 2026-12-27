@@ -167,6 +167,16 @@ class TestRatingsFile:
             assert sorted(map(str, snap["ratings"])) == sorted(str(t["id"]) for t in mini_projection["teams"])
             assert sum(snap["ratings"].values()) / len(snap["ratings"]) == pytest.approx(START, abs=0.1)
 
+    def test_the_games_lead_from_the_first_ratings_to_the_latest(self, file):
+        first, latest = file["history"][0]["ratings"], file["history"][-1]["ratings"]
+        assert len(file["games"]) == file["history"][-1]["matches"]
+        for team, rating in first.items():
+            moves = [g["change"] if g["home"] == team else -g["change"] for g in file["games"] if team in (g["home"], g["away"])]
+            assert rating + sum(moves) == pytest.approx(latest[team], abs=1)
+
+    def test_the_winner_of_a_game_gains_points(self, file):
+        assert all((g["change"] > 0) == (g["margin"] > 0) for g in file["games"])
+
     def test_the_next_journee_is_forecast_like_the_projection_s(self, file, mini_projection):
         for mine, theirs in zip(file["history"], mini_projection["history"], strict=True):
             assert [(m["home"], m["away"]) for m in mine["next"]] == [(m["home"], m["away"]) for m in theirs["next"]]
