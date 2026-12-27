@@ -327,7 +327,6 @@ export type Snapshot = TeamsFile["history"][number];
 export type TeamSnapshot = z.infer<typeof teamSnapshotSchema>;
 export type SnapshotPlayer = z.infer<typeof snapshotPlayerSchema>;
 export type Fixture = z.infer<typeof fixtureSchema>;
-export type Stake = z.infer<typeof stakeSchema>;
 export type Decisive = z.infer<typeof decisiveSchema>;
 export type Method = z.infer<typeof methodSchema>;
 export type Absent = TeamsFile["absents"][number];

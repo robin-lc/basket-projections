@@ -1,8 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { eloFileSchema, teamsFileSchema } from "../../data/schema";
-import { snapshotAt } from "../teams/model";
-import { eloTrajectory, forecastsAt, modelElo, rowsAt } from "./model";
+import { eloTrajectory, modelElo, rowsAt } from "./model";
 
 const read = (name: string): unknown =>
   JSON.parse(readFileSync(new URL(`../../../public/data/e1/${name}`, import.meta.url), "utf8"));
@@ -57,16 +56,5 @@ describe("eloTrajectory", () => {
     const points = eloTrajectory(file, elo, team.id);
     expect(points.map((p) => p.journee)).toEqual(elo.history.map((_, j) => j));
     expect(points.at(-1)?.elo).toBe(team.elo);
-  });
-});
-
-describe("forecastsAt", () => {
-  it("pairs both forecasts of every game of the next journée", () => {
-    const games = forecastsAt(file, elo, 0);
-    expect(games).toHaveLength(snapshotAt(file, 0).next.length);
-    for (const g of games) {
-      expect(g.elo).toBeGreaterThan(0);
-      expect(g.elo).toBeLessThan(1);
-    }
   });
 });

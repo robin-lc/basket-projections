@@ -1304,7 +1304,7 @@ function Quality({ leagues }: Ctx) {
         </li>
         <li>
           <b>Saison en cours</b> : les pronostics de chaque journée, tels que le curseur de la page
-          Projections les rejoue, comparés aux résultats. Le modèle n'est jamais réglé sur ces
+          Pronostics les rejoue, comparés aux résultats. Le modèle n'est jamais réglé sur ces
           matchs. Ils utilisent l'effectif actuel : ce ne sont pas tout à fait les pronostics de
           l'époque.
         </li>
@@ -1736,7 +1736,7 @@ export const SECTIONS: readonly Section[] = [
   { id: "simulation", title: "Simulation de la saison", body: Simulation },
   { id: "qualite", title: "Qualité des pronostics", body: Quality },
   { id: "elo", title: "Classement Elo", body: Elo },
-  { id: "equipes", title: "Indicateurs de la page Projections", body: Indicators },
+  { id: "equipes", title: "Indicateurs des pages Projections et Pronostics", body: Indicators },
   { id: "passe", title: "Saisons passées", body: PastSeasons },
   { id: "limites", title: "Limites connues", body: Limits },
 ];

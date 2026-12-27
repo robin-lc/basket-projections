@@ -293,30 +293,6 @@
     margin-top: 8px;
   }
 
-  /* a game per card: the date and the result, then the two teams around the home win chance, then the stake */
-  .fixtures tbody tr {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    grid-template-areas:
-      "date date res"
-      "home pct away"
-      "stake stake stake";
-    align-items: center;
-  }
-
-  .fixtures .date {
-    color: var(--text-2);
-    font-size: 12px;
-  }
-
-  .fixtures .result {
-    font-size: 12px;
-    text-align: right;
-  }
-
-  .fixtures .away {
-    text-align: right;
-  }
-
   .decisive tbody tr {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-areas:

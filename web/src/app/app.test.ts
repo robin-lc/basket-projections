@@ -21,6 +21,8 @@ describe("sitePages", () => {
   it("lists the addresses of router.tsx", () => {
     expect(paths).toContain("e1");
     expect(paths).toContain("e1/notes");
+    expect(paths).toContain("e1/pronostics");
+    expect(paths).toContain("e1/2025/pronostics");
     expect(paths).toContain("e1/sources");
     expect(paths).toContain("e1/2025/elo");
     expect(paths).toContain("methode");

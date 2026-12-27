@@ -22,6 +22,7 @@ import styles from "./Layout.module.css";
 const LEAGUE_PAGES = [
   { path: "", label: "Projections", current: false },
   { path: "elo", label: "Elo", current: false },
+  { path: "pronostics", label: "Pronostics", current: false },
   { path: "notes", label: "Notes", current: false },
   { path: "absences", label: "Absences", current: false },
   { path: "sources", label: "Sources", current: true },

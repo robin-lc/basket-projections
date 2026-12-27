@@ -99,33 +99,3 @@ export function eloTrajectory(file: TeamsFile, elo: EloFile, id: number): EloPoi
     model: modelElo(file, elo, teamSnapshot(snapshotAt(file, j), id).power_rel),
   }));
 }
-
-export interface ForecastPair {
-  home: number;
-  away: number;
-  time: string;
-  elo: number;
-  model: number;
-  /** null for games not played yet */
-  homeWon: boolean | null;
-}
-
-/** The games of the journée after j, forecast by both. */
-export function forecastsAt(file: TeamsFile, elo: EloFile, j: number): ForecastPair[] {
-  const mine = new Map(eloSnapshotAt(elo, j).next.map((g) => [`${g.home}-${g.away}`, g.p_home]));
-  return snapshotAt(file, j).next.flatMap((g) => {
-    const p = mine.get(`${g.home}-${g.away}`);
-    return p === undefined
-      ? []
-      : [
-          {
-            home: g.home,
-            away: g.away,
-            time: g.time,
-            elo: p,
-            model: g.p_home,
-            homeWon: g.home_won,
-          },
-        ];
-  });
-}

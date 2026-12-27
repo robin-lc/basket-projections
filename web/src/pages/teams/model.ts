@@ -1,14 +1,6 @@
 /** What the Équipes page derives from teams.json, as pure functions. */
 import { DataError } from "../../data/api";
-import type {
-  Fixture,
-  League,
-  Snapshot,
-  Stake,
-  TeamSnapshot,
-  TeamsFile,
-  Zone,
-} from "../../data/schema";
+import type { League, Snapshot, TeamSnapshot, TeamsFile, Zone } from "../../data/schema";
 
 export type TeamInfo = TeamsFile["teams"][number];
 /** A team as of a journée: its static fields and that journée's snapshot. */
@@ -119,10 +111,3 @@ export const realGames = (t: TeamSnapshot) => t.real_wins + t.real_losses;
 
 /** Real win rate, -1 before the team's first game (sorted last). */
 export const realWinRate = (t: TeamSnapshot) => (realGames(t) ? t.real_wins / realGames(t) : -1);
-
-/** The stakes of a game, the team whose season depends the most on it first. */
-export function stakesOf(fixture: Fixture): [number, Stake][] {
-  return Object.entries(fixture.stakes)
-    .flatMap(([id, s]): [number, Stake][] => (s ? [[Number(id), s]] : []))
-    .toSorted(([, a], [, b]) => Math.abs(b.win - b.loss) - Math.abs(a.win - a.loss));
-}

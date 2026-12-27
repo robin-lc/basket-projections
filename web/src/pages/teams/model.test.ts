@@ -7,7 +7,6 @@ import {
   outcomeProbabilities,
   outcomeRanks,
   ranksAt,
-  stakesOf,
   teamsAt,
   trajectory,
 } from "./model";
@@ -51,12 +50,5 @@ describe("teams model", () => {
   it("labels the journées", () => {
     expect(journeeLabel(file, 0)).toBe("J0 · avant la saison");
     expect(journeeLabel(file, 1)).toMatch(/^J1 · /);
-  });
-
-  it("orders the stakes of a game by impact", () => {
-    const fixture = file.history[0]?.next[0];
-    if (!fixture) return;
-    const impacts = stakesOf(fixture).map(([, s]) => Math.abs(s.win - s.loss));
-    expect(impacts).toEqual(impacts.toSorted((a, b) => b - a));
   });
 });

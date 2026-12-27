@@ -5,7 +5,7 @@ import { clubPage, pageUrl, seasonPath } from "./paths.ts";
 /** What the build (vite.config.ts) and the pages need of a league to name its pages. */
 type LeagueNames = Pick<League, "key" | "name" | "de" | "seasons">;
 
-export type LeaguePage = "" | "elo" | "notes" | "absences" | "sources";
+export type LeaguePage = "" | "elo" | "pronostics" | "notes" | "absences" | "sources";
 
 export interface PageMeta {
   title: string;
@@ -24,6 +24,12 @@ export function leaguePageMeta(league: LeagueNames, season: number, page: League
       description: past
         ? `Saison ${s} ${league.de} rejouée journée par journée : le classement final projeté, et les chances de titre, de play-offs et de relégation de chaque équipe.`
         : `Classement projeté en fin de saison ${league.de} ${s} : chances de titre, de play-offs et de relégation de chaque équipe, simulées à partir des notes des joueurs et du calendrier.`,
+    },
+    pronostics: {
+      title: `Pronostics ${name}`,
+      description: past
+        ? `Pronostics des matchs ${league.de} ${s}, rejoués journée par journée et comparés aux résultats : chances de victoire selon les notes des joueurs et selon l'Elo.`
+        : `Pronostics de la prochaine journée ${league.de} ${s} : chances de victoire de chaque équipe selon les notes des joueurs et selon l'Elo.`,
     },
     elo: {
       title: `Classement Elo ${name}`,
@@ -70,7 +76,13 @@ export interface SitePage {
   meta: PageMeta;
 }
 
-const SEASON_PAGES = ["", "elo", "notes", "absences"] as const satisfies readonly LeaguePage[];
+const SEASON_PAGES = [
+  "",
+  "elo",
+  "pronostics",
+  "notes",
+  "absences",
+] as const satisfies readonly LeaguePage[];
 
 /** Every indexable page, as router.tsx serves them: the current season has no year in its address, and only it has
  * Sources. `clubs`: the names of the teams of a season. */

@@ -1,0 +1,197 @@
+.summary {
+  margin: 12px 0 8px;
+  color: var(--text-2);
+}
+
+.summary b {
+  color: var(--text);
+}
+
+.games {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* fixed shares rather than content widths: the bars line up from one game to the next */
+.game {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) minmax(220px, 360px) minmax(0, 1fr) 120px 110px;
+  grid-template-areas: "time home odds away elo verdict";
+  gap: 0 16px;
+  align-items: center;
+  padding: 6px 16px;
+}
+
+.game + .game {
+  border-top: 1px solid var(--border);
+}
+
+/* its three parts are columns of the row, except on phones */
+.details {
+  display: contents;
+}
+
+.time {
+  grid-area: time;
+}
+
+.elo {
+  grid-area: elo;
+}
+
+.time,
+.elo {
+  color: var(--text-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.verdict {
+  grid-area: verdict;
+  text-align: end;
+}
+
+.home,
+.away {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+/* the check stays on the side of the bar */
+.home {
+  grid-area: home;
+  justify-content: flex-end;
+  text-align: end;
+}
+
+.away {
+  grid-area: away;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.favourite,
+.winner {
+  font-weight: 600;
+}
+
+.beaten {
+  color: var(--text-2);
+}
+
+.check {
+  color: var(--good-text);
+}
+
+.odds {
+  grid-area: odds;
+  display: grid;
+  grid-template-columns: 5ch minmax(0, 1fr) 5ch;
+  gap: 8px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.odds > :first-child {
+  text-align: end;
+}
+
+.bar {
+  display: flex;
+  gap: 2px;
+  block-size: 8px;
+}
+
+.bar i {
+  flex-basis: 0;
+  background: var(--track);
+}
+
+.bar i:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.bar i:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.bar .filled {
+  background: var(--blue);
+}
+
+.reliability {
+  max-inline-size: 640px;
+}
+
+.reliability h2 {
+  margin-top: 20px;
+}
+
+.sample {
+  display: block;
+  font-weight: 400;
+}
+
+@media (max-width: 1000px) {
+  .game {
+    grid-template-columns: 110px minmax(0, 1fr) minmax(170px, 240px) minmax(0, 1fr) 104px;
+    grid-template-areas:
+      "time home odds away elo"
+      "time home odds away verdict";
+    gap: 0 12px;
+    padding-inline: 12px;
+  }
+
+  .elo {
+    text-align: end;
+  }
+
+  /* no verdict yet: the Elo alone, centred on the row */
+  .elo:last-child {
+    grid-row: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .game {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "home away"
+      "odds odds"
+      "details details";
+    padding-block: 8px;
+  }
+
+  .home {
+    justify-content: flex-start;
+    text-align: start;
+  }
+
+  .away {
+    justify-content: flex-start;
+    text-align: end;
+  }
+
+  .odds {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .details {
+    grid-area: details;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 8px;
+  }
+
+  .reliability th {
+    white-space: normal;
+    vertical-align: bottom;
+  }
+}

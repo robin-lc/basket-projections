@@ -1,15 +1,15 @@
 import { useCallback, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { leaguePageMeta } from "../../app/seo";
+import { useJournee } from "../../app/useJournee";
 import { useLeagueData } from "../../app/useLeagueData";
 import { DocumentHead } from "../../components/DocumentHead";
 import { RankTrend } from "../../components/RankTrend";
 import { SortHeader } from "../../components/SortHeader";
-import { Tile } from "../../components/Tile";
 import { PageHead } from "../../components/PageHead";
 import { TooltipProvider } from "../../components/Tooltip";
-import type { EloFile, TeamsFile } from "../../data/schema";
-import { num, pct, seasonLong, shortDate } from "../../lib/format";
+import type { EloFile } from "../../data/schema";
+import { pct, seasonLong } from "../../lib/format";
 import { compareValues, nextSort } from "../../lib/sort";
 import type { SortState } from "../../lib/sort";
 import { slug, teamFromParam } from "../../lib/text";
@@ -17,8 +17,8 @@ import { JourneeBar } from "../teams/JourneeBar";
 import { revealOnPhone } from "../teams/reveal";
 import teamsStyles from "../teams/TeamsPage.module.css";
 import { EloChart } from "./EloChart";
-import { eloSnapshotAt, eloTrajectory, forecastsAt, rowsAt } from "./model";
-import type { EloRow, ForecastPair } from "./model";
+import { eloSnapshotAt, eloTrajectory, rowsAt } from "./model";
+import type { EloRow } from "./model";
 import styles from "./EloPage.module.css";
 
 type Key = "elo" | "record" | "step" | "season" | "model";
@@ -27,7 +27,6 @@ const NEWCOMER = { promoted: "Promu", relegated: "Relégué" } as const;
 
 const rounded = (x: number) => String(Math.round(x));
 const signedRound = (x: number) => `${Math.round(x) > 0 ? "+" : ""}${Math.round(x)}`;
-const brier = (x: number | null) => (x === null ? "—" : num(x, 3));
 
 function sortValue(row: EloRow, key: Key): number | null {
   if (key === "record") return row.wins + row.losses ? row.wins / (row.wins + row.losses) : null;
@@ -130,126 +129,6 @@ function Ranking({
   );
 }
 
-function Outcome({ game }: { game: ForecastPair }) {
-  const place = { gridArea: "outcome" };
-  if (game.homeWon === null)
-    return (
-      <td className={`muted ${styles.outcome ?? ""}`} style={place}>
-        à jouer
-      </td>
-    );
-  const right = (p: number) => p > 0.5 === game.homeWon;
-  const who = [right(game.elo) ? "Elo" : null, right(game.model) ? "modèle" : null].filter(
-    (x) => x !== null,
-  );
-  return (
-    <td className={styles.outcome} style={place}>
-      {game.homeWon ? "Domicile" : "Extérieur"}
-      <span className="muted">{` · vu par ${who.length ? who.join(" et ") : "aucun des deux"}`}</span>
-    </td>
-  );
-}
-
-function Forecasts({
-  games,
-  journee,
-  name,
-}: {
-  games: readonly ForecastPair[];
-  journee: number;
-  name: (id: number) => string;
-}) {
-  if (!games.length) return null;
-  return (
-    <section>
-      <h2>{`Journée ${journee + 1} : les deux pronostics`}</h2>
-      <p className="note">
-        Chances de victoire de l'équipe à domicile, selon l'Elo et selon le modèle des projections.
-      </p>
-      <div className="card">
-        <table className={`stack ${styles.forecasts}`}>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Domicile</th>
-              <th>Extérieur</th>
-              <th className="num">Elo</th>
-              <th className="num">Modèle</th>
-              <th className="num">Écart</th>
-              <th>Résultat</th>
-            </tr>
-          </thead>
-          <tbody>
-            {games.map((g) => (
-              <tr key={`${g.home}-${g.away}`}>
-                <td className={styles.date} style={{ gridArea: "date" }}>
-                  {shortDate(g.time)}
-                </td>
-                <td style={{ gridArea: "home" }} data-label="Domicile">
-                  {name(g.home)}
-                </td>
-                <td className={styles.away} style={{ gridArea: "away" }} data-label="Extérieur">
-                  {name(g.away)}
-                </td>
-                <td
-                  className={`num ${styles.elo ?? ""}`}
-                  style={{ gridArea: "elo" }}
-                  data-label="Elo"
-                >
-                  {pct(g.elo)}
-                </td>
-                <td
-                  className={`num ${styles.model ?? ""}`}
-                  style={{ gridArea: "model" }}
-                  data-label="Modèle"
-                >
-                  {pct(g.model)}
-                </td>
-                <td className="num muted" style={{ gridArea: "gap" }} data-label="Écart">
-                  {`${signedRound((g.elo - g.model) * 100)} pts`}
-                </td>
-                <Outcome game={g} />
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  );
-}
-
-function Scores({ file, elo }: { file: TeamsFile; elo: EloFile }) {
-  const seasons = elo.backtest.seasons.map(seasonLong).join(", ");
-  const past = `${elo.backtest.games} matchs rejoués (${seasons})`;
-  const now = elo.accuracy.games
-    ? `${elo.accuracy.games} matchs de la saison`
-    : "aucun match vérifiable pour l'instant";
-  return (
-    <section>
-      <h2>Qui prévoit le mieux ?</h2>
-      <p className="note">
-        Score de Brier : l'erreur moyenne des pronostics, 0 = parfait, 0,25 = pile ou face. Plus bas
-        = meilleur. Donner toujours à l'équipe à domicile son taux de victoire habituel fait{" "}
-        {num(file.calibration.brier_home, 3)} sur les saisons passées. Les deux sont jugés sur les
-        mêmes matchs
-        {elo.backtest.held_out && file.calibration.held_out
-          ? ", chaque saison passée étant prévue avec des réglages faits sur les autres."
-          : "."}
-      </p>
-      <div className="tiles">
-        <Tile label="Elo · saisons passées" value={brier(elo.backtest.brier)} detail={past} />
-        <Tile
-          label="Modèle · saisons passées"
-          value={brier(file.calibration.brier)}
-          detail={past}
-        />
-        <Tile label="Elo · cette saison" value={brier(elo.accuracy.brier)} detail={now} />
-        <Tile label="Modèle · cette saison" value={brier(file.accuracy.brier)} detail={now} />
-      </div>
-    </section>
-  );
-}
-
 function Rules({ elo, cap, leagueName }: { elo: EloFile; cap: number; leagueName: string }) {
   const { params } = elo;
   return (
@@ -284,52 +163,30 @@ function Rules({ elo, cap, leagueName }: { elo: EloFile; cap: number; leagueName
   );
 }
 
-/** Integer search param within [0, max], else `fallback`. */
-function intParam(value: string | null, max: number, fallback: number): number {
-  const n = value === null ? NaN : Number(value);
-  return Number.isInteger(n) && n >= 0 && n <= max ? n : fallback;
-}
-
 /** Elo: the teams rated from their results alone, next to the model of the projections (?j=, ?equipe=). */
 export function EloPage() {
   const { league, season, teams: file, elo } = useLeagueData();
   const [params, setParams] = useSearchParams();
-  const last = elo.history.length - 1;
-  const journee = intParam(params.get("j"), last, last);
+  const [journee, setJournee] = useJournee(elo.history.length - 1);
   const rows = useMemo(() => rowsAt(file, elo, journee), [file, elo, journee]);
   const requested = teamFromParam(file.teams, params.get("equipe"))?.id;
   const selected = rows.find((r) => r.id === requested) ?? rows[0];
 
-  const update = useCallback(
-    (key: "j" | "equipe", value: string) => {
-      setParams(
-        (p) => {
-          const next = new URLSearchParams(p);
-          next.set(key, value);
-          return next;
-        },
-        { replace: true, preventScrollReset: true },
-      );
-    },
-    [setParams],
-  );
-  const onJournee = useCallback(
-    (j: number) => {
-      update("j", String(j));
-    },
-    [update],
-  );
   const onSelect = useCallback(
     (id: number) => {
       const team = file.teams.find((t) => t.id === id);
-      if (team) update("equipe", slug(team.name));
+      if (team)
+        setParams(
+          (p) => {
+            const next = new URLSearchParams(p);
+            next.set("equipe", slug(team.name));
+            return next;
+          },
+          { replace: true, preventScrollReset: true },
+        );
       revealOnPhone("courbe");
     },
-    [file.teams, update],
-  );
-  const name = useCallback(
-    (id: number) => file.teams.find((t) => t.id === id)?.name ?? String(id),
-    [file],
+    [file.teams, setParams],
   );
   const others = useMemo(
     () =>
@@ -359,7 +216,7 @@ export function EloPage() {
             </>
           }
         >
-          <JourneeBar file={file} journee={journee} onChange={onJournee} />
+          <JourneeBar file={file} journee={journee} onChange={setJournee} />
         </PageHead>
 
         <section>
@@ -382,8 +239,6 @@ export function EloPage() {
           </section>
         )}
 
-        <Forecasts games={forecastsAt(file, elo, journee)} journee={journee} name={name} />
-        <Scores file={file} elo={elo} />
         <Rules elo={elo} cap={file.method.margin_cap} leagueName={league.le} />
       </div>
     </TooltipProvider>

@@ -38,6 +38,16 @@ export function age(birthDate: string | null, today: Date): number | null {
   return Math.floor((today.getTime() - new Date(birthDate).getTime()) / 3.15576e10);
 }
 
-/** "2026-11-20T18:00:00Z" -> "ven. 20 nov." */
-export const shortDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
+/** "2026-11-20T18:00:00Z" -> "ven. 20 nov. 19:00" in France */
+export function kickoff(iso: string): string {
+  const date = new Date(iso);
+  const timeZone = "Europe/Paris";
+  const day = date.toLocaleDateString("fr-FR", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone,
+  });
+  const time = date.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone });
+  return `${day} ${time}`;
+}

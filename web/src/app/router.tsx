@@ -4,6 +4,7 @@ import { currentSeason, DataError, loadAllTeams, loadLeague, loadLeagues } from 
 import { AbsentsPage } from "../pages/absents/AbsentsPage";
 import { DataPage } from "../pages/data/DataPage";
 import { EloPage } from "../pages/elo/EloPage";
+import { ForecastsPage } from "../pages/forecasts/ForecastsPage";
 import { MethodPage } from "../pages/method/MethodPage";
 import { PlayersPage } from "../pages/players/PlayersPage";
 import { TeamsPage } from "../pages/teams/TeamsPage";
@@ -31,6 +32,7 @@ async function seasonLoader({ params }: LoaderFunctionArgs) {
 const seasonPages = () => [
   { index: true, element: <TeamsPage /> },
   { path: "equipe/:club", element: <TeamsPage /> },
+  { path: "pronostics", element: <ForecastsPage /> },
   { path: "notes", element: <PlayersPage /> },
   { path: "elo", element: <EloPage /> },
   { path: "absences", element: <AbsentsPage /> },

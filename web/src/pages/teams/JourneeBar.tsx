@@ -9,6 +9,9 @@ const THUMB = 16;
 interface Props {
   file: TeamsFile;
   journee: number;
+  /** the last journée offered, by default the last one played */
+  last?: number;
+  label?: string;
   onChange: (j: number) => void;
 }
 
@@ -16,8 +19,13 @@ interface Props {
  * Sticky journée picker: a slider from before the season to the last journée played, whatever their number (a
  * finished season has 30 to 38). The arrow keys move between journées too, wherever the focus is.
  */
-export function JourneeBar({ file, journee, onChange }: Props) {
-  const last = file.history.length - 1;
+export function JourneeBar({
+  file,
+  journee,
+  last = file.history.length - 1,
+  label = journeeLabel(file, journee),
+  onChange,
+}: Props) {
   // left edge of the thumb, which travels the width of the slider less its own
   const offset = `(100% - ${THUMB}px) * ${last ? journee / last : 0}`;
 
@@ -63,7 +71,7 @@ export function JourneeBar({ file, journee, onChange }: Props) {
             step={1}
             value={journee}
             aria-label="Journée de championnat"
-            aria-valuetext={journeeLabel(file, journee)}
+            aria-valuetext={label}
             onChange={(e) => {
               onChange(Number(e.target.value));
             }}
@@ -80,7 +88,7 @@ export function JourneeBar({ file, journee, onChange }: Props) {
       >
         ▶
       </button>
-      <b className={styles.journeeLabel}>{journeeLabel(file, journee)}</b>
+      <b className={styles.journeeLabel}>{label}</b>
     </div>
   );
 }
