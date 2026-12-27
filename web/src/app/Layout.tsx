@@ -148,31 +148,24 @@ function useJourneeSearch(): string {
   return journee === null ? "" : `?${new URLSearchParams({ j: journee }).toString()}`;
 }
 
-/** The same page in another league, in the season shown when it has it (its current one otherwise). */
+/** The leagues side by side: the same page in the other one, in the season shown when it has it (its current one otherwise). */
 function LeagueSwitch({ current, season }: { current: League; season: number }) {
   const leagues = useLeagues();
-  const navigate = useNavigate();
   const page = usePagePath();
   // in the order of leagues.json (engine/src/basket_engine/league.py)
   return (
-    <select
-      className={`${styles.picker} ${styles.league}`}
-      aria-label="Ligue"
-      value={current.key}
-      onChange={(e) => {
-        const l = leagues.find((x) => x.key === e.target.value);
-        if (!l) return;
-        void navigate(
-          pageUrl(seasonPath(l, l.seasons.includes(season) ? season : currentSeason(l)), page),
-        );
-      }}
-    >
+    <span className={styles.leagues} role="group" aria-label="Ligue">
       {leagues.map((l) => (
-        <option key={l.key} value={l.key}>
+        <Link
+          key={l.key}
+          to={pageUrl(seasonPath(l, l.seasons.includes(season) ? season : currentSeason(l)), page)}
+          aria-current={l.key === current.key ? "true" : undefined}
+          data-label={l.name}
+        >
           {l.name}
-        </option>
+        </Link>
       ))}
-    </select>
+    </span>
   );
 }
 
@@ -233,7 +226,7 @@ export function Layout() {
                 title="Saison rejouée journée par journée"
               >
                 terminée
-                <span className={styles.back}>
+                <span>
                   {" · "}
                   <u>{`revenir à ${seasonLong(currentSeason(menu.league))}`}</u>
                 </span>

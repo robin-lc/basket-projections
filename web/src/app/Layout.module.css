@@ -113,8 +113,36 @@
   outline-offset: 2px;
 }
 
-.league {
+/* two-position switch: the current league is the filled half */
+.leagues {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--track);
+}
+
+.nav .leagues a {
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.nav .leagues a[aria-current] {
+  color: var(--text);
   font-weight: 600;
+  background: color-mix(in oklab, var(--blue) 22%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--blue) 55%, transparent);
+}
+
+.nav .leagues a:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 1px;
+}
+
+@media (forced-colors: active) {
+  .nav .leagues a[aria-current] {
+    outline: 2px solid CanvasText;
+  }
 }
 
 .nav a.past {
@@ -136,10 +164,15 @@
   font-weight: 400;
 }
 
-/* narrow screens: the pill alone, so that the pages stay in view */
-@media (max-width: 600px) {
-  .back {
+/* tablets and phones: no room for the pill next to the league switch, the season takes its colour */
+@media (max-width: 860px) {
+  .nav a.past {
     display: none;
+  }
+
+  .context:has(.past) .picker {
+    color: var(--bad-text);
+    font-weight: 600;
   }
 }
 
@@ -177,12 +210,17 @@
 /* tablets: the whole menu fits without scrolling */
 @media (max-width: 860px) {
   .nav {
-    gap: 12px;
+    gap: 8px;
   }
 
   .context {
     margin-right: 0;
-    padding-right: 12px;
+    padding-right: 8px;
+  }
+
+  .nav .leagues a {
+    padding-inline: 7px;
+    font-size: 12px;
   }
 }
 
@@ -234,6 +272,10 @@
 
   .picker {
     padding: 8px 4px;
+  }
+
+  .nav .leagues a {
+    padding-block: 7px;
   }
 }
 
