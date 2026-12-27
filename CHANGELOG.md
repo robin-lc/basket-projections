@@ -2,6 +2,26 @@
 
 All notable changes to this project are listed here.
 
+## 1.6.0 - 2026-12-27
+
+### 🐛 Fixes
+
+- _(engine)_ Absences et départs des joueurs transférés comptés par club ([cc24dc6](https://github.com/robin-lc/basket-projections/commit/cc24dc66a38269e8b13c8639b9b186f2f788980b))
+
+### 📦 Build and dependencies
+
+- _(web)_ Remplacer ESLint par Oxlint ([0c3480d](https://github.com/robin-lc/basket-projections/commit/0c3480de5809990b7033f5285c3d2e98d080ef8a))
+- _(web)_ Passer à TypeScript 7.1 ([e28bc3d](https://github.com/robin-lc/basket-projections/commit/e28bc3d0bcee63fd798ff947fb4e4dab5e2e5b93))
+- _(web)_ Mettre à jour les dépendances ([56cdf23](https://github.com/robin-lc/basket-projections/commit/56cdf2307bac8e6e811812639540911d2fb4a802))
+
+### 🧪 Tests
+
+- _(engine)_ Accélérer la suite de tests ([2423f36](https://github.com/robin-lc/basket-projections/commit/2423f36a2f89923cca43725c031f6282529045b4))
+
+### 🤖 CI
+
+- Publier le site à chaque push sur main ([6de848c](https://github.com/robin-lc/basket-projections/commit/6de848c39396ebc788d755f03e524d55d6181f3e))
+- Passer à Node 26 ([17aa6ba](https://github.com/robin-lc/basket-projections/commit/17aa6ba98ba6f648c0791312402af0bb1688a74b))
 ## 1.5.0 - 2026-11-29
 
 ### ⛰️ Features
