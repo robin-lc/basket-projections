@@ -8,6 +8,7 @@ import {
   outcomeRanks,
   ranksAt,
   teamsAt,
+  placesOverPayroll,
   trajectory,
 } from "./model";
 
@@ -50,5 +51,28 @@ describe("teams model", () => {
   it("labels the journées", () => {
     expect(journeeLabel(file, 0)).toBe("J0 · avant la saison");
     expect(journeeLabel(file, 1)).toMatch(/^J1 · /);
+  });
+});
+
+const club = (id: number) => ({ id, name: `club ${id}` });
+
+describe("placesOverPayroll", () => {
+  const payrolls = { "club 1": 3_000_000, "club 2": 1_000_000, "club 3": 2_000_000 };
+
+  it("counts the places between the projected and the payroll ranks", () => {
+    const gaps = placesOverPayroll([club(2), club(1), club(3)], payrolls);
+    expect([gaps.get(1), gaps.get(2), gaps.get(3)]).toEqual([-1, 2, -1]);
+  });
+
+  it("gives equal payrolls the same rank", () => {
+    const gaps = placesOverPayroll([club(1), club(2), club(3)], {
+      ...payrolls,
+      "club 2": 2_000_000,
+    });
+    expect([gaps.get(2), gaps.get(3)]).toEqual([0, -1]);
+  });
+
+  it("leaves out a team without a payroll", () => {
+    expect(placesOverPayroll([club(4), club(1)], payrolls).has(4)).toBe(false);
   });
 });

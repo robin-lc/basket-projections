@@ -1,5 +1,6 @@
 /** What the Équipes page derives from teams.json, as pure functions. */
 import { DataError } from "../../data/api";
+import type { Payrolls } from "../../data/payroll";
 import type { League, Snapshot, TeamSnapshot, TeamsFile, Zone } from "../../data/schema";
 
 export type TeamInfo = TeamsFile["teams"][number];
@@ -111,3 +112,17 @@ export const realGames = (t: TeamSnapshot) => t.real_wins + t.real_losses;
 
 /** Real win rate, -1 before the team's first game (sorted last). */
 export const realWinRate = (t: TeamSnapshot) => (realGames(t) ? t.real_wins / realGames(t) : -1);
+
+/** Payroll rank of each team (by id, equal payrolls share theirs) minus its projected rank: positive = does better than it pays. */
+export function placesOverPayroll(
+  ranked: readonly Pick<TeamView, "id" | "name">[],
+  payrolls: Payrolls,
+): Map<number, number> {
+  const amounts = Object.values(payrolls);
+  return new Map(
+    ranked.flatMap(({ id, name }, i) => {
+      const euros = payrolls[name];
+      return euros === undefined ? [] : [[id, amounts.filter((x) => x > euros).length - i]];
+    }),
+  );
+}

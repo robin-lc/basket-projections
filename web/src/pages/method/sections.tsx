@@ -146,7 +146,7 @@ function Sources({ years }: Ctx) {
       <p>
         L'effectif d'une équipe est celui de la LNB, complété par les joueurs dont le parcours
         indique déjà le club cette saison et qui y ont une licence, mais n'apparaissent pas encore
-        dans l'effectif officiel. Rien n'est saisi à la main, ni effectif ni absences : chaque
+        dans l'effectif officiel. Ni l'effectif ni les absences ne sont saisis à la main : chaque
         joueur a les <b>dates de sa licence</b> dans le club, données par la LNB, et ses absences
         sont déduites des feuilles de match (voir « Force des équipes »).
       </p>
@@ -1657,6 +1657,24 @@ function Indicators({ shared }: Ctx) {
             notes moyennes des joueurs <b>notés</b> de la rotation, pondérées par leurs minutes.
             Attaque = moyenne Tir et Création, Défense = moyenne Rebond et Défense ; les pointillés
             marquent la médiane des équipes
+          </td>
+        </tr>
+        <tr>
+          <td>Masse salariale</td>
+          <td>
+            montant accordé au club par la DNCCG, le gendarme financier du basket, et publié par la
+            LNB en début de saison : salaires bruts et avantages en nature des joueurs et des
+            entraîneurs, sans le dépassement autorisé à certains clubs. Elle n'entre pas dans les
+            projections
+          </td>
+        </tr>
+        <tr>
+          <td>Écart à la masse salariale</td>
+          <td>
+            rang de l'équipe au classement des masses salariales moins son rang projeté : positif,
+            elle surperforme ; négatif, elle sous-performe. Deux masses salariales égales ont le
+            même rang. Beaucoup de clubs paient presque autant : quelques milliers d'euros peuvent
+            changer le rang de plusieurs places
           </td>
         </tr>
         <tr>

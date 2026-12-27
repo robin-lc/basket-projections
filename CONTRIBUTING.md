@@ -66,6 +66,8 @@ Les commandes `fetch-*` sont les seules à interroger le réseau. `compute` ench
 
 Le format des JSON publiés est le contrat entre les deux parties. Si `engine/src/basket_engine/export.py` change ce format, il faut mettre à jour `web/src/data/schema.ts` en même temps. Un test du front (`npm test`) vérifie les vrais fichiers par rapport aux schémas.
 
+Les masses salariales sont la seule donnée saisie à la main : chaque mois d'octobre, recopier dans `web/src/data/payroll.ts` celles du document « Budgets et masses salariales prévisionnels » de la LNB. D'ici là, les colonnes « Masse salariale » n'apparaissent pas pour la nouvelle saison.
+
 ## Moteur (`engine/`)
 
 Python (version minimale : `requires-python` de `engine/pyproject.toml`), sans dépendance à l'exécution (ruff, pyright et pytest pour le développement), géré avec [uv](https://docs.astral.sh/uv/). Une seule commande : `basket-engine <commande> [--league e1|e2]`. La ligue par défaut est `e2` (Élite 2) ; `e1` est la Betclic Élite.

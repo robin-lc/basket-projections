@@ -8,6 +8,7 @@ import { DocumentHead } from "../../components/DocumentHead";
 import { PageHead } from "../../components/PageHead";
 import { TooltipProvider } from "../../components/Tooltip";
 import { DataError, UnknownClubError } from "../../data/api";
+import { payrollsOf } from "../../data/payroll";
 import { teamFromParam } from "../../lib/text";
 import { JourneeBar } from "./JourneeBar";
 import { ranksAt, teamsAt, zoneLabels } from "./model";
@@ -35,6 +36,7 @@ export function TeamsPage() {
     () => (journee > 0 ? ranksAt(file, journee - 1) : null),
     [file, journee],
   );
+  const payrolls = payrollsOf(league.key, season);
   const zoneLabel = zoneLabels(file.zones, league.labels);
   const byId = useCallback(
     (id: number): TeamInfo => {
@@ -75,6 +77,19 @@ export function TeamsPage() {
             <>
               <p>Force = écart au Game Score par match moyen de la ligue (points de GS).</p>
               <p>Calendrier = force moyenne des adversaires restants (+ = plus dur).</p>
+              {payrolls && (
+                <>
+                  <p>
+                    Masse salariale = joueurs et entraîneurs, en salaires bruts, publiée par la LNB
+                    en début de saison. Elle ne compte pas dans les projections.
+                  </p>
+                  <p>
+                    Écart = places entre le classement projeté et le classement des masses
+                    salariales. +3 : l'équipe est projetée 3 places plus haut que sa masse
+                    salariale, elle surperforme.
+                  </p>
+                </>
+              )}
             </>
           }
         >
@@ -87,6 +102,7 @@ export function TeamsPage() {
             league={league}
             teams={teams}
             previousRanks={previousRanks}
+            payrolls={payrolls}
             selected={selected}
             onSelect={onSelect}
             teamHref={teamHref}

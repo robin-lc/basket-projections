@@ -2,12 +2,19 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { RankTrend } from "../../components/RankTrend";
 import { SortHeader } from "../../components/SortHeader";
+import type { Payrolls } from "../../data/payroll";
 import type { League, TeamsFile } from "../../data/schema";
-import { pct, signed } from "../../lib/format";
+import { num, pct, signed } from "../../lib/format";
 import { compareValues, nextSort } from "../../lib/sort";
 import type { SortState } from "../../lib/sort";
 import { DataBadge } from "./DataBadge";
-import { promotionHeader, ratedInRotation, realGames, realWinRate } from "./model";
+import {
+  placesOverPayroll,
+  promotionHeader,
+  ratedInRotation,
+  realGames,
+  realWinRate,
+} from "./model";
 import type { TeamView } from "./model";
 import { revealOnPhone } from "./reveal";
 import styles from "./TeamsPage.module.css";
@@ -20,10 +27,9 @@ type Key =
   | "p_playoffs"
   | "p_playin"
   | "p_relegation"
-  | "sos";
-
-const sortValue = (t: TeamView, key: Key): number | null =>
-  key === "real" ? realWinRate(t) : t[key];
+  | "sos"
+  | "payroll"
+  | "payroll_gap";
 
 interface Props {
   file: TeamsFile;
@@ -32,6 +38,8 @@ interface Props {
   teams: readonly TeamView[];
   /** projected ranks at the previous journée, for the trend arrows */
   previousRanks: Map<number, number> | null;
+  /** null: not published yet for the season, no column */
+  payrolls: Payrolls | null;
   selected: number;
   onSelect: (id: number) => void;
   /** address of a club's page */
@@ -71,11 +79,31 @@ function PowerBar({
   );
 }
 
+function PayrollCells({ euros, gap }: { euros: number | undefined; gap: number | undefined }) {
+  if (euros === undefined || gap === undefined)
+    return (
+      <>
+        <td className="num muted opt">—</td>
+        <td className="num muted opt">—</td>
+      </>
+    );
+  const tone = gap > 0 ? "up" : gap < 0 ? "down" : "muted";
+  return (
+    <>
+      <td className="num opt" title={`${num(euros, 0)} €`}>
+        {`${num(euros / 1e6)} M€`}
+      </td>
+      <td className={`num opt ${tone}`}>{gap === 0 ? "=" : signed(gap, 0)}</td>
+    </>
+  );
+}
+
 export function Standings({
   file,
   league,
   teams,
   previousRanks,
+  payrolls,
   selected,
   onSelect,
   teamHref,
@@ -91,9 +119,14 @@ export function Standings({
       ? [zones.promotion, zones.playoffs, zones.playin, n - zones.relegation]
       : [],
   );
-  const rows = teams.toSorted((a, b) =>
-    compareValues(sortValue(a, sort.key), sortValue(b, sort.key), sort.dir),
-  );
+  const payrollGaps = payrolls && placesOverPayroll(teams, payrolls);
+  const sortValue = (t: TeamView): number | null => {
+    if (sort.key === "real") return realWinRate(t);
+    if (sort.key === "payroll") return payrolls?.[t.name] ?? null;
+    if (sort.key === "payroll_gap") return payrollGaps?.get(t.id) ?? null;
+    return t[sort.key];
+  };
+  const rows = teams.toSorted((a, b) => compareValues(sortValue(a), sortValue(b), sort.dir));
   // on phones the table keeps the projected record and two probabilities: the team sheet has the rest
   const header = (key: Key, label: string, title?: string, phone = false) => (
     <SortHeader
@@ -119,7 +152,13 @@ export function Standings({
             <th colSpan={4} className={styles.group}>
               Probabilités en fin de saison
             </th>
-            <th colSpan={2} />
+            <th />
+            {payrolls && (
+              <th colSpan={2} className={styles.group}>
+                Masse salariale
+              </th>
+            )}
+            <th />
           </tr>
           <tr>
             <th className="num">#</th>
@@ -147,6 +186,18 @@ export function Standings({
               "Calendrier",
               "Force moyenne des adversaires restants : + = calendrier plus dur que la moyenne",
             )}
+            {payrolls &&
+              header(
+                "payroll",
+                "Montant",
+                "Masse salariale de la saison : joueurs et entraîneurs, salaires bruts (source : LNB)",
+              )}
+            {payrolls &&
+              header(
+                "payroll_gap",
+                "Écart",
+                "Places gagnées ou perdues au classement projeté par rapport au classement des masses salariales",
+              )}
             <th className="ctr opt">Données</th>
           </tr>
         </thead>
@@ -215,6 +266,7 @@ export function Standings({
                     {signed(t.sos)}
                   </td>
                 )}
+                {payrolls && <PayrollCells euros={payrolls[t.name]} gap={payrollGaps?.get(t.id)} />}
                 <td className="ctr opt">
                   <DataBadge
                     complete={t.complete}
