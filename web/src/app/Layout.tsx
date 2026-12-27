@@ -251,17 +251,19 @@ export function Layout() {
           </PageLink>
           <span ref={bar} className={styles.indicator} aria-hidden="true" />
         </div>
-        <ThemeToggle className={styles.theme} />
-        <a
-          className={styles.github}
-          href="https://github.com/robin-lc/basket-projections"
-          target="_blank"
-          rel="noreferrer"
-          title="Code source sur GitHub"
-          aria-label="Code source sur GitHub"
-        >
-          <GitHubMark />
-        </a>
+        <div className={styles.tools}>
+          <ThemeToggle className={styles.tool} />
+          <a
+            className={styles.tool}
+            href="https://github.com/robin-lc/basket-projections"
+            target="_blank"
+            rel="noreferrer"
+            title="Code source sur GitHub"
+            aria-label="Code source sur GitHub"
+          >
+            <GitHubMark />
+          </a>
+        </div>
       </nav>
       <Outlet />
       {/* a new page opens at its top; back / forward restore the previous position */}
