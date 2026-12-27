@@ -10,6 +10,8 @@ import pytest
 from basket_engine import lnb_stats, rating
 from basket_engine.league import LEAGUES, Zones
 from basket_engine.projection import project
+from basket_engine.simulation import simulate
+from basket_engine.simulation_cache import SimulationCache
 
 TESTS = Path(__file__).parent
 MINI = TESTS / "data" / "mini"
@@ -47,6 +49,11 @@ def mini_schedule(_mini):
     return _mini["calendar"]["matches"]
 
 
+def quick_simulate(*args, **kwargs):
+    """simulation.simulate with few seasons, for the tests that do not look at the probabilities themselves."""
+    return simulate(*args, **kwargs | {"sims": 200})
+
+
 def mini_league_in(directory):
     """The mini league: Élite 2's rules on 6 teams, its working files in `directory`."""
     return dataclasses.replace(
@@ -71,10 +78,23 @@ def mini_league(tmp_path):
 
 
 @pytest.fixture(scope="session")
-def _mini_outputs(_mini):
+def _mini_simulations(tmp_path_factory):
+    return SimulationCache(tmp_path_factory.mktemp("mini") / "simulations.json")
+
+
+@pytest.fixture(scope="session")
+def _mini_outputs(_mini, _mini_simulations):
     lg = mini_league_in(Path("unused"))  # computed in memory
     rated = rating.rate(_mini["lnb_stats"], copy.deepcopy(_mini["roster"]), lg.abbrev)
-    teams = project(_mini["lnb_stats"], copy.deepcopy(_mini["roster"]), _mini["calendar"]["matches"], lg, MINI_TODAY)
+    teams = project(
+        _mini["lnb_stats"],
+        copy.deepcopy(_mini["roster"]),
+        _mini["calendar"]["matches"],
+        lg,
+        MINI_TODAY,
+        simulate=_mini_simulations.simulate,
+    )
+    _mini_simulations.save()
     # as read back from their files: JSON turns the integer keys (team ids, seasons) into strings
     return json.loads(json.dumps(rated)), json.loads(json.dumps(teams))
 
@@ -89,6 +109,12 @@ def mini_rated(_mini_outputs):
 def mini_projection(_mini_outputs):
     """The teams file of the mini league as of MINI_TODAY, as read from its file. Computed once: do not modify."""
     return _mini_outputs[1]
+
+
+@pytest.fixture
+def mini_simulations(_mini_outputs, _mini_simulations):
+    """The file of the simulations behind mini_projection: a command given a copy of it does not simulate them again."""
+    return _mini_simulations.path
 
 
 @pytest.fixture

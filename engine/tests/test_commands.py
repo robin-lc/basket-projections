@@ -36,7 +36,8 @@ def test_rate_writes_the_ratings_into_the_roster_and_publishes_it(workdir, mini_
     assert "players rated" in capsys.readouterr().out
 
 
-def test_compute_chain(workdir, mini_league, golden, capsys):
+def test_compute_chain(workdir, mini_league, mini_simulations, golden, capsys):
+    shutil.copy(mini_simulations, mini_league.simulations)
     rating.main(mini_league)
     projection.main(mini_league)
     unrated.main(mini_league)
@@ -48,7 +49,8 @@ def test_compute_chain(workdir, mini_league, golden, capsys):
     assert "unrated.txt : 10 joueurs (7 sans données, 3 avec peu de minutes), 1 dans une rotation" in out
 
 
-def test_project_does_not_need_the_roster_to_be_rated(workdir, mini_league, golden):
+def test_project_does_not_need_the_roster_to_be_rated(workdir, mini_league, mini_simulations, golden):
+    shutil.copy(mini_simulations, mini_league.simulations)
     projection.main(mini_league)
     golden("teams.json", read_json(mini_league.teams))
 

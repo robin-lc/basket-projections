@@ -9,6 +9,7 @@ from basket_engine.league import Zones
 from basket_engine.simulation_cache import SimulationCache
 from basket_engine.store import read_json
 
+from .conftest import quick_simulate
 from .test_commands import workdir  # noqa: F401
 
 ZONES = Zones(promotion=1, playoffs=1, playin=2, relegation=1)
@@ -33,11 +34,10 @@ POWERS = {"A": 1.0, "B": 0.0, "C": -1.0}
 def simulated(monkeypatch):
     """The calls that reach simulation.simulate."""
     calls = []
-    real = simulation.simulate
 
     def simulate(powers, *args, **kwargs):
         calls.append(powers)
-        return real(powers, *args, **kwargs)
+        return quick_simulate(powers, *args, **kwargs)
 
     monkeypatch.setattr(simulation, "simulate", simulate)
     return calls

@@ -1,5 +1,8 @@
 """Elo ratings: the update rule, what a club keeps between two seasons, and the file of the mini league."""
 
+import copy
+from pathlib import Path
+
 import pytest
 
 from basket_engine.elo import (
@@ -21,6 +24,7 @@ from basket_engine.elo import (
 )
 from basket_engine.matches import Match
 
+from .conftest import mini_league_in
 from .factories import LnbBuilder
 
 A, B, C = 1, 2, 3
@@ -148,11 +152,13 @@ class TestFit:
         assert second[A] > START > second[B]
 
 
-class TestRatingsFile:
-    @pytest.fixture
-    def file(self, mini_lnb, mini_roster, mini_schedule, mini_league):
-        return ratings_file(mini_lnb, mini_roster, mini_schedule, mini_league)
+@pytest.fixture(scope="module")
+def file(_mini):
+    """The Elo file of the mini league. Computed once: do not modify."""
+    return ratings_file(_mini["lnb_stats"], copy.deepcopy(_mini["roster"]), _mini["calendar"]["matches"], mini_league_in(Path("unused")))
 
+
+class TestRatingsFile:
     def test_one_snapshot_per_journee_of_the_projection(self, file, mini_projection):
         assert [(s["journee"], s["matches"]) for s in file["history"]] == [(s["journee"], s["matches"]) for s in mini_projection["history"]]
 

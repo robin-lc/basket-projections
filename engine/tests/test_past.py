@@ -8,7 +8,7 @@ import pytest
 from basket_engine import past
 from basket_engine.matches import played_matches
 
-from .conftest import mini_league_in
+from .conftest import mini_league_in, quick_simulate
 
 CURRENT = mini_league_in(Path("unused"))  # nothing is written: the files are computed in memory
 
@@ -30,7 +30,7 @@ def schedule(_mini, league):
 @pytest.fixture(scope="module")
 def teams(_mini, league, schedule):
     """The projections of the 2025 season. Computed once: do not modify."""
-    return past.teams_file(_mini["lnb_stats"], schedule, league)
+    return past.teams_file(_mini["lnb_stats"], schedule, league, quick_simulate)
 
 
 def without_later_seasons(lnb, season):
@@ -91,7 +91,8 @@ class TestTeamsFile:
             assert team["wins"] == team["real_wins"]
 
     def test_nothing_played_later_changes_it(self, teams, mini_lnb, league, schedule):
-        assert past.teams_file(without_later_seasons(mini_lnb, 2025), schedule, league)["history"] == teams["history"]
+        replayed = past.teams_file(without_later_seasons(mini_lnb, 2025), schedule, league, quick_simulate)
+        assert replayed["history"] == teams["history"]
 
 
 class TestEloFile:
