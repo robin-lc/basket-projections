@@ -36,13 +36,16 @@ describe("sitePages", () => {
   });
 
   it("names the league and the season", () => {
-    expect(leaguePageMeta(e1, 2025, "notes").title).toMatch(/^Notes des joueurs Betclic Élite 2025\/26 · /);
+    expect(leaguePageMeta(e1, 2025, "notes").title).toMatch(
+      /^Notes des joueurs Betclic Élite 2025\/26 · /,
+    );
   });
 });
 
 describe("canonicalPath", () => {
   const base = "/basket-projections/";
-  const at = (pathname: string, search = "", hash = "") => canonicalPath({ pathname, search, hash }, base);
+  const at = (pathname: string, search = "", hash = "") =>
+    canonicalPath({ pathname, search, hash }, base);
 
   it("drops a trailing slash, except at the root", () => {
     expect(at("/basket-projections/e1/", "?j=4")).toBe("/basket-projections/e1?j=4");

@@ -35,12 +35,14 @@ function lanesOf(sims: number): Lane[] {
         },
         {
           title: "Stats par 40 min estimées",
-          detail: "moyenne pondérée des saisons, rapprochée de la moyenne du poste quand il y a peu de minutes",
+          detail:
+            "moyenne pondérée des saisons, rapprochée de la moyenne du poste quand il y a peu de minutes",
           section: "lissage",
         },
         {
           title: "Notes",
-          detail: "classement parmi les joueurs de la ligue : globale, tir, création, rebond, défense",
+          detail:
+            "classement parmi les joueurs de la ligue : globale, tir, création, rebond, défense",
           section: "notes",
         },
       ],
@@ -48,11 +50,13 @@ function lanesOf(sims: number): Lane[] {
     {
       title: "Les équipes",
       from: "À partir des stats par 40 min de leurs joueurs (étape 3).",
-      output: "Résultat : la page Projections, le classement final probable et les chances de chaque zone.",
+      output:
+        "Résultat : la page Projections, le classement final probable et les chances de chaque zone.",
       steps: [
         {
           title: "Force de l'équipe",
-          detail: "le Game Score par 40 min de ses joueurs disponibles, sur une rotation type de 10",
+          detail:
+            "le Game Score par 40 min de ses joueurs disponibles, sur une rotation type de 10",
           section: "force",
         },
         {

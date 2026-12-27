@@ -23,8 +23,8 @@ export function Fixtures({ snapshot, latest, team, zoneLabel }: Props) {
     <div>
       <h2>{title}</h2>
       <p className="note">
-        Enjeu : l'équipe dont la saison dépend le plus de ce match, et ses chances de finir dans la zone concernée selon
-        qu'elle gagne ou perde.
+        Enjeu : l'équipe dont la saison dépend le plus de ce match, et ses chances de finir dans la
+        zone concernée selon qu'elle gagne ou perde.
       </p>
       <div className="card">
         <table className={`stack ${styles.fixtures}`}>
@@ -67,7 +67,8 @@ export function Fixtures({ snapshot, latest, team, zoneLabel }: Props) {
                     {home.name}
                   </td>
                   <td className="num" style={{ gridArea: "pct" }}>
-                    <span className="bar" style={{ width: `${Math.round(60 * m.p_home)}px` }} /> {pct(m.p_home)}
+                    <span className="bar" style={{ width: `${Math.round(60 * m.p_home)}px` }} />{" "}
+                    {pct(m.p_home)}
                   </td>
                   <td
                     className={`clip ${styles.away}`}

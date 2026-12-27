@@ -79,7 +79,12 @@ export const rosterSchema = z.object({
   season: z.string(),
   competition: z.string(),
   teams: z.array(
-    z.object({ id: z.number().int(), name: z.string(), code: z.string(), players: z.array(rosterPlayerSchema) }),
+    z.object({
+      id: z.number().int(),
+      name: z.string(),
+      code: z.string(),
+      players: z.array(rosterPlayerSchema),
+    }),
   ),
   min_threshold: z.number().int(),
   provisional_threshold: z.number().int(),

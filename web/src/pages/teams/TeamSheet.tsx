@@ -26,12 +26,19 @@ function Summary({ file, league, team }: Pick<Props, "file" | "league" | "team">
     <div className={`phone-only ${styles.summary}`}>
       <div className="tiles">
         <Tile label="Bilan projeté" value={`${wins} – ${file.games - wins}`} />
-        <Tile label="Bilan réel" value={realGames(team) ? `${team.real_wins} – ${team.real_losses}` : "—"} />
+        <Tile
+          label="Bilan réel"
+          value={realGames(team) ? `${team.real_wins} – ${team.real_losses}` : "—"}
+        />
         <Tile label={promotionHeader(file.zones, league.labels)} value={pct(team.p_promotion)} />
         <Tile label="Play-off" value={pct(team.p_playoffs)} />
         <Tile label="Play-in" value={pct(team.p_playin)} />
         <Tile label={league.labels.relegation} value={pct(team.p_relegation)} />
-        <Tile label="Force" value={signed(team.power_rel)} detail={`dont résultats : ${signed(team.correction)}`} />
+        <Tile
+          label="Force"
+          value={signed(team.power_rel)}
+          detail={`dont résultats : ${signed(team.correction)}`}
+        />
         <Tile
           label="Calendrier restant"
           value={team.sos === null ? "—" : signed(team.sos)}
@@ -101,7 +108,10 @@ function Roster({ team }: { team: TeamView }) {
                 <td className="num">
                   {p.minutes ? (
                     <>
-                      <span className="bar" style={{ width: `${Math.round((60 * p.minutes) / maxMinutes)}px` }} />{" "}
+                      <span
+                        className="bar"
+                        style={{ width: `${Math.round((60 * p.minutes) / maxMinutes)}px` }}
+                      />{" "}
                       {p.minutes}
                     </>
                   ) : (
@@ -121,7 +131,11 @@ function Roster({ team }: { team: TeamView }) {
                     </span>
                   )}
                 </td>
-                {p.rating ? <td className="num">{p.rating.global}</td> : <td className="num muted">non noté</td>}
+                {p.rating ? (
+                  <td className="num">{p.rating.global}</td>
+                ) : (
+                  <td className="num muted">non noté</td>
+                )}
                 {p.gs40 !== null ? (
                   <td className="num opt">{dec1(p.gs40)}</td>
                 ) : p.minutes ? (
@@ -167,8 +181,8 @@ function Decisive({
       <h3>Matchs décisifs</h3>
       <p className="note">
         {`${team.name} : les ${games.length} matchs restants dont le résultat change le plus sa probabilité de finir dans une zone`}
-        {journee < last ? ` (calcul à la journée ${last}, la dernière).` : "."} Tôt dans la saison, ils pèsent tous à
-        peu près autant.
+        {journee < last ? ` (calcul à la journée ${last}, la dernière).` : "."} Tôt dans la saison,
+        ils pèsent tous à peu près autant.
       </p>
       <div className="card">
         <table className={`stack ${styles.decisive}`}>
@@ -186,7 +200,11 @@ function Decisive({
             {games.map((d) => (
               <tr key={`${d.journee}-${d.opp}`} className={styles.static}>
                 <td className="num drop">{d.journee}</td>
-                <td className={styles.opp} style={{ gridArea: "opp" }} data-label={`Journée ${d.journee}`}>
+                <td
+                  className={styles.opp}
+                  style={{ gridArea: "opp" }}
+                  data-label={`Journée ${d.journee}`}
+                >
                   {`${d.home ? "vs" : "à"} ${byId(d.opp).name}`}
                 </td>
                 <td className="num" style={{ gridArea: "win" }} data-label="Victoire">
@@ -220,7 +238,13 @@ export function TeamSheet(props: Props) {
       </h2>
       <Summary file={file} league={props.league} team={team} />
       <h3>Classement final probable, journée après journée</h3>
-      <Evolution file={file} league={props.league} teamId={team.id} teamName={team.name} journee={props.journee} />
+      <Evolution
+        file={file}
+        league={props.league}
+        teamId={team.id}
+        teamName={team.name}
+        journee={props.journee}
+      />
       <div className={styles.grid2}>
         <div>
           <h3>Effectif</h3>
@@ -237,8 +261,8 @@ export function TeamSheet(props: Props) {
               <span className="badge">Espoir</span> a joué en Espoirs cette saison
             </span>
             <span>
-              <span className="badge">Pigiste médical</span> licence courte signée en cours de saison, compté jusqu'à sa
-              fin
+              <span className="badge">Pigiste médical</span> licence courte signée en cours de
+              saison, compté jusqu'à sa fin
             </span>
           </p>
           <Roster team={team} />

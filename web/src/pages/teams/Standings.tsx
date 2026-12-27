@@ -12,9 +12,18 @@ import type { TeamView } from "./model";
 import { revealOnPhone } from "./reveal";
 import styles from "./TeamsPage.module.css";
 
-type Key = "real" | "wins" | "power_rel" | "p_promotion" | "p_playoffs" | "p_playin" | "p_relegation" | "sos";
+type Key =
+  | "real"
+  | "wins"
+  | "power_rel"
+  | "p_promotion"
+  | "p_playoffs"
+  | "p_playin"
+  | "p_relegation"
+  | "sos";
 
-const sortValue = (t: TeamView, key: Key): number | null => (key === "real" ? realWinRate(t) : t[key]);
+const sortValue = (t: TeamView, key: Key): number | null =>
+  key === "real" ? realWinRate(t) : t[key];
 
 interface Props {
   file: TeamsFile;
@@ -34,7 +43,15 @@ const heat = (p: number, color: "--blue" | "--red") => ({
   background: `color-mix(in oklab, var(${color}) ${Math.round(45 * p)}%, transparent)`,
 });
 
-function PowerBar({ value, correction, maxAbs }: { value: number; correction: number; maxAbs: number }) {
+function PowerBar({
+  value,
+  correction,
+  maxAbs,
+}: {
+  value: number;
+  correction: number;
+  maxAbs: number;
+}) {
   const w = Math.round((40 * Math.abs(value)) / (maxAbs || 1));
   return (
     <td className="opt" title={`Dont résultats de la saison : ${signed(correction)}`}>
@@ -54,7 +71,15 @@ function PowerBar({ value, correction, maxAbs }: { value: number; correction: nu
   );
 }
 
-export function Standings({ file, league, teams, previousRanks, selected, onSelect, teamHref }: Props) {
+export function Standings({
+  file,
+  league,
+  teams,
+  previousRanks,
+  selected,
+  onSelect,
+  teamHref,
+}: Props) {
   const [sort, setSort] = useState<SortState<Key>>({ key: "wins", dir: -1 });
   const { zones } = file;
   const n = teams.length;
@@ -62,9 +87,13 @@ export function Standings({ file, league, teams, previousRanks, selected, onSele
   const maxAbs = Math.max(...teams.map((t) => Math.abs(t.power_rel)));
   // zone boundaries only make sense in projected-rank order
   const zoneEnds = new Set(
-    sort.key === "wins" && sort.dir < 0 ? [zones.promotion, zones.playoffs, zones.playin, n - zones.relegation] : [],
+    sort.key === "wins" && sort.dir < 0
+      ? [zones.promotion, zones.playoffs, zones.playin, n - zones.relegation]
+      : [],
   );
-  const rows = teams.toSorted((a, b) => compareValues(sortValue(a, sort.key), sortValue(b, sort.key), sort.dir));
+  const rows = teams.toSorted((a, b) =>
+    compareValues(sortValue(a, sort.key), sortValue(b, sort.key), sort.dir),
+  );
   // on phones the table keeps the projected record and two probabilities: the team sheet has the rest
   const header = (key: Key, label: string, title?: string, phone = false) => (
     <SortHeader
@@ -107,7 +136,12 @@ export function Standings({ file, league, teams, previousRanks, selected, onSele
             {header("p_playoffs", "Play-off", undefined, true)}
             {header("p_playin", "Play-in")}
             {/* "Barrage/relég." may wrap after its slash in a narrow column */}
-            {header("p_relegation", league.labels.relegation.replace("/", "/\u200b"), undefined, true)}
+            {header(
+              "p_relegation",
+              league.labels.relegation.replace("/", "/\u200b"),
+              undefined,
+              true,
+            )}
             {header(
               "sos",
               "Calendrier",
@@ -119,7 +153,10 @@ export function Standings({ file, league, teams, previousRanks, selected, onSele
         <tbody>
           {rows.map((t) => {
             const r = rank.get(t.id) ?? 0;
-            const classes = [t.id === selected && styles.selected, zoneEnds.has(r) && styles.zoneEnd].filter(Boolean);
+            const classes = [
+              t.id === selected && styles.selected,
+              zoneEnds.has(r) && styles.zoneEnd,
+            ].filter(Boolean);
             const wins = Math.round(t.wins);
             return (
               <tr
@@ -145,7 +182,10 @@ export function Standings({ file, league, teams, previousRanks, selected, onSele
                     {t.name}
                   </Link>
                 </td>
-                <RankTrend delta={previousRanks ? (previousRanks.get(t.id) ?? r) - r : 0} className="opt" />
+                <RankTrend
+                  delta={previousRanks ? (previousRanks.get(t.id) ?? r) - r : 0}
+                  className="opt"
+                />
                 {realGames(t) ? (
                   <td className="num opt">{`${t.real_wins} – ${t.real_losses}`}</td>
                 ) : (

@@ -3,7 +3,14 @@ import { useTooltip } from "../../components/Tooltip";
 import type { League, TeamsFile } from "../../data/schema";
 import { ordinal, pct } from "../../lib/format";
 import { useElementWidth } from "../../lib/useElementWidth";
-import { OUTCOMES, outcomeProbabilities, outcomeRanks, promotionHeader, realGames, trajectory } from "./model";
+import {
+  OUTCOMES,
+  outcomeProbabilities,
+  outcomeRanks,
+  promotionHeader,
+  realGames,
+  trajectory,
+} from "./model";
 import type { Outcome, TrajectoryPoint } from "./model";
 import styles from "./TeamsPage.module.css";
 
@@ -156,8 +163,12 @@ export function Evolution({ file, league, teamId, teamName, journee }: Props) {
     });
   });
   const area = (i: number) => {
-    const top = cumulative.map((c, j) => `${j ? "L" : "M"}${X(j).toFixed(1)},${Y(c[i]?.[0] ?? 0).toFixed(1)}`);
-    const bottom = cumulative.map((c, j) => `L${X(j).toFixed(1)},${Y(c[i]?.[1] ?? 0).toFixed(1)}`).toReversed();
+    const top = cumulative.map(
+      (c, j) => `${j ? "L" : "M"}${X(j).toFixed(1)},${Y(c[i]?.[0] ?? 0).toFixed(1)}`,
+    );
+    const bottom = cumulative
+      .map((c, j) => `L${X(j).toFixed(1)},${Y(c[i]?.[1] ?? 0).toFixed(1)}`)
+      .toReversed();
     return `${top.join("")}${bottom.join("")}Z`;
   };
 
@@ -225,7 +236,14 @@ export function Evolution({ file, league, teamId, teamName, journee }: Props) {
               </text>
             ))}
           {points.map((p, j) => (
-            <Column key={p.journee} point={p} bands={bands} x={X(j)} width={step} onHover={setHover} />
+            <Column
+              key={p.journee}
+              point={p}
+              bands={bands}
+              x={X(j)}
+              width={step}
+              onHover={setHover}
+            />
           ))}
         </svg>
       </div>

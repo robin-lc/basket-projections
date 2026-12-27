@@ -1,6 +1,14 @@
 /** What the Équipes page derives from teams.json, as pure functions. */
 import { DataError } from "../../data/api";
-import type { Fixture, League, Snapshot, Stake, TeamSnapshot, TeamsFile, Zone } from "../../data/schema";
+import type {
+  Fixture,
+  League,
+  Snapshot,
+  Stake,
+  TeamSnapshot,
+  TeamsFile,
+  Zone,
+} from "../../data/schema";
 
 export type TeamInfo = TeamsFile["teams"][number];
 /** A team as of a journée: its static fields and that journée's snapshot. */
@@ -21,7 +29,9 @@ export function teamSnapshot(snap: Snapshot, id: number): TeamSnapshot {
 /** The teams as of journée j, best expected wins first (the projected ranking). */
 export function teamsAt(file: TeamsFile, j: number): TeamView[] {
   const snap = snapshotAt(file, j);
-  return file.teams.map((t) => ({ ...t, ...teamSnapshot(snap, t.id) })).toSorted((a, b) => b.wins - a.wins);
+  return file.teams
+    .map((t) => ({ ...t, ...teamSnapshot(snap, t.id) }))
+    .toSorted((a, b) => b.wins - a.wins);
 }
 
 /** Projected rank of each team (id -> 1-based rank) as of journée j. */
@@ -60,7 +70,10 @@ export function outcomeProbabilities(t: TeamSnapshot): Record<Outcome, number> {
 }
 
 /** First and last rank of each outcome, in a league of `n` teams. */
-export function outcomeRanks(zones: TeamsFile["zones"], n: number): Record<Outcome, [number, number]> {
+export function outcomeRanks(
+  zones: TeamsFile["zones"],
+  n: number,
+): Record<Outcome, [number, number]> {
   return {
     promotion: [1, zones.promotion],
     playoffs: [zones.promotion + 1, zones.playoffs],
@@ -70,7 +83,10 @@ export function outcomeRanks(zones: TeamsFile["zones"], n: number): Record<Outco
   };
 }
 
-export function zoneLabels(zones: TeamsFile["zones"], labels: League["labels"]): Record<Zone, string> {
+export function zoneLabels(
+  zones: TeamsFile["zones"],
+  labels: League["labels"],
+): Record<Zone, string> {
   return {
     promotion: zones.promotion === 1 ? labels.promotion_long : `top ${zones.promotion}`,
     playoffs: "play-off",

@@ -81,9 +81,13 @@ export function sitePages<L extends LeagueNames>(
   const pages = leagues.flatMap((league) =>
     league.seasons.flatMap((season) => {
       const base = seasonPath(league, season).slice(1);
-      const list: readonly LeaguePage[] = season === league.seasons[0] ? [...SEASON_PAGES, "sources"] : SEASON_PAGES;
+      const list: readonly LeaguePage[] =
+        season === league.seasons[0] ? [...SEASON_PAGES, "sources"] : SEASON_PAGES;
       return [
-        ...list.map((page) => ({ path: pageUrl(base, page), meta: leaguePageMeta(league, season, page) })),
+        ...list.map((page) => ({
+          path: pageUrl(base, page),
+          meta: leaguePageMeta(league, season, page),
+        })),
         ...clubs(league, season).map((team) => ({
           path: pageUrl(base, clubPage(team)),
           meta: clubPageMeta(league, season, team),

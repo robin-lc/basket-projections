@@ -56,7 +56,10 @@ function Dot({
         cx={x}
         cy={y}
         r={5.5}
-        style={{ fill: team.power_rel >= 0 ? "var(--blue)" : "var(--red)", stroke: "var(--surface)" }}
+        style={{
+          fill: team.power_rel >= 0 ? "var(--blue)" : "var(--red)",
+          stroke: "var(--surface)",
+        }}
         fillOpacity={strength}
         strokeWidth={2}
       />
@@ -94,15 +97,29 @@ export function Scatter({ teams, selected, onSelect }: Props) {
   const mx = median(teams.map((t) => t.profile.attaque));
   const my = median(teams.map((t) => t.profile.defense_reb));
   // the selected team drawn last, on top
-  const ordered = points.toSorted((a, b) => Number(a.team.id === selected) - Number(b.team.id === selected));
+  const ordered = points.toSorted(
+    (a, b) => Number(a.team.id === selected) - Number(b.team.id === selected),
+  );
 
   return (
     <div className="card" ref={ref}>
       <svg width={W} height={H} role="img" aria-label="Attaque contre défense par équipe">
         {ticks.map((v) => (
           <g key={v}>
-            <line x1={X(v)} x2={X(v)} y1={MARGIN.t} y2={H - MARGIN.b} style={{ stroke: "var(--border)" }} />
-            <line x1={MARGIN.l} x2={W - MARGIN.r} y1={Y(v)} y2={Y(v)} style={{ stroke: "var(--border)" }} />
+            <line
+              x1={X(v)}
+              x2={X(v)}
+              y1={MARGIN.t}
+              y2={H - MARGIN.b}
+              style={{ stroke: "var(--border)" }}
+            />
+            <line
+              x1={MARGIN.l}
+              x2={W - MARGIN.r}
+              y1={Y(v)}
+              y2={Y(v)}
+              style={{ stroke: "var(--border)" }}
+            />
             <text x={X(v)} y={H - MARGIN.b + 14} textAnchor="middle">
               {v}
             </text>

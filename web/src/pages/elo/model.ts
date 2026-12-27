@@ -13,7 +13,8 @@ export function eloSnapshotAt(elo: EloFile, j: number): EloSnapshot {
 
 function ratingOf(snap: EloSnapshot, id: number): number {
   const rating = snap.ratings[String(id)];
-  if (rating === undefined) throw new DataError(`équipe ${id} sans Elo à la journée ${snap.journee}`);
+  if (rating === undefined)
+    throw new DataError(`équipe ${id} sans Elo à la journée ${snap.journee}`);
   return rating;
 }
 
@@ -46,7 +47,9 @@ export interface EloRow {
 
 /** 1-based rank of each team by Elo at a snapshot. */
 function ranksOf(file: TeamsFile, snap: EloSnapshot): Map<number, number> {
-  const order = file.teams.map((t) => ({ id: t.id, elo: ratingOf(snap, t.id) })).toSorted((a, b) => b.elo - a.elo);
+  const order = file.teams
+    .map((t) => ({ id: t.id, elo: ratingOf(snap, t.id) }))
+    .toSorted((a, b) => b.elo - a.elo);
   return new Map(order.map((t, i) => [t.id, i + 1]));
 }
 
@@ -114,6 +117,15 @@ export function forecastsAt(file: TeamsFile, elo: EloFile, j: number): ForecastP
     const p = mine.get(`${g.home}-${g.away}`);
     return p === undefined
       ? []
-      : [{ home: g.home, away: g.away, time: g.time, elo: p, model: g.p_home, homeWon: g.home_won }];
+      : [
+          {
+            home: g.home,
+            away: g.away,
+            time: g.time,
+            elo: p,
+            model: g.p_home,
+            homeWon: g.home_won,
+          },
+        ];
   });
 }

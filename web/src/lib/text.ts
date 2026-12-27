@@ -1,5 +1,6 @@
 /** Distinct non-empty values, in alphabetical order (filter options). */
-export const uniqueSorted = (values: readonly string[]) => [...new Set(values.filter(Boolean))].toSorted();
+export const uniqueSorted = (values: readonly string[]) =>
+  [...new Set(values.filter(Boolean))].toSorted();
 
 /** A name as an address part: "Chalon/Saône" -> "chalon-saone". */
 export const slug = (name: string) =>
@@ -16,5 +17,7 @@ interface NamedTeam {
 }
 
 /** The team of ?equipe=, by its name in the address ("le-mans"). */
-export const teamFromParam = <T extends NamedTeam>(teams: readonly T[], value: string | null): T | undefined =>
-  value === null ? undefined : teams.find((t) => slug(t.name) === value);
+export const teamFromParam = <T extends NamedTeam>(
+  teams: readonly T[],
+  value: string | null,
+): T | undefined => (value === null ? undefined : teams.find((t) => slug(t.name) === value));

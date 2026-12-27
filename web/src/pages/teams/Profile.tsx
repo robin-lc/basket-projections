@@ -13,9 +13,31 @@ const SCORES = [
 const ROW_H = 34;
 const LEFT = 90;
 
-function Bar({ x, y, width, value, label }: { x: number; y: number; width: number; value: number; label: string }) {
+function Bar({
+  x,
+  y,
+  width,
+  value,
+  label,
+}: {
+  x: number;
+  y: number;
+  width: number;
+  value: number;
+  label: string;
+}) {
   const tooltip = useTooltip(String(value), `${label} · moyenne pondérée de la rotation`);
-  return <rect x={x} y={y} width={width} height={10} rx={3} style={{ fill: "var(--blue)" }} {...tooltip} />;
+  return (
+    <rect
+      x={x}
+      y={y}
+      width={width}
+      height={10}
+      rx={3}
+      style={{ fill: "var(--blue)" }}
+      {...tooltip}
+    />
+  );
 }
 
 /** The 4 sub-scores of a team; dashed tick = median of the teams. */
@@ -39,7 +61,14 @@ export function Profile({ team, teams }: { team: TeamView; teams: readonly TeamV
               <text x={LEFT - 8} y={y + 14} textAnchor="end">
                 {label}
               </text>
-              <rect x={X(0)} y={y + 6} width={X(100) - X(0)} height={10} rx={3} style={{ fill: "var(--track)" }} />
+              <rect
+                x={X(0)}
+                y={y + 6}
+                width={X(100) - X(0)}
+                height={10}
+                rx={3}
+                style={{ fill: "var(--track)" }}
+              />
               {v === null ? (
                 <text x={X(0) + 6} y={y + 15}>
                   pas de joueur noté

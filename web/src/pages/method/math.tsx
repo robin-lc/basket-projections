@@ -40,7 +40,9 @@ export function Formula({
 }
 
 /** Several formulas that go together, in one box. */
-export const Formulas = ({ children }: { children: ReactNode }) => <div className={styles.formulas}>{children}</div>;
+export const Formulas = ({ children }: { children: ReactNode }) => (
+  <div className={styles.formulas}>{children}</div>
+);
 
 /** A variable named by words, with its subscript ("stat₄₀", "minutes₂₀₂₆/₂₇"). */
 export function V({ children, sub }: { children: string; sub?: string | number }) {

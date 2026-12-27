@@ -33,7 +33,8 @@ interface Column {
   card?: { area: string; labelled: boolean };
 }
 
-const fromRating = (key: keyof Omit<Rating, "provisoire">) => (p: Player) => p.rating?.[key] ?? null;
+const fromRating = (key: keyof Omit<Rating, "provisoire">) => (p: Player) =>
+  p.rating?.[key] ?? null;
 const ratingColumn = (key: RatingKey, label: string): Column => ({
   key,
   label,
@@ -44,7 +45,12 @@ const ratingColumn = (key: RatingKey, label: string): Column => ({
 });
 
 const COLUMNS: readonly Column[] = [
-  { key: "number", label: "N°", numeric: true, get: (p) => (p.number ? Number(p.number) || null : null) },
+  {
+    key: "number",
+    label: "N°",
+    numeric: true,
+    get: (p) => (p.number ? Number(p.number) || null : null),
+  },
   {
     key: "name",
     label: "Joueur",
@@ -73,8 +79,20 @@ const COLUMNS: readonly Column[] = [
   ratingColumn("rebond", "Rebond"),
   ratingColumn("defense", "Défense"),
   { key: "age", label: "Âge", numeric: true, get: (p) => p.age },
-  { key: "height", label: "Taille", numeric: true, get: (p) => p.height_cm, format: (v) => `${v} cm` },
-  { key: "nat", label: "Nationalité", numeric: false, get: (p) => p.nationality || null, clip: true },
+  {
+    key: "height",
+    label: "Taille",
+    numeric: true,
+    get: (p) => p.height_cm,
+    format: (v) => `${v} cm`,
+  },
+  {
+    key: "nat",
+    label: "Nationalité",
+    numeric: false,
+    get: (p) => p.nationality || null,
+    clip: true,
+  },
   { key: "min", label: "Min. saison", numeric: true, get: fromRating("minutes_season") },
   {
     key: "fiab",
@@ -103,7 +121,11 @@ function Cell({ column, player }: { column: Column; player: Player }) {
   if (column.rating && typeof v === "number") {
     return (
       <td className={classes()} {...place}>
-        <RatingMeter value={v} strong={column.rating === "global"} provisional={player.rating?.provisoire ?? false} />
+        <RatingMeter
+          value={v}
+          strong={column.rating === "global"}
+          provisional={player.rating?.provisoire ?? false}
+        />
       </td>
     );
   }
@@ -163,7 +185,9 @@ export function PlayersPage() {
         info={
           <>
             <p>{`Notes en gris italique : provisoires (moins de ${roster.provisional_threshold} minutes retenues + saison), encore proches de la moyenne du poste.`}</p>
-            <p>* pas encore dans l'effectif officiel LNB, mais licencié dans le club (données LNB).</p>
+            <p>
+              * pas encore dans l'effectif officiel LNB, mais licencié dans le club (données LNB).
+            </p>
           </>
         }
       >

@@ -67,7 +67,8 @@ export const createRouter = () =>
               ...seasonPages(),
               {
                 path: "sources",
-                loader: ({ params }: LoaderFunctionArgs) => redirect(`/${params.league ?? ""}/sources`),
+                loader: ({ params }: LoaderFunctionArgs) =>
+                  redirect(`/${params.league ?? ""}/sources`),
               },
             ],
           },

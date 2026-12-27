@@ -108,7 +108,9 @@ function columns(threshold: number): Column[] {
       card: { area: "status", labelled: false },
       render: (p, { className, ...place }) => (
         <td className={className} {...place}>
-          <span className={`badge ${p.rating ? "ok" : p.status === "Aucune donnée" ? "bad" : ""}`}>{p.status}</span>
+          <span className={`badge ${p.rating ? "ok" : p.status === "Aucune donnée" ? "bad" : ""}`}>
+            {p.status}
+          </span>
         </td>
       ),
     },
@@ -225,9 +227,10 @@ export function DataPage() {
           <>
             <p>{`Seuil de notation : ${threshold} minutes retenues (note provisoire sous ${roster.provisional_threshold}).`}</p>
             <p>
-              Minutes brutes par saison (25-26 = saison 2025/2026). « LNB » : Betclic Élite et Élite 2, suivies en gris
-              des minutes Espoirs (+N esp.). « Retenues » : minutes pondérées vers le seuil de notation (3/2/1 selon la
-              saison, Espoirs à moitié) + minutes 2026. * pas encore dans l'effectif officiel LNB.
+              Minutes brutes par saison (25-26 = saison 2025/2026). « LNB » : Betclic Élite et Élite
+              2, suivies en gris des minutes Espoirs (+N esp.). « Retenues » : minutes pondérées
+              vers le seuil de notation (3/2/1 selon la saison, Espoirs à moitié) + minutes 2026. *
+              pas encore dans l'effectif officiel LNB.
             </p>
           </>
         }

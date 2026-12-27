@@ -3,7 +3,8 @@ import styles from "./Layout.module.css";
 import { SITE_NAME } from "./seo";
 
 function message(error: unknown): string {
-  if (isRouteErrorResponse(error)) return error.status === 404 ? "Page introuvable." : `Erreur ${error.status}`;
+  if (isRouteErrorResponse(error))
+    return error.status === 404 ? "Page introuvable." : `Erreur ${error.status}`;
   if (error instanceof Error) return error.message;
   return "Erreur inconnue.";
 }

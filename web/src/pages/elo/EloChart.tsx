@@ -80,7 +80,8 @@ export function EloChart({ teamName, points, others, mean, journee }: Props) {
   const plotW = W - MARGIN.l - MARGIN.r;
   const step = n > 1 ? plotW / (n - 1) : plotW;
   const X = (j: number) => MARGIN.l + (n > 1 ? j * step : plotW / 2);
-  const Y = (rating: number) => MARGIN.t + ((high - rating) / (high - low || 1)) * (H - MARGIN.t - MARGIN.b);
+  const Y = (rating: number) =>
+    MARGIN.t + ((high - rating) / (high - low || 1)) * (H - MARGIN.t - MARGIN.b);
   const path = (ratings: readonly number[]) =>
     ratings.map((r, j) => `${j ? "L" : "M"}${X(j).toFixed(1)},${Y(r).toFixed(1)}`).join("");
   const ticks = Array.from({ length: (high - low) / TICK + 1 }, (_, i) => low + i * TICK);
@@ -203,7 +204,14 @@ export function EloChart({ teamName, points, others, mean, journee }: Props) {
             </>
           )}
           {points.map((p, j) => (
-            <Column key={p.journee} point={p} teamName={teamName} x={X(j)} width={step} onHover={setHover} />
+            <Column
+              key={p.journee}
+              point={p}
+              teamName={teamName}
+              x={X(j)}
+              width={step}
+              onHover={setHover}
+            />
           ))}
         </svg>
       </div>

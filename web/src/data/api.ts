@@ -26,7 +26,8 @@ async function fetchParsed<S extends z.ZodType>(path: string, schema: S): Promis
   const response = await fetch(`${import.meta.env.BASE_URL}data/${path}`);
   if (!response.ok) throw new DataError(`data/${path} : HTTP ${response.status}`);
   const parsed = schema.safeParse(await response.json());
-  if (!parsed.success) throw new DataError(`data/${path} ne respecte pas le format attendu : ${parsed.error.message}`);
+  if (!parsed.success)
+    throw new DataError(`data/${path} ne respecte pas le format attendu : ${parsed.error.message}`);
   return parsed.data;
 }
 
@@ -73,7 +74,8 @@ export async function loadLeague(key: string, season?: string): Promise<LeagueDa
   if (!league) throw new UnknownLeagueError(`Ligue inconnue : ${key}`);
   const current = currentSeason(league);
   const year = season === undefined ? current : Number(season);
-  if (!league.seasons.includes(year)) throw new UnknownSeasonError(`Saison inconnue : ${season ?? ""}`);
+  if (!league.seasons.includes(year))
+    throw new UnknownSeasonError(`Saison inconnue : ${season ?? ""}`);
   const past = year !== current;
   const directory = past ? `${key}/${year}` : key;
   const [roster, teams, elo] = await Promise.all([

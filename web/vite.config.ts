@@ -14,7 +14,11 @@ const SITE_URL = new URL(process.env.SITE_URL ?? "https://robin-lc.github.io/bas
 const HEAD = /<!--page-head-->[\s\S]*?<!--\/page-head-->|<!--page-head-->/;
 
 const escape = (text: string) =>
-  text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  text
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
 
 function headTags(meta: PageMeta, url: string | undefined): string {
   const tags = [
@@ -33,7 +37,8 @@ function headTags(meta: PageMeta, url: string | undefined): string {
   return `<!--page-head-->\n    ${tags.join("\n    ")}\n    <!--/page-head-->`;
 }
 
-const withHead = (html: string, meta: PageMeta, url: string | undefined) => html.replace(HEAD, headTags(meta, url));
+const withHead = (html: string, meta: PageMeta, url: string | undefined) =>
+  html.replace(HEAD, headTags(meta, url));
 
 interface PageFile extends SitePage {
   /** Relative to the build directory. */
@@ -68,7 +73,10 @@ async function loadPages(publicDir: string): Promise<PageFile[]> {
       leagues.flatMap((league) =>
         league.seasons.map(async (season) => {
           const path = seasonPath(league, season);
-          return [path, teamsFileSchema.parse(await readJson(join(data, path, "teams.json")))] as const;
+          return [
+            path,
+            teamsFileSchema.parse(await readJson(join(data, path, "teams.json"))),
+          ] as const;
         }),
       ),
     ),

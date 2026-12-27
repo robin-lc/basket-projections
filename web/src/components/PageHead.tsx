@@ -23,7 +23,12 @@ export function PageHead({ title, info, meta, sticky = false, children }: Props)
         <h1>{title}</h1>
         {info !== undefined && (
           <>
-            <button type="button" className={styles.infoButton} popoverTarget={infoId} aria-label="Explications">
+            <button
+              type="button"
+              className={styles.infoButton}
+              popoverTarget={infoId}
+              aria-label="Explications"
+            >
               i
             </button>
             <div id={infoId} popover="auto" className={styles.info}>

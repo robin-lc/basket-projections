@@ -39,7 +39,10 @@ export function TeamsPage() {
   const selected = (clubTeam ?? file.teams[0])?.id ?? 0;
 
   const teams = useMemo(() => teamsAt(file, journee), [file, journee]);
-  const previousRanks = useMemo(() => (journee > 0 ? ranksAt(file, journee - 1) : null), [file, journee]);
+  const previousRanks = useMemo(
+    () => (journee > 0 ? ranksAt(file, journee - 1) : null),
+    [file, journee],
+  );
   const zoneLabel = zoneLabels(file.zones, league.labels);
   const byId = useCallback(
     (id: number): TeamInfo => {
@@ -80,7 +83,11 @@ export function TeamsPage() {
     <TooltipProvider>
       <div className={styles.page}>
         <DocumentHead
-          meta={clubTeam ? clubPageMeta(league, season, clubTeam.name) : leaguePageMeta(league, season, "")}
+          meta={
+            clubTeam
+              ? clubPageMeta(league, season, clubTeam.name)
+              : leaguePageMeta(league, season, "")
+          }
         />
         <PageHead
           title="Classement projeté en fin de saison"
@@ -120,12 +127,18 @@ export function TeamsPage() {
         )}
 
         <section className={`${styles.grid2} ${styles.afterSheet}`}>
-          <Fixtures snapshot={snapshotAt(file, journee)} latest={journee === last} team={byId} zoneLabel={zoneLabel} />
+          <Fixtures
+            snapshot={snapshotAt(file, journee)}
+            latest={journee === last}
+            team={byId}
+            zoneLabel={zoneLabel}
+          />
           <div>
             <h2>Profil des effectifs</h2>
             <p className="note">
-              Notes moyennes de la rotation, pondérées par les minutes ; pointillés = médiane des équipes. Couleur =
-              force projetée : bleu au-dessus de la moyenne, rouge en dessous, plus foncé quand l'écart est grand.
+              Notes moyennes de la rotation, pondérées par les minutes ; pointillés = médiane des
+              équipes. Couleur = force projetée : bleu au-dessus de la moyenne, rouge en dessous,
+              plus foncé quand l'écart est grand.
             </p>
             <Scatter teams={teams} selected={selected} onSelect={onSelect} />
           </div>

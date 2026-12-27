@@ -10,10 +10,13 @@ const leagues = leaguesSchema.parse(read("leagues.json"));
 
 /** [label, directory of its files] of every published season: the current one at the root of its league. */
 const seasons = leagues.flatMap((l) =>
-  l.seasons.map((year) => [`${l.key} ${year}`, year === l.seasons[0] ? l.key : `${l.key}/${year}`] as const),
+  l.seasons.map(
+    (year) => [`${l.key} ${year}`, year === l.seasons[0] ? l.key : `${l.key}/${year}`] as const,
+  ),
 );
 
-const pairs = (games: readonly { home: number; away: number }[]) => games.map((g) => [g.home, g.away]);
+const pairs = (games: readonly { home: number; away: number }[]) =>
+  games.map((g) => [g.home, g.away]);
 
 describe("published data", () => {
   it("lists both leagues", () => {
@@ -37,7 +40,9 @@ describe("published data", () => {
       if (!file) return;
       for (const [j, snap] of file.history.entries()) {
         expect(snap.journee).toBe(j);
-        expect(Object.keys(snap.teams).toSorted()).toEqual(file.teams.map((t) => String(t.id)).toSorted());
+        expect(Object.keys(snap.teams).toSorted()).toEqual(
+          file.teams.map((t) => String(t.id)).toSorted(),
+        );
       }
     });
 
@@ -47,9 +52,13 @@ describe("published data", () => {
       const elo = result.data;
       if (!elo) return;
       const file = teamsFileSchema.parse(read(`${directory}/teams.json`));
-      expect(elo.history.map((s) => [s.journee, s.matches])).toEqual(file.history.map((s) => [s.journee, s.matches]));
+      expect(elo.history.map((s) => [s.journee, s.matches])).toEqual(
+        file.history.map((s) => [s.journee, s.matches]),
+      );
       for (const [j, snap] of elo.history.entries()) {
-        expect(Object.keys(snap.ratings).toSorted()).toEqual(file.teams.map((t) => String(t.id)).toSorted());
+        expect(Object.keys(snap.ratings).toSorted()).toEqual(
+          file.teams.map((t) => String(t.id)).toSorted(),
+        );
         expect(pairs(snap.next)).toEqual(pairs(file.history[j]?.next ?? []));
       }
       expect(elo.backtest.games).toBe(file.calibration.games);

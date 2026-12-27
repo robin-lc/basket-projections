@@ -50,7 +50,11 @@ export function JourneeBar({ file, journee, onChange }: Props) {
       <span className={styles.scale}>
         <span className={styles.slider}>
           {/* drawn here, the native thumb is invisible: the part already played, then the thumb at its end */}
-          <span className={styles.fill} style={{ width: `calc(${offset} + ${THUMB / 2}px)` }} aria-hidden="true" />
+          <span
+            className={styles.fill}
+            style={{ width: `calc(${offset} + ${THUMB / 2}px)` }}
+            aria-hidden="true"
+          />
           <span className={styles.thumb} style={{ left: `calc(${offset})` }} aria-hidden="true" />
           <input
             type="range"

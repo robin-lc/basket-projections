@@ -12,7 +12,10 @@ export function DataBadge({ complete, rated, size, unrated }: Props) {
       ✓ complètes
     </span>
   ) : (
-    <span className="badge" title={`${unrated} joueur(s) de la rotation sans note, estimé(s) à la moyenne du poste`}>
+    <span
+      className="badge"
+      title={`${unrated} joueur(s) de la rotation sans note, estimé(s) à la moyenne du poste`}
+    >
       {`${rated}/${size} notés`}
     </span>
   );

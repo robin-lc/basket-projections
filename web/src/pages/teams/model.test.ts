@@ -21,7 +21,8 @@ describe("teams model", () => {
   it("ranks the teams by expected wins", () => {
     const teams = teamsAt(file, last);
     expect(teams).toHaveLength(file.teams.length);
-    for (let i = 1; i < teams.length; i++) expect(teams[i - 1]?.wins).toBeGreaterThanOrEqual(teams[i]?.wins ?? 0);
+    for (let i = 1; i < teams.length; i++)
+      expect(teams[i - 1]?.wins).toBeGreaterThanOrEqual(teams[i]?.wins ?? 0);
     expect(ranksAt(file, last).get(teams[0]?.id ?? -1)).toBe(1);
   });
 

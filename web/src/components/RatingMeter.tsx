@@ -10,7 +10,9 @@ interface Props {
 
 /** A 0-100 rating with its bar. */
 export function RatingMeter({ value, strong = false, provisional = false }: Props) {
-  const classes = ["meter", strong && styles.strong, provisional && styles.provisional].filter(Boolean).join(" ");
+  const classes = ["meter", strong && styles.strong, provisional && styles.provisional]
+    .filter(Boolean)
+    .join(" ");
   return (
     <div className={classes} title={provisional ? "Note provisoire" : undefined}>
       {strong ? <b>{value}</b> : <span>{value}</span>}

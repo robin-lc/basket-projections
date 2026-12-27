@@ -54,11 +54,17 @@ function useMenuContext(): MenuContext | undefined {
   const { league: key, season: year } = useParams();
   const league = leagues.find((l) => l.key === key);
   const season = league && (year === undefined ? currentSeason(league) : Number(year));
-  const current = league && season !== undefined && league.seasons.includes(season) ? { league, season } : undefined;
+  const current =
+    league && season !== undefined && league.seasons.includes(season)
+      ? { league, season }
+      : undefined;
   const first = leagues[0];
-  const [last, setLast] = useState(() => current ?? (first && { league: first, season: currentSeason(first) }));
+  const [last, setLast] = useState(
+    () => current ?? (first && { league: first, season: currentSeason(first) }),
+  );
   // state derived from the previous renders
-  if (current && (current.league !== last?.league || current.season !== last.season)) setLast(current);
+  if (current && (current.league !== last?.league || current.season !== last.season))
+    setLast(current);
   return current ?? last;
 }
 
@@ -155,7 +161,9 @@ function LeagueSwitch({ current, season }: { current: League; season: number }) 
       onChange={(e) => {
         const l = leagues.find((x) => x.key === e.target.value);
         if (!l) return;
-        void navigate(pageUrl(seasonPath(l, l.seasons.includes(season) ? season : currentSeason(l)), page));
+        void navigate(
+          pageUrl(seasonPath(l, l.seasons.includes(season) ? season : currentSeason(l)), page),
+        );
       }}
     >
       {leagues.map((l) => (
@@ -179,7 +187,9 @@ function SeasonSwitch({ league, season }: { league: League; season: number }) {
       value={season}
       onChange={(e) => {
         const year = Number(e.target.value);
-        const kept = LEAGUE_PAGES.some((p) => p.path === page && !(p.current && year !== currentSeason(league)));
+        const kept = LEAGUE_PAGES.some(
+          (p) => p.path === page && !(p.current && year !== currentSeason(league)),
+        );
         void navigate(pageUrl(seasonPath(league, year), kept ? page : ""));
       }}
     >
@@ -216,7 +226,11 @@ export function Layout() {
             <LeagueSwitch current={menu.league} season={menu.season} />
             <SeasonSwitch league={menu.league} season={menu.season} />
             {past && (
-              <Link className={styles.past} to={`/${menu.league.key}`} title="Saison rejouée journée par journée">
+              <Link
+                className={styles.past}
+                to={`/${menu.league.key}`}
+                title="Saison rejouée journée par journée"
+              >
                 terminée
                 <span className={styles.back}>
                   {" · "}

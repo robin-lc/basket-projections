@@ -16,10 +16,12 @@ export const pctFr = (x: number, digits = 1) => `${num(x * 100, digits)} %`;
 export const dec1 = (x: number) => x.toFixed(1).replace(".", ",");
 
 /** explicit sign: 1.25 -> "+1,3", -0.5 -> "-0,5" */
-export const signed = (x: number, digits = 1) => `${x > 0 ? "+" : ""}${x.toFixed(digits).replace(".", ",")}`;
+export const signed = (x: number, digits = 1) =>
+  `${x > 0 ? "+" : ""}${x.toFixed(digits).replace(".", ",")}`;
 
 /** season 2025 -> "25-26" */
-export const seasonShort = (year: number) => `${String(year).slice(2)}-${String(year + 1).slice(2)}`;
+export const seasonShort = (year: number) =>
+  `${String(year).slice(2)}-${String(year + 1).slice(2)}`;
 
 /** season 2025 -> "2025/26" */
 export const seasonLong = (year: number) => `${year}/${String(year + 1).slice(2)}`;

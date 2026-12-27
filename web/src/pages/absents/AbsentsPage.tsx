@@ -22,7 +22,9 @@ export function AbsentsPage() {
   const { league, season, teams } = useLeagueData();
   const [filter, setFilter] = useState<Filter>("");
   // from the engine: current absences first, then the past ones
-  const list = teams.absents.filter((a) => filter === "" || (filter === "current" ? isCurrent(a) : !isCurrent(a)));
+  const list = teams.absents.filter(
+    (a) => filter === "" || (filter === "current" ? isCurrent(a) : !isCurrent(a)),
+  );
   const current = teams.absents.filter(isCurrent).length;
 
   return (
@@ -32,11 +34,12 @@ export function AbsentsPage() {
         title="Absences"
         info={
           <p>
-            Détectés automatiquement à partir des feuilles de match : un joueur qui n'a joué aucune minute lors des 3
-            derniers matchs de son équipe est considéré absent (blessure, mise à l'écart… la cause n'est pas connue), à
-            partir de ce 3<sup>e</sup> match. Il ne reçoit plus de minutes dans la force de son équipe, et revient dès
-            qu'il rejoue. Sont listées toutes les absences de la saison qui ont changé la projection d'au moins une
-            journée (le joueur aurait fait partie de la rotation).
+            Détectés automatiquement à partir des feuilles de match : un joueur qui n'a joué aucune
+            minute lors des 3 derniers matchs de son équipe est considéré absent (blessure, mise à
+            l'écart… la cause n'est pas connue), à partir de ce 3<sup>e</sup> match. Il ne reçoit
+            plus de minutes dans la force de son équipe, et revient dès qu'il rejoue. Sont listées
+            toutes les absences de la saison qui ont changé la projection d'au moins une journée (le
+            joueur aurait fait partie de la rotation).
           </p>
         }
       >
@@ -80,7 +83,11 @@ export function AbsentsPage() {
                 <td className={styles.name} style={{ gridArea: "name" }}>
                   {a.name}
                 </td>
-                <td className={`clip ${styles.team ?? ""}`} title={a.team} style={{ gridArea: "team" }}>
+                <td
+                  className={`clip ${styles.team ?? ""}`}
+                  title={a.team}
+                  style={{ gridArea: "team" }}
+                >
                   {a.team}
                 </td>
                 <td className={styles.position} style={{ gridArea: "position" }}>

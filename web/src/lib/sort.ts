@@ -17,12 +17,19 @@ export function compareValues(a: SortValue, b: SortValue, dir: Direction): numbe
  * Next sort state after a click on column `key`: the same column flips, a new one starts with
  * the highest values first for numbers and alphabetical order for text.
  */
-export function nextSort<K extends string>(current: SortState<K>, key: K, numeric: boolean): SortState<K> {
+export function nextSort<K extends string>(
+  current: SortState<K>,
+  key: K,
+  numeric: boolean,
+): SortState<K> {
   if (current.key === key) return { key, dir: current.dir === 1 ? -1 : 1 };
   return { key, dir: numeric ? -1 : 1 };
 }
 
-export function ariaSort<K extends string>(state: SortState<K>, key: K): "ascending" | "descending" | "none" {
+export function ariaSort<K extends string>(
+  state: SortState<K>,
+  key: K,
+): "ascending" | "descending" | "none" {
   if (state.key !== key) return "none";
   return state.dir === 1 ? "ascending" : "descending";
 }
