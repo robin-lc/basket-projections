@@ -28,8 +28,8 @@ export function leaguePageMeta(league: LeagueNames, season: number, page: League
     pronostics: {
       title: `Pronostics ${name}`,
       description: past
-        ? `Pronostics des matchs ${league.de} ${s}, rejoués journée par journée et comparés aux résultats : chances de victoire selon les notes des joueurs et selon l'Elo.`
-        : `Pronostics de la prochaine journée ${league.de} ${s} : chances de victoire de chaque équipe selon les notes des joueurs et selon l'Elo.`,
+        ? `Pronostics des matchs ${league.de} ${s}, rejoués journée par journée et comparés aux résultats : chances de victoire selon le modèle Scout, qui note les joueurs, et selon l'Elo.`
+        : `Pronostics de la prochaine journée ${league.de} ${s} : chances de victoire de chaque équipe selon le modèle Scout, qui note les joueurs, et selon l'Elo.`,
     },
     elo: {
       title: `Classement Elo ${name}`,

@@ -22,7 +22,7 @@ import { SeasonChart } from "./SeasonChart";
 import styles from "./EloPage.module.css";
 
 type Range = ReturnType<typeof ratingRange>;
-type Key = "elo" | "record" | "step" | "season" | "model";
+type Key = "elo" | "record" | "step" | "season" | "scout";
 
 const NEWCOMER = { promoted: "Promu", relegated: "Relégué" } as const;
 
@@ -81,7 +81,7 @@ function Ranking({
   const sorted = rows.toSorted((a, b) =>
     compareValues(sortValue(a, sort.key), sortValue(b, sort.key), sort.dir),
   );
-  // on phones: record, Elo and the last change; the model's figures stay in the chart under the table
+  // on phones: record, Elo and the last change; the rest is for wider screens
   const header = (key: Key, label: string, title: string, phone = true) => (
     <SortHeader
       sortKey={key}
@@ -120,9 +120,9 @@ function Ranking({
               Évolution
             </th>
             {header(
-              "model",
-              "Modèle par force",
-              "Force de l'équipe selon le modèle des projections, convertie en points Elo. Entre parenthèses : son écart à l'Elo",
+              "scout",
+              "Modèle Scout",
+              "Force de l'équipe selon le modèle Scout, celui des projections, convertie en points Elo. Entre parenthèses : son écart à l'Elo",
               false,
             )}
           </tr>
@@ -154,7 +154,7 @@ function Ranking({
               <Change value={row.season} className="opt" />
               <Evolution row={row} range={range} mean={mean} />
               <td className="num opt">
-                {rounded(row.model)}
+                {rounded(row.scout)}
                 <span className={`muted ${styles.gap ?? ""}`}>{`(${signedRound(row.gap)})`}</span>
               </td>
             </tr>
@@ -199,7 +199,7 @@ function Rules({ elo, cap, leagueName }: { elo: EloFile; cap: number; leagueName
   );
 }
 
-/** Elo: the teams rated from their results alone, next to the model of the projections (?j=, ?equipe=). */
+/** Elo: the teams rated from their results alone, next to Scout, the model of the projections (?j=, ?equipe=). */
 export function EloPage() {
   const { league, season, teams: file, elo } = useLeagueData();
   const [params, setParams] = useSearchParams();
@@ -235,9 +235,9 @@ export function EloPage() {
           info={
             <>
               <p>
-                Modèle par force = la force de l'équipe selon les projections, convertie en points
-                Elo (même écart = mêmes chances de victoire), avec entre parenthèses son écart à
-                l'Elo.
+                Modèle Scout = la force de l'équipe selon le modèle des projections, convertie en
+                points Elo (même écart = mêmes chances de victoire), avec entre parenthèses son
+                écart à l'Elo.
               </p>
               <p>
                 Évolution = de l'Elo d'avant la saison (cercle) à l'Elo actuel (point), en vert pour

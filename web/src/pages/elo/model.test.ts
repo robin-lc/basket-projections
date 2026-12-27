@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { eloFileSchema, teamsFileSchema } from "../../data/schema";
-import { modelElo, ratingRange, rowsAt, seasonOf } from "./model";
+import { scoutElo, ratingRange, rowsAt, seasonOf } from "./model";
 
 const read = (name: string): unknown =>
   JSON.parse(readFileSync(new URL(`../../../public/data/e1/${name}`, import.meta.url), "utf8"));
@@ -9,14 +9,14 @@ const file = teamsFileSchema.parse(read("teams.json"));
 const elo = eloFileSchema.parse(read("elo.json"));
 const last = elo.history.length - 1;
 
-describe("modelElo", () => {
+describe("scoutElo", () => {
   it("puts the league mean at the Elo mean", () => {
-    expect(modelElo(file, elo, 0)).toBe(elo.start);
+    expect(scoutElo(file, elo, 0)).toBe(elo.start);
   });
 
-  it("keeps the model's odds: one scale of gap is odds of 10 to 1", () => {
+  it("keeps Scout's odds: one scale of gap is odds of 10 to 1", () => {
     const power = Math.LN10 / file.calibration.k;
-    expect(modelElo(file, elo, power) - elo.start).toBeCloseTo(elo.scale);
+    expect(scoutElo(file, elo, power) - elo.start).toBeCloseTo(elo.scale);
   });
 });
 

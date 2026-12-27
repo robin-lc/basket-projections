@@ -5,11 +5,11 @@ import { eloSnapshotAt } from "../elo/model";
 import { snapshotAt } from "../teams/model";
 
 export interface Forecast extends Fixture {
-  /** the home team's chances according to the Elo; `p_home` is the model's */
+  /** the home team's chances according to the Elo; `p_home` is Scout's, the model of the projections */
   elo_home: number;
 }
 
-/** The games of the journée after j in playing order, forecast by the model and by the Elo. */
+/** The games of the journée after j in playing order, forecast by Scout and by the Elo. */
 export function forecastsAt(file: TeamsFile, elo: EloFile, j: number): Forecast[] {
   const byGame = new Map(eloSnapshotAt(elo, j).next.map((g) => [`${g.home}-${g.away}`, g.p_home]));
   return snapshotAt(file, j)
@@ -48,21 +48,21 @@ export function disagree(game: Forecast): boolean {
   return homeFavourite(game.p_home) !== homeFavourite(game.elo_home);
 }
 
-export type SeenBy = "both" | "model" | "elo" | "none";
+export type SeenBy = "both" | "scout" | "elo" | "none";
 
 /** Which forecasts had the winner as their favourite; null for a game not played yet. */
 export function seenBy(game: Forecast): SeenBy | null {
   if (game.home_won === null) return null;
-  const model = homeFavourite(game.p_home) === game.home_won;
+  const scout = homeFavourite(game.p_home) === game.home_won;
   const elo = homeFavourite(game.elo_home) === game.home_won;
-  if (model && elo) return "both";
-  if (model) return "model";
+  if (scout && elo) return "both";
+  if (scout) return "scout";
   return elo ? "elo" : "none";
 }
 
 export interface Tally {
   played: number;
-  model: number;
+  scout: number;
   elo: number;
 }
 
@@ -71,7 +71,7 @@ export function tally(games: readonly Forecast[]): Tally {
   const seen = games.map(seenBy).filter((s) => s !== null);
   return {
     played: seen.length,
-    model: seen.filter((s) => s === "both" || s === "model").length,
+    scout: seen.filter((s) => s === "both" || s === "scout").length,
     elo: seen.filter((s) => s === "both" || s === "elo").length,
   };
 }

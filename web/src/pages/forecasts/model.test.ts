@@ -53,8 +53,8 @@ describe("seenBy and tally", () => {
       game(0.6, 0.7, false),
       game(0.6, 0.7, null),
     ];
-    expect(games.map(seenBy)).toEqual(["both", "model", "elo", "none", null]);
-    expect(tally(games)).toEqual({ played: 4, model: 2, elo: 2 });
+    expect(games.map(seenBy)).toEqual(["both", "scout", "elo", "none", null]);
+    expect(tally(games)).toEqual({ played: 4, scout: 2, elo: 2 });
   });
 });
 

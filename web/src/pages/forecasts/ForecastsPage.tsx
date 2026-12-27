@@ -24,14 +24,14 @@ function Summary({ score }: { score: Tally }) {
   if (score.played === 0)
     return (
       <p className={styles.summary}>
-        Barre : chances de victoire selon le <b>modèle</b> (notes des joueurs). L'<b>Elo</b> ne
-        regarde que les résultats.
+        Barre : chances de victoire selon le <b>modèle Scout</b> (notes des joueurs). L'<b>Elo</b>{" "}
+        ne regarde que les résultats.
       </p>
     );
   return (
     <p className={styles.summary}>
       {"Vainqueurs trouvés : "}
-      <b>{`modèle ${score.model}/${score.played}`}</b>
+      <b>{`modèle Scout ${score.scout}/${score.played}`}</b>
       {" · "}
       <b>{`Elo ${score.elo}/${score.played}`}</b>
     </p>
@@ -44,7 +44,7 @@ const teamName = (file: TeamsFile, id: number): string => {
   return team.name;
 };
 
-/** Pronostics: the games after a journée (?j=), forecast by the model of the projections and by the Elo. */
+/** Pronostics: the games after a journée (?j=), forecast by Scout, the model of the projections, and by the Elo. */
 export function ForecastsPage() {
   const { league, season, teams: file, elo } = useLeagueData();
   const last = lastForecastJournee(file);
@@ -65,8 +65,8 @@ export function ForecastsPage() {
               barre bleue est du côté du favori.
             </p>
             <p>
-              Une fois le match joué : « trouvé » = le modèle et l'Elo avaient le bon favori, «
-              surprise » = aucun des deux. Avant : « avis contraire » = l'Elo voit l'autre équipe
+              Une fois le match joué : « trouvé » = le modèle Scout et l'Elo avaient le bon favori,
+              « surprise » = aucun des deux. Avant : « avis contraire » = l'Elo voit l'autre équipe
               gagner.
             </p>
           </>

@@ -8,18 +8,18 @@ const NOISE = 0.02;
 
 const error = (x: number | null) => (x === null ? "—" : num(x, 3));
 
-function verdict(model: number | null, elo: number | null): string {
-  if (model === null || elo === null) return "Aucun match vérifiable pour l'instant cette saison.";
-  if (Math.abs(model - elo) < NOISE)
+function verdict(scout: number | null, elo: number | null): string {
+  if (scout === null || elo === null) return "Aucun match vérifiable pour l'instant cette saison.";
+  if (Math.abs(scout - elo) < NOISE)
     return "Cette saison, les deux se valent : l'écart est trop petit pour les départager.";
-  return `Cette saison, ${model < elo ? "le modèle" : "l'Elo"} prévoit mieux.`;
+  return `Cette saison, ${scout < elo ? "le modèle Scout" : "l'Elo"} prévoit mieux.`;
 }
 
 /** The mean error of both forecasts, next to the one of always trusting the home team. */
 export function Reliability({ file, elo }: { file: TeamsFile; elo: EloFile }) {
   const { accuracy, calibration } = file;
   const rows = [
-    { name: "Modèle", now: accuracy.brier, past: calibration.brier },
+    { name: "Modèle Scout", now: accuracy.brier, past: calibration.brier },
     { name: "Elo", now: elo.accuracy.brier, past: elo.backtest.brier },
     { name: "Avantage du terrain seul", now: accuracy.brier_home, past: calibration.brier_home },
   ];

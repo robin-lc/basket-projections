@@ -7,23 +7,23 @@ type TeamState = "favourite" | "outsider" | "winner" | "beaten";
 
 const VERDICT: Record<SeenBy, { label: string; badge: string }> = {
   both: { label: "trouvé", badge: "badge ok" },
-  model: { label: "modèle seul", badge: "badge" },
+  scout: { label: "Scout seul", badge: "badge" },
   elo: { label: "Elo seul", badge: "badge" },
   none: { label: "surprise", badge: "badge bad" },
 };
 const CONTRARY = { label: "avis contraire", badge: "badge" };
 
 function Odds({ game }: { game: Forecast }) {
-  const model = split(game.p_home);
+  const scout = split(game.p_home);
   const home = homeFavourite(game.p_home);
   return (
     <div className={styles.odds}>
-      <span className={home ? styles.favourite : undefined}>{`${model.home} %`}</span>
+      <span className={home ? styles.favourite : undefined}>{`${scout.home} %`}</span>
       <span className={styles.bar} aria-hidden="true">
-        <i className={home ? styles.filled : undefined} style={{ flexGrow: model.home }} />
-        <i className={home ? undefined : styles.filled} style={{ flexGrow: model.away }} />
+        <i className={home ? styles.filled : undefined} style={{ flexGrow: scout.home }} />
+        <i className={home ? undefined : styles.filled} style={{ flexGrow: scout.away }} />
       </span>
-      <span className={home ? undefined : styles.favourite}>{`${model.away} %`}</span>
+      <span className={home ? undefined : styles.favourite}>{`${scout.away} %`}</span>
     </div>
   );
 }

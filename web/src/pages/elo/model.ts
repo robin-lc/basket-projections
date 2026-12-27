@@ -19,10 +19,10 @@ function ratingOf(snap: EloSnapshot, id: number): number {
 }
 
 /**
- * The model's strength of a team on the Elo scale: its power relative to the league mean (points of Game Score),
- * through the model's own logit per point of power. Same gap = same odds of a win in both columns.
+ * Scout's strength of a team (the model of the projections) on the Elo scale: its power relative to the league mean (points of Game Score),
+ * through Scout's own logit per point of power. Same gap = same odds of a win in both columns.
  */
-export const modelElo = (file: TeamsFile, elo: EloFile, powerRel: number) =>
+export const scoutElo = (file: TeamsFile, elo: EloFile, powerRel: number) =>
   elo.start + (powerRel * file.calibration.k * elo.scale) / Math.LN10;
 
 export interface EloRow {
@@ -37,8 +37,8 @@ export interface EloRow {
   step: number | null;
   /** since the first game of the season */
   season: number;
-  model: number;
-  /** model minus Elo: what the players' ratings say that the results do not, and the other way round */
+  scout: number;
+  /** Scout minus Elo: what the players' ratings say that the results do not, and the other way round */
   gap: number;
   wins: number;
   losses: number;
@@ -64,15 +64,15 @@ export function rowsAt(file: TeamsFile, elo: EloFile, j: number): EloRow[] {
     .map((t) => {
       const rating = ratingOf(snap, t.id);
       const team = teamSnapshot(projected, t.id);
-      const model = modelElo(file, elo, team.power_rel);
+      const scout = scoutElo(file, elo, team.power_rel);
       return {
         id: t.id,
         name: t.name,
         elo: rating,
         step: before ? rating - ratingOf(before, t.id) : null,
         season: rating - ratingOf(first, t.id),
-        model,
-        gap: model - rating,
+        scout,
+        gap: scout - rating,
         wins: team.real_wins,
         losses: team.real_losses,
         newcomer: elo.newcomers[String(t.id)] ?? null,

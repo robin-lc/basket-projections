@@ -102,6 +102,11 @@ function Overview({ leagues, sims }: Ctx) {
         match. La méthode est la même pour toutes les ligues ; seuls les paramètres mesurés sur
         chacune changent.
       </p>
+      <p>
+        Le modèle décrit ici s'appelle <b>Scout</b>. Comme un recruteur, il juge les joueurs un par
+        un pour en déduire la force de leur équipe, là où l'Elo ne regarde que les résultats. C'est
+        lui qui produit les projections et les pronostics du site.
+      </p>
       <Pipeline sims={sims} />
       <p>Trois principes guident les calculs :</p>
       <ul>
@@ -1274,7 +1279,7 @@ function Quality({ leagues }: Ctx) {
           },
           {
             key: "pm",
-            label: "Saisons rejouées : modèle",
+            label: "Saisons rejouées : modèle Scout",
             value: (l) => num(l.teams.calibration.brier, 3),
           },
           {
@@ -1285,7 +1290,7 @@ function Quality({ leagues }: Ctx) {
           { key: "cn", label: "Saison en cours : matchs", value: (l) => l.teams.accuracy.games },
           {
             key: "cm",
-            label: "Saison en cours : modèle",
+            label: "Saison en cours : modèle Scout",
             value: (l) => brierCell(l.teams.accuracy.brier),
           },
           {
@@ -1310,8 +1315,8 @@ function Quality({ leagues }: Ctx) {
         </li>
         <li>
           <b>Petits nombres</b> : sur une centaine de matchs, le score varie d'environ 0,02 par
-          simple hasard. Un écart plus petit entre le modèle et le terrain seul ne prouve rien, dans
-          un sens comme dans l'autre.
+          simple hasard. Un écart plus petit entre Scout et le terrain seul ne prouve rien, dans un
+          sens comme dans l'autre.
         </li>
       </ul>
     </>
@@ -1328,8 +1333,8 @@ function Elo({ leagues, shared }: Ctx) {
       <p>
         La page Elo note les équipes avec leurs <b>seuls résultats</b> : ni joueurs, ni absences, ni
         transferts. Ce n'est pas ce qui produit les projections, c'est un point de comparaison : si
-        un calcul aussi simple prévoit aussi bien que le modèle, c'est que les notes des joueurs
-        n'apportent pas grand-chose.
+        un calcul aussi simple prévoit aussi bien que le modèle Scout, c'est que les notes des
+        joueurs n'apportent pas grand-chose.
       </p>
       <p>
         Chaque équipe a une note, {start} en moyenne. Avant un match, l'écart de notes donne les
@@ -1501,7 +1506,7 @@ function Elo({ leagues, shared }: Ctx) {
           },
           {
             key: "pm",
-            label: "Saisons rejouées : modèle",
+            label: "Saisons rejouées : modèle Scout",
             value: (l) => num(l.teams.calibration.brier, 3),
           },
           { key: "cn", label: "Saison en cours : matchs", value: (l) => l.elo.accuracy.games },
@@ -1512,7 +1517,7 @@ function Elo({ leagues, shared }: Ctx) {
           },
           {
             key: "cm",
-            label: "Saison en cours : modèle",
+            label: "Saison en cours : modèle Scout",
             value: (l) => brierCell(l.teams.accuracy.brier),
           },
         ]}
@@ -1521,7 +1526,7 @@ function Elo({ leagues, shared }: Ctx) {
         <li>
           <b>Saisons rejouées</b> :{" "}
           {heldOut
-            ? "comme pour le modèle, chaque saison est pronostiquée avec les réglages qui conviennent aux autres, jamais à elle-même."
+            ? "comme pour Scout, chaque saison est pronostiquée avec les réglages qui conviennent aux autres, jamais à elle-même."
             : "les réglages sont choisis sur ces mêmes matchs, ce qui flatte le score."}
         </li>
         <li>
@@ -1529,8 +1534,8 @@ function Elo({ leagues, shared }: Ctx) {
           de chaque journée, et les pronostics portent sur la journée suivante.
         </li>
         <li>
-          <b>Colonne Modèle de la page Elo</b> : la force de l'équipe selon les projections, mise
-          sur la même échelle pour qu'un même écart donne les mêmes chances de victoire.
+          <b>Colonne Modèle Scout de la page Elo</b> : la force de l'équipe selon les projections,
+          mise sur la même échelle pour qu'un même écart donne les mêmes chances de victoire.
         </li>
       </ul>
       <Formula
