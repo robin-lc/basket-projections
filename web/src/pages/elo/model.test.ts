@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { eloFileSchema, teamsFileSchema } from "../../data/schema";
-import { eloTrajectory, modelElo, rowsAt } from "./model";
+import { modelElo, ratingRange, rowsAt, seasonOf } from "./model";
 
 const read = (name: string): unknown =>
   JSON.parse(readFileSync(new URL(`../../../public/data/e1/${name}`, import.meta.url), "utf8"));
@@ -49,12 +49,32 @@ describe("rowsAt", () => {
   });
 });
 
-describe("eloTrajectory", () => {
-  it("has one point per journée, ending on the current rating", () => {
-    const [team] = rowsAt(file, elo, last);
-    if (!team) throw new Error("no team");
-    const points = eloTrajectory(file, elo, team.id);
-    expect(points.map((p) => p.journee)).toEqual(elo.history.map((_, j) => j));
-    expect(points.at(-1)?.elo).toBe(team.elo);
+describe("ratingRange", () => {
+  it("holds the first and latest ratings of every team, at any journée", () => {
+    const { low, high } = ratingRange(elo);
+    for (const j of [0, last])
+      for (const row of rowsAt(file, elo, j))
+        for (const rating of [row.elo, row.elo - row.season]) {
+          expect(rating).toBeGreaterThanOrEqual(low - 0.01);
+          expect(rating).toBeLessThanOrEqual(high + 0.01);
+        }
+  });
+});
+
+const counted = (id: number, j: number) => seasonOf(file, elo, id, j).filter((g) => g.counted);
+
+describe("seasonOf", () => {
+  it("leads from the first rating to the one of any journée", () => {
+    for (const j of [0, 5, last])
+      for (const row of rowsAt(file, elo, j)) {
+        const total = counted(row.id, j).reduce((sum, g) => sum + g.change, 0);
+        expect(Math.abs(total - row.season)).toBeLessThan(1.5);
+        expect(counted(row.id, j)).toHaveLength(row.wins + row.losses);
+      }
+  });
+
+  it("gains points in a win and loses some in a defeat, whoever plays at home", () => {
+    for (const { id } of file.teams)
+      for (const g of seasonOf(file, elo, id, last)) expect(g.change > 0).toBe(g.margin > 0);
   });
 });

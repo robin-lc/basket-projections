@@ -1,25 +1,3 @@
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-}
-
-.legend i {
-  display: inline-block;
-  width: 18px;
-  margin-right: 6px;
-  vertical-align: 3px;
-  border-top: 2px solid var(--blue);
-}
-
-.legend i.lineModel {
-  border-top: 2px dashed var(--text-2);
-}
-
-.legend i.lineOther {
-  border-top: 2px solid var(--track);
-}
-
 .row {
   cursor: pointer;
 }
@@ -45,6 +23,59 @@
 
 .newcomer {
   margin-left: 8px;
+}
+
+/* the marks are centred on their rating: the cell keeps half a dot of room on each side */
+.evolution {
+  position: relative;
+  display: block;
+  min-inline-size: 110px;
+  block-size: 12px;
+  margin-inline: 6px;
+}
+
+.evolution i {
+  position: absolute;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+}
+
+.evolution .mean {
+  inline-size: 1px;
+  block-size: 20px;
+  background: var(--border);
+}
+
+.evolution .path {
+  block-size: 3px;
+  background: var(--trend);
+  translate: 0 -50%;
+}
+
+.evolution .from,
+.evolution .to {
+  inline-size: 9px;
+  block-size: 9px;
+  border: 2px solid var(--trend);
+  border-radius: 50%;
+}
+
+.evolution .from {
+  background: var(--surface);
+}
+
+.evolution .to {
+  inline-size: 11px;
+  block-size: 11px;
+  background: var(--trend);
+}
+
+.rising {
+  --trend: var(--good);
+}
+
+.falling {
+  --trend: var(--red);
 }
 
 .params {

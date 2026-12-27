@@ -280,6 +280,19 @@ const eloSnapshotSchema = z.object({
   next: z.array(z.object({ home: z.number().int(), away: z.number().int(), p_home: z.number() })),
 });
 
+const eloGameSchema = z.object({
+  journee: z.number().int(),
+  time: z.string(),
+  home: z.number().int(),
+  away: z.number().int(),
+  /** home points minus away points */
+  margin: z.number().int(),
+  /** the home team's chances just before the game */
+  p_home: z.number(),
+  /** points won by the home team, and lost by the away one */
+  change: z.number(),
+});
+
 export const eloFileSchema = z.object({
   /** mean rating of the league */
   start: z.number(),
@@ -314,6 +327,8 @@ export const eloFileSchema = z.object({
   /** by team id: the clubs that were not in the league last season */
   newcomers: byKey(z.enum(["promoted", "relegated"])),
   history: z.array(eloSnapshotSchema).nonempty(),
+  /** every game played, by time: added to the first ratings of the history, they lead to the latest */
+  games: z.array(eloGameSchema),
 });
 
 export type Zone = z.infer<typeof zoneSchema>;

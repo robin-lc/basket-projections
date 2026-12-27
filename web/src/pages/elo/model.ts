@@ -85,17 +85,47 @@ export function rowsAt(file: TeamsFile, elo: EloFile, j: number): EloRow[] {
     });
 }
 
-export interface EloPoint {
-  journee: number;
-  elo: number;
-  model: number;
+/** The lowest and highest ratings of the season, all teams and journées: a scale that stays put from one journée to
+ * the next. */
+export function ratingRange(elo: EloFile): { low: number; high: number } {
+  const ratings = elo.history.flatMap((snap) => Object.values(snap.ratings));
+  return { low: Math.min(...ratings), high: Math.max(...ratings) };
 }
 
-/** A team at every journée of the history: its Elo and the model's strength on the same scale. */
-export function eloTrajectory(file: TeamsFile, elo: EloFile, id: number): EloPoint[] {
-  return elo.history.map((snap, j) => ({
-    journee: j,
-    elo: ratingOf(snap, id),
-    model: modelElo(file, elo, teamSnapshot(snapshotAt(file, j), id).power_rel),
-  }));
+/** A game of the season as one of its teams lived it. */
+export interface TeamGame {
+  journee: number;
+  opponent: number;
+  home: boolean;
+  /** points scored minus points conceded */
+  margin: number;
+  /** chances of winning just before the game */
+  chance: number;
+  /** Elo points won or lost */
+  change: number;
+  /** already counted in the ratings of the journée shown */
+  counted: boolean;
+}
+
+/** Every game of a team this season by time, those counted in the ratings of journée j being marked. */
+export function seasonOf(file: TeamsFile, elo: EloFile, id: number, j: number): TeamGame[] {
+  const team = teamSnapshot(snapshotAt(file, j), id);
+  let left = team.real_wins + team.real_losses;
+  return elo.games
+    .filter((g) => g.home === id || g.away === id)
+    .map((g) => {
+      const home = g.home === id;
+      // a postponed game keeps its journée: it only counts once played
+      const counted = g.journee <= j && left > 0;
+      if (counted) left -= 1;
+      return {
+        journee: g.journee,
+        opponent: home ? g.away : g.home,
+        home,
+        margin: home ? g.margin : -g.margin,
+        chance: home ? g.p_home : 1 - g.p_home,
+        change: home ? g.change : -g.change,
+        counted,
+      };
+    });
 }

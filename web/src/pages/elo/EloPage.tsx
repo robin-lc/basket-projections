@@ -16,11 +16,12 @@ import { slug, teamFromParam } from "../../lib/text";
 import { JourneeBar } from "../teams/JourneeBar";
 import { revealOnPhone } from "../teams/reveal";
 import teamsStyles from "../teams/TeamsPage.module.css";
-import { EloChart } from "./EloChart";
-import { eloSnapshotAt, eloTrajectory, rowsAt } from "./model";
+import { ratingRange, rowsAt, seasonOf } from "./model";
 import type { EloRow } from "./model";
+import { SeasonChart } from "./SeasonChart";
 import styles from "./EloPage.module.css";
 
+type Range = ReturnType<typeof ratingRange>;
 type Key = "elo" | "record" | "step" | "season" | "model";
 
 const NEWCOMER = { promoted: "Promu", relegated: "Relégué" } as const;
@@ -39,12 +40,40 @@ function Change({ value, className = "" }: { value: number | null; className?: s
   return <td className={`num ${value > 0 ? "up" : "down"} ${className}`}>{signedRound(value)}</td>;
 }
 
+/** From the rating before the season (ring) to the one shown (dot), on the scale of the whole league. */
+function Evolution({ row, range, mean }: { row: EloRow; range: Range; mean: number }) {
+  const at = (rating: number) => ((rating - range.low) / (range.high - range.low || 1)) * 100;
+  const start = row.elo - row.season;
+  const left = Math.min(at(start), at(row.elo));
+  return (
+    <td className="opt" title={`${rounded(start)} avant la saison, ${rounded(row.elo)} maintenant`}>
+      <span
+        className={`${styles.evolution ?? ""} ${(row.season < 0 ? styles.falling : styles.rising) ?? ""}`}
+        aria-hidden="true"
+      >
+        <i className={styles.mean} style={{ left: `${at(mean)}%` }} />
+        <i
+          className={styles.path}
+          style={{ left: `${left}%`, width: `${Math.abs(at(row.elo) - at(start))}%` }}
+        />
+        <i className={styles.from} style={{ left: `${at(start)}%` }} />
+        <i className={styles.to} style={{ left: `${at(row.elo)}%` }} />
+      </span>
+    </td>
+  );
+}
+
 function Ranking({
   rows,
+  range,
+  mean,
   selected,
   onSelect,
 }: {
   rows: readonly EloRow[];
+  range: Range;
+  /** league mean */
+  mean: number;
   selected: number;
   onSelect: (id: number) => void;
 }) {
@@ -84,6 +113,12 @@ function Ranking({
               "Points gagnés ou perdus depuis le début de la saison",
               false,
             )}
+            <th
+              className="opt"
+              title="De l'Elo d'avant la saison (cercle) à l'Elo actuel (point) ; trait vertical = moyenne de la ligue"
+            >
+              Évolution
+            </th>
             {header(
               "model",
               "Modèle par force",
@@ -117,6 +152,7 @@ function Ranking({
               </td>
               <Change value={row.step} />
               <Change value={row.season} className="opt" />
+              <Evolution row={row} range={range} mean={mean} />
               <td className="num opt">
                 {rounded(row.model)}
                 <span className={`muted ${styles.gap ?? ""}`}>{`(${signedRound(row.gap)})`}</span>
@@ -169,6 +205,7 @@ export function EloPage() {
   const [params, setParams] = useSearchParams();
   const [journee, setJournee] = useJournee(elo.history.length - 1);
   const rows = useMemo(() => rowsAt(file, elo, journee), [file, elo, journee]);
+  const range = useMemo(() => ratingRange(elo), [elo]);
   const requested = teamFromParam(file.teams, params.get("equipe"))?.id;
   const selected = rows.find((r) => r.id === requested) ?? rows[0];
 
@@ -184,20 +221,10 @@ export function EloPage() {
           },
           { replace: true, preventScrollReset: true },
         );
-      revealOnPhone("courbe");
+      revealOnPhone("saison");
     },
     [file.teams, setParams],
   );
-  const others = useMemo(
-    () =>
-      file.teams
-        .filter((t) => t.id !== selected?.id)
-        .map((t) =>
-          elo.history.map((_, j) => eloSnapshotAt(elo, j).ratings[String(t.id)] ?? elo.start),
-        ),
-    [file, elo, selected?.id],
-  );
-
   return (
     <TooltipProvider>
       <div className={teamsStyles.page}>
@@ -212,7 +239,11 @@ export function EloPage() {
                 Elo (même écart = mêmes chances de victoire), avec entre parenthèses son écart à
                 l'Elo.
               </p>
-              <p>Cliquer sur une équipe pour voir sa courbe.</p>
+              <p>
+                Évolution = de l'Elo d'avant la saison (cercle) à l'Elo actuel (point), en vert pour
+                une hausse, en rouge pour une baisse. Le trait vertical est la moyenne de la ligue.
+              </p>
+              <p>Cliquer sur une équipe pour voir sa saison match par match.</p>
             </>
           }
         >
@@ -220,21 +251,24 @@ export function EloPage() {
         </PageHead>
 
         <section>
-          <Ranking rows={rows} selected={selected?.id ?? 0} onSelect={onSelect} />
+          <Ranking
+            rows={rows}
+            range={range}
+            mean={elo.start}
+            selected={selected?.id ?? 0}
+            onSelect={onSelect}
+          />
         </section>
 
         {selected && (
           <section>
-            <h2
-              id="courbe"
-              className={styles.chartHead}
-            >{`${selected.name} : Elo et modèle, journée par journée`}</h2>
-            <EloChart
-              teamName={selected.name}
-              points={eloTrajectory(file, elo, selected.id)}
-              others={others}
-              mean={elo.start}
-              journee={journee}
+            <h2 id="saison" className={styles.chartHead}>
+              {`${selected.name} : la saison match par match`}
+            </h2>
+            <SeasonChart
+              file={file}
+              team={selected}
+              games={seasonOf(file, elo, selected.id, journee)}
             />
           </section>
         )}

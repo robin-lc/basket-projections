@@ -33,7 +33,7 @@ export function leaguePageMeta(league: LeagueNames, season: number, page: League
     },
     elo: {
       title: `Classement Elo ${name}`,
-      description: `Classement Elo des équipes ${league.de} ${s}, mis à jour après chaque match, et son évolution journée par journée.`,
+      description: `Classement Elo des équipes ${league.de} ${s}, mis à jour après chaque match, et la saison de chaque équipe match par match.`,
     },
     notes: {
       title: `Notes des joueurs ${name}`,
