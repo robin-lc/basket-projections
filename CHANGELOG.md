@@ -2,6 +2,16 @@
 
 All notable changes to this project are listed here.
 
+## 1.7.0 - 2026-12-27
+
+### ⛰️ Features
+
+- _(web)_ Page dédiée aux pronostics, retirés de Projections et d'Elo ([ce7780d](https://github.com/robin-lc/basket-projections/commit/ce7780df37db674432ef12aa3b80889bb806788a))
+- _(engine)_ Publier les points Elo gagnés à chaque match ([3d79645](https://github.com/robin-lc/basket-projections/commit/3d79645999aeb12f0fe08c5637a35dd55071aeda))
+- _(web)_ Saison match par match et évolution des équipes sur la page Elo ([ea4ccd1](https://github.com/robin-lc/basket-projections/commit/ea4ccd130955809c6de3d1f7a8fbe5f2802a4ebe))
+- _(web)_ Nommer le modèle Scout ([8ac499d](https://github.com/robin-lc/basket-projections/commit/8ac499dbef9bd3808bb414c66fadfc4200a3e459))
+- _(web)_ Masse salariale et écart au classement projeté sur la page Projections ([0c6d7f1](https://github.com/robin-lc/basket-projections/commit/0c6d7f11395ca46353a22f52239ccd9091dc2f43))
+- _(web)_ Switch pour changer de ligue ([778b409](https://github.com/robin-lc/basket-projections/commit/778b409577c8840ae36b38f96f66f9d19290fa1f))
 ## 1.6.0 - 2026-12-27
 
 ### 🐛 Fixes
